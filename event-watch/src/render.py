@@ -8,6 +8,7 @@ from datetime import datetime
 
 from .cluster import COUNTRIES, classify_domain, detect_countries
 from .common import OUT, EVENTS_OUT, ROOT, parse_dt, to_local
+from .worldmap import WORLD_MAP_PATHS
 
 CSS = """
 *{box-sizing:border-box}
@@ -92,7 +93,7 @@ def _country_zh(code: str) -> str:
     return v[0][0] if v else code
 
 
-def _map_svg(occ: list[str], media: list[str]) -> str:
+def _map_svg(occ: list[str], media: list[str], base: str = "../world.svg") -> str:
     W, H = 660, 340
 
     def xy(code):
@@ -102,11 +103,8 @@ def _map_svg(occ: list[str], media: list[str]) -> str:
         lat, lon = v[2], v[3]
         return (lon + 180) / 360 * W, (90 - lat) / 180 * H
 
-    parts = [f'<svg class="map" viewBox="0 0 {W} {H}" width="100%" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px">']
-    for gx in range(0, W, W // 12):
-        parts.append(f'<line x1="{gx}" y1="0" x2="{gx}" y2="{H}" stroke="#eef2f7" stroke-width="1"/>')
-    for gy in range(0, H, H // 6):
-        parts.append(f'<line x1="0" y1="{gy}" x2="{W}" y2="{gy}" stroke="#eef2f7" stroke-width="1"/>')
+    parts = [f'<svg class="map" viewBox="0 0 {W} {H}" width="100%" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px">',
+             f'<image href="{base}" x="0" y="0" width="{W}" height="{H}" preserveAspectRatio="none"/>']
     for code, color, rr in [(c, "#f97316", 5) for c in occ] + [(c, "#2563eb", 3.5) for c in media]:
         p = xy(code)
         if not p:
@@ -279,7 +277,7 @@ def _tag_chips(ev):
     return "".join(f'<span class="chip">{esc(t)}</span>' for t in tags)
 
 
-def _hot_map_svg(events: list[dict]) -> str:
+def _hot_map_svg(events: list[dict], base: str = "world.svg") -> str:
     """首页全球热点地图：多源热点事件的发生地（按国家聚合）。"""
     cnt = Counter()
     for ev in events:
@@ -298,11 +296,8 @@ def _hot_map_svg(events: list[dict]) -> str:
         lat, lon = v[2], v[3]
         return (lon + 180) / 360 * W, (90 - lat) / 180 * H
 
-    parts = [f'<svg class="map" viewBox="0 0 {W} {H}" width="100%" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px">']
-    for gx in range(0, W, W // 12):
-        parts.append(f'<line x1="{gx}" y1="0" x2="{gx}" y2="{H}" stroke="#eef2f7" stroke-width="1"/>')
-    for gy in range(0, H, H // 6):
-        parts.append(f'<line x1="0" y1="{gy}" x2="{W}" y2="{gy}" stroke="#eef2f7" stroke-width="1"/>')
+    parts = [f'<svg class="map" viewBox="0 0 {W} {H}" width="100%" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px">',
+             f'<image href="{base}" x="0" y="0" width="{W}" height="{H}" preserveAspectRatio="none"/>']
     maxc = max(cnt.values()) if cnt else 1
     for code, n in cnt.most_common():
         p = xy(code)
@@ -324,7 +319,7 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
     parts = [_head("事件观察台"),
              f'<header><h1>事件观察台</h1><div class="sub">全球时政 · 科技 · 社会 —— 生成于 {datetime.now().strftime("%Y-%m-%d %H:%M")}</div>'
              f'<div class="stats">文章 {meta.get("articles", 0)} · 事件 {meta.get("events", 0)} · 来源 {meta.get("sources", 0)} · 社区 {meta.get("community", 0)}</div></header>',
-             '<h2>全球热点地图</h2><div class="stats">圆点=多源热点事件的发生地（按国家聚合，越大事件越多）· 点位示意，暂无国界底图</div>',
+             '<h2>全球热点地图</h2><div class="stats">圆点=多源热点事件的发生地（按国家聚合，越大事件越多）· 国界底图：Natural Earth 110m 离线矢量</div>',
              _hot_map_svg(events),
              '<h2>关注事件（手动 · 跨语种聚合）</h2>']
     if not follows:
@@ -446,7 +441,16 @@ a.style.display=(!t||ts.split(',').indexOf(t)>=0)?'':'none';});});});});
     return "".join(parts)
 
 
+def _world_svg() -> str:
+    W, H = 660, 340
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" preserveAspectRatio="none">'
+            f'<rect width="{W}" height="{H}" fill="#f8fafc"/>'
+            f'<path d="{WORLD_MAP_PATHS}" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="0.4" fill-rule="evenodd"/></svg>')
+
+
 def write_all(events, community, meta, sources_by_id, follows=None, topics=None, regions=None) -> str:
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "world.svg").write_text(_world_svg(), encoding="utf-8")
     (OUT / "index.html").write_text(render_index(events, community, meta, follows, topics, regions), encoding="utf-8")
     for ev in events:
         members = ev["members"]
@@ -583,7 +587,7 @@ def render_follow(f: dict, articles: list, sources: dict) -> str:
             f'<h2>语言分布</h2><div>{lang_chips or "无"}</div>'
             f'<h2>媒体报道矩阵（跨语种）</h2>{matrix or "<div class=empty>无</div>"}'
             f'<h2>时间线</h2><ul class="tl">{"".join(tl)}</ul>'
-            f'<h2>地点</h2><div class="stats">橙点=发生地（由报道文本推断），蓝点=媒体所在地</div>'
+            f'<h2>地点</h2><div class="stats">橙点=发生地（由报道文本推断），蓝点=媒体所在地 · 国界底图 Natural Earth 110m</div>'
             + _map_svg(occ, mcodes) +
             f'<h2>全部报道</h2><ul class="reports">{"".join(reports)}</ul>'
             f'<footer>关注事件 · 跨语种聚合：关键词扩展召回 + LLM 边界判定；结果可能有误，以原文为准。</footer></body></html>')

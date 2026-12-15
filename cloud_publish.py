@@ -17,6 +17,9 @@ def main() -> None:
 
     idx_path = a_out / "index.html"
     if idx_path.exists():
+        world = a_out / "world.svg"
+        if world.exists():
+            shutil.copy2(world, ROOT / "a" / "world.svg")
         idx = idx_path.read_text(encoding="utf-8")
         (ROOT / "a" / "index.html").write_text(idx, encoding="utf-8")
         for sub in ("events", "follows"):
