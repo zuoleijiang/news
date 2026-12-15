@@ -7,3 +7,5 @@
 [2026-12-15 10:29:29] news fetched: 2 matched, returning 2
 [2026-12-15 10:29:29] run done {'received': 417, 'kept': 44, 'selected': 17, 'dropped_no_anchor': 106, 'dropped_no_match': 188, 'dropped_admission': 36, 'dropped_insitu': 2} ai=17
 [2026-12-15 10:29:30] feishu push ok
+[2026-12-15 10:36:16] weekly candidates: 391
+[2026-12-15 10:36:33] weekly feishu push ok: 200
