@@ -55,3 +55,7 @@
 [2026-12-15 13:11:33] classify: {'total': 3998, 'cached': 3860, 'classified': 138, 'todo': 138}
 [2026-12-15 13:11:34] done: {'articles': 4579, 'events': 3998, 'sources': 87, 'community': 200}
 [2026-12-15 13:11:43] feishu push ok 200: {"StatusCode":0,"StatusMessage":"success","code":0,"data":{},"msg":"success"}
+[2026-12-15 23:39:06] feed fail indianexpress: GET failed https://indianexpress.com/section/india/feed/: HTTP 403
+[2026-12-15 23:39:49] feed fail nyt_zh: GET failed https://cn.nytimes.com/rss/: HTTPSConnectionPool(host='cn.nytimes.com', port=443): Read timed out. (read timeout=25)
+[2026-12-15 23:39:49] media fetched: 2184 from 87 sources
+[2026-12-15 23:39:50] targeted fetch follow #3: 2223 items
