@@ -15,6 +15,7 @@ from datetime import datetime
 import requests
 
 from .common import ROOT, db, load_yaml, log
+from .topics import build_topics
 
 DOMAIN_LABELS = [("politics", "时政"), ("tech", "科技"), ("society", "社会")]
 
@@ -99,6 +100,14 @@ def build_card(conn, day: str) -> dict:
                         lines.append("    · AI 分析已生成，暂无已确认事实")
                 except Exception:  # noqa: BLE001
                     pass
+        sections.append("\n".join(lines))
+
+    topics = build_topics(conn, limit=5)
+    if topics:
+        lines = ["**专题热点**"]
+        for t in topics:
+            lines.append(f"◆ {t['name']}（{t['n_articles']} 篇 · {t['n_sources']} 出版方 · "
+                         f"{t['n_langs']} 语言 · 热度 {t['heat']:.2f}）")
         sections.append("\n".join(lines))
 
     official = conn.execute(

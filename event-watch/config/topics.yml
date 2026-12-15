@@ -1,0 +1,63 @@
+topics:
+  - id: g20
+    name: G20 峰会
+    terms:
+      - "G20"
+      - "G-20"
+      - "二十国集团"
+      - "G20 summit"
+  - id: mideast
+    name: 中东局势
+    terms:
+      - "Israel"
+      - "Israeli"
+      - "Iran"
+      - "Iranian"
+      - "Gaza"
+      - "Hamas"
+      - "Hezbollah"
+      - "Lebanon"
+      - "Syria"
+      - "Yemen"
+      - "Houthi"
+      - "Saudi"
+      - "中东"
+      - "以色列"
+      - "伊朗"
+      - "加沙"
+      - "哈马斯"
+      - "黎巴嫩"
+      - "叙利亚"
+      - "也门"
+      - "胡塞"
+      - "沙特"
+      - "إسرائيل"
+      - "إيران"
+      - "غزة"
+      - "لبنان"
+      - "سوريا"
+      - "اليمن"
+      - "السعودية"
+  - id: ukraine
+    name: 乌克兰战争与停火
+    terms:
+      - "Ukraine"
+      - "Ukrainian"
+      - "Kyiv"
+      - "Zelensky"
+      - "Ukraine war"
+      - "ceasefire"
+      - "停火"
+      - "乌克兰"
+      - "俄乌"
+      - "泽连斯基"
+      - "基辅"
+      - "Украин"
+      - "перемир"
+  - id: trump
+    name: 特朗普政府
+    terms:
+      - "Trump"
+      - "特朗普"
+      - "Трамп"
+      - "トランプ"

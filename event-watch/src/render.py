@@ -307,8 +307,10 @@ def _hot_map_svg(events: list[dict]) -> str:
     return "".join(parts)
 
 
-def render_index(events: list[dict], community: list[dict], meta: dict, follows: list | None = None) -> str:
+def render_index(events: list[dict], community: list[dict], meta: dict, follows: list | None = None,
+                 topics: list | None = None) -> str:
     follows = follows or []
+    topics = topics or []
     parts = [_head("事件观察台"),
              f'<header><h1>事件观察台</h1><div class="sub">全球时政 · 科技 · 社会 —— 生成于 {datetime.now().strftime("%Y-%m-%d %H:%M")}</div>'
              f'<div class="stats">文章 {meta.get("articles", 0)} · 事件 {meta.get("events", 0)} · 来源 {meta.get("sources", 0)} · 社区 {meta.get("community", 0)}</div></header>',
@@ -322,6 +324,20 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
                      f'<div><span class="rank">★</span><span class="t">{esc(fo["title"], 150)}</span></div>'
                      f'<div class="m">{fo.get("n_articles", 0)} 篇 · {fo.get("n_langs", 0)} 种语言 · '
                      f'{fo.get("n_sources", 0)} 个来源 · 刷新 {esc(fo.get("last_refresh", ""))}</div></a>')
+
+    if topics:
+        parts.append('<h2>专题热点（跨来源、跨语言聚合）</h2>')
+        for tp in topics:
+            heads = "".join(
+                f'<div class="m">· <a href="{esc(t.get("url"))}" target="_blank" rel="noopener">'
+                f'{esc(t.get("title"), 130)}</a></div>' for t in (tp.get("top") or [])[:3])
+            ctry = tp.get("countries") or ""
+            parts.append(
+                f'<div class="ev"><div><span class="rank">◆</span><span class="t">{esc(tp.get("name"))}</span></div>'
+                f'<div class="m">{tp.get("n_articles", 0)} 篇 · {tp.get("n_sources", 0)} 出版方 · '
+                f'{tp.get("n_langs", 0)} 种语言 · 话题热度 {tp.get("heat", 0):.2f}'
+                + (f' · {esc(ctry)}' if ctry else "") + '</div>' + heads + '</div>')
+        parts.append('<div class="stats">专题是关键词聚合层，不替代事件级跨语种归并；点击标题看原文。</div>')
 
     parts.append('<div class="tabs">' + "".join(
         f'<button class="tab{" active" if i == 0 else ""}" data-d="{d}">{label}</button>'
@@ -404,8 +420,8 @@ a.style.display=(!t||ts.split(',').indexOf(t)>=0)?'':'none';});});});});
     return "".join(parts)
 
 
-def write_all(events, community, meta, sources_by_id, follows=None) -> str:
-    (OUT / "index.html").write_text(render_index(events, community, meta, follows), encoding="utf-8")
+def write_all(events, community, meta, sources_by_id, follows=None, topics=None) -> str:
+    (OUT / "index.html").write_text(render_index(events, community, meta, follows, topics), encoding="utf-8")
     for ev in events:
         members = ev["members"]
         (EVENTS_OUT / f"{ev['id']}.html").write_text(
