@@ -1,0 +1,77 @@
+# 项目 B：科研新闻与行业动态（非论文条目）
+# 只收与 B 三领域相关的新闻/动态，不占论文名额。
+proxy: http://127.0.0.1:7897
+max_items: 8
+days: 4
+
+feeds:
+  - name: STAT News
+    url: https://www.statnews.com/feed/
+  - name: Endpoints News
+    url: https://endpts.com/feed/
+  - name: Nature (News)
+    url: https://www.nature.com/nature.rss
+  - name: Science (News)
+    url: https://www.science.org/rss/news_current.xml
+  - name: GEN
+    url: https://www.genengnews.com/feed/
+  - name: ScienceDaily
+    url: https://www.sciencedaily.com/rss/top/science.xml
+  - name: Phys.org
+    url: https://phys.org/rss-feed/
+  - name: MIT News (Research)
+    url: https://news.mit.edu/rss/topic/research
+  - name: NPR Health
+    url: https://feeds.npr.org/1128/rss.xml
+  - name: BBC Health
+    url: https://feeds.bbci.co.uk/news/health/rss.xml
+  # 工程类（周报用，2026-12-15 实测）
+  - name: IEEE Spectrum
+    url: https://spectrum.ieee.org/feeds/feed.rss
+  - name: EE Times
+    url: https://www.eetimes.com/feed/
+  - name: SpaceNews
+    url: https://spacenews.com/feed/
+  - name: NASA
+    url: https://www.nasa.gov/feed/
+  - name: World Nuclear News
+    url: https://www.world-nuclear-news.org/rss
+  - name: New Atlas
+    url: https://newatlas.com/index.rss
+  - name: Construction Dive
+    url: https://www.constructiondive.com/feeds/news/
+  - name: Interesting Engineering
+    url: https://interestingengineering.com/feed
+  - name: Ars Technica
+    url: https://feeds.arstechnica.com/arstechnica/index
+
+# 关键词：命中即保留（英文，大小写不敏感）
+keywords:
+  - "cryo-em"
+  - "cryo-et"
+  - "cryo-electron"
+  - "cryo-electron tomography"
+  - "structural biology"
+  - "protein structure"
+  - "structure of"
+  - "ribosome"
+  - "ribosomal"
+  - "translation"
+  - "trna"
+  - "mitoribosome"
+  - "mitochondri"
+  - "mitochondrial"
+  - "hibernation"
+  - "protein synthesis"
+  - "cryo-fib"
+  - "electron microscopy"
+  - "cryo-em"
+  - "structural basis"
+  - "molecular structure"
+
+exclude:
+  - "podcast"
+  - "newsletter"
+  - "webinar"
+  - "sponsored"
+  - "promo"

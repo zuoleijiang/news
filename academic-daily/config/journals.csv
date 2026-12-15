@@ -1,0 +1,74 @@
+journal,tier,weight,fit,use,note
+Cell,A1,1.00,all,primary,
+Nature,A1,1.00,all,primary,
+Science,A1,1.00,all,primary,
+New England Journal of Medicine,A1,1.00,none,exclude,与本三领域无关
+Lancet,A1,1.00,none,exclude,与本三领域无关
+Molecular Cell,A2,0.80,B1,primary,
+Nature Methods,A2,0.80,B3,primary,方法学核心刊
+Nature Biotechnology,A2,0.80,B3,secondary,
+Nature Cell Biology,A2,0.80,B1;B2,primary,
+Cell Metabolism,A2,0.80,B2,primary,
+Nature Metabolism,A2,0.80,B2,primary,
+Nature Chemical Biology,A2,0.80,B1,secondary,
+Nature Chemistry,A2,0.80,B1,secondary,
+Nature Biomedical Engineering,A2,0.80,B3,secondary,
+Cell Stem Cell,A2,0.80,B2,secondary,
+Nature Genetics,A2,0.80,none,exclude,
+Nature Medicine,A2,0.80,none,exclude,
+Nature Immunology,A2,0.80,none,exclude,
+Nature Neuroscience,A2,0.80,none,exclude,
+Nature Microbiology,A2,0.80,none,exclude,
+Nature Cancer,A2,0.80,none,exclude,
+Nature Human Behaviour,A2,0.80,none,exclude,
+Immunity,A2,0.80,none,exclude,
+Cancer Cell,A2,0.80,none,exclude,
+Cell Host & Microbe,A2,0.80,none,exclude,
+Gastroenterology,A2,0.80,none,exclude,
+Circulation,A2,0.80,none,exclude,
+JAMA Psychiatry,A2,0.80,none,exclude,
+Blood,A2,0.80,none,exclude,
+Neuron,A2,0.80,none,exclude,
+Science Immunology,A2,0.80,none,exclude,
+Science Translational Medicine,A2,0.80,none,exclude,
+Nature Structural & Molecular Biology,A3,0.60,B1;B2;B3,primary,结构生物学主刊
+Cell Research,A3,0.60,all,primary,
+Cell Reports,A3,0.60,all,primary,
+PNAS,A3,0.60,all,primary,
+Science Advances,A3,0.60,all,primary,
+EMBO Journal,A3,0.60,all,primary,
+Genes & Development,A3,0.60,B1,primary,
+Journal of Cell Biology,A3,0.60,all,primary,
+Nucleic Acids Research,A3,0.60,B1,primary,目录误写为Nucleic Acid Research；实为学科权威
+Nature Communications,A3,0.60,all,primary,
+Developmental Cell,A3,0.60,B1,secondary,
+Cell Death and Differentiation,A3,0.60,B2,secondary,
+Nature Aging,A3,0.60,B2,secondary,
+PLoS Biology,A3,0.60,all,secondary,
+Journal of Experimental Medicine,A3,0.60,none,exclude,
+eLife,A4,0.45,all,primary,
+EMBO Reports,A4,0.45,all,secondary,
+Current Biology,A4,0.45,all,secondary,
+Autophagy,A4,0.45,B2,primary,线粒体自噬主刊
+Redox Biology,A4,0.45,B2,primary,线粒体ROS
+Aging Cell,A4,0.45,B2,secondary,
+Advanced Science,A4,0.45,all,secondary,
+Science Signaling,A4,0.45,all,secondary,
+Development,A4,0.45,B1,secondary,
+Science China-Life Sciences,A4,0.45,all,secondary,
+Science Bulletin,A4,0.45,all,secondary,
+Diabetes,A4,0.45,B2,secondary,
+Diabetologia,A4,0.45,B2,secondary,
+Journal of Structural Biology,S1,0.50,B3,primary,补充-结构方法
+Structure,S1,0.50,B1;B3,primary,补充-结构
+IUCrJ,S1,0.50,B3,primary,补充-方法
+Acta Crystallographica Section D,S1,0.50,B3,secondary,补充-方法
+Ultramicroscopy,S1,0.50,B3,primary,补充-电镜方法原始发表地
+Journal of Molecular Biology,S1,0.50,B1,secondary,补充
+RNA,S1,0.50,B1,primary,补充-翻译专刊
+Nature Protocols,S1,0.50,B3,secondary,补充-流程
+Mitochondrion,S1,0.50,B2,primary,补充-线粒体专刊
+BBA-Bioenergetics,S1,0.50,B2,secondary,补充
+Nature Reviews Molecular Cell Biology,S1,0.50,all,review,仅作背景不占主配额
+Current Opinion in Structural Biology,S1,0.50,B1;B3,review,仅作背景不占主配额
+Annual Review of Biophysics,S1,0.50,B3,review,仅作背景不占主配额

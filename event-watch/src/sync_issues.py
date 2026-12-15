@@ -1,0 +1,125 @@
+"""把 GitHub 仓库里的 [follow] issue 同步为关注事件。
+
+用法：python -m src.sync_issues
+在自动任务 A 运行前调用；处理完的 issue 会评论并关闭。
+"""
+from __future__ import annotations
+
+import re
+from datetime import datetime, timezone
+
+import requests
+
+from . import follow
+from .common import ROOT, db, log
+
+
+def _env() -> dict:
+    d = {}
+    p = ROOT.parent / "github.env"
+    if p.exists():
+        for line in p.read_text(encoding="utf-8-sig").splitlines():
+            line = line.strip()
+            if line and not line.startswith("#") and "=" in line:
+                k, v = line.split("=", 1)
+                d[k.strip()] = v.strip().strip('"').strip("'")
+    return d
+
+
+def sync() -> int:
+    env = _env()
+    user, repo, token = env.get("GITHUB_USER"), env.get("GITHUB_REPO"), env.get("GITHUB_TOKEN")
+    if not (user and repo and token):
+        print("未配置 github.env，跳过 issue 同步")
+        return 0
+    h = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
+    api = f"https://api.github.com/repos/{user}/{repo}/issues"
+    try:
+        r = requests.get(api, headers=h, params={"state": "open", "per_page": 50}, timeout=30)
+        r.raise_for_status()
+        issues = r.json()
+    except Exception as e:  # noqa: BLE001
+        log(f"sync issues list failed: {e}")
+        print("同步失败：", e)
+        return 0
+
+    conn = db()
+    done = 0
+    for iss in issues:
+        if iss.get("pull_request"):
+            continue
+        title = iss.get("title") or ""
+        low = title.lower()
+        if low.startswith("[follow]"):
+            m = re.search(r"\b[0-9a-f]{16}\b", title + " " + (iss.get("body") or ""))
+            num = iss.get("number")
+            if not m:
+                msg = "没有找到事件 ID（应为 16 位十六进制），请回到最新热点页重新点击关注。"
+            else:
+                eid = m.group(0)
+                ev = conn.execute("SELECT id FROM events WHERE id = ?", (eid,)).fetchone()
+                if not ev:
+                    msg = "该事件已不在当前事件表中（可能已过期），请回到最新热点页重新点击关注。"
+                else:
+                    row = conn.execute("SELECT id FROM followed_events WHERE seed_event_id = ?",
+                                       (eid,)).fetchone()
+                    if row:
+                        msg = f"已在关注列表中（关注事件 #{row['id']}）。"
+                    else:
+                        fid = follow.add(conn, eid)
+                        msg = f"已加入关注事件（#{fid}），下次刷新会做跨语种聚合。" if fid else "加入关注失败，请稍后重试。"
+        elif low.startswith("[unfollow]"):
+            num = iss.get("number")
+            txt = title + " " + (iss.get("body") or "")
+            mnum = re.search(r"\b(\d+)\b", txt)
+            mhex = re.search(r"\b[0-9a-f]{16}\b", txt)
+            row = None
+            if mhex:
+                row = conn.execute("SELECT id FROM followed_events WHERE seed_event_id = ?",
+                                   (mhex.group(0),)).fetchone()
+            if row is None and mnum:
+                row = conn.execute("SELECT id FROM followed_events WHERE id = ?",
+                                   (int(mnum.group(1)),)).fetchone()
+            if row is None:
+                msg = "未找到对应的关注事件，可能已取消或不存在。"
+            else:
+                follow.remove(conn, row["id"])
+                msg = f"已取消关注事件 #{row['id']}（历史内容保留，不再新增）。"
+        elif low.startswith("[refresh]"):
+            num = iss.get("number")
+            txt = title + " " + (iss.get("body") or "")
+            mnum = re.search(r"\b(\d+)\b", txt)
+            mhex = re.search(r"\b[0-9a-f]{16}\b", txt)
+            row = None
+            if mhex:
+                row = conn.execute("SELECT id, active FROM followed_events WHERE seed_event_id = ?",
+                                   (mhex.group(0),)).fetchone()
+            if row is None and mnum:
+                row = conn.execute("SELECT id, active FROM followed_events WHERE id = ?",
+                                   (int(mnum.group(1)),)).fetchone()
+            if row is None:
+                msg = "未找到对应的关注事件，请先关注后再更新。"
+            elif row["active"] == 0:
+                msg = f"事件 #{row['id']} 已取消关注，先重新关注后再更新。"
+            else:
+                added = follow.refresh(conn, row["id"], days=7)
+                try:
+                    from . import analyze as analyze_mod
+                    analyze_mod.analyze_follow(conn, row["id"])
+                except Exception as e:  # noqa: BLE001
+                    log(f"refresh issue #{num} analyze failed: {e}")
+                msg = f"事件 #{row['id']} 更新完成：新增 {added} 篇报道，已重新生成 AI 分析。"
+        else:
+            continue
+        try:
+            requests.post(f"{api}/{num}/comments", headers=h, json={"body": msg}, timeout=30)
+            requests.patch(f"{api}/{num}", headers=h, json={"state": "closed"}, timeout=30)
+        except Exception as e:  # noqa: BLE001
+            log(f"sync issue #{num} update failed: {e}")
+        done += 1
+        print(f"issue #{num}: {msg}")
+    return done
+
+
+if __name__ == "__main__":
+    print("processed", sync(), "issue(s)")

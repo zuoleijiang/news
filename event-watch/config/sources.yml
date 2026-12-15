@@ -1,0 +1,879 @@
+# 项目 A：事件观察台 · 媒体源
+# 只列实测可达的源；不可达的（BBC/Guardian/NYT/DW/Al Jazeera/Reddit/V2EX 等）先不列
+
+version: 1
+# 本机代理（Clash Verge 的混合端口）。脚本只在端口可连时启用，否则直连。
+proxy: http://127.0.0.1:7897
+
+sources:
+  # ---------------- 英文国际 / 时政
+  - id: france24
+    name: France 24 (EN)
+    publisher: France24
+    url: https://www.france24.com/en/rss
+    lang: en
+    country: FR
+    city: Paris
+    lat: 48.86
+    lon: 2.35
+    mtype: 国际广播
+    weight: 0.70
+
+  - id: npr_world
+    name: NPR World
+    url: https://feeds.npr.org/1004/rss.xml
+    lang: en
+    country: US
+    city: Washington DC
+    lat: 38.90
+    lon: -77.04
+    mtype: 广播
+    weight: 0.75
+
+  - id: sky_world
+    name: Sky News World
+    url: https://feeds.skynews.com/feeds/rss/world.xml
+    lang: en
+    country: GB
+    city: London
+    lat: 51.51
+    lon: -0.13
+    mtype: 电视新闻
+    weight: 0.75
+
+  - id: un_news
+    name: UN News
+    url: https://news.un.org/feed/subscribe/en/news/topic/peace-and-security/feed/rss.xml
+    lang: en
+    country: INT
+    city: New York
+    lat: 40.75
+    lon: -73.97
+    mtype: 官方机构
+    weight: 0.85
+
+  - id: cgtn
+    name: CGTN
+    url: https://www.cgtn.com/subscribe/rss/section/world.xml
+    lang: en
+    country: CN
+    city: Beijing
+    lat: 39.90
+    lon: 116.40
+    mtype: 国际广播
+    weight: 0.60
+
+  - id: globaltimes
+    name: Global Times
+    url: https://www.globaltimes.cn/rss/outbrain.xml
+    lang: en
+    country: CN
+    city: Beijing
+    lat: 39.90
+    lon: 116.40
+    mtype: 报纸
+    weight: 0.55
+
+  - id: taiwan_cna
+    name: 中央社 CNA
+    url: https://feeds.feedburner.com/rsscna/politics
+    lang: zh
+    country: TW
+    city: Taipei
+    lat: 25.03
+    lon: 121.56
+    mtype: 通讯社
+    weight: 0.70
+
+  # ---------------- 英文科技
+  - id: verge
+    name: The Verge
+    url: https://www.theverge.com/rss/index.xml
+    lang: en
+    country: US
+    city: New York
+    lat: 40.71
+    lon: -74.01
+    mtype: 科技媒体
+    weight: 0.80
+
+  - id: ars
+    name: Ars Technica
+    url: https://feeds.arstechnica.com/arstechnica/index
+    lang: en
+    country: US
+    city: New York
+    lat: 40.71
+    lon: -74.01
+    mtype: 科技媒体
+    weight: 0.80
+
+  - id: techcrunch
+    name: TechCrunch
+    url: https://techcrunch.com/feed/
+    lang: en
+    country: US
+    city: San Francisco
+    lat: 37.77
+    lon: -122.42
+    mtype: 科技媒体
+    weight: 0.75
+
+  - id: wired
+    name: Wired
+    url: https://www.wired.com/feed/rss
+    lang: en
+    country: US
+    city: San Francisco
+    lat: 37.77
+    lon: -122.42
+    mtype: 科技媒体
+    weight: 0.80
+
+  - id: mit_tr
+    name: MIT Technology Review
+    url: https://www.technologyreview.com/feed/
+    lang: en
+    country: US
+    city: Cambridge MA
+    lat: 42.36
+    lon: -71.09
+    mtype: 科技媒体
+    weight: 0.80
+
+  - id: cnbc_tech
+    name: CNBC Tech
+    publisher: CNBC
+    url: https://www.cnbc.com/id/19854910/device/rss/rss.html
+    lang: en
+    country: US
+    city: New York
+    lat: 40.71
+    lon: -74.01
+    mtype: 财经媒体
+    weight: 0.70
+
+  # ---------------- 中文
+  - id: people
+    name: 人民网
+    publisher: People
+    url: http://www.people.com.cn/rss/politics.xml
+    lang: zh
+    country: CN
+    city: Beijing
+    lat: 39.90
+    lon: 116.40
+    mtype: 官方媒体
+    weight: 0.80
+
+  - id: people_scitech
+    name: 人民网·科技
+    publisher: People
+    url: http://www.people.com.cn/rss/scitech.xml
+    lang: zh
+    country: CN
+    city: Beijing
+    lat: 39.90
+    lon: 116.40
+    mtype: 官方媒体
+    weight: 0.75
+
+  - id: xinhua
+    name: 新华网
+    publisher: Xinhua
+    url: http://www.xinhuanet.com/politics/news_politics.xml
+    lang: zh
+    country: CN
+    city: Beijing
+    lat: 39.90
+    lon: 116.40
+    mtype: 官方媒体
+    weight: 0.85
+
+  - id: xinhua_tech
+    name: 新华网·科技
+    publisher: Xinhua
+    url: http://www.xinhuanet.com/tech/news_tech.xml
+    lang: zh
+    country: CN
+    city: Beijing
+    lat: 39.90
+    lon: 116.40
+    mtype: 官方媒体
+    weight: 0.80
+
+  - id: chinanews
+    name: 中国新闻网
+    url: https://www.chinanews.com.cn/rss/scroll-news.xml
+    lang: zh
+    country: CN
+    city: Beijing
+    lat: 39.90
+    lon: 116.40
+    mtype: 通讯社
+    weight: 0.70
+
+  - id: ifanr
+    name: 爱范儿
+    url: https://www.ifanr.com/feed
+    lang: zh
+    country: CN
+    city: Guangzhou
+    lat: 23.13
+    lon: 113.26
+    mtype: 科技媒体
+    weight: 0.60
+
+  - id: ithome
+    name: IT之家
+    url: https://www.ithome.com/rss/
+    lang: zh
+    country: CN
+    city: Beijing
+    lat: 39.90
+    lon: 116.40
+    mtype: 科技媒体
+    weight: 0.55
+
+  - id: solidot
+    name: Solidot
+    url: https://www.solidot.org/index.rss
+    lang: zh
+    country: CN
+    city: Beijing
+    lat: 39.90
+    lon: 116.40
+    mtype: 科技资讯
+    weight: 0.50
+
+  - id: sspai
+    name: 少数派
+    url: https://sspai.com/feed
+    lang: zh
+    country: CN
+    city: Hangzhou
+    lat: 30.27
+    lon: 120.15
+    mtype: 科技媒体
+    weight: 0.50
+
+  # ---------------- 经代理可达的国际源（2026-12-15 实测）
+  - id: bbc_world
+    name: BBC World
+    publisher: BBC
+    url: https://feeds.bbci.co.uk/news/world/rss.xml
+    lang: en
+    country: GB
+    city: London
+    lat: 51.51
+    lon: -0.13
+    mtype: 公共广播
+    weight: 0.90
+
+  - id: bbc_zh
+    name: BBC 中文
+    publisher: BBC
+    url: https://feeds.bbci.co.uk/zhongwen/simp/rss.xml
+    lang: zh
+    country: GB
+    city: London
+    lat: 51.51
+    lon: -0.13
+    mtype: 公共广播
+    weight: 0.75
+
+  - id: aljazeera
+    name: Al Jazeera
+    publisher: AlJazeera
+    url: https://www.aljazeera.com/xml/rss/all.xml
+    lang: en
+    country: QA
+    city: Doha
+    lat: 25.29
+    lon: 51.53
+    mtype: 电视新闻
+    weight: 0.85
+
+  - id: cnn_world
+    name: CNN World
+    url: http://rss.cnn.com/rss/edition_world.rss
+    lang: en
+    country: US
+    city: Atlanta
+    lat: 33.75
+    lon: -84.39
+    mtype: 电视新闻
+    weight: 0.85
+
+  - id: nyt_world
+    name: New York Times World
+    publisher: NYT
+    url: https://rss.nytimes.com/services/xml/rss/nyt/World.xml
+    lang: en
+    country: US
+    city: New York
+    lat: 40.71
+    lon: -74.01
+    mtype: 报纸
+    weight: 0.90
+
+  - id: nyt_zh
+    name: 纽约时报中文网
+    publisher: NYT
+    url: https://cn.nytimes.com/rss/
+    lang: zh
+    country: US
+    city: New York
+    lat: 40.71
+    lon: -74.01
+    mtype: 报纸
+    weight: 0.80
+
+  - id: dw_world
+    name: DW (EN)
+    publisher: DW
+    url: https://rss.dw.com/rdf/rss-en-world
+    lang: en
+    country: DE
+    city: Berlin
+    lat: 52.52
+    lon: 13.40
+    mtype: 国际广播
+    weight: 0.85
+
+  - id: dw_zh
+    name: 德国之声中文
+    publisher: DW
+    url: https://rss.dw.com/rdf/rss-chi-all
+    lang: zh
+    country: DE
+    city: Berlin
+    lat: 52.52
+    lon: 13.40
+    mtype: 国际广播
+    weight: 0.70
+
+  - id: scmp
+    name: South China Morning Post
+    url: https://www.scmp.com/rss/91/feed
+    lang: en
+    country: HK
+    city: Hong Kong
+    lat: 22.32
+    lon: 114.17
+    mtype: 报纸
+    weight: 0.80
+
+  - id: nikkei_asia
+    name: Nikkei Asia
+    url: https://asia.nikkei.com/rss/feed/nar
+    lang: en
+    country: JP
+    city: Tokyo
+    lat: 35.68
+    lon: 139.69
+    mtype: 财经媒体
+    weight: 0.80
+
+  - id: japantimes
+    name: The Japan Times
+    url: https://www.japantimes.co.jp/feed/topstories/
+    lang: en
+    country: JP
+    city: Tokyo
+    lat: 35.68
+    lon: 139.69
+    mtype: 报纸
+    weight: 0.70
+
+  - id: cnbc_world
+    name: CNBC World
+    publisher: CNBC
+    url: https://www.cnbc.com/id/100727362/device/rss/rss.html
+    lang: en
+    country: US
+    city: New York
+    lat: 40.71
+    lon: -74.01
+    mtype: 财经媒体
+    weight: 0.75
+
+  - id: theinformation
+    name: The Information
+    url: https://www.theinformation.com/feed
+    lang: en
+    country: US
+    city: San Francisco
+    lat: 37.77
+    lon: -122.42
+    mtype: 科技媒体
+    weight: 0.80
+
+  - id: sciencedaily
+    name: ScienceDaily
+    url: https://www.sciencedaily.com/rss/top/science.xml
+    lang: en
+    country: US
+    city: Rockville MD
+    lat: 39.08
+    lon: -77.15
+    mtype: 科技媒体
+    weight: 0.60
+
+  - id: phys
+    name: Phys.org
+    url: https://phys.org/rss-feed/
+    lang: en
+    country: GB
+    city: London
+    lat: 51.51
+    lon: -0.13
+    mtype: 科技媒体
+    weight: 0.60
+
+  # ---------------- 小语种 / 区域代表性源（2026-12-15 实测，经代理）
+  # 俄罗斯 / 俄语
+  - id: tass_ru
+    name: ТАСС (TASS)
+    url: https://tass.ru/rss/v2.xml
+    lang: ru
+    country: RU
+    city: Moscow
+    lat: 55.75
+    lon: 37.62
+    mtype: 通讯社
+    weight: 0.90
+
+  - id: meduza_ru
+    name: Meduza (RU)
+    url: https://meduza.io/rss/all
+    lang: ru
+    country: LV
+    city: Riga
+    lat: 56.95
+    lon: 24.11
+    mtype: 网络媒体
+    weight: 0.70
+
+  # 非洲
+  - id: africanews
+    name: Africanews
+    url: https://www.africanews.com/feed/rss
+    lang: en
+    country: CG
+    city: Pointe-Noire
+    lat: -4.78
+    lon: 11.86
+    mtype: 国际广播
+    weight: 0.65
+
+  - id: rfi_afrique
+    name: RFI Afrique
+    url: https://www.rfi.fr/fr/afrique/rss
+    lang: fr
+    country: FR
+    city: Paris
+    lat: 48.86
+    lon: 2.35
+    mtype: 国际广播
+    weight: 0.75
+
+  - id: punchng
+    name: Punch (Nigeria)
+    url: https://punchng.com/feed/
+    lang: en
+    country: NG
+    city: Lagos
+    lat: 6.45
+    lon: 3.39
+    mtype: 报纸
+    weight: 0.60
+
+  # 拉美（西语 / 葡语）
+  - id: elpais_es
+    name: El País
+    url: https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada
+    lang: es
+    country: ES
+    city: Madrid
+    lat: 40.42
+    lon: -3.70
+    mtype: 报纸
+    weight: 0.85
+
+  - id: bbcmundo
+    name: BBC Mundo
+    publisher: BBC
+    url: https://feeds.bbci.co.uk/mundo/rss.xml
+    lang: es
+    country: GB
+    city: London
+    lat: 51.51
+    lon: -0.13
+    mtype: 公共广播
+    weight: 0.75
+
+  - id: agenciabrasil
+    name: Agência Brasil
+    url: https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml
+    lang: pt
+    country: BR
+    city: Brasília
+    lat: -15.79
+    lon: -47.88
+    mtype: 官方通讯社
+    weight: 0.60
+
+  # 中东（阿拉伯语 / 波斯语 / 希伯来语相关）
+  - id: aljazeera_ar
+    name: الجزيرة (Al Jazeera Arabic)
+    publisher: AlJazeera
+    url: https://www.aljazeera.net/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f779/73d0e1b4-532f-45ef-b135-bfdff8b8cab9
+    lang: ar
+    country: QA
+    city: Doha
+    lat: 25.29
+    lon: 51.53
+    mtype: 电视新闻
+    weight: 0.85
+
+  - id: bbcpersian
+    name: BBC فارسی
+    publisher: BBC
+    url: https://feeds.bbci.co.uk/persian/rss.xml
+    lang: fa
+    country: GB
+    city: London
+    lat: 51.51
+    lon: -0.13
+    mtype: 公共广播
+    weight: 0.70
+
+  - id: haaretz
+    name: Haaretz
+    url: https://www.haaretz.com/srv/haaretz-latest-headlines
+    lang: en
+    country: IL
+    city: Tel Aviv
+    lat: 32.08
+    lon: 34.78
+    mtype: 报纸
+    weight: 0.75
+
+  # 日韩
+  - id: nhk_ja
+    name: NHK ニュース
+    url: https://www3.nhk.or.jp/rss/news/cat0.xml
+    lang: ja
+    country: JP
+    city: Tokyo
+    lat: 35.68
+    lon: 139.69
+    mtype: 公共广播
+    weight: 0.85
+
+  - id: asahi_ja
+    name: 朝日新聞
+    url: https://www.asahi.com/rss/asahi/newsheadlines.rdf
+    lang: ja
+    country: JP
+    city: Tokyo
+    lat: 35.68
+    lon: 139.69
+    mtype: 报纸
+    weight: 0.80
+
+  - id: yonhap_en
+    name: Yonhap News
+    url: https://en.yna.co.kr/RSS/news.xml
+    lang: en
+    country: KR
+    city: Seoul
+    lat: 37.57
+    lon: 126.98
+    mtype: 通讯社
+    weight: 0.75
+
+  - id: hani_en
+    name: The Hankyoreh
+    url: https://english.hani.co.kr/rss/
+    lang: en
+    country: KR
+    city: Seoul
+    lat: 37.57
+    lon: 126.98
+    mtype: 报纸
+    weight: 0.65
+
+  # 土耳其 / 法国 / 印度
+  - id: hurriyet
+    name: Hürriyet
+    url: https://www.hurriyet.com.tr/rss/anasayfa
+    lang: tr
+    country: TR
+    city: Istanbul
+    lat: 41.01
+    lon: 28.98
+    mtype: 报纸
+    weight: 0.70
+
+  - id: bbc_turkce
+    name: BBC Türkçe
+    publisher: BBC
+    url: https://feeds.bbci.co.uk/turkce/rss.xml
+    lang: tr
+    country: GB
+    city: London
+    lat: 51.51
+    lon: -0.13
+    mtype: 公共广播
+    weight: 0.65
+
+  - id: france24_fr
+    name: France 24 (FR)
+    publisher: France24
+    url: https://www.france24.com/fr/rss
+    lang: fr
+    country: FR
+    city: Paris
+    lat: 48.86
+    lon: 2.35
+    mtype: 国际广播
+    weight: 0.75
+
+  - id: bbc_hindi
+    name: BBC हिंदी
+    publisher: BBC
+    url: https://feeds.bbci.co.uk/hindi/rss.xml
+    lang: hi
+    country: GB
+    city: London
+    lat: 51.51
+    lon: -0.13
+    mtype: 公共广播
+    weight: 0.65
+
+  # ---------------- RT（俄罗斯国家资助国际广播；多语种，视角互补，标注来源属性）
+  - id: rt_en
+    name: RT (English)
+    publisher: RT
+    url: https://www.rt.com/rss/news/
+    lang: en
+    country: RU
+    city: Moscow
+    lat: 55.75
+    lon: 37.62
+    mtype: 国际广播
+    ownership: state
+    weight: 0.70
+
+  - id: rt_ru
+    name: RT на русском
+    publisher: RT
+    url: https://russian.rt.com/rss/
+    lang: ru
+    country: RU
+    city: Moscow
+    lat: 55.75
+    lon: 37.62
+    mtype: 国际广播
+    ownership: state
+    weight: 0.70
+
+  - id: rt_es
+    name: RT en Español
+    publisher: RT
+    url: https://actualidad.rt.com/rss
+    lang: es
+    country: RU
+    city: Moscow
+    lat: 55.75
+    lon: 37.62
+    mtype: 国际广播
+    ownership: state
+    weight: 0.65
+
+  - id: rt_ar
+    name: RT Arabic
+    publisher: RT
+    url: https://arabic.rt.com/rss/
+    lang: ar
+    country: RU
+    city: Moscow
+    lat: 55.75
+    lon: 37.62
+    mtype: 国际广播
+    ownership: state
+    weight: 0.65
+
+  - id: rt_fr
+    name: RT Français
+    publisher: RT
+    url: https://francais.rt.com/rss/
+    lang: fr
+    country: RU
+    city: Moscow
+    lat: 55.75
+    lon: 37.62
+    mtype: 国际广播
+    ownership: state
+    weight: 0.65
+
+  - id: rt_de
+    name: RT Deutsch
+    publisher: RT
+    url: https://deutsch.rt.com/rss/
+    lang: de
+    country: RU
+    city: Moscow
+    lat: 55.75
+    lon: 37.62
+    mtype: 国际广播
+    ownership: state
+    weight: 0.65
+
+  # ---------------- 生物医药 / 科学（2026-12-15 新增，经代理实测）
+  - id: statnews
+    name: STAT News
+    url: https://www.statnews.com/feed/
+    lang: en
+    country: US
+    city: Boston
+    lat: 42.36
+    lon: -71.06
+    mtype: 生物医药媒体
+    weight: 0.80
+
+  - id: endpoints
+    name: Endpoints News
+    url: https://endpts.com/feed/
+    lang: en
+    country: US
+    city: New York
+    lat: 40.71
+    lon: -74.01
+    mtype: 生物医药媒体
+    weight: 0.75
+
+  - id: nature
+    name: Nature (News)
+    url: https://www.nature.com/nature.rss
+    lang: en
+    country: GB
+    city: London
+    lat: 51.51
+    lon: -0.13
+    mtype: 学术期刊
+    weight: 0.85
+
+  - id: science
+    name: Science (News)
+    url: https://www.science.org/rss/news_current.xml
+    lang: en
+    country: US
+    city: Washington DC
+    lat: 38.90
+    lon: -77.04
+    mtype: 学术期刊
+    weight: 0.85
+
+  - id: genengnews
+    name: GEN (Genetic Engineering & Biotechnology News)
+    url: https://www.genengnews.com/feed/
+    lang: en
+    country: US
+    city: New York
+    lat: 40.71
+    lon: -74.01
+    mtype: 生物技术媒体
+    weight: 0.65
+
+  - id: npr_health
+    name: NPR Health
+    url: https://feeds.npr.org/1128/rss.xml
+    lang: en
+    country: US
+    city: Washington DC
+    lat: 38.90
+    lon: -77.04
+    mtype: 广播
+    weight: 0.65
+
+  - id: bbc_health
+    name: BBC Health
+    url: https://feeds.bbci.co.uk/news/health/rss.xml
+    lang: en
+    country: GB
+    city: London
+    lat: 51.51
+    lon: -0.13
+    mtype: 公共广播
+    weight: 0.70
+
+  - id: mit_news
+    name: MIT News (Research)
+    url: https://news.mit.edu/rss/topic/research
+    lang: en
+    country: US
+    city: Cambridge MA
+    lat: 42.36
+    lon: -71.09
+    mtype: 学术机构
+    weight: 0.65
+
+  - id: kr36
+    name: 36氪
+    url: https://www.36kr.com/feed
+    lang: zh
+    country: CN
+    city: Beijing
+    lat: 39.90
+    lon: 116.40
+    mtype: 科技商业媒体
+    weight: 0.60
+
+  - id: chinanews_china
+    name: 中国新闻网·国内
+    url: https://www.chinanews.com.cn/rss/china.xml
+    lang: zh
+    country: CN
+    city: Beijing
+    lat: 39.90
+    lon: 116.40
+    mtype: 通讯社
+    publisher: chinanews
+    weight: 0.75
+
+  - id: chinanews_world
+    name: 中国新闻网·国际
+    url: https://www.chinanews.com.cn/rss/world.xml
+    lang: zh
+    country: CN
+    city: Beijing
+    lat: 39.90
+    lon: 116.40
+    mtype: 通讯社
+    publisher: chinanews
+    weight: 0.70
+
+  - id: cgtn_china
+    name: CGTN China
+    url: https://www.cgtn.com/subscribe/rss/section/china.xml
+    lang: en
+    country: CN
+    city: Beijing
+    lat: 39.90
+    lon: 116.40
+    mtype: 国际广播
+    publisher: cgtn
+    weight: 0.65
+
+# 社区（与媒体分开统计）
+community:
+  - id: hn
+    name: Hacker News
+    type: algolia_api
+    url: https://hn.algolia.com/api/v1/search_by_date?tags=story&hitsPerPage=100
+    lang: en
+    mtype: 技术社区
+    note: "热度指标用 points + num_comments；不含新闻评论区"

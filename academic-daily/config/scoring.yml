@@ -1,0 +1,109 @@
+# 项目 B：打分、配额、重跑与推送
+
+version: 1
+
+score:
+  formula: "relevance * source_weight * novelty * tech_value"
+  relevance:
+    min: 0.55              # 低于此值直接丢弃
+    method: "embedding cosine + 关键词规则"
+  source_weight:
+    A1: 1.00
+    A2: 0.80
+    A3: 0.60
+    A4: 0.45
+    S1: 0.50               # 补充刊
+    preprint: 0.40         # 有意低于 A4，靠新颖度拉分
+    predatory: 0.00        # 掠夺性期刊直接归零
+  novelty:
+    window_days: 90
+    rule: "与库内最高相似度越低，分越高；同主题第 8 篇自动降权"
+  tech_value:
+    signals:
+      - "有结构 deposition（EMDB/PDB）"
+      - "有代码或数据集"
+      - "提出新方法/新工具名"
+      - "达到分辨率或通量新边界"
+    domain_boost:
+      B3: 1.3              # 技术价值对 B3 权重最高
+      B1: 1.1
+      B2: 1.0
+
+quota:
+  per_domain: "8-15"
+  total: "20-40"
+  admission:
+    min_score: 0.30          # 低于此分直弃；时间有限，宁少不多
+    max_daily: 8             # 单日上限，硬约束
+    p1_requires_method_claim: true
+  diversity:
+    min_method_or_tool_per_domain: 1
+    min_review_if_available: 1
+    max_per_group: 2        # 同一课题组/通讯作者
+    max_per_subtopic: 3
+  overflow: "超出配额的进'更多'折叠区，不丢弃"
+  novelty_slot:
+    B2: "2-4"               # 新奇方向独立配额，不参与主线排序
+
+rerun:                      # 事件/主题级重跑（项目 A 用；B 用于'主题追踪'）
+  triggers:
+    R1: "新增独立报道 >= max(3, 当前独立来源数 * 0.20)"
+    R2: "出现新进展节点（官方通报/当事方回应/关键数字/机构文件）"
+    R3: "状态变化"
+    R4: "距上次分析 > 7 天且仍活跃"
+    R5: "手动刷新"
+  caps:
+    auto_per_item_per_day: 1
+    manual_per_item_per_day: 5
+    manual_global_per_day: 20
+    debounce_seconds: 60
+
+budget:
+  llm_allowed_steps:
+    - 摘要 + 中译 + 一句话结论
+    - 类型分类的边缘样本
+    - digest 线索反查（仅未命中条目）
+  llm_forbidden_steps:
+    - 去重
+    - 领域归属
+    - 已推送过滤
+    - 打分排序
+  daily_token_estimate: "90k-140k"
+  monthly_cost_estimate: "CNY 10-30"
+
+output:
+  item_fields:
+    required:
+      - original_title
+      - title_zh                 # 标注"机译"
+      - domain                   # B1/B2/B3
+      - type                     # 成果/方法/工具/综述/争议
+      - source
+      - date
+      - version                  # 预印本必填 v1/v2 + 未经同行评议标记
+      - conclusion_zh            # <=60 字
+      - key_points               # 2-3 条，各 <=40 字
+      - links                    # 原文 + DOI
+    conditional:
+      - struct_fields             # 分辨率 / EMDB / PDB（B1、B3 优先）
+      - replication_status        # B2 优先
+      - dispute_flag              # 撤稿/关注声明/公开质疑，仅标记不裁决
+      - lead_source               # digest 线索留痕，不进正文
+      - cross_domain_duplicate    # 跨领域重复标记
+  item_length_zh: "80-150"
+  push:
+    primary: single_html        # 每日一个自包含单页，同步到手机
+    size_limit_kb: 200
+    pwa: optional               # 局域网静态服务 + 添加到主屏
+    email: false
+    rss: false
+
+boundary:
+  out_of_scope:
+    export: true
+    min_tier: A3
+    max_items_per_day: 30
+    target: project_A           # 花边学术新闻与其他领域学术新闻归项目 A
+  footer_fold:
+    max_items: 3
+    label: "不属本日报领域"

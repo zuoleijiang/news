@@ -1,0 +1,236 @@
+"""手机推送：ntfy 或飞书自定义机器人 Webhook。
+
+配置 config/push.yml：
+  enabled: true
+  channel: feishu        # feishu | ntfy
+  feishu_webhook: https://open.feishu.cn/open-apis/bot/v2/hook/xxxx
+  feishu_secret: ""      # 机器人开启"签名校验"时填；用关键词/白名单可留空
+  server: https://ntfy.sh
+  topic: xxx
+"""
+from __future__ import annotations
+
+import base64
+import hashlib
+import hmac
+import os
+import time
+from datetime import datetime
+
+import requests
+
+from .common import ROOT, load_yaml, log
+
+LIMIT = 3800
+
+
+def _site_base() -> str:
+    p = ROOT.parent / "github.env"
+    if not p.exists():
+        return ""
+    try:
+        for line in p.read_text(encoding="utf-8-sig").splitlines():
+            if line.strip().startswith("SITE_BASE="):
+                return line.split("=", 1)[1].strip().strip('"').strip("'").rstrip("/")
+    except Exception:  # noqa: BLE001
+        pass
+    return ""
+
+
+def _show_date() -> str:
+    return datetime.now().strftime("%Y-%m-%d")
+
+
+def _item_block(i: int, r: dict) -> str:
+    lines = [f"{i}. {r.get('title', '')}"]
+    if r.get("resolution"):
+        lines[0] += f" [{r['resolution']:.1f} Å]"
+    if r.get("takeaway"):
+        lines.append(f"   {r['takeaway']}")
+    link = (f"https://doi.org/{r['doi']}" if r.get("doi")
+            else (r.get("url") or ""))
+    if link:
+        lines.append(f"   {link}")
+    return "\n".join(lines)
+
+
+def build_messages(selected: list, stats: dict, day: str) -> list[str]:
+    head = f"学术日报 {day} · 共 {stats.get('selected', len(selected))} 条"
+    blocks = [head] + [_item_block(i, r) for i, r in enumerate(selected, 1)]
+    msgs, cur = [], ""
+    for b in blocks:
+        cand = (cur + "\n\n" + b) if cur else b
+        if len(cand.encode("utf-8")) > LIMIT and cur:
+            msgs.append(cur)
+            cur = b
+        else:
+            cur = cand
+    if cur:
+        msgs.append(cur)
+    return msgs
+
+
+def _feishu_card(selected: list, stats: dict, day: str, news_items: list | None = None) -> dict:
+    news_items = news_items or []
+    if not selected:
+        md = "今天没有新入选条目。"
+    else:
+        blocks = []
+        for i, r in enumerate(selected, 1):
+            title = r.get("title", "")
+            if r.get("resolution"):
+                title += f" [{r['resolution']:.1f} Å]"
+            link = (f"https://doi.org/{r['doi']}" if r.get("doi")
+                    else (r.get("url") or ""))
+            head = f"[{title}]({link})" if link else title
+            block = f"**{i}. {head}**"
+            if r.get("takeaway"):
+                block += f"\n{r['takeaway']}"
+            pts = r.get("points") or []
+            if pts:
+                block += "\n" + "\n".join(f"· {p}" for p in pts[:3])
+            blocks.append(block)
+        md = "\n\n".join(blocks)
+        md = f"**学术日报 {day} · {stats.get('selected', len(selected))} 条**\n\n" + md
+    if news_items:
+        nl = ["**科研新闻与动态**"]
+        for it in news_items[:3]:
+            t = it.get("title", "")
+            u = it.get("url", "")
+            nl.append(f"· {f'[{t}]({u})' if u else t}（{it.get('source', '')}）")
+        md += "\n\n" + "\n".join(nl)
+    base = _site_base()
+    if base:
+        md += f"\n\n[查看网页版]({base}/b/latest.html)"
+    return {
+        "msg_type": "interactive",
+        "card": {
+            "header": {
+                "title": {"tag": "plain_text",
+                          "content": f"学术日报 {day} · {stats.get('selected', len(selected))} 条"},
+                "template": "blue",
+            },
+            "elements": [{"tag": "markdown", "content": md}],
+        },
+    }
+
+
+def _send_feishu(cfg: dict, selected: list, stats: dict, news_items: list | None = None) -> bool:
+    webhook = (os.environ.get("AD_FEISHU_WEBHOOK") or cfg.get("feishu_webhook") or "").strip()
+    if not webhook:
+        log("feishu push skipped: empty webhook")
+        return False
+    day = _show_date()
+    payload = _feishu_card(selected, stats, day, news_items)
+    secret = (os.environ.get("AD_FEISHU_SECRET") or cfg.get("feishu_secret") or "").strip()
+    if secret:
+        ts = str(int(time.time()))
+        string_to_sign = f"{ts}\n{secret}"
+        sign = base64.b64encode(
+            hmac.new(string_to_sign.encode("utf-8"), digestmod=hashlib.sha256).digest()
+        ).decode("utf-8")
+        payload["timestamp"] = ts
+        payload["sign"] = sign
+    try:
+        r = requests.post(webhook, json=payload, timeout=30)
+        data = r.json() if "json" in r.headers.get("content-type", "") else {}
+        code = data.get("code", data.get("StatusCode", 0))
+        if r.status_code < 300 and code in (0, None):
+            log("feishu push ok")
+            return True
+        log(f"feishu push fail {r.status_code}: {r.text[:200]}")
+        return False
+    except Exception as e:  # noqa: BLE001
+        log(f"feishu push error: {e}")
+        return False
+
+
+def _send_ntfy(cfg: dict, selected: list, stats: dict) -> bool:
+    topic = (os.environ.get("AD_PUSH_TOPIC") or cfg.get("topic") or "").strip()
+    if not topic:
+        log("push skipped: empty topic")
+        return False
+    server = (cfg.get("server") or "https://ntfy.sh").rstrip("/")
+    day = _show_date()
+    msgs = build_messages(selected, stats, day)
+    click = (cfg.get("click_url") or "").strip()
+    ok_all = True
+    for idx, body in enumerate(msgs, 1):
+        suffix = f" ({idx}/{len(msgs)})" if len(msgs) > 1 else ""
+        headers = {
+            "Title": f"Academic Daily {day}{suffix}",
+            "Priority": str(cfg.get("priority", 3)),
+            "Tags": "microscope,books",
+        }
+        if click and idx == 1:
+            headers["Click"] = click
+        try:
+            r = requests.post(f"{server}/{topic}", data=body.encode("utf-8"),
+                              headers=headers, timeout=20)
+            if r.status_code >= 300:
+                ok_all = False
+            log(f"push {idx}/{len(msgs)} -> {r.status_code}")
+        except Exception as e:  # noqa: BLE001
+            ok_all = False
+            log(f"push error: {e}")
+    return ok_all
+
+
+def send(selected: list, stats: dict, news_items: list | None = None) -> bool:
+    cfg = load_yaml("push.yml") or {}
+    enabled = cfg.get("enabled") or os.environ.get("AD_PUSH_ENABLED") == "1"
+    if not enabled:
+        return False
+    channel = (cfg.get("channel") or ("feishu" if cfg.get("feishu_webhook") else "ntfy")).lower()
+    if channel == "feishu":
+        return _send_feishu(cfg, selected, stats, news_items)
+    return _send_ntfy(cfg, selected, stats)
+
+
+def send_weekly() -> bool:
+    """科研周报推送到飞书（卡片带公网链接）。"""
+    cfg = load_yaml("push.yml") or {}
+    enabled = cfg.get("enabled") or os.environ.get("AD_PUSH_ENABLED") == "1"
+    if not enabled:
+        return False
+    channel = (cfg.get("channel") or ("feishu" if cfg.get("feishu_webhook") else "ntfy")).lower()
+    if channel != "feishu":
+        return False
+    webhook = (os.environ.get("AD_FEISHU_WEBHOOK") or cfg.get("feishu_webhook") or "").strip()
+    if not webhook:
+        log("weekly feishu skipped: empty webhook")
+        return False
+    base = _site_base()
+    day = datetime.now().strftime("%Y-%m-%d")
+    if base:
+        body = f"科研周报已更新（学术日报 · 科研周报）。\n\n[打开本周科研周报]({base}/b/weekly.html)"
+    else:
+        body = "科研周报已更新（学术日报 · 科研周报）。公网链接未配置。"
+    payload = {
+        "msg_type": "interactive",
+        "card": {
+            "header": {"title": {"tag": "plain_text",
+                                 "content": f"科研周报 · 学术日报 {day}"},
+                       "template": "purple"},
+            "elements": [{"tag": "markdown", "content": body}],
+        },
+    }
+    secret = (os.environ.get("AD_FEISHU_SECRET") or cfg.get("feishu_secret") or "").strip()
+    if secret:
+        ts = str(int(time.time()))
+        string_to_sign = f"{ts}\n{secret}"
+        sign = base64.b64encode(
+            hmac.new(string_to_sign.encode("utf-8"), digestmod=hashlib.sha256).digest()
+        ).decode("utf-8")
+        payload["timestamp"] = ts
+        payload["sign"] = sign
+    try:
+        r = requests.post(webhook, json=payload, timeout=30)
+        data = r.json() if "json" in r.headers.get("content-type", "") else {}
+        code = data.get("code", data.get("StatusCode", 0))
+        ok = r.status_code < 300 and code in (0, None)
+        log(f"weekly feishu push {'ok' if ok else 'fail'}: {r.status_code}")
+        return ok
+    except Exception as e:  # noqa: BLE001
+        log(f"weekly feishu push error: {e}")
+        return False

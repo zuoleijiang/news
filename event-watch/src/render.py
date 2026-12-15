@@ -1,0 +1,555 @@
+"""渲染层：事件列表页 + 事件详情页（矩阵 / 时间线 / 地点）。"""
+from __future__ import annotations
+
+import html
+import json
+from collections import Counter, defaultdict
+from datetime import datetime
+
+from .cluster import COUNTRIES, classify_domain, detect_countries
+from .common import OUT, EVENTS_OUT, ROOT, parse_dt, to_local
+
+CSS = """
+*{box-sizing:border-box}
+body{margin:0 auto;padding:0 14px 48px;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",sans-serif;
+     color:#1e293b;background:#fff;max-width:820px;-webkit-text-size-adjust:100%}
+header{padding:20px 0 12px;border-bottom:1px solid #e2e8f0}
+h1{font-size:21px;margin:0 0 6px}
+h2{font-size:16px;margin:26px 0 8px;color:#334155}
+h3{font-size:13px;margin:16px 0 6px;color:#64748b;font-weight:600;letter-spacing:.5px}
+.sub{color:#64748b;font-size:13px}
+.stats{font-size:12px;color:#64748b;margin-top:6px}
+a{color:#1d4ed8;text-decoration:none}
+.ev{display:block;padding:12px 0;border-bottom:1px solid #f1f5f9;color:inherit}
+.ev:hover{background:#f8fafc}
+.ev .rank{display:inline-block;min-width:26px;color:#94a3b8;font-variant-numeric:tabular-nums}
+.ev .t{font-weight:600;font-size:16px;line-height:1.45}
+.ev .m{font-size:12.5px;color:#64748b;margin-top:4px}
+.chip{display:inline-block;background:#f1f5f9;color:#475569;font-size:11.5px;padding:1px 7px;
+      border-radius:10px;margin:3px 4px 0 0}
+.chip.c{background:#fff7ed;color:#c2410c}
+.badge{display:inline-block;padding:1px 7px;border-radius:4px;color:#fff;font-size:11.5px;background:#0f766e}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:6px 0}
+th,td{border:1px solid #e2e8f0;padding:5px 7px;text-align:left}
+th{background:#f8fafc;font-weight:600;color:#334155}
+td.n{text-align:center;font-variant-numeric:tabular-nums}
+.tl{list-style:none;padding:0;margin:0;font-size:14px}
+.tl li{padding:7px 0;border-left:2px solid #e2e8f0;padding-left:12px;position:relative}
+.tl li:before{content:"";position:absolute;left:-5px;top:13px;width:8px;height:8px;border-radius:50%;background:#38bdf8}
+.tl .when{color:#64748b;font-size:12px;margin-right:6px}
+.tl .src{color:#0f766e;font-size:12.5px;margin-left:4px}
+.reports{font-size:14px}
+.reports li{margin:8px 0}
+.reports .meta{font-size:12px;color:#64748b}
+.map{margin:8px 0}
+.map text{font-size:9px;fill:#475569}
+.empty{color:#94a3b8;padding:24px 0}
+.back{font-size:14px;display:inline-block;margin:14px 0}
+.tabs{display:flex;gap:8px;margin:18px 0 6px;position:sticky;top:0;background:#fff;padding:8px 0;z-index:5}
+.tab{padding:6px 14px;border:1px solid #e2e8f0;border-radius:16px;background:#f8fafc;font-size:14px;cursor:pointer;color:#334155}
+.tab.active{background:#0f766e;color:#fff;border-color:#0f766e}
+.pane{display:none}
+.pane.active{display:block}
+.tagbar{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+.tagb{padding:3px 10px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;font-size:12.5px;cursor:pointer;color:#475569}
+.tagb.active{background:#0f766e;color:#fff;border-color:#0f766e}
+h3{font-size:13px;margin:14px 0 4px;color:#64748b;font-weight:600;letter-spacing:.5px}
+.ai-li{font-size:14px;margin:5px 0;line-height:1.6}
+.ai-li ul{margin:4px 0}
+.follow-btn{display:inline-block;padding:7px 16px;border-radius:18px;background:#0f766e;color:#fff;
+            font-size:14px;font-weight:600;text-decoration:none;margin:6px 0 2px}
+.follow-note{font-size:12px;color:#94a3b8;margin-left:8px}
+details{margin:10px 0}
+summary{cursor:pointer;color:#64748b;font-size:14px;padding:4px 0}
+footer{margin-top:26px;font-size:12px;color:#94a3b8;border-top:1px solid #e2e8f0;padding-top:12px;line-height:1.9}
+"""
+
+
+def esc(s, n=None):
+    s = (s or "").strip()
+    if n and len(s) > n:
+        s = s[:n].rstrip() + "…"
+    return html.escape(s)
+
+
+def _head(title: str) -> str:
+    return (f'<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
+            f'<meta name="viewport" content="width=device-width,initial-scale=1">'
+            f'<title>{esc(title)}</title><style>{CSS}</style></head><body>')
+
+
+def _country_zh(code: str) -> str:
+    v = COUNTRIES.get(code)
+    return v[0][0] if v else code
+
+
+def _map_svg(occ: list[str], media: list[str]) -> str:
+    W, H = 660, 340
+
+    def xy(code):
+        v = COUNTRIES.get(code)
+        if not v:
+            return None
+        lat, lon = v[2], v[3]
+        return (lon + 180) / 360 * W, (90 - lat) / 180 * H
+
+    parts = [f'<svg class="map" viewBox="0 0 {W} {H}" width="100%" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px">']
+    for gx in range(0, W, W // 12):
+        parts.append(f'<line x1="{gx}" y1="0" x2="{gx}" y2="{H}" stroke="#eef2f7" stroke-width="1"/>')
+    for gy in range(0, H, H // 6):
+        parts.append(f'<line x1="0" y1="{gy}" x2="{W}" y2="{gy}" stroke="#eef2f7" stroke-width="1"/>')
+    for code, color, rr in [(c, "#f97316", 5) for c in occ] + [(c, "#2563eb", 3.5) for c in media]:
+        p = xy(code)
+        if not p:
+            continue
+        parts.append(f'<circle cx="{p[0]:.1f}" cy="{p[1]:.1f}" r="{rr}" fill="{color}" opacity="0.85"/>')
+    # 简单连线：发生地 ↔ 媒体所在地
+    occ_pts = [xy(c) for c in occ if xy(c)]
+    for mc in media:
+        mp = xy(mc)
+        if not mp:
+            continue
+        for op in occ_pts:
+            parts.append(f'<line x1="{op[0]:.1f}" y1="{op[1]:.1f}" x2="{mp[0]:.1f}" y2="{mp[1]:.1f}" '
+                         f'stroke="#2563eb" stroke-width="0.8" opacity="0.35"/>')
+    for code in set(occ):
+        p = xy(code)
+        if p:
+            parts.append(f'<text x="{p[0] + 7:.1f}" y="{p[1] + 3:.1f}">{esc(_country_zh(code))}</text>')
+    parts.append("</svg>")
+    return "".join(parts)
+
+
+def _github_issue_url(event_id: str, title: str) -> str:
+    env = {}
+    p = ROOT.parent / "github.env"
+    try:
+        if p.exists():
+            for line in p.read_text(encoding="utf-8-sig").splitlines():
+                if "=" in line and not line.strip().startswith("#"):
+                    k, v = line.split("=", 1)
+                    env[k.strip()] = v.strip()
+    except Exception:  # noqa: BLE001
+        pass
+    user, repo = env.get("GITHUB_USER"), env.get("GITHUB_REPO")
+    if not (user and repo):
+        return ""
+    from urllib.parse import quote
+    t = quote(f"[follow] {event_id}")
+    body = ("事件：" + title + "\n事件ID：" + event_id +
+            "\n\n（提交此 issue 后，下次自动任务会把它加入关注事件）")
+    return f"https://github.com/{user}/{repo}/issues/new?title={t}&body={quote(body)}"
+
+
+def _github_unfollow_url(fid: int) -> str:
+    env = {}
+    p = ROOT.parent / "github.env"
+    try:
+        if p.exists():
+            for line in p.read_text(encoding="utf-8-sig").splitlines():
+                if "=" in line and not line.strip().startswith("#"):
+                    k, v = line.split("=", 1)
+                    env[k.strip()] = v.strip()
+    except Exception:  # noqa: BLE001
+        pass
+    user, repo = env.get("GITHUB_USER"), env.get("GITHUB_REPO")
+    if not (user and repo):
+        return ""
+    from urllib.parse import quote
+    t = quote(f"[unfollow] {fid}")
+    body = quote(f"取消关注事件 #{fid}（保留历史报道和 AI 分析，不再新增内容）。")
+    return f"https://github.com/{user}/{repo}/issues/new?title={t}&body={body}"
+
+
+def _github_refresh_url(fid: int) -> str:
+    env = {}
+    p = ROOT.parent / "github.env"
+    try:
+        if p.exists():
+            for line in p.read_text(encoding="utf-8-sig").splitlines():
+                if "=" in line and not line.strip().startswith("#"):
+                    k, v = line.split("=", 1)
+                    env[k.strip()] = v.strip()
+    except Exception:  # noqa: BLE001
+        pass
+    user, repo = env.get("GITHUB_USER"), env.get("GITHUB_REPO")
+    if not (user and repo):
+        return ""
+    from urllib.parse import quote
+    t = quote(f"[refresh] {fid}")
+    body = quote(f"更新关注事件 #{fid}：重新做跨语种召回、时间线/矩阵和 AI 六段式分析。")
+    return f"https://github.com/{user}/{repo}/issues/new?title={t}&body={body}"
+
+
+def render_event(ev: dict, members: list[dict], sources: dict) -> str:
+    occ = [c for c in (ev["countries"] or "").split(",") if c]
+    media_codes = Counter(m["country"] for m in members if m["country"])
+    mtypes = sorted({m["mtype"] for m in members})
+    mcodes = [c for c, _ in media_codes.most_common()]
+
+    # 矩阵：行=媒体所在国，列=媒体类型；单元格显示 总数（其中转载数），另加一行转载合计
+    cells = Counter((m["country"], m["mtype"]) for m in members)
+    rcells = Counter((m["country"], m["mtype"]) for m in members if m.get("is_repost"))
+    rcount = Counter(m["country"] for m in members if m.get("is_repost"))
+    rows = []
+    for c in mcodes:
+        tds = []
+        for t in mtypes:
+            tot = cells.get((c, t), 0)
+            rp = rcells.get((c, t), 0)
+            if not tot:
+                tds.append('<td class="n">–</td>')
+            elif rp:
+                tds.append(f'<td class="n">{tot}<span style="color:#94a3b8">（{rp}转）</span></td>')
+            else:
+                tds.append(f'<td class="n">{tot}</td>')
+        rows.append(f"<tr><td>{esc(_country_zh(c))}</td>{''.join(tds)}"
+                    f'<td class="n">{rcount.get(c, 0) or "–"}</td></tr>')
+    matrix = ("<table><tr><th>媒体所在国</th>" + "".join(f"<th>{esc(t)}</th>" for t in mtypes)
+              + "<th>转载合计</th></tr>" + "".join(rows) + "</table>") if members else ""
+
+    # 时间线（按发布时间升序）
+    tl = []
+    for m in sorted(members, key=lambda x: x["published"]):
+        dt = parse_dt(m["published"])
+        when = to_local(dt) if dt else m["published"]
+        tl.append(f'<li><span class="when">{esc(when)}</span>'
+                  f'<a href="{esc(m["url"])}" target="_blank" rel="noopener">{esc(m["title"])}</a>'
+                  f'<span class="src">{esc(sources.get(m["source_id"], {}).get("name", m["source_id"]))}</span></li>')
+
+    reports = []
+    for m in sorted(members, key=lambda x: -x["weight"]):
+        src = sources.get(m["source_id"], {})
+        reports.append(f'<li><a href="{esc(m["url"])}" target="_blank" rel="noopener">{esc(m["title"])}</a>'
+                       f'<div class="meta">{esc(src.get("name", m["source_id"]))} · {esc(src.get("city", ""))} · '
+                       f'{esc(m["country"])} · {esc(m["mtype"])}'
+                       f'{" · 转载" if m.get("is_repost") else ""}</div></li>')
+
+    country_chips = "".join(f'<span class="chip c">{esc(_country_zh(c))}</span>' for c in occ)
+    DOMAIN_ZH = {"politics": "时政", "tech": "科技", "society": "社会"}
+    dom = DOMAIN_ZH.get(ev.get("domain") or "society", "社会")
+    try:
+        tags = json.loads(ev.get("tags") or "[]")
+    except Exception:  # noqa: BLE001
+        tags = []
+    tag_html = "".join(f'<span class="chip">{esc(t)}</span>' for t in tags)
+    follow_url = _github_issue_url(ev["id"], ev["title"])
+    follow_html = (
+        (f'<a class="follow-btn" href="{esc(follow_url)}" target="_blank" rel="noopener">★ 关注此事件</a>'
+         f'<span class="follow-note">点击后在 GitHub 新建一条 issue，下次自动任务会同步为关注事件</span>')
+        if follow_url else
+        f'<div class="stats">关注此事件：<code>python -m src.follow add {esc(ev["id"])}</code></div>'
+    )
+    return (_head(ev["title"]) +
+            f'<a class="back" href="../index.html">← 返回热点榜</a>'
+            f'<div class="stats">{follow_html} ｜ 本地命令：<code>python -m src.follow add {esc(ev["id"])}</code></div>'
+            f'<header><h1>{esc(ev["title"])}</h1>'
+            f'<div class="sub">{ev["n_articles"]} 篇报道 · {ev["n_sources"]} 个独立来源 · 转载 {ev.get("n_reposts", 0)} 篇 · 热度 {ev["heat"]:.2f} · {esc(dom)}</div>'
+            f'<div class="stats">发生地：{country_chips or "未识别"} {tag_html}</div></header>'
+            f'<h2>媒体报道矩阵</h2>{matrix or "<div class=empty>无</div>"}'
+            f'<h2>时间线</h2><ul class="tl">{"".join(tl)}</ul>'
+            f'<h2>地点</h2><div class="stats">橙点=事件发生地，蓝点=媒体所在地（连线仅示意）</div>'
+            + _map_svg(occ, mcodes) +
+            f'<h2>全部报道</h2><ul class="reports">{"".join(reports)}</ul>'
+            f'<footer>项目 A · 事件观察台（P0）· 自动聚类结果，可能有误；数据以原文为准。</footer></body></html>')
+
+
+DOMAIN_LABELS = [("politics", "时政"), ("tech", "科技"), ("society", "社会")]
+
+
+def _chips(ev):
+    return "".join(f'<span class="chip c">{esc(_country_zh(c))}</span>'
+                   for c in (ev.get("countries") or "").split(",") if c)
+
+
+def _tag_chips(ev):
+    try:
+        tags = json.loads(ev.get("tags") or "[]")
+    except Exception:  # noqa: BLE001
+        tags = []
+    return "".join(f'<span class="chip">{esc(t)}</span>' for t in tags)
+
+
+def _hot_map_svg(events: list[dict]) -> str:
+    """首页全球热点地图：多源热点事件的发生地（按国家聚合）。"""
+    cnt = Counter()
+    for ev in events:
+        if (ev.get("n_sources") or 0) < 2:
+            continue
+        for c in (ev.get("countries") or "").split(","):
+            c = c.strip()
+            if c in COUNTRIES:
+                cnt[c] += 1
+    W, H = 660, 340
+
+    def xy(code):
+        v = COUNTRIES.get(code)
+        if not v:
+            return None
+        lat, lon = v[2], v[3]
+        return (lon + 180) / 360 * W, (90 - lat) / 180 * H
+
+    parts = [f'<svg class="map" viewBox="0 0 {W} {H}" width="100%" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px">']
+    for gx in range(0, W, W // 12):
+        parts.append(f'<line x1="{gx}" y1="0" x2="{gx}" y2="{H}" stroke="#eef2f7" stroke-width="1"/>')
+    for gy in range(0, H, H // 6):
+        parts.append(f'<line x1="0" y1="{gy}" x2="{W}" y2="{gy}" stroke="#eef2f7" stroke-width="1"/>')
+    maxc = max(cnt.values()) if cnt else 1
+    for code, n in cnt.most_common():
+        p = xy(code)
+        if not p:
+            continue
+        r = 3.5 + 7.0 * (n / maxc)
+        parts.append(f'<circle cx="{p[0]:.1f}" cy="{p[1]:.1f}" r="{r:.1f}" fill="#f97316" opacity="0.8">'
+                     f'<title>{esc(_country_zh(code))} · {n} 个热点</title></circle>')
+        parts.append(f'<text x="{p[0] + r + 2:.1f}" y="{p[1] + 3:.1f}">{esc(_country_zh(code))} {n}</text>')
+    parts.append("</svg>")
+    return "".join(parts)
+
+
+def render_index(events: list[dict], community: list[dict], meta: dict, follows: list | None = None) -> str:
+    follows = follows or []
+    parts = [_head("事件观察台"),
+             f'<header><h1>事件观察台</h1><div class="sub">全球时政 · 科技 · 社会 —— 生成于 {datetime.now().strftime("%Y-%m-%d %H:%M")}</div>'
+             f'<div class="stats">文章 {meta.get("articles", 0)} · 事件 {meta.get("events", 0)} · 来源 {meta.get("sources", 0)} · 社区 {meta.get("community", 0)}</div></header>',
+             '<h2>全球热点地图</h2><div class="stats">圆点=多源热点事件的发生地（按国家聚合，越大事件越多）· 点位示意，暂无国界底图</div>',
+             _hot_map_svg(events),
+             '<h2>关注事件（手动 · 跨语种聚合）</h2>']
+    if not follows:
+        parts.append('<div class="empty">还没有关注事件。在事件页按提示运行 <code>python -m src.follow add &lt;事件id&gt;</code></div>')
+    for fo in follows:
+        parts.append(f'<a class="ev" href="follows/{fo["id"]}.html">'
+                     f'<div><span class="rank">★</span><span class="t">{esc(fo["title"], 150)}</span></div>'
+                     f'<div class="m">{fo.get("n_articles", 0)} 篇 · {fo.get("n_langs", 0)} 种语言 · '
+                     f'{fo.get("n_sources", 0)} 个来源 · 刷新 {esc(fo.get("last_refresh", ""))}</div></a>')
+
+    parts.append('<div class="tabs">' + "".join(
+        f'<button class="tab{" active" if i == 0 else ""}" data-d="{d}">{label}</button>'
+        for i, (d, label) in enumerate(DOMAIN_LABELS)) + '</div>')
+
+    for di, (d, label) in enumerate(DOMAIN_LABELS):
+        evs = [e for e in events if (e.get("domain") or "society") == d]
+        multi = [e for e in evs if e["n_sources"] >= 2]
+        single = [e for e in evs if e["n_sources"] < 2]
+        comm = [c for c in community if classify_domain(c.get("title", "")) == d]
+
+        parts.append(f'<div class="pane{" active" if di == 0 else ""}" id="pane-{d}">')
+        parts.append(f'<h2>{label} · 媒体广度榜（多源）</h2>')
+        tcount = Counter()
+        for e in multi:
+            try:
+                tcount.update(json.loads(e.get("tags") or "[]"))
+            except Exception:  # noqa: BLE001
+                pass
+        if tcount:
+            btns = '<button class="tagb active" data-tag="">全部</button>' + "".join(
+                f'<button class="tagb" data-tag="{esc(t)}">{esc(t)} {n}</button>'
+                for t, n in tcount.most_common(10))
+            parts.append(f'<div class="tagbar" data-d="{d}">{btns}</div>')
+        if not multi:
+            parts.append('<div class="empty">暂无多源事件。</div>')
+        for i, ev in enumerate(multi[:20], 1):
+            ch = ev.get("community_heat") or 0
+            chs = f' · 社区 {ch:.0f}' if ch > 0 else ""
+            try:
+                tags = json.loads(ev.get("tags") or "[]")
+            except Exception:  # noqa: BLE001
+                tags = []
+            parts.append(f'<a class="ev multi-item" data-tags="{esc(",".join(tags))}" href="events/{ev["id"]}.html">'
+                         f'<div><span class="rank">{i}</span><span class="t">{esc(ev["title"], 150)}</span></div>'
+                         f'<div class="m">{ev["n_articles"]} 篇 · {ev["n_sources"]} 出版方 · 广度 {ev["heat"]:.2f}{chs} {_chips(ev)}{_tag_chips(ev)}</div></a>')
+
+        parts.append(f'<h2>{label} · 讨论热度榜（社区）</h2>')
+        ch_evs = sorted([e for e in evs if (e.get("community_heat") or 0) > 0],
+                        key=lambda x: x.get("community_heat") or 0, reverse=True)[:10]
+        if ch_evs:
+            for i, ev in enumerate(ch_evs, 1):
+                parts.append(f'<a class="ev" href="events/{ev["id"]}.html">'
+                             f'<div><span class="rank">{i}</span><span class="t">{esc(ev["title"], 150)}</span></div>'
+                             f'<div class="m">社区讨论 {ev.get("community_heat", 0):.0f} · {ev["n_sources"]} 出版方报道 {_tag_chips(ev)}</div></a>')
+        elif comm:
+            parts.append('<div class="stats" style="margin-bottom:4px">尚未有匹配到事件；以下为社区原帖</div>')
+            for i, c in enumerate(comm[:10], 1):
+                pts, cm = c.get("points") or 0, c.get("comments") or 0
+                url = c.get("url") or f"https://news.ycombinator.com/item?id={c.get('id')}"
+                parts.append(f'<div class="ev"><div><span class="rank">{i}</span>'
+                             f'<a class="t" href="{esc(url)}" target="_blank" rel="noopener">{esc(c.get("title"), 140)}</a></div>'
+                             f'<div class="m">{pts} 分 · {cm} 条讨论</div></div>')
+        else:
+            parts.append('<div class="empty">暂无社区讨论样本。</div>')
+
+        if single:
+            parts.append(f'<details open><summary>单源快讯（仅一家报道，未经交叉验证，共 {len(single)} 条；含官方发布/领导人活动等）</summary>')
+            for i, ev in enumerate(single[:30], 1):
+                parts.append(f'<a class="ev" href="events/{ev["id"]}.html">'
+                             f'<div><span class="rank">{i}</span><span class="t">{esc(ev["title"], 150)}</span></div>'
+                             f'<div class="m">{esc(ev["first_ts"][:16].replace("T", " "))} · 单源 {_chips(ev)}</div></a>')
+            parts.append('</details>')
+        parts.append('</div>')
+
+    parts.append("""<script>
+document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){
+document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active')});
+document.querySelectorAll('.pane').forEach(function(x){x.classList.remove('active')});
+b.classList.add('active');document.getElementById('pane-'+b.dataset.d).classList.add('active');});});
+document.querySelectorAll('.tagbar').forEach(function(bar){bar.querySelectorAll('.tagb').forEach(function(btn){
+btn.addEventListener('click',function(){
+bar.querySelectorAll('.tagb').forEach(function(x){x.classList.remove('active')});
+btn.classList.add('active');var t=btn.dataset.tag||'';
+var pane=document.getElementById('pane-'+bar.dataset.d);
+pane.querySelectorAll('.multi-item').forEach(function(a){var ts=a.dataset.tags||'';
+a.style.display=(!t||ts.split(',').indexOf(t)>=0)?'':'none';});});});});
+</script>""")
+    parts.append('<footer>项目 A · 事件观察台：广度=出版方去重×权重×48h衰减；讨论=社区帖 points+评论（独立于媒体，不进事实层）。领域由关键词分类。</footer></body></html>')
+    return "".join(parts)
+
+
+def write_all(events, community, meta, sources_by_id, follows=None) -> str:
+    (OUT / "index.html").write_text(render_index(events, community, meta, follows), encoding="utf-8")
+    for ev in events:
+        members = ev["members"]
+        (EVENTS_OUT / f"{ev['id']}.html").write_text(
+            render_event(ev, members, sources_by_id), encoding="utf-8")
+    return str(OUT / "index.html")
+
+
+LANG_NAMES = {"en": "英文", "zh": "中文", "ru": "俄语", "ar": "阿拉伯语", "es": "西语",
+              "fr": "法语", "tr": "土耳其语", "ja": "日语", "ko": "韩语", "de": "德语",
+              "pt": "葡语", "hi": "印地语", "fa": "波斯语", "it": "意语", "id": "印尼语"}
+
+
+def render_follow(f: dict, articles: list, sources: dict) -> str:
+    titles = {a["title"] for a in articles}
+    lang_counts = Counter(a["lang"] for a in articles)
+    src_count = len({a["source_id"] for a in articles})
+    mtypes = sorted({a["mtype"] for a in articles})
+    mcodes = [c for c, _ in Counter(a["country"] for a in articles).most_common()]
+    occ_counter = Counter()
+    for a in articles:
+        for c in detect_countries((a["title"] or "") + " " + (a.get("summary") or "")):
+            occ_counter[c] += 1
+    occ = [c for c, _ in occ_counter.most_common(4)]
+
+    cells = Counter((a["country"], a["mtype"]) for a in articles)
+    rows = []
+    for c in mcodes:
+        tds = "".join(f'<td class="n">{cells.get((c, t), 0) or "–"}</td>' for t in mtypes)
+        rows.append(f"<tr><td>{esc(_country_zh(c))}</td>{tds}</tr>")
+    matrix = ("<table><tr><th>媒体所在国</th>" + "".join(f"<th>{esc(t)}</th>" for t in mtypes)
+              + "</tr>" + "".join(rows) + "</table>") if articles else ""
+
+    lang_chips = "".join(f'<span class="chip">{esc(LANG_NAMES.get(k, k))} {v}</span>'
+                         for k, v in lang_counts.most_common())
+    tl = []
+    for a in sorted(articles, key=lambda x: x["published"]):
+        dt = parse_dt(a["published"])
+        when = to_local(dt) if dt else a["published"]
+        src = sources.get(a["source_id"], {})
+        tl.append(f'<li><span class="when">{esc(when)}</span>'
+                  f'<a href="{esc(a["url"])}" target="_blank" rel="noopener">{esc(a["title"])}</a>'
+                  f'<span class="src">{esc(src.get("name", a["source_id"]))} · '
+                  f'{esc(LANG_NAMES.get(a["lang"], a["lang"]))}</span></li>')
+    reports = []
+    for a in sorted(articles, key=lambda x: -(x.get("weight") or 0)):
+        src = sources.get(a["source_id"], {})
+        reports.append(f'<li><a href="{esc(a["url"])}" target="_blank" rel="noopener">{esc(a["title"])}</a>'
+                       f'<div class="meta">{esc(src.get("name", a["source_id"]))} · {esc(src.get("city", ""))} · '
+                       f'{esc(a["country"])} · {esc(a["mtype"])} · {esc(LANG_NAMES.get(a["lang"], a["lang"]))}</div></li>')
+    occ_chips = "".join(f'<span class="chip c">{esc(_country_zh(c))}</span>' for c in occ)
+
+    # AI 分析（六段式，带引用校验）
+    ai_html = ""
+    analysis = None
+    try:
+        analysis = json.loads(f.get("analysis") or "null")
+    except Exception:  # noqa: BLE001
+        analysis = None
+    if isinstance(analysis, dict) and isinstance(analysis.get("analysis"), dict):
+        a = analysis["analysis"]
+        ev_map = {f"E{i}": (x.get("url") or "") for i, x in enumerate(
+            sorted(articles, key=lambda z: z["published"]), 1)}
+        cmap = {c["id"]: (c.get("url") or "") for c in analysis.get("community") or []}
+
+        def _refs(ids, m):
+            out = []
+            for x in ids or []:
+                u = m.get(x) or ""
+                if u:
+                    out.append(f'<a class="chip" href="{esc(u)}" target="_blank" rel="noopener">{esc(x)}</a>')
+                else:
+                    out.append(f'<span class="chip">{esc(x)}</span>')
+            return "".join(out)
+
+        def _items(sec):
+            items = a.get(sec) or []
+            if not items:
+                return '<div class="stats">—</div>'
+            rows = []
+            for it in items:
+                when = f'<b>{esc(it.get("date"))}</b> ' if it.get("date") else ""
+                rows.append(f'<div class="ai-li">{when}{esc(it.get("text"))} '
+                            f'{_refs(it.get("evidence"), ev_map)}</div>')
+            return "".join(rows)
+
+        po = a.get("public_opinion") or {}
+        po_html = (esc(po.get("summary") or "—") + " " + _refs(po.get("evidence"), cmap)) if po.get("summary") else "—"
+        gaps = a.get("gaps") or []
+        gaps_html = ("<ul>" + "".join(f"<li>{esc(g)}</li>" for g in gaps) + "</ul>") if gaps else '<div class="stats">—</div>'
+        gen = (analysis.get("generated") or "")[:16].replace("T", " ")
+        ai_html = (f'<h2>AI 分析（六段式，仅基于上述证据）</h2>'
+                   f'<div class="stats">生成 {esc(gen)} · 证据 {analysis.get("evidence_count", 0)} 条 · '
+                   f'社区 {analysis.get("community_count", 0)} 条 · 校验丢弃 {analysis.get("dropped_assertions", 0)} 条断言 · '
+                   f'引用编号可点击到原文</div>'
+                   f'<h3>① 已确认事实</h3>{_items("confirmed_facts")}'
+                   f'<h3>② 各方表述差异</h3>{_items("differences")}'
+                   f'<h3>③ 未证实与冲突</h3>{_items("unverified")}'
+                   f'<h3>④ 时间线脉络</h3>{_items("timeline")}'
+                   f'<h3>⑤ 舆论概览（仅社区，非事实）</h3><div class="ai-li">{po_html}</div>'
+                   f'<h3>⑥ 信息缺口与待验证</h3>{gaps_html}')
+    else:
+        ai_html = ('<h2>AI 分析</h2><div class="stats">尚未生成：'
+                   f'<code>python -m src.analyze {f["id"]}</code></div>')
+
+    active = (f.get("active", 1) or 0) != 0
+    unfollow = _github_unfollow_url(f["id"]) if active else ""
+    refresh = _github_refresh_url(f["id"]) if active else ""
+    refresh_html = (
+        f'<a class="follow-btn" href="{esc(refresh)}" target="_blank" rel="noopener">事件更新</a>'
+        f'<span class="follow-note">重新召回 + AI 分析；点击后在 GitHub 提交 issue，下次自动任务生效</span>'
+        if refresh else ""
+    )
+    unfollow_html = (
+        f'<a class="follow-btn" style="background:#64748b" href="{esc(unfollow)}" target="_blank" '
+        f'rel="noopener">取消关注</a>'
+        f'<span class="follow-note">保留历史内容，不再新增；点击后在 GitHub 提交 issue，下次自动任务生效</span>'
+        if unfollow else ""
+    )
+    status_html = "" if active else (
+        f'<div class="stats" style="color:#b45309">已取消关注（历史内容保留，不再新增内容）'
+        f'{" · " + esc((f.get("unfollowed_at") or "")[:16].replace("T", " ")) if f.get("unfollowed_at") else ""}</div>'
+    )
+    return (_head(f["title"]) +
+            f'<a class="back" href="../index.html">← 返回热点榜</a>'
+            f'<div class="stats">{refresh_html} {unfollow_html} ｜ 刷新：<code>python -m src.follow refresh {f["id"]}</code> ｜ '
+            f'分析：<code>python -m src.analyze {f["id"]}</code></div>'
+            + status_html +
+            f'<header><h1>{esc(f["title"])}</h1>'
+            f'<div class="sub">{len(articles)} 篇报道 · {src_count} 个独立来源 · {len(lang_counts)} 种语言</div>'
+            f'<div class="stats">发生地：{occ_chips or "未识别"}｜关注于 {esc((f.get("created") or "")[:16].replace("T", " "))} · '
+            f'最近刷新 {esc((f.get("last_refresh") or "")[:16].replace("T", " "))}</div></header>'
+            + ai_html +
+            f'<h2>语言分布</h2><div>{lang_chips or "无"}</div>'
+            f'<h2>媒体报道矩阵（跨语种）</h2>{matrix or "<div class=empty>无</div>"}'
+            f'<h2>时间线</h2><ul class="tl">{"".join(tl)}</ul>'
+            f'<h2>地点</h2><div class="stats">橙点=发生地（由报道文本推断），蓝点=媒体所在地</div>'
+            + _map_svg(occ, mcodes) +
+            f'<h2>全部报道</h2><ul class="reports">{"".join(reports)}</ul>'
+            f'<footer>关注事件 · 跨语种聚合：关键词扩展召回 + LLM 边界判定；结果可能有误，以原文为准。</footer></body></html>')
+
+
+def write_follow(f: dict, articles: list, sources: dict) -> str:
+    d = OUT / "follows"
+    d.mkdir(parents=True, exist_ok=True)
+    path = d / f"{f['id']}.html"
+    path.write_text(render_follow(f, articles, sources), encoding="utf-8")
+    return str(path)

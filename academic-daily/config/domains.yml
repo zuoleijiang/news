@@ -1,0 +1,292 @@
+# 项目 B：学术日报 — 领域定义
+# 用于检索、领域归属判定、配额控制。所有词表大小写不敏感。
+
+version: 1
+updated: 2026-12-14
+
+global:
+  # 全局排除：命中即丢弃（不进入任何领域）
+  hard_exclude:
+    - "machine translation"
+    - "translational medicine"
+    - "translational research"
+    - "language translation"
+  # 越界导出：被领域过滤掉但满足"顶刊/高引用"的条目，写入 out_of_scope 供项目 A 消费
+  out_of_scope:
+    export: true
+    min_tier: A3          # 仅导出 A3 及以上的越界条目
+    max_items_per_day: 30
+
+domains:
+
+  # ---------------------------------------------------------------- B1
+  - id: B1
+    name: 结构生物学-翻译调控
+    mode: core            # core=结构∩翻译机器；extended=全部翻译调控（折叠区）
+    daily_quota: 8-15
+    score_weight: 1.0
+
+    include_core:
+      machinery:
+        - ribosome
+        - ribosomal
+        - polysome
+        - monosome
+        - mitoribosome
+        - "70S"
+        - "80S"
+        - "100S ribosome dimer"
+        - tRNA
+        - aminoacyl-tRNA synthetase
+        - "aaRS"
+      factors:
+        - "initiation factor"
+        - "elongation factor"
+        - "release factor"
+        - "eIF1"
+        - "eIF2"
+        - "eIF2alpha"
+        - "eIF3"
+        - "eIF4E"
+        - "eIF4G"
+        - "4E-BP"
+        - "eEF1"
+        - "eEF2"
+        - "GCN2"
+      mechanism:
+        - "translation initiation"
+        - "translation elongation"
+        - "translation termination"
+        - "translation regulation"
+        - "translation control"
+        - "start codon selection"
+        - "stop codon readthrough"
+        - "frameshifting"
+        - "IRES"
+        - "uORF"
+        - "ribosome profiling"
+        - "Ribo-seq"
+        - "ribosome rescue"
+        - "ribosome quality control"
+        - "no-go decay"
+        - "ribosome collision"
+        - "ribosome heterogeneity"
+        - "specialized ribosome"
+      hibernation:                      # 独立子标签：以新发现的因子与机制为主
+        boost: 1.25                     # 命中新发现信号时加权
+        discovery_terms:                # 必须命中至少一个，才算"新发现"条目
+          - "novel hibernation factor"
+          - "new hibernation factor"
+          - "previously uncharacterized"
+          - "uncharacterized protein"
+          - "unidentified factor"
+          - "newly identified"
+          - "discovery of"
+          - "structural basis of hibernation"
+          - "mechanism of hibernation"
+          - "hibernation-like"
+          - "hibernation machinery"
+          - "reveals how ribosomes"
+          - "ribosome inactivation mechanism"
+          - "persister"
+          - "antibiotic tolerance ribosome"
+          - "long-term dormancy"
+        known_factors:                  # 已知因子：仅作背景词，单独出现不加权
+          - "RaiA"
+          - "YfiA"
+          - "HPF"
+          - "RMF"
+          - "Stm1"
+          - "Balon"
+          - "SerZ"
+        mechanism_terms:
+          - "ribosome hibernation"
+          - "ribosome dormancy"
+          - "ribosome reactivation"
+          - "dormancy factor"
+          - "hibernation factor"
+          - "100S ribosome"
+        rule: "同时命中 mechanism_terms 与 discovery_terms 才进 hibernation 子标签并获得 boost；只提已知因子而无新机制信号的，按普通翻译调控条目处理"
+      structural_methods:               # core 模式下要求命中至少一项
+        - "cryo-EM"
+        - "cryo-ET"
+        - "single-particle"
+        - "crystal structure"
+        - "NMR structure"
+        - "SAXS"
+        - "crosslinking mass spectrometry"
+        - "hydrogen-deuterium exchange"
+        - "time-resolved"
+
+    include_extended:                   # 外延档：仅在 core 未命中时进折叠区
+      - "translation regulation"
+      - "translatome"
+      - "ribosome profiling"
+      - "mRNA translation"
+      - "protein synthesis rate"
+
+    exclude:
+      - "machine translation"
+      - "translational medicine"
+      - "translational research"
+      - "clinical translation"
+      - "translation from bench"
+
+    special_rules:
+      - "translation 一词多义：必须与 ribosome/mRNA/protein/initiation/elongation 之一共现"
+      - "hibernation 子标签单独计数，配额内至少保留 1 个位置（若有候选）"
+      - "hibernation 优先新因子与新机制；已知因子（RaiA/HPF/RMF 等）单独出现时不进该子标签"
+
+  # ---------------------------------------------------------------- B2
+  - id: B2
+    name: 线粒体（核糖体/翻译 + 新奇方向）
+    mode: narrow          # narrow=只做线粒体翻译机器与新奇方向，不做全领域
+    daily_quota: 8-15
+    score_weight: 1.0
+
+    include_core:
+      mitoribosome:
+        - mitoribosome
+        - "mitochondrial ribosome"
+        - "mitoribosome assembly"
+        - "mitoribosome quality control"
+        - "mitoribosome structure"
+        - "mt-rRNA"
+      translation:
+        - "mitochondrial translation"
+        - "mt-mRNA"
+        - "mt-tRNA modification"
+        - "mtIF2"
+        - "mtIF3"
+        - "mtEFTu"
+        - "mtEFG1"
+        - "mtRF1"
+        - "MTRFR"
+        - "C12orf65"
+        - "mitochondrial codon usage"
+        - "mtDNA-encoded protein"
+      disease:
+        - "mitoribosome-related cardiomyopathy"
+        - "MT-RNR"
+        - "mitoribosome drug target"
+        - "mitochondrial translation disease"
+
+    novelty_slot:                        # 新奇方向：独立配额，不参与主线排序
+      daily_quota: 2-4
+      transfer:                          # 解A：细胞间线粒体转移（默认主解）
+        - "mitochondrial transfer"
+        - "mitochondrial transplantation"
+        - "tunneling nanotubes"
+        - "MitoCeption"
+        - "extracellular mitochondria"
+        - "mitochondria in extracellular vesicles"
+        - "mitochondrial donation"
+        - "mitochondrial replacement therapy"
+      metabolite_shuttle:                # 解B：代谢物穿梭（低优先）
+        priority: low
+        terms:
+          - "malate-aspartate shuttle"
+          - "glycerol-3-phosphate shuttle"
+          - "mitochondrial metabolite shuttle"
+      therapy:
+        - "mtDNA editing"
+        - "mitoTALEN"
+        - "mitoZFN"
+        - "DdCBE"
+        - "TALE-linked deaminase"
+        - "mitochondrial medicine"
+        - "mitochondria-targeted delivery"
+        - "circulating mtDNA"
+        - "mtDNA release"
+        - "cGAS-STING mitochondria"
+
+    exclude:
+      - "anti-aging supplement"
+      - "mitochondrial booster"
+      - "wellness"
+      - "cosmetic"
+
+    special_rules:
+      - "线粒体全领域文献量约为翻译调控的 3-5 倍，必须用更严阈值：仅收机制/技术/疾病机制类"
+      - "纯表型描述与综述堆叠不收"
+      - "MitoQ/MitoTEMPO 类抗氧化剂：必须有对照实验才收"
+
+  # ---------------------------------------------------------------- B3
+  - id: B3
+    name: 冷冻电镜技术（原位与算法优先）
+    mode: tech_radar      # 不限研究领域，要求技术上有新意
+    daily_quota: 8-15
+    score_weight: 1.0
+
+    priority:
+      P0_in_situ:
+        - "in situ cryo-ET"
+        - "in-cell structural biology"
+        - "cryo-FIB"
+        - "lamella"
+        - "subtomogram averaging"
+        - "visual proteomics"
+        - "molecular sociology"
+        - "membrane curvature cryo-ET"
+        - "CLEM"
+        - "correlative light electron microscopy"
+      P0_ai_tools:
+        - "cryoDRGN"
+        - "3DFlex"
+        - "continuous conformational heterogeneity"
+        - "particle picking deep learning"
+        - "ModelAngelo"
+        - "automatic model building"
+        - "AlphaFold cryo-EM"
+        - "structure prediction density"
+        - "Bayesian polishing"
+        - "per-particle CTF"
+        - "3D classification neural network"
+      P1_methods:
+        - "single-particle analysis"
+        - "cryo-EM"
+        - "cryo-ET"
+        - "cryo-electron microscopy"
+        - "cryo-electron tomography"
+        - "time-resolved cryo-EM"
+        - "MicroED"
+        - "phase plate"
+        - "energy filter"
+        - "graphene oxide grid"
+        - "plunge freezing"
+        - "sample preparation cryo-EM"
+        - "CTF refinement"
+        - "3D refinement"
+        - "local resolution"
+        - "map sharpening"
+        - "preferred orientation"
+        - "beam-induced motion"
+      P2_hardware:
+        priority: low
+        accept_only_if: "capability_breakthrough"   # 分辨率/通量/时间分辨量级提升
+        terms:
+          - "direct electron detector"
+          - "new cryo-TEM"
+          - "autoloader"
+
+    admission_rule:            # 三选一，否则不收
+      anchor: "文本必须含 cryo / electron microscopy / electron tomography / single particle / subtomogram 之一，否则直接丢弃（防 spatial proteomics 之类误命中）"
+      P1_requires: "命中 P1 时须同时具备 代码/数据、方法主张、或新流程之一；仅有一个分辨率数字不算"
+      any_of:
+        - "提出新方法、新算法或新流程"
+        - "达到新的能力边界（分辨率/通量/时间分辨/样品类型）"
+        - "给出可复用的工具、协议或数据集"
+
+    exclude:
+      - "service advertisement"
+      - "instrument sales"
+      - "webinar"
+
+    special_rules:
+      - "覆盖不限领域（病毒/染色质/膜蛋白/神经均可），但必须命中 admission_rule"
+      - "仅换用更先进电镜、无方法学贡献的报道不收"
+
+# ------------------------------------------------------------------ 跨域规则
+cross_domain:
+  rule: "按科学问题归属：用 cryo-ET 解 mitoribosome -> B1 或 B2；B3 仅在方法有创新时重复收录并标注跨领域重复"
+  duplicate_marking: true

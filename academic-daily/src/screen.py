@@ -1,0 +1,456 @@
+"""筛选层：领域归属、准入判据、去重、打分、多样性选条。全程不调用 LLM。"""
+from __future__ import annotations
+
+import re
+
+from .common import db, fingerprint, jaccard, load_journals, load_yaml, norm_name, tokens
+
+PRIORITY_BASE = {"P0_in_situ": 1.00, "P0_ai_tools": 0.95, "P1_methods": 0.70, "P2_hardware": 0.30}
+
+CAPABILITY_WORDS = ("high-resolution", "higher resolution", "throughput", "sensitivity",
+                    "faster", "angstrom", "å", "sub-nanometer", "routine")
+
+# P1（通用方法类）判定：标题须像"技术论文"，且不像"应用/结构解析论文"
+METHOD_TITLE = re.compile(
+    r"method|pipeline|workflow|algorithm|softwar|tool|model|network|framework|protocol|"
+    r"benchmark|classif|refin|reconstruct|processing|suite|strategy|platform|simulation|"
+    r"picking|detection|estimation|automat|accelerat|improv", re.I)
+APP_TITLE = re.compile(
+    r"structure of|structures of|structural basis|structural insights|insights into|reveals?|"
+    r"sheds? light|mechanism of|molecular anatomy|architecture of|comparative structural|"
+    r"functional tuning|assembly and|basis for|drives|underlying", re.I)
+
+ALGO_TITLE = re.compile(
+    r"algorithm|deep learning|machine learning|foundation model|generative|diffusion|"
+    r"neural|network|pipeline|framework|software|"
+    r"\btool|automat|classif|\bpick|refin|reconstruct|denois|segment|splatting", re.I)
+
+# 算法/工具类必须有"成型应用"证据：可运行实现、真实数据验证或明确基准结果
+APP_EVIDENCE = re.compile(
+    r"github\.com|gitlab|zenodo|pypi|conda|available at|open[- ]source|freely available|"
+    r"we (applied|tested|validated|benchmark)|tested on|validated on|applications? (to|on)|"
+    r"experimental (data|map|density)|real[- ](data|dataset)|in vivo|in situ data|"
+    r"outperform|achiev\w+ (a )?resolution|reconstruct\w* (at|to) \d|"
+    r"benchmark|test set|ground ?truth|\bEMD-\d|\bPDB\b|protein data bank|deposit\w*|"
+    r"case study|accuracy|performance|correlation with|precision|recall", re.I)
+
+RES_RE = re.compile(r"(\d{1,2}(?:\.\d+)?)\s*(?:å|angstrom|angstroem|a\s*resolution)", re.I)
+NM_RE = re.compile(r"(\d(?:\.\d+)?)\s*nm\s*resolution", re.I)
+RES_MAX_INSITU = 6.0          # 原位结构：优于 6 Å 视为中高分辨率
+TRANSLATION_RE = re.compile(
+    r"ribosom|translation|trna|polysome|mitoribosome|initiation factor|elongation factor|"
+    r"release factor|translatome|protein synthesis", re.I)
+
+
+def best_resolution(text: str) -> float | None:
+    """从文本中取最优（最小）分辨率，单位 Å。"""
+    vals = []
+    for m in RES_RE.finditer(text):
+        v = float(m.group(1))
+        if 1.0 <= v <= 40:
+            vals.append(v)
+    for m in NM_RE.finditer(text):
+        v = float(m.group(1)) * 10
+        if 1.0 <= v <= 40:
+            vals.append(v)
+    return min(vals) if vals else None
+
+
+ANCHOR = re.compile(
+    r"cryo|electron microscop|electron tomograph|single[- ]particle|subtomogram|"
+    r"microed|freeze[- ]?fracture|frozen[- ]hydrated|negative[- ]stain", re.I)
+
+SIGNAL_PATTERNS = {
+    "deposition": re.compile(r"\b(emd[-\s]?\d{4,}|pdb[:\s]?[0-9][a-z0-9]{3})\b|electron microscopy data bank", re.I),
+    "code": re.compile(r"github\.com|zenodo|code is available|source code|open[- ]source software|software package", re.I),
+    "method_claim": re.compile(
+        r"(?:we|here we|this (?:paper|study|work))\s+(?:present|develop|introduce|describe|report|propose)\s+"
+        r"(?:a|an|the)?\s*[\w\-\s]{0,40}(?:method|pipeline|workflow|framework|algorithm|approach|tool|software|protocol|platform)"
+        r"|(?:new|novel)\s+(?:method|pipeline|workflow|framework|algorithm|approach|tool|protocol|platform)", re.I),
+    "dataset": re.compile(r"benchmark|training set|test set|ground ?truth", re.I),
+}
+
+
+def load_b3_rules() -> dict:
+    cfg = load_yaml("domains.yml")
+    b3 = next(d for d in cfg["domains"] if d["id"] == "B3")
+    pr = b3["priority"]
+    rules = {
+        "P0_in_situ": [t.lower() for t in pr["P0_in_situ"]],
+        "P0_ai_tools": [t.lower() for t in pr["P0_ai_tools"]],
+        "P1_methods": [t.lower() for t in pr["P1_methods"]],
+        "P2_hardware": [t.lower() for t in pr["P2_hardware"]["terms"]],
+    }
+    return {"rules": rules, "exclude": [t.lower() for t in b3.get("exclude", [])],
+            "quota": b3.get("daily_quota", "8-15")}
+
+
+def _hit(term: str, text: str) -> bool:
+    if re.fullmatch(r"[a-z0-9\- ]+", term):
+        return re.search(r"(?<![a-z0-9])" + re.escape(term) + r"(?![a-z0-9])", text) is not None
+    return term in text
+
+
+def classify(rec: dict, rules: dict) -> dict:
+    text = (rec["title"] + " " + rec["abstract"]).lower()
+    if not ANCHOR.search(text):
+        return {"ok": False, "reason": "no_anchor"}
+    for bad in rules["exclude"]:
+        if _hit(bad, text):
+            return {"ok": False, "reason": "excluded:" + bad}
+    matched = {}
+    for bucket, terms in rules["rules"].items():
+        hits = [t for t in terms if _hit(t, text)]
+        if hits:
+            matched[bucket] = hits
+    signals = [k for k, p in SIGNAL_PATTERNS.items() if p.search(text)]
+
+    if not matched:
+        return {"ok": False, "reason": "no_priority_match"}
+
+    if "P0_in_situ" in matched or "P0_ai_tools" in matched:
+        ok = True
+    elif "P1_methods" in matched:
+        # 通用方法类：标题须像技术论文（且不像结构解析/应用论文），或明确给出代码
+        title = rec["title"]
+        ok = "code" in signals or bool(
+            METHOD_TITLE.search(title) and not APP_TITLE.search(title))
+    else:  # 仅硬件
+        ok = any(w in text for w in CAPABILITY_WORDS)
+
+    if not ok:
+        return {"ok": False, "reason": "admission_failed"}
+
+    top = max(matched, key=lambda b: PRIORITY_BASE[b])
+
+    # 断层扫描的"成果类"论文归入原位桶，走分辨率/翻译门槛，而不是套用算法类的应用证据要求
+    if top == "P1_methods" and re.search(r"tomograph|cryo-et", text) \
+            and not ALGO_TITLE.search(rec["title"]):
+        top = "P0_in_situ"
+
+    out = {"ok": True, "priority": top, "matched": matched, "signals": signals,
+           "n_hits": sum(len(v) for v in matched.values())}
+
+    # 原位结构成果：中高分辨率门槛；翻译相关可豁免并按加分处理
+    if top == "P0_in_situ":
+        is_method = bool(METHOD_TITLE.search(rec["title"])) or "code" in signals
+        trans = bool(TRANSLATION_RE.search(text))
+        res = best_resolution(text)
+        out["translation_related"] = trans
+        out["resolution"] = res
+        if not is_method:
+            if res is None and not trans:
+                return {"ok": False, "reason": "insitu_no_resolution"}
+            if res is not None and res > RES_MAX_INSITU and not trans:
+                return {"ok": False, "reason": "insitu_low_res"}
+
+    # 算法/工具类：必须有成型应用（可运行实现 / 真实数据验证 / 明确基准结果）
+    if top in ("P0_ai_tools", "P1_methods") and not APP_EVIDENCE.search(text):
+        return {"ok": False, "reason": "no_application"}
+    return out
+
+
+def relevance(verdict: dict) -> float:
+    base = PRIORITY_BASE[verdict["priority"]]
+    rel = base * min(1.0, 0.60 + 0.12 * verdict["n_hits"])
+    if "P0_in_situ" in verdict["matched"] and "P0_ai_tools" in verdict["matched"]:
+        rel += 0.05
+    return min(rel, 1.25)
+
+
+def tech_value(signals: list) -> float:
+    return min(1.0 + 0.10 * len(signals), 1.40)
+
+
+def novelty(title: str, recent: list, window_sim: float = 0.35) -> float:
+    t = tokens(title)
+    best = 0.0
+    for other in recent:
+        best = max(best, jaccard(t, other))
+        if best > 0.9:
+            break
+    return max(0.40, 1.0 - max(0.0, (best - window_sim) * 1.2))
+
+
+def source_weight(rec: dict, journals: dict) -> tuple[float, str]:
+    if rec.get("is_preprint"):
+        return 0.40, "preprint"
+    key = norm_name(rec["journal"])
+    j = journals.get(key)
+    if not j:
+        return 0.35, "unknown"
+    if j["use"] == "exclude":
+        return 0.0, j["tier"] + "-excluded"
+    return j["weight"], j["tier"]
+
+
+def load_b1_rules() -> dict:
+    cfg = load_yaml("domains.yml")
+    b1 = next(d for d in cfg["domains"] if d["id"] == "B1")
+    inc = b1.get("include_core") or {}
+    flat = {}
+    for k, v in inc.items():
+        if k == "hibernation" or not isinstance(v, list):
+            continue
+        flat[k] = [t.lower() for t in v]
+    hib = inc.get("hibernation") or {}
+    return {
+        "flat": flat,
+        "structural": [t.lower() for t in inc.get("structural_methods", [])],
+        "hib_disc": [t.lower() for t in hib.get("discovery_terms", [])],
+        "hib_mech": [t.lower() for t in hib.get("mechanism_terms", [])],
+        "hib_known": [t.lower() for t in hib.get("known_factors", [])],
+        "extended": [t.lower() for t in b1.get("include_extended", [])],
+        "exclude": [t.lower() for t in b1.get("exclude", [])],
+    }
+
+
+def classify_b1(rec: dict, rules: dict) -> dict:
+    text = (rec["title"] + " " + rec["abstract"]).lower()
+    for bad in rules["exclude"]:
+        if _hit(bad, text):
+            return {"ok": False, "reason": "excluded:" + bad}
+    matched = {}
+    for group, terms in rules["flat"].items():
+        hits = [t for t in terms if _hit(t, text)]
+        if hits:
+            matched[group] = hits
+    n_hits = sum(len(v) for v in matched.values())
+    hib_mech = [t for t in rules["hib_mech"] if _hit(t, text)]
+    hib_disc = [t for t in rules["hib_disc"] if _hit(t, text)]
+    structural = any(_hit(t, text) for t in rules["structural"])
+    if hib_disc and (hib_mech or "hibern" in text or "dormancy" in text):
+        priority = "B1-hibernation"
+        n_hits += len(hib_disc) + len(hib_mech)
+    elif n_hits > 0:
+        priority = "B1-core"
+    else:
+        ext = [t for t in rules["extended"] if _hit(t, text)]
+        if not ext:
+            return {"ok": False, "reason": "no_priority_match"}
+        matched = {"extended": ext}
+        n_hits = len(ext)
+        priority = "B1-extended"
+    return {"ok": True, "priority": priority, "matched": matched, "signals": [],
+            "n_hits": n_hits, "structural": structural}
+
+
+def load_b2_rules() -> dict:
+    cfg = load_yaml("domains.yml")
+    b2 = next(d for d in cfg["domains"] if d["id"] == "B2")
+    inc = b2.get("include_core") or {}
+    flat = {}
+    for k, v in inc.items():
+        if isinstance(v, list):
+            flat[k] = [t.lower() for t in v]
+    nov = b2.get("novelty_slot") or {}
+    nov_flat = []
+    for k, v in nov.items():
+        if k == "daily_quota":
+            continue
+        if isinstance(v, list):
+            nov_flat += [t.lower() for t in v]
+        elif isinstance(v, dict):
+            nov_flat += [t.lower() for t in (v.get("terms") or [])]
+    return {"flat": flat, "novelty": nov_flat, "exclude": [t.lower() for t in b2.get("exclude", [])]}
+
+
+def classify_b2(rec: dict, rules: dict) -> dict:
+    text = (rec["title"] + " " + rec["abstract"]).lower()
+    for bad in rules["exclude"]:
+        if _hit(bad, text):
+            return {"ok": False, "reason": "excluded:" + bad}
+    matched, n_hits = {}, 0
+    for group, terms in rules["flat"].items():
+        hits = [t for t in terms if _hit(t, text)]
+        if hits:
+            matched[group] = hits
+            n_hits += len(hits)
+    nov_hits = [t for t in rules["novelty"] if _hit(t, text)]
+    if nov_hits:
+        matched["novelty"] = nov_hits
+        n_hits += len(nov_hits)
+    if n_hits == 0:
+        return {"ok": False, "reason": "no_priority_match"}
+    priority = "B2-core" if (n_hits - len(nov_hits)) >= len(nov_hits) else "B2-novelty"
+    return {"ok": True, "priority": priority, "matched": matched, "signals": [], "n_hits": n_hits}
+
+
+def _screen_simple(records: list, domain: str, top_n: int) -> tuple[list, dict]:
+    journals = load_journals()
+    adm = (load_yaml("scoring.yml") or {}).get("admission") or {}
+    min_score = float(adm.get("min_score", 0.30))
+    conn = db()
+    recent_rows = conn.execute(
+        "SELECT title FROM items WHERE first_seen < datetime('now','-1 day')").fetchall()
+    recent = [tokens(r["title"]) for r in recent_rows]
+    sent = {r[0] for r in conn.execute(
+        "SELECT id FROM items WHERE selected=1 AND date(first_seen) < date('now') "
+        "AND first_seen >= datetime('now','-7 day')")}
+    rules = load_b1_rules() if domain == "B1" else load_b2_rules()
+    stats = {"received": len(records), "dropped_excluded": 0, "dropped_no_match": 0,
+             "dropped_admission": 0, "dropped_source": 0, "dropped_low_score": 0,
+             "duplicate": 0, "already_sent": 0, "kept": 0, "selected": 0}
+    seen_fp, seen_doi, kept = set(), set(), []
+    for rec in records:
+        v = (classify_b1 if domain == "B1" else classify_b2)(rec, rules)
+        if not v["ok"]:
+            if v["reason"].startswith("excluded"):
+                stats["dropped_excluded"] += 1
+            elif v["reason"] == "no_priority_match":
+                stats["dropped_no_match"] += 1
+            else:
+                stats["dropped_admission"] += 1
+            continue
+        fp = fingerprint(rec["title"])
+        if fp in sent:
+            stats["already_sent"] += 1
+            continue
+        doi = (rec.get("doi") or "").lower()
+        if fp in seen_fp or (doi and doi in seen_doi):
+            stats["duplicate"] += 1
+            continue
+        sw, tier = source_weight(rec, journals)
+        if sw <= 0:
+            stats["dropped_source"] += 1
+            continue
+        seen_fp.add(fp)
+        if doi:
+            seen_doi.add(doi)
+        rel = min(1.10, 0.55 + 0.10 * v["n_hits"])
+        if v["priority"] in ("B1-hibernation", "B2-novelty"):
+            rel *= 1.25
+        score = rel * sw * novelty(rec["title"], recent) * 1.2
+        rec.update(v)
+        rec["tier"] = tier
+        rec["domain"] = domain
+        rec["score"] = score
+        kept.append(rec)
+    kept.sort(key=lambda r: r["score"], reverse=True)
+    before = len(kept)
+    kept = [r for r in kept if r["score"] >= min_score]
+    stats["dropped_low_score"] = before - len(kept)
+    picked, authors = [], {}
+    for rec in kept:
+        akey = (rec["authors"].split(",")[0].strip().lower() if rec["authors"] else "")
+        if akey and authors.get(akey, 0) >= 2:
+            continue
+        picked.append(rec)
+        if akey:
+            authors[akey] = authors.get(akey, 0) + 1
+        if len(picked) >= top_n:
+            break
+    stats["kept"] = len(kept)
+    stats["selected"] = len(picked)
+    return picked, stats
+
+
+def screen(records: list, *, domain: str = "B3", domain_boost: float = 1.3,
+           top_n: int = 10) -> tuple[list, dict]:
+    if domain != "B3":
+        return _screen_simple(records, domain, top_n)
+    conf = load_b3_rules()
+    journals = load_journals()
+    adm = (load_yaml("scoring.yml") or {}).get("admission") or {}
+    min_score = float(adm.get("min_score", 0.30))
+    max_daily = int(adm.get("max_daily", top_n))
+    top_n = min(top_n, max_daily)
+    conn = db()
+
+    # 新颖度基线：只与"昨天之前"入库的条目比较，保证同一天重跑结果稳定
+    recent_rows = conn.execute(
+        "SELECT title FROM items WHERE first_seen < datetime('now','-1 day')").fetchall()
+    recent = [tokens(r["title"]) for r in recent_rows]
+
+    stats = {"received": len(records), "dropped_excluded": 0, "dropped_no_anchor": 0,
+             "dropped_no_match": 0, "dropped_admission": 0, "dropped_insitu": 0,
+             "dropped_source": 0, "dropped_low_score": 0, "dropped_no_app": 0,
+             "duplicate": 0, "already_sent": 0}
+
+    # 近 7 天已推送过的条目不再重复推送（当天重跑不受影响，保证结果可复现）
+    sent = {r[0] for r in conn.execute(
+        "SELECT id FROM items WHERE selected=1 AND date(first_seen) < date('now') "
+        "AND first_seen >= datetime('now','-7 day')")}
+
+    seen_fp, seen_doi, kept = set(), set(), []
+    for rec in records:
+        v = classify(rec, conf)
+        if not v["ok"]:
+            if v["reason"].startswith("excluded"):
+                stats["dropped_excluded"] += 1
+            elif v["reason"] == "no_anchor":
+                stats["dropped_no_anchor"] += 1
+            elif v["reason"] == "no_priority_match":
+                stats["dropped_no_match"] += 1
+            elif v["reason"].startswith("insitu_"):
+                stats["dropped_insitu"] += 1
+            elif v["reason"] == "no_application":
+                stats["dropped_no_app"] += 1
+            else:
+                stats["dropped_admission"] += 1
+            continue
+        fp = fingerprint(rec["title"])
+        if fp in sent:
+            stats["already_sent"] += 1
+            continue
+        doi = (rec.get("doi") or "").lower()
+        if fp in seen_fp or (doi and doi in seen_doi):
+            stats["duplicate"] += 1
+            continue
+        sw, tier = source_weight(rec, journals)
+        if sw <= 0:
+            stats["dropped_source"] += 1
+            continue
+        seen_fp.add(fp)
+        if doi:
+            seen_doi.add(doi)
+
+        rec.update(v)
+        rec["tier"] = tier
+        rec["domain"] = "B3"
+        boost = 1.25 if v.get("translation_related") else 1.0
+        rec["score"] = (relevance(v) * sw * novelty(rec["title"], recent)
+                        * tech_value(v["signals"]) * domain_boost * boost)
+        kept.append(rec)
+
+    kept.sort(key=lambda r: r["score"], reverse=True)
+    before = len(kept)
+    kept = [r for r in kept if r["score"] >= min_score]
+    stats["dropped_low_score"] = before - len(kept)
+
+    # 多样性：同通讯作者 <=2，同 bucket <=3，P0 两类各保 1
+    picked, bucket_count, author_count = [], {}, {}
+    for rec in kept:
+        bucket = rec["priority"]
+        if bucket_count.get(bucket, 0) >= 6:
+            continue
+        akey = (rec["authors"].split(",")[0].strip().lower() if rec["authors"] else "")
+        if akey and author_count.get(akey, 0) >= 2:
+            continue
+        picked.append(rec)
+        bucket_count[bucket] = bucket_count.get(bucket, 0) + 1
+        if akey:
+            author_count[akey] = author_count.get(akey, 0) + 1
+        if len(picked) >= top_n:
+            break
+
+    stats["kept"] = len(kept)
+    stats["selected"] = len(picked)
+    return picked, stats
+
+
+def persist(records: list, selected: list) -> None:
+    conn = db()
+    sel_ids = {r["title"] for r in selected}
+    for r in records:
+        conn.execute(
+            """INSERT OR REPLACE INTO items
+               (id, domain, source, external_id, doi, title, abstract, journal, pub_date,
+                pub_type, url, authors, priority, matched, tech_signals, tier, score,
+                selected, first_seen)
+               VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,datetime('now'))""",
+            (fingerprint(r["title"]), r.get("domain", "B3"), r["source"], r["external_id"], r["doi"], r["title"],
+             r["abstract"][:4000], r["journal"], r["pub_date"], r["pub_type"], r["url"],
+             r["authors"], r.get("priority"), ",".join(r.get("matched", {}).get(r.get("priority"), [])),
+             ",".join(r.get("signals", [])), r.get("tier"), r.get("score"), 1 if r["title"] in sel_ids else 0))
+    conn.commit()

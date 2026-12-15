@@ -1,0 +1,4 @@
+enabled: true
+channel: feishu
+feishu_webhook: ""
+feishu_secret: ""

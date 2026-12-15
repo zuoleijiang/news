@@ -1,0 +1,129 @@
+# 项目 B：来源分层
+# 每层的作用、频率、可靠性与失败降级策略
+
+version: 1
+
+layers:
+
+  L1_preprint:
+    name: 预印本
+    frequency: daily
+    role: primary            # 日报主体来源之一
+    trust: 0.85              # 相对权重，需与 journals.csv 的 weight 相乘
+    items:
+      - id: arxiv
+        type: api
+        endpoint: "http://export.arxiv.org/api/query"
+        categories:          # 注意：cryo-EM 算法论文常在 physics.comp-ph
+          - q-bio.BM
+          - q-bio.QM
+          - physics.bio-ph
+          - physics.comp-ph
+        query_mode: category_plus_terms
+        rate_limit: "1 req / 3s"
+      - id: biorxiv
+        type: api
+        endpoint: "https://api.biorxiv.org/details/biorxiv"
+        note: "无 cryo-EM 专属分类，需关键词 + 摘要全文匹配"
+        categories:
+          - biochemistry
+          - biophysics
+          - cell biology
+          - molecular biology
+          - genetics
+        rate_limit: "1 req / 2s"
+      - id: chemrxiv
+        type: api
+        role: secondary
+      - id: researchsquare
+        type: page
+        role: optional
+
+  L2_journal:
+    name: 期刊目录
+    frequency: daily
+    role: primary
+    trust: 1.0
+    access:                 # 优先用元数据接口，不做全文抓取
+      - crossref            # 按 ISSN 取最新条目
+      - europepmc           # 按 ISSN/刊名取最新
+      - publisher_rss        # 有 RSS 的优先用 RSS，最省
+    journal_list: journals.csv
+    note: "只取元数据（标题/作者/摘要/DOI/日期），不下载全文"
+
+  L2_5_lead:
+    name: 学术 digest / 聚合商
+    frequency: daily
+    role: lead_only         # 只做线索，永不作为条目依据
+    trust: 0.0              # 不计入条目可信度
+    rules:
+      - "只入库标题与首段（<=500 字），不抓全文"
+      - "先做向量匹配：命中已有条目 -> 仅补充'同行解读'字段"
+      - "未命中 -> 反查一手文献，查到才收；查不到则丢弃"
+      - "日报正文不得引用 digest 作为来源，仅可在 lead_source 字段留痕"
+      - "反爬脆弱，作可选插件；失效不影响主流程"
+    items:
+      - id: aggregator_metadata
+        type: feed
+        note: "聚合商的元数据 feed 可做召回补充，免费且稳定"
+      - id: wechat_digest
+        type: page
+        role: optional
+        note: "公开可见的标题+摘要，不存全文；需白名单与推广词过滤"
+
+  L3_software:
+    name: 方法与软件发布
+    frequency: weekly
+    role: B3_specific
+    trust: 0.9
+    items:
+      - id: relion
+        type: github_release
+      - id: cryosparc
+        type: release_notes
+      - id: warpm
+        type: github_release
+      - id: cryodrgn
+        type: github_release
+      - id: modelangelo
+        type: github_release
+      - id: phenix_isolde
+        type: release_notes
+    note: "B3 的算法更新常先出现在 release 而非论文"
+
+  L4_facility:
+    name: 机构与设施
+    frequency: weekly
+    role: supplementary
+    note: "电镜中心/同步辐射公告、大型计划动态；量小，仅作补充"
+
+  L5_index:
+    name: 索引兜底
+    frequency: daily
+    role: recall_backstop
+    trust: 1.0
+    items:
+      - id: pubmed
+        type: api
+        query_style: "MeSH + [tiab] 组合，附日期过滤"
+      - id: europepmc
+        type: api
+      - id: openalex
+        type: api
+        role: optional
+    note: "用于补 L2 漏网的期刊，不重复计入配额"
+
+dedup:
+  keys:                     # 按优先级判同
+    - doi
+    - arxiv_id
+    - pmid
+    - title_fingerprint      # 归一化标题 simhash
+    - abstract_similarity    # 向量相似度 > 0.92 视为同一条
+  preprint_to_published:
+    enabled: true
+    merge_into: one_item
+    mark: "已正式发表"
+    note: "同一工作出现两次是学术流最常见的体验崩坏点"
+
+seen_window_days: 90

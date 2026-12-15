@@ -1,0 +1,16 @@
+# 手机推送
+# 飞书：在飞书里建一个只有自己的群 → 群设置 → 群机器人 → 添加自定义机器人，
+# 复制 Webhook 地址填到 feishu_webhook。安全设置建议用"自定义关键词"，填：日报
+# 也可以开启"签名校验"，把密钥填到 feishu_secret。
+
+enabled: true
+channel: feishu
+feishu_webhook: ""
+feishu_secret: ""
+
+# ntfy 备选（channel: ntfy 时生效）
+server: https://ntfy.sh
+topic: ""
+click_url: ""
+priority: 3
+max_items: 3
