@@ -868,6 +868,30 @@ sources:
     publisher: cgtn
     weight: 0.65
 
+  - id: almonitor
+    name: Al-Monitor
+    url: https://www.al-monitor.com/rss
+    lang: en
+    country: US
+    city: Washington
+    lat: 38.90
+    lon: -77.04
+    mtype: 专业媒体
+    publisher: almonitor
+    weight: 0.70
+
+  - id: jpost
+    name: The Jerusalem Post
+    url: https://www.jpost.com/rss/rssfeedsfrontpage.aspx
+    lang: en
+    country: IL
+    city: Jerusalem
+    lat: 31.78
+    lon: 35.22
+    mtype: 媒体
+    publisher: jpost
+    weight: 0.75
+
 # 社区（与媒体分开统计）
 community:
   - id: hn

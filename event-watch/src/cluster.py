@@ -7,6 +7,7 @@ from datetime import datetime, timedelta, timezone
 from difflib import SequenceMatcher
 
 from .common import db, fingerprint, jaccard, load_yaml, log, tokens
+from .entities import entity_anchors, should_merge_anchors
 
 # 国家/地区：中文名、英文名、坐标（用于发生地标注与地图）
 COUNTRIES = {
@@ -239,6 +240,52 @@ def build_events(days: int = 2, sim_threshold: float = 0.30) -> int:
             clusters[best_ci]["members"].append(i)
         else:
             clusters.append({"members": [i], "lang": a["lang"]})
+
+    # 跨语种实体锚点合并：仅对重要事件（共享会议/人物/地名组合）做跨语言合并，
+    # 避免同语言粗合并，也避免把仅共享一个宽泛实体的报道并成一簇。
+    def _anchors_of(c):
+        out = set()
+        for i in c["members"]:
+            a = uniq[i]
+            out |= entity_anchors(a["title"] or "")
+        return out
+
+    def _dt(s):
+        try:
+            return datetime.fromisoformat((s or "").replace("Z", "+00:00"))
+        except Exception:  # noqa: BLE001
+            return now
+
+    merged = []
+    for c in clusters:
+        ca = _anchors_of(c)
+        ct = [_dt(uniq[i]["published"]) for i in c["members"]]
+        cmin, cmax = min(ct), max(ct)
+        best = None
+        best_score = 0
+        if ca:
+            for m in merged:
+                if not m.get("anchors"):
+                    continue
+                if m["langs"] == {c["lang"]}:
+                    continue
+                gap = max((m["tmin"] - cmax).total_seconds(), (cmin - m["tmax"]).total_seconds(), 0.0)
+                if gap > 36 * 3600:
+                    continue
+                if should_merge_anchors(ca, m["anchors"]):
+                    sc = len(ca & m["anchors"])
+                    if sc > best_score:
+                        best, best_score = m, sc
+        if best is not None:
+            best["members"].extend(c["members"])
+            best["langs"].add(c["lang"])
+            best["anchors"] &= ca
+            best["tmin"] = min(best["tmin"], cmin)
+            best["tmax"] = max(best["tmax"], cmax)
+        else:
+            merged.append({"members": list(c["members"]), "langs": {c["lang"]},
+                           "anchors": set(ca), "tmin": cmin, "tmax": cmax})
+    clusters = merged
 
     groups = defaultdict(list)
     for ci, c in enumerate(clusters):
