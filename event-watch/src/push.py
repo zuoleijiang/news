@@ -124,7 +124,8 @@ def build_card(conn, day: str) -> dict:
             lines.append("暂无多源事件")
         for i, r in enumerate(rows, 1):
             line = (f"{i}. {_md_link(r['title'], _event_url(conn, r['id']))}"
-                    f"（{r['n_sources']} 家 · {r['heat']:.2f}）")            orig = _event_orig_url(conn, r["id"])
+                    f"（{r['n_sources']} 家 · {r['heat']:.2f}）")
+            orig = _event_orig_url(conn, r["id"])
             if _site_base() and orig:
                 line += f" [原文]({orig})"
             lines.append(line)
