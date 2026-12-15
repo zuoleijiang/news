@@ -1,0 +1,7 @@
+github.env
+llm.env
+__pycache__/
+*.pyc
+event-watch/data/out/
+academic-daily/data/out/
+event-watch/*.pyc
