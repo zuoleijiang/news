@@ -1,0 +1,8 @@
+[2026-12-15 10:32:24] media fetched: 1641 from 74 sources
+[2026-12-15 10:32:25] community fetched: 100
+[2026-12-15 10:32:25] cluster input: 3177 articles
+[2026-12-15 10:32:25] noise dropped: 65, kept: 3103
+[2026-12-15 10:32:50] events built: 2910
+[2026-12-15 10:34:08] classify: {'total': 2910, 'cached': 2321, 'classified': 589, 'todo': 589}
+[2026-12-15 10:34:08] done: {'articles': 3268, 'events': 2910, 'sources': 74, 'community': 200}
+[2026-12-15 10:34:15] feishu push ok 200: {"StatusCode":0,"StatusMessage":"success","code":0,"data":{},"msg":"success"}
