@@ -904,6 +904,126 @@ sources:
     publisher: vnexpress
     weight: 0.70
 
+  - id: thehindu
+    name: The Hindu
+    url: https://www.thehindu.com/news/international/feeder/default.rss
+    lang: en
+    country: IN
+    city: Chennai
+    lat: 13.08
+    lon: 80.27
+    mtype: 媒体
+    publisher: thehindu
+    weight: 0.75
+
+  - id: toi
+    name: Times of India
+    url: https://timesofindia.indiatimes.com/rssfeedstopstories.cms
+    lang: en
+    country: IN
+    city: Mumbai
+    lat: 19.08
+    lon: 72.88
+    mtype: 媒体
+    publisher: toi
+    weight: 0.70
+
+  - id: indianexpress
+    name: The Indian Express
+    url: https://indianexpress.com/section/india/feed/
+    lang: en
+    country: IN
+    city: New Delhi
+    lat: 28.61
+    lon: 77.21
+    mtype: 媒体
+    publisher: indianexpress
+    weight: 0.70
+
+  - id: thediplomat
+    name: The Diplomat
+    url: https://thediplomat.com/feed/
+    lang: en
+    country: US
+    city: Washington
+    lat: 38.90
+    lon: -77.04
+    mtype: 专业媒体
+    publisher: thediplomat
+    weight: 0.70
+
+  - id: cna
+    name: CNA (Channel NewsAsia)
+    url: "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml"
+    lang: en
+    country: SG
+    city: Singapore
+    lat: 1.35
+    lon: 103.82
+    mtype: 媒体
+    publisher: cna
+    weight: 0.75
+
+  - id: bangkokpost
+    name: Bangkok Post
+    url: https://www.bangkokpost.com/rss/data/most-recent.xml
+    lang: en
+    country: TH
+    city: Bangkok
+    lat: 13.76
+    lon: 100.50
+    mtype: 媒体
+    publisher: bangkokpost
+    weight: 0.70
+
+  - id: vnexpress_vn
+    name: VnExpress (Tiếng Việt)
+    url: https://vnexpress.net/rss/tin-moi-nhat.rss
+    lang: vi
+    country: VN
+    city: Hanoi
+    lat: 21.03
+    lon: 105.85
+    mtype: 媒体
+    publisher: vnexpress
+    weight: 0.70
+
+  - id: mee
+    name: Middle East Eye
+    url: https://www.middleeasteye.net/rss
+    lang: en
+    country: GB
+    city: London
+    lat: 51.51
+    lon: -0.13
+    mtype: 媒体
+    publisher: mee
+    weight: 0.70
+
+  - id: allafrica
+    name: AllAfrica
+    url: https://allafrica.com/tools/headlines/rdf/latest/headlines.rdf
+    lang: en
+    country: ZA
+    city: Cape Town
+    lat: -33.92
+    lon: 18.42
+    mtype: 聚合
+    publisher: allafrica
+    weight: 0.65
+
+  - id: google_news_cn
+    name: 中国官方要闻（Google News 聚合）
+    url: "https://news.google.com/rss/search?q=site%3Anews.cn+OR+site%3Agov.cn+OR+site%3Apeople.com.cn+OR+site%3Acctv.com+OR+site%3Achinadaily.com.cn&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans"
+    lang: zh
+    country: CN
+    city: Beijing
+    lat: 39.90
+    lon: 116.40
+    mtype: 聚合
+    publisher: google_news_cn
+    weight: 0.75
+
 # 社区（与媒体分开统计）
 community:
   - id: hn
