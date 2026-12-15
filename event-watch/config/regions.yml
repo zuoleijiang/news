@@ -19,7 +19,7 @@ regions:
     sources: [tass_ru, meduza_ru, rt_ru, rt_en]
   - id: east_asia
     name: 东亚
-    sources: [nhk_ja, asahi_ja, yonhap_en, hani_en, scmp, taiwan_cna, chinanews, chinanews_china, cgtn, cgtn_china, google_news_cn]
+    sources: [google_news_cn, cgtn_china, chinanews_china, nhk_ja, asahi_ja, yonhap_en, hani_en, scmp, taiwan_cna, chinanews, cgtn]
   - id: europe
     name: 欧洲
     sources: [bbc_world, sky_world, france24, france24_fr, dw_world, dw_zh, elpais_es, rt_de, rt_fr]
