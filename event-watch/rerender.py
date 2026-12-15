@@ -5,6 +5,7 @@ from src.common import db, load_yaml
 from src.run import load_follows, load_for_render
 from src.render import write_all
 from src.topics import build_topics
+from src.regions import build_regions
 
 
 def main() -> None:
@@ -18,7 +19,7 @@ def main() -> None:
         "sources": len(sources),
         "community": len(community),
     }
-    print(write_all(events, community, meta, sources, follows, build_topics(conn)))
+    print(write_all(events, community, meta, sources, follows, build_topics(conn), build_regions(conn)))
 
 
 if __name__ == "__main__":

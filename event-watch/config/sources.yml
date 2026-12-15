@@ -892,6 +892,18 @@ sources:
     publisher: jpost
     weight: 0.75
 
+  - id: vnexpress
+    name: VnExpress International
+    url: https://e.vnexpress.net/rss/news.rss
+    lang: en
+    country: VN
+    city: Hanoi
+    lat: 21.03
+    lon: 105.85
+    mtype: 媒体
+    publisher: vnexpress
+    weight: 0.70
+
 # 社区（与媒体分开统计）
 community:
   - id: hn

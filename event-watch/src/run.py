@@ -11,6 +11,7 @@ from .common import db, fingerprint, load_yaml, log
 from .fetch import fetch_community, fetch_media
 from .render import write_all
 from .topics import build_topics
+from .regions import build_regions
 
 
 def load_follows(conn) -> list[dict]:
@@ -96,7 +97,8 @@ def main(argv=None) -> int:
     meta = {"articles": conn.execute("SELECT COUNT(*) FROM articles").fetchone()[0],
             "events": n_events, "sources": len(sources), "community": len(community_rows)}
     topics = build_topics(conn)
-    path = write_all(events, community_rows, meta, sources, follows, topics)
+    regions = build_regions(conn)
+    path = write_all(events, community_rows, meta, sources, follows, topics, regions)
     log(f"done: {meta}")
     print(f"抓取 {len(media)} 篇 · 事件 {n_events} · 列表页 {path}")
     return 0

@@ -62,6 +62,15 @@ h3{font-size:13px;margin:14px 0 4px;color:#64748b;font-weight:600;letter-spacing
 details{margin:10px 0}
 summary{cursor:pointer;color:#64748b;font-size:14px;padding:4px 0}
 footer{margin-top:26px;font-size:12px;color:#94a3b8;border-top:1px solid #e2e8f0;padding-top:12px;line-height:1.9}
+.region-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:8px 0}
+.region-card{border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;background:#fff}
+.region-card h4{margin:0 0 6px;font-size:14px;color:#0f172a}
+.region-card .rim{font-size:11px;color:#94a3b8;font-weight:400}
+.region-card ul{list-style:none;padding:0;margin:0}
+.region-card li{padding:7px 0;border-top:1px dashed #e2e8f0;font-size:13.5px;line-height:1.45}
+.region-card li:first-child{border-top:none}
+.region-card .rmeta{display:block;font-size:11.5px;color:#94a3b8;margin-top:2px}
+.region-card a{color:#1e293b}
 """
 
 
@@ -308,9 +317,10 @@ def _hot_map_svg(events: list[dict]) -> str:
 
 
 def render_index(events: list[dict], community: list[dict], meta: dict, follows: list | None = None,
-                 topics: list | None = None) -> str:
+                 topics: list | None = None, regions: list | None = None) -> str:
     follows = follows or []
     topics = topics or []
+    regions = regions or []
     parts = [_head("事件观察台"),
              f'<header><h1>事件观察台</h1><div class="sub">全球时政 · 科技 · 社会 —— 生成于 {datetime.now().strftime("%Y-%m-%d %H:%M")}</div>'
              f'<div class="stats">文章 {meta.get("articles", 0)} · 事件 {meta.get("events", 0)} · 来源 {meta.get("sources", 0)} · 社区 {meta.get("community", 0)}</div></header>',
@@ -338,6 +348,22 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
                 f'{tp.get("n_langs", 0)} 种语言 · 话题热度 {tp.get("heat", 0):.2f}'
                 + (f' · {esc(ctry)}' if ctry else "") + '</div>' + heads + '</div>')
         parts.append('<div class="stats">专题是关键词聚合层，不替代事件级跨语种归并；点击标题看原文。</div>')
+
+    if regions:
+        parts.append('<h2>区域头条合集（按区域主要媒体最新头条）</h2>')
+        parts.append('<div class="stats">每个区域轮流取主要媒体的最新头条，让小语种/非热门地区稳定露出；不是热度排行。</div>')
+        parts.append('<div class="region-grid">')
+        for rg in regions:
+            lis = []
+            for it in (rg.get("items") or []):
+                pub = (it.get("published") or "")[:16].replace("T", " ")
+                lis.append(f'<li><a href="{esc(it.get("url"))}" target="_blank" rel="noopener">'
+                           f'{esc(it.get("title"), 140)}</a>'
+                           f'<span class="rmeta">{esc(it.get("source_name"))} · {esc(it.get("lang"))} · {esc(pub)}</span></li>')
+            parts.append(f'<div class="region-card"><h4>{esc(rg.get("name"))} '
+                         f'<span class="rim">({rg.get("n_sources", 0)} 源 / {rg.get("n_langs", 0)} 语言)</span></h4>'
+                         f'<ul>{"".join(lis)}</ul></div>')
+        parts.append('</div>')
 
     parts.append('<div class="tabs">' + "".join(
         f'<button class="tab{" active" if i == 0 else ""}" data-d="{d}">{label}</button>'
@@ -420,8 +446,8 @@ a.style.display=(!t||ts.split(',').indexOf(t)>=0)?'':'none';});});});});
     return "".join(parts)
 
 
-def write_all(events, community, meta, sources_by_id, follows=None, topics=None) -> str:
-    (OUT / "index.html").write_text(render_index(events, community, meta, follows, topics), encoding="utf-8")
+def write_all(events, community, meta, sources_by_id, follows=None, topics=None, regions=None) -> str:
+    (OUT / "index.html").write_text(render_index(events, community, meta, follows, topics, regions), encoding="utf-8")
     for ev in events:
         members = ev["members"]
         (EVENTS_OUT / f"{ev['id']}.html").write_text(
