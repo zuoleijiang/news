@@ -102,7 +102,7 @@ def sync() -> int:
             elif row["active"] == 0:
                 msg = f"事件 #{row['id']} 已取消关注，先重新关注后再更新。"
             else:
-                added = follow.refresh(conn, row["id"], days=7)
+                added = follow.refresh(conn, row["id"], days=7, fetch_latest=True)
                 try:
                     from . import analyze as analyze_mod
                     analyze_mod.analyze_follow(conn, row["id"])

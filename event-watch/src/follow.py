@@ -13,6 +13,7 @@ import json
 import re
 import sys
 from datetime import datetime, timedelta, timezone
+from urllib.parse import quote
 
 from . import llm
 from .cluster import detect_countries
@@ -95,7 +96,70 @@ def add(conn, event_id: str) -> int | None:
     return fid
 
 
-def refresh(conn, fid: int, days: int = 7, max_cand: int = 30, batch: int = 8) -> int:
+def _fetch_latest_news(conn, fid: int, days: int = 3) -> int:
+    """事件更新时刷新外部来源：抓取已配置媒体源 + Google News 针对事件标题的搜索。"""
+    from .common import get, load_yaml, parse_dt, session
+    from .fetch import fetch_media, parse_feed
+    from .run import persist
+
+    f = conn.execute("SELECT title FROM followed_events WHERE id = ?", (fid,)).fetchone()
+    if not f:
+        return 0
+    since = datetime.now(timezone.utc) - timedelta(days=days)
+    media = []
+    try:
+        media = fetch_media(days=days)
+    except Exception as e:  # noqa: BLE001
+        log(f"targeted fetch_media failed: {e}")
+    # Google News RSS search：补抓未在我们源列表中的媒体（标题直接作为查询）
+    try:
+        q = re.sub(r"\s+", " ", f["title"] or "").strip()
+        if q:
+            url = ("https://news.google.com/rss/search?q=" + quote(q)
+                   + "&hl=en-US&gl=US&ceid=US:en")
+            r = get(session(), url, timeout=(8, 20))
+            src_cfg = (load_yaml("sources.yml") or {}).get("sources", [])
+            by_name = {}
+            for s in src_cfg:
+                for k in (s.get("name"), s.get("publisher"), s.get("id")):
+                    if k:
+                        by_name[str(k).lower()] = s
+            for it in parse_feed(r.content, max_items=50):
+                dt = parse_dt(it.get("published"))
+                if not dt or dt < since:
+                    continue
+                pub = (it.get("publisher") or "").strip()
+                s = by_name.get(pub.lower()) if pub else None
+                if s:
+                    source_id, lang = s["id"], s.get("lang")
+                    country, mtype, weight = s.get("country"), s.get("mtype"), s.get("weight")
+                else:
+                    text = (it.get("title") or "") + " " + (it.get("summary") or "")
+                    if re.search(r"[\u4e00-\u9fff]", text):
+                        lang = "zh"
+                    elif re.search(r"[\u0400-\u04ff]", text):
+                        lang = "ru"
+                    elif re.search(r"[\u0600-\u06ff]", text):
+                        lang = "ar"
+                    else:
+                        lang = "en"
+                    source_id, country, mtype, weight = "google_news_search", "INT", "聚合", 0.60
+                media.append({
+                    "source_id": source_id, "title": it["title"], "summary": it["summary"],
+                    "url": it["url"], "lang": lang, "country": country, "mtype": mtype,
+                    "weight": weight,
+                    "published_iso": dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                })
+    except Exception as e:  # noqa: BLE001
+        log(f"targeted google news failed: {e}")
+    if media:
+        persist(media, [], conn)
+    log(f"targeted fetch follow #{fid}: {len(media)} items")
+    return len(media)
+
+
+def refresh(conn, fid: int, days: int = 7, max_cand: int = 30, batch: int = 8,
+            fetch_latest: bool = False) -> int:
     f = conn.execute("SELECT * FROM followed_events WHERE id = ?", (fid,)).fetchone()
     if not f:
         print(f"关注事件不存在: {fid}")
@@ -103,6 +167,8 @@ def refresh(conn, fid: int, days: int = 7, max_cand: int = 30, batch: int = 8) -
     if f["active"] == 0:
         print(f"关注事件 #{fid} 已取消关注，保留历史，不再刷新。")
         return 0
+    if fetch_latest:
+        _fetch_latest_news(conn, fid, days=max(1, min(days, 3)))
     followed = {r["article_id"] for r in conn.execute(
         "SELECT article_id FROM followed_articles WHERE follow_id = ?", (fid,))}
     seed_rows = [dict(r) for r in conn.execute(

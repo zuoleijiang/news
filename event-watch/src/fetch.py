@@ -48,7 +48,8 @@ def parse_feed(content: bytes, max_items: int = 80) -> list[dict]:
                or _local(e, "updated") or _local(e, "date"))
         if not title:
             continue
-        out.append({"title": title[:300], "url": link, "summary": desc[:400], "published": pub})
+        out.append({"title": title[:300], "url": link, "summary": desc[:400], "published": pub,
+                    "publisher": _clean(_local(e, "source"))})
     return out
 
 
