@@ -6,3 +6,11 @@
 [2026-12-15 10:34:08] classify: {'total': 2910, 'cached': 2321, 'classified': 589, 'todo': 589}
 [2026-12-15 10:34:08] done: {'articles': 3268, 'events': 2910, 'sources': 74, 'community': 200}
 [2026-12-15 10:34:15] feishu push ok 200: {"StatusCode":0,"StatusMessage":"success","code":0,"data":{},"msg":"success"}
+[2026-12-15 11:41:54] media fetched: 1650 from 74 sources
+[2026-12-15 11:41:55] community fetched: 100
+[2026-12-15 11:41:55] cluster input: 3483 articles
+[2026-12-15 11:41:55] noise dropped: 70, kept: 3404
+[2026-12-15 11:42:06] events built: 3184
+[2026-12-15 11:42:23] classify: {'total': 3184, 'cached': 2883, 'classified': 301, 'todo': 301}
+[2026-12-15 11:42:24] done: {'articles': 3589, 'events': 3184, 'sources': 74, 'community': 200}
+[2026-12-15 11:42:33] feishu push ok 200: {"StatusCode":0,"StatusMessage":"success","code":0,"data":{},"msg":"success"}
