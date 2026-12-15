@@ -1,4 +1,4 @@
-"""入口：抓取 -> 筛选 -> AI 要点 -> 渲染。默认只跑 B3。"""
+"""入口：抓取 -> 筛选 -> AI 要点 -> 渲染。覆盖 B1/B2/B3。"""
 from __future__ import annotations
 
 import argparse
@@ -7,7 +7,7 @@ import traceback
 from datetime import datetime
 
 from . import ai, push
-from .common import db, log
+from .common import db, fingerprint, log
 from .fetch import TERMS_B1, TERMS_B2, TERMS_B3, fetch_arxiv, fetch_europepmc
 from .news import fetch_news
 from .render import render, write_html, write_json
@@ -60,6 +60,45 @@ def main(argv=None) -> int:
         stats["dropped_no_match"] = stats.get("dropped_no_match", 0) + st.get("dropped_no_match", 0)
         stats["dropped_admission"] = stats.get("dropped_admission", 0) + st.get("dropped_admission", 0)
         stats["dropped_insitu"] = stats.get("dropped_insitu", 0) + st.get("dropped_insitu", 0)
+
+    # 跨领域去重：同一篇论文只保留一个主领域。
+    # 线粒体翻译/核糖体主题优先归 B2；其余跨领域重复优先 B1/B2（科学问题），B3 仅在无重复时保留。
+    def _domain_rank(rec):
+        title = (rec.get("title") or "").lower()
+        mito = any(k in title for k in ("mitochondri", "mitoribosom", "mt-", "mtdna", "mt-rna", "mtrna"))
+        order = ("B2", "B1", "B3") if mito else ("B1", "B2", "B3")
+        d = rec.get("domain") or "B3"
+        return order.index(d) if d in order else 9
+
+    picked_map = {}   # title/doi key -> rec
+    for r in selected:
+        keys = [("t", fingerprint(r.get("title") or ""))]
+        doi = (r.get("doi") or "").lower()
+        if doi:
+            keys.append(("d", doi))
+        hit_keys = [k for k in keys if k in picked_map]
+        if not hit_keys:
+            for k in keys:
+                picked_map[k] = r
+            continue
+        old = picked_map[hit_keys[0]]
+        if _domain_rank(r) < _domain_rank(old):
+            # 新领域优先级更高：替换旧记录
+            for k, v in list(picked_map.items()):
+                if v is old:
+                    del picked_map[k]
+            for k in keys:
+                picked_map[k] = r
+    deduped, seen_ids = [], set()
+    for r in picked_map.values():
+        if id(r) in seen_ids:
+            continue
+        seen_ids.add(id(r))
+        deduped.append(r)
+    deduped.sort(key=lambda r: (("B1", "B2", "B3").index(r.get("domain")) if r.get("domain") in ("B1", "B2", "B3") else 9,
+                                -float(r.get("score") or 0)))
+    stats["dropped_cross_domain_dup"] = len(selected) - len(deduped)
+    selected = deduped
     stats["selected"] = len(selected)
 
     ai_ok = 0

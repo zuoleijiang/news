@@ -12,6 +12,7 @@ import os
 import re
 import time
 from datetime import datetime, timedelta, timezone
+from difflib import SequenceMatcher
 
 import requests
 import yaml
@@ -144,6 +145,34 @@ def uniq_by_key(items):
     return out
 
 
+def _norm_title(s: str) -> str:
+    return re.sub(r"\W+", "", (s or "").lower())
+
+
+def _title_tokens(s: str) -> set:
+    return set(re.findall(r"[a-z0-9]{3,}|[\u4e00-\u9fff]{2,}", (s or "").lower()))
+
+
+def _similar_titles(a: str, b: str) -> bool:
+    na, nb = _norm_title(a), _norm_title(b)
+    if not na or not nb:
+        return False
+    if na == nb:
+        return True
+    if min(len(na), len(nb)) >= 20 and SequenceMatcher(None, na, nb).ratio() >= 0.74:
+        return True
+    ta, tb = _title_tokens(a), _title_tokens(b)
+    if ta and tb:
+        inter = len(ta & tb)
+        if inter >= 3 and inter / len(ta | tb) >= 0.55:
+            return True
+    return False
+
+
+def _similar_any(title: str, used_titles: list) -> bool:
+    return any(_similar_titles(title, t) for t in used_titles)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="科研周报：各领域 1–3 条本周大事件")
     ap.add_argument("--days", type=int, default=7)
@@ -157,12 +186,12 @@ def main(argv=None) -> int:
     items = fetch_all(args.days)
     items = uniq_by_key(items)
 
-    used, results = set(), []
+    used, used_titles, results = set(), [], []
     for f in fields:
         kws = [k.lower() for k in (f.get("keywords") or [])]
         scored = []
         for it in items:
-            if it["_key"] in used:
+            if it["_key"] in used or _similar_any(it["title"], used_titles):
                 continue
             text = (it["title"] + " " + (it.get("summary") or "")).lower()
             hits = sum(1 for k in kws if k in text)
@@ -201,9 +230,10 @@ def main(argv=None) -> int:
                             continue
                         if 1 <= i <= len(cand):
                             c = cand[i - 1]
-                            if c["_key"] in used:
+                            if c["_key"] in used or _similar_any(c["title"], used_titles):
                                 continue
                             used.add(c["_key"])
+                            used_titles.append(c["title"])
                             chosen.append({"item": c, "summary_zh": str(x.get("summary_zh") or "")[:120],
                                            "why": str(x.get("why") or "")[:80]})
                             if len(chosen) >= int(f.get("quota", 2)):
@@ -212,9 +242,10 @@ def main(argv=None) -> int:
                 log(f"weekly llm failed {f.get('id')}: {e}")
         if not chosen:
             for c in cand[: int(f.get("quota", 2))]:
-                if c["_key"] in used:
+                if c["_key"] in used or _similar_any(c["title"], used_titles):
                     continue
                 used.add(c["_key"])
+                used_titles.append(c["title"])
                 chosen.append({"item": c, "summary_zh": "", "why": ""})
         results.append({"field": f, "chosen": chosen})
         print(f"{f['name']}: {len(chosen)} 条")

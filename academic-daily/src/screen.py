@@ -255,25 +255,53 @@ def load_b2_rules() -> dict:
     return {"flat": flat, "novelty": nov_flat, "exclude": [t.lower() for t in b2.get("exclude", [])]}
 
 
+NONARTICLE_TITLE = re.compile(
+    r"^\s*(corrigendum|erratum|retraction|retracted|correction|author correction|publisher correction|"
+    r"editorial|comment|reply|letter|perspective|commentary)\b", re.I)
+NOVELTY_EVIDENCE = (
+    "mechanism", "we show", "we demonstrate", "we found", "we report", "mice", "mouse",
+    "in vivo", "in vitro", "patient", "clinical trial", "knockout", "rescue", "restore",
+    "transplant", "editing", "delivery", "functional", "assay", "model",
+)
+NOVELTY_FORMULATION = re.compile(
+    r"nanomicelle|micelle|liposome|nanogel|hydrogel|nanoparticle|nanomedicine|prodrug", re.I)
+NOVELTY_TRANSFER_OK = ("mitochondrial transfer", "mitochondrial transplantation",
+                       "mitochondrial donation", "mitochondrial replacement")
+
+
 def classify_b2(rec: dict, rules: dict) -> dict:
-    text = (rec["title"] + " " + rec["abstract"]).lower()
+    title = (rec.get("title") or "").lower()
+    abstract = (rec.get("abstract") or "").lower()
+    text = title + " " + abstract
     for bad in rules["exclude"]:
         if _hit(bad, text):
             return {"ok": False, "reason": "excluded:" + bad}
-    matched, n_hits = {}, 0
+    matched, n_hits, title_core_hits = {}, 0, 0
     for group, terms in rules["flat"].items():
         hits = [t for t in terms if _hit(t, text)]
+        t_hits = [t for t in hits if _hit(t, title)]
         if hits:
             matched[group] = hits
             n_hits += len(hits)
-    nov_hits = [t for t in rules["novelty"] if _hit(t, text)]
-    if nov_hits:
-        matched["novelty"] = nov_hits
-        n_hits += len(nov_hits)
-    if n_hits == 0:
+            title_core_hits += len(t_hits)
+    nov_title = [t for t in rules["novelty"] if _hit(t, title)]
+    nov_text = [t for t in rules["novelty"] if _hit(t, text)]
+    if title_core_hits > 0:
+        if nov_title:
+            matched["novelty"] = nov_title
+            n_hits += len(nov_title)
+        return {"ok": True, "priority": "B2-core", "matched": matched, "signals": [], "n_hits": n_hits}
+    # 新奇方向：必须在标题直接命中，并有实验/机制证据；避免仅摘要顺带提到被误收
+    if not nov_title:
         return {"ok": False, "reason": "no_priority_match"}
-    priority = "B2-core" if (n_hits - len(nov_hits)) >= len(nov_hits) else "B2-novelty"
-    return {"ok": True, "priority": priority, "matched": matched, "signals": [], "n_hits": n_hits}
+    if NOVELTY_FORMULATION.search(title) and not any(k in title for k in NOVELTY_TRANSFER_OK):
+        return {"ok": False, "reason": "novelty_formulation"}
+    ev = [e for e in NOVELTY_EVIDENCE if e in text]
+    if not ev:
+        return {"ok": False, "reason": "novelty_no_evidence"}
+    matched["novelty"] = nov_title
+    return {"ok": True, "priority": "B2-novelty", "matched": matched,
+            "signals": ["evidence:" + ev[0]], "n_hits": len(nov_title)}
 
 
 def _screen_simple(records: list, domain: str, top_n: int) -> tuple[list, dict]:
@@ -293,6 +321,14 @@ def _screen_simple(records: list, domain: str, top_n: int) -> tuple[list, dict]:
              "duplicate": 0, "already_sent": 0, "kept": 0, "selected": 0}
     seen_fp, seen_doi, kept = set(), set(), []
     for rec in records:
+        if NONARTICLE_TITLE.match(rec.get("title") or ""):
+            stats["dropped_excluded"] += 1
+            continue
+        if domain == "B2":
+            pt = (rec.get("pub_type") or "").lower()
+            if "review" in pt or "editorial" in pt or "comment" in pt:
+                stats["dropped_admission"] += 1
+                continue
         v = (classify_b1 if domain == "B1" else classify_b2)(rec, rules)
         if not v["ok"]:
             if v["reason"].startswith("excluded"):
