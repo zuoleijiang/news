@@ -1,0 +1,9 @@
+[2026-12-15 10:27:46] run start days=5 top=8 ai=True
+[2026-12-15 10:28:21] europepmc[B3]: 58 records (days=5)
+[2026-12-15 10:28:58] europepmc[B1]: 200 records (days=5)
+[2026-12-15 10:29:02] europepmc[B2]: 29 records (days=5)
+[2026-12-15 10:29:03] arxiv: 150 records
+[2026-12-15 10:29:27] ai digest: 17/17
+[2026-12-15 10:29:29] news fetched: 2 matched, returning 2
+[2026-12-15 10:29:29] run done {'received': 417, 'kept': 44, 'selected': 17, 'dropped_no_anchor': 106, 'dropped_no_match': 188, 'dropped_admission': 36, 'dropped_insitu': 2} ai=17
+[2026-12-15 10:29:30] feishu push ok
