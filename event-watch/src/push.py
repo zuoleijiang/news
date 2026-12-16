@@ -162,6 +162,13 @@ def build_card(conn, day: str) -> dict:
     base = _site_base()
     if base:
         md += f"\n\n[打开事件观察台 · 网页版]({base}/a/)"
+    elements = [{"tag": "markdown", "content": md}]
+    if base:
+        elements.append({"tag": "action", "actions": [
+            {"tag": "button", "type": "primary",
+             "text": {"tag": "plain_text", "content": "进入网页版"}, "url": f"{base}/a/"}]})
+    elements.append({"tag": "note", "elements": [{"tag": "plain_text",
+                                                   "content": "点击标题可打开报道原文 · 事件观察台日报"}]})
     return {
         "msg_type": "interactive",
         "card": {
@@ -169,11 +176,7 @@ def build_card(conn, day: str) -> dict:
                 "title": {"tag": "plain_text", "content": f"{FEISHU_KEYWORD} · 事件观察台 · 日报 {day}"},
                 "template": "green",
             },
-            "elements": [
-                {"tag": "markdown", "content": md},
-                {"tag": "note", "elements": [{"tag": "plain_text",
-                                               "content": "点击标题可打开报道原文 · 事件观察台日报"}]},
-            ],
+            "elements": elements,
         },
     }
 

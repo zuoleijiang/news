@@ -114,6 +114,12 @@ def _feishu_item_block(i: int, r: dict) -> str:
     return block
 
 
+def _web_action(url: str, text: str = "进入网页版") -> dict:
+    return {"tag": "action", "actions": [
+        {"tag": "button", "type": "primary",
+         "text": {"tag": "plain_text", "content": text}, "url": url}]}
+
+
 def _feishu_card(selected: list, stats: dict, day: str, news_items: list | None = None) -> dict:
     news_items = news_items or []
     published = [r for r in selected if not _is_preprint_item(r)]
@@ -132,6 +138,10 @@ def _feishu_card(selected: list, stats: dict, day: str, news_items: list | None 
         md = "\n\n".join(blocks)
         md = (f"**{FEISHU_KEYWORD} {day} · 共 {total} 条"
               f"（已发表 {len(published)} · 预印本 {len(preprints)}）**\n\n" + md)
+    elements = [{"tag": "markdown", "content": md}]
+    base = _site_base()
+    if base:
+        elements.append(_web_action(f"{base}/b/latest.html"))
     return {
         "msg_type": "interactive",
         "card": {
@@ -141,7 +151,7 @@ def _feishu_card(selected: list, stats: dict, day: str, news_items: list | None 
                                      f"（已发表 {len(published)} · 预印本 {len(preprints)}）"},
                 "template": "blue",
             },
-            "elements": [{"tag": "markdown", "content": md}],
+            "elements": elements,
         },
     }
 
@@ -270,13 +280,16 @@ def send_weekly() -> bool:
         body = f"{FEISHU_KEYWORD} · 科研周报已更新（学术日报 · 科研周报）。\n\n[打开本周科研周报]({base}/b/weekly.html)"
     else:
         body = f"{FEISHU_KEYWORD} · 科研周报已更新（学术日报 · 科研周报）。公网链接未配置。"
+    elements = [{"tag": "markdown", "content": body}]
+    if base:
+        elements.append(_web_action(f"{base}/b/weekly.html"))
     payload = {
         "msg_type": "interactive",
         "card": {
             "header": {"title": {"tag": "plain_text",
                                  "content": f"{FEISHU_KEYWORD} · 科研周报 · 学术日报 {day}"},
                        "template": "purple"},
-            "elements": [{"tag": "markdown", "content": body}],
+            "elements": elements,
         },
     }
     return all([_post_feishu(name, webhook, secret, payload) for name, webhook, secret in targets])
