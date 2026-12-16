@@ -513,7 +513,7 @@ def _tag_chips(ev):
 
 
 def _hot_map_svg(events: list[dict], base: str = "world.svg") -> str:
-    """首页全球热点地图：多源热点事件的发生地（按国家聚合）。"""
+    """首页全球热点地图：多源热点事件的发生地（按区域聚合）。"""
     cnt = Counter()
     for ev in events:
         if (ev.get("n_sources") or 0) < 2:
@@ -555,7 +555,7 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
              f'<header><h1>事件观察台</h1><div class="sub">全球时政 · 科技 · 社会 —— 生成于 {now_cn().strftime("%Y-%m-%d %H:%M")}（北京时间）</div>'
              f'<div class="stats">文章 {meta.get("articles", 0)} · 事件 {meta.get("events", 0)} · 来源 {meta.get("sources", 0)} · 社区 {meta.get("community", 0)}</div></header>'
              '<div id="action-status" class="stats" style="color:#0f766e"></div>',
-             '<h2>全球热点地图</h2><div class="stats">圆点=多源热点事件的发生地（按国家聚合，越大事件越多）· 国界底图：Natural Earth 110m 离线矢量</div>',
+             '<h2>全球热点地图</h2><div class="stats">圆点=多源热点事件的发生地（按区域聚合，越大事件越多）· 国界底图：Natural Earth 110m 离线矢量</div>',
              _hot_map_svg(events),
              '<h2>关注事件（手动 · 跨语种聚合）</h2>']
     if not follows:

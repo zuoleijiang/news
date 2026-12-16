@@ -101,7 +101,7 @@ def classify_events(items: list[dict]) -> dict:
 {lines}
 
 判定规则：
-- 以事件的核心主体和核心动作来定，不要只看出现的国家名；
+- 以事件的核心主体和核心动作来定，不要只看出现的区域名；
 - 产品发布、技术突破、科研成果、产业动态 → tech；但纯医学/健康新闻按主类归 society 或 tech 时看是否是科研/产业；
 - 航展、装备展、航空航天或防务产品发布/技术展示 → tech（可用“航空航天”“航空”“防务科技”标签）；若核心是战争、军演、军事威慑或外交谈判 → politics；
 - 战争、外交、选举、政府政策、国际关系 → politics；
@@ -146,7 +146,7 @@ def judge_candidates(event_title: str, seed_titles: list[str], cands: list[dict]
 同组已有报道：
 {chr(10).join('- ' + t for t in seed_titles[:6])}
 
-判断以下候选报道是否在报道同一事件（同一件事，而不是同一话题/同一国家）：
+判断以下候选报道是否在报道同一事件（同一件事，而不是同一话题/同一区域）：
 {chr(10).join(lines)}
 
 输出 JSON 数组，每个元素形如 {{"i": 1, "same": true, "conf": 0.9, "why": "一句话理由"}}。

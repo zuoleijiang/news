@@ -9,7 +9,7 @@ from difflib import SequenceMatcher
 from .common import db, fingerprint, jaccard, load_yaml, log, tokens
 from .entities import entity_anchors, should_merge_anchors
 
-# 国家/地区：中文名、英文名、坐标（用于发生地标注与地图）
+# 区域/地区：中文名、英文名、坐标（用于发生地标注与地图）
 COUNTRIES = {
     "CN": (["中国", "我国", "北京", "上海", "广东", "香港"], ["China", "Chinese", "Beijing", "Shanghai", "Hong Kong"], 35.0, 105.0),
     "US": (["美国", "华盛顿", "纽约", "加州"], ["United States", "U.S.", "US ", "America", "American", "Washington", "New York", "California"], 39.0, -98.0),
