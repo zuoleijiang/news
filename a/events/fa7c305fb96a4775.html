@@ -97,9 +97,11 @@ h2[id],header[id]{scroll-margin-top:58px}
 .top-hot .ev{padding:9px 0}
 .ev .zh, .reports .zh, .tl .zh{font-size:12.5px;color:#64748b;margin-top:2px;line-height:1.45}
 .zh-title{font-size:14px;color:#475569;margin:0 0 5px;font-weight:500}
-.sec-tabs{position:sticky;top:0;z-index:36;display:flex;flex-wrap:wrap;gap:6px;padding:8px 0;margin:6px 0 8px;background:rgba(255,255,255,.97);border-bottom:1px solid #e2e8f0}
-.sec-tab{border:1px solid #e2e8f0;background:#fff;color:#334155;border-radius:15px;padding:5px 12px;font-size:12.5px;cursor:pointer}
-.sec-tab.active{background:#0f766e;color:#fff;border-color:#0f766e}
+.sec-tabs{position:sticky;top:0;z-index:36;display:flex;flex-wrap:wrap;gap:7px;padding:8px 9px;margin:6px 0 8px;background:#f1f5f9;border:2px solid #cbd5e1;border-radius:10px;box-shadow:0 2px 5px rgba(15,23,42,.06)}
+.sec-tabs::before{content:"点击切换：";font-size:11.5px;color:#64748b;align-self:center;font-weight:600}
+.sec-tab{border:2px solid #cbd5e1;background:#fff;color:#334155;border-radius:15px;padding:6px 12px;font-size:12.5px;font-weight:650;cursor:pointer;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+.sec-tab:hover{border-color:#0f766e;color:#0f766e}
+.sec-tab.active{background:#0f766e;color:#fff;border-color:#0f766e;box-shadow:0 3px 8px rgba(15,118,110,.25)}
 .ev-pane{display:none}.ev-pane.active{display:block}
 .sec-pane{display:none}.sec-pane.active{display:block}
 .pager{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:12.5px;color:#64748b}
