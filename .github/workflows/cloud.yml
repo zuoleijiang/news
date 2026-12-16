@@ -50,7 +50,7 @@ jobs:
           AD_FEISHU_SECRET: ${{ secrets.AD_FEISHU_SECRET }}
           AD_FEISHU_WEBHOOK_STABLE: ${{ secrets.AD_FEISHU_WEBHOOK_STABLE }}
           AD_FEISHU_SECRET_STABLE: ${{ secrets.AD_FEISHU_SECRET_STABLE }}
-          AD_PUSH_TARGET: auto
+          AD_PUSH_TARGET: test
         run: |
           cd event-watch
           python -m src.sync_issues
@@ -93,7 +93,7 @@ jobs:
           AD_FEISHU_SECRET: ${{ secrets.AD_FEISHU_SECRET }}
           AD_FEISHU_WEBHOOK_STABLE: ${{ secrets.AD_FEISHU_WEBHOOK_STABLE }}
           AD_FEISHU_SECRET_STABLE: ${{ secrets.AD_FEISHU_SECRET_STABLE }}
-          AD_PUSH_TARGET: auto
+          AD_PUSH_TARGET: test
         run: |
           cd academic-daily
           python -m src.run --days 5 --top 8 --ai --push
@@ -135,7 +135,7 @@ jobs:
           AD_FEISHU_SECRET: ${{ secrets.AD_FEISHU_SECRET }}
           AD_FEISHU_WEBHOOK_STABLE: ${{ secrets.AD_FEISHU_WEBHOOK_STABLE }}
           AD_FEISHU_SECRET_STABLE: ${{ secrets.AD_FEISHU_SECRET_STABLE }}
-          AD_PUSH_TARGET: auto
+          AD_PUSH_TARGET: test
         run: |
           cd event-watch
           python -m src.sync_issues
@@ -181,7 +181,7 @@ jobs:
           AD_FEISHU_SECRET: ${{ secrets.AD_FEISHU_SECRET }}
           AD_FEISHU_WEBHOOK_STABLE: ${{ secrets.AD_FEISHU_WEBHOOK_STABLE }}
           AD_FEISHU_SECRET_STABLE: ${{ secrets.AD_FEISHU_SECRET_STABLE }}
-          AD_PUSH_TARGET: auto
+          AD_PUSH_TARGET: test
         run: |
           cd academic-daily
           python -m src.weekly --days 7
