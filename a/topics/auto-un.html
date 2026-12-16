@@ -1,0 +1,212 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>联合国相关动态 · 专题</title><style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:0 14px 48px;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",sans-serif;
+     color:#1e293b;background:#fff;max-width:820px;-webkit-text-size-adjust:100%}
+header{padding:20px 0 12px;border-bottom:1px solid #e2e8f0}
+h1{font-size:21px;margin:0 0 6px}
+h2{font-size:16px;margin:26px 0 8px;color:#334155}
+h3{font-size:13px;margin:16px 0 6px;color:#64748b;font-weight:600;letter-spacing:.5px}
+.sub{color:#64748b;font-size:13px}
+.stats{font-size:12px;color:#64748b;margin-top:6px}
+a{color:#1d4ed8;text-decoration:none}
+.ev{display:block;padding:12px 0;border-bottom:1px solid #f1f5f9;color:inherit}
+.ev:hover{background:#f8fafc}
+.ev .rank{display:inline-block;min-width:26px;color:#94a3b8;font-variant-numeric:tabular-nums}
+.ev .t{font-weight:600;font-size:16px;line-height:1.45}
+.ev .m{font-size:12.5px;color:#64748b;margin-top:4px}
+.chip{display:inline-block;background:#f1f5f9;color:#475569;font-size:11.5px;padding:1px 7px;
+      border-radius:10px;margin:3px 4px 0 0}
+.chip.c{background:#fff7ed;color:#c2410c}
+.badge{display:inline-block;padding:1px 7px;border-radius:4px;color:#fff;font-size:11.5px;background:#0f766e}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:6px 0}
+th,td{border:1px solid #e2e8f0;padding:5px 7px;text-align:left}
+th{background:#f8fafc;font-weight:600;color:#334155}
+td.n{text-align:center;font-variant-numeric:tabular-nums}
+.tl{list-style:none;padding:0;margin:0;font-size:14px}
+.tl li{padding:7px 0;border-left:2px solid #e2e8f0;padding-left:12px;position:relative}
+.tl li:before{content:"";position:absolute;left:-5px;top:13px;width:8px;height:8px;border-radius:50%;background:#38bdf8}
+.tl .when{color:#64748b;font-size:12px;margin-right:6px}
+.tl .src{color:#0f766e;font-size:12.5px;margin-left:4px}
+.reports{font-size:14px}
+.reports li{margin:8px 0}
+.reports .meta{font-size:12px;color:#64748b}
+.map{margin:8px 0}
+.map text{font-size:9px;fill:#475569}
+.empty{color:#94a3b8;padding:24px 0}
+.back{font-size:14px;display:inline-block;margin:14px 0}
+.tabs{display:flex;gap:8px;margin:18px 0 6px;position:sticky;top:0;background:#fff;padding:8px 0;z-index:5}
+.tab{padding:6px 14px;border:1px solid #e2e8f0;border-radius:16px;background:#f8fafc;font-size:14px;cursor:pointer;color:#334155}
+.tab.active{background:#0f766e;color:#fff;border-color:#0f766e}
+.pane{display:none}
+.pane.active{display:block}
+.tagbar{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+.tagb{padding:3px 10px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;font-size:12.5px;cursor:pointer;color:#475569}
+.tagb.active{background:#0f766e;color:#fff;border-color:#0f766e}
+h3{font-size:13px;margin:14px 0 4px;color:#64748b;font-weight:600;letter-spacing:.5px}
+.ai-li{font-size:14px;margin:5px 0;line-height:1.6}
+.ai-li ul{margin:4px 0}
+.follow-btn{display:inline-block;padding:7px 16px;border-radius:18px;background:#0f766e;color:#fff;
+            font-size:14px;font-weight:600;text-decoration:none;margin:6px 0 2px;border:none;cursor:pointer;font-family:inherit}
+.follow-btn[disabled]{opacity:.55;cursor:wait}
+.follow-btn.ghost{background:#64748b}
+.follow-note{font-size:12px;color:#94a3b8;margin-left:8px}
+.follow-fallback{font-size:12px;color:#94a3b8;margin-left:8px}
+.gh-modal{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:120;display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;overflow:auto}
+.gh-modal[hidden]{display:none}
+.gh-box{background:#fff;border-radius:12px;max-width:440px;width:100%;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.gh-box h3{margin:0 0 8px;font-size:16px;color:#0f172a}
+.gh-box input{width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font:13px/1.4 monospace;margin:8px 0}
+.gh-box .gh-actions{display:flex;gap:8px;margin-top:8px}
+details{margin:10px 0}
+summary{cursor:pointer;color:#64748b;font-size:14px;padding:4px 0}
+footer{margin-top:26px;font-size:12px;color:#94a3b8;border-top:1px solid #e2e8f0;padding-top:12px;line-height:1.9}
+.region-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:8px 0}
+.region-card{border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;background:#fff}
+.region-card h4{margin:0 0 6px;font-size:14px;color:#0f172a}
+.region-card .rim{font-size:11px;color:#94a3b8;font-weight:400}
+.tr{font-size:12px;color:#475569;margin-top:2px;line-height:1.45}
+.rsum{font-size:11.5px;color:#94a3b8;margin-top:1px;line-height:1.45}
+.region-card ul{list-style:none;padding:0;margin:0}
+.region-card li{padding:7px 0;border-top:1px dashed #e2e8f0;font-size:13.5px;line-height:1.45}
+.region-card li:first-child{border-top:none}
+.region-card .rmeta{display:block;font-size:11.5px;color:#94a3b8;margin-top:2px}
+.region-card a{color:#1e293b}
+.map-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:12.5px;color:#475569;margin:6px 0}
+.map-tools label{display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+.map-layout{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:12px;align-items:start}
+.map-side{position:sticky;top:10px;max-height:430px;overflow:auto;border:1px solid #e2e8f0;border-radius:8px;padding:8px;background:#fff}
+.map-side .side-title{font-size:12px;color:#475569;font-weight:600;margin:4px 0 6px}
+.map-panel .ev{padding:8px 0;border-bottom:1px solid #f1f5f9}
+.map-panel a.ev-link{display:block;color:#1e293b;font-size:13px;line-height:1.4;padding:4px 0}
+.map-panel a.ev-link:hover{color:#0f766e}
+.region-btns{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.region-btn{border:1px solid #e2e8f0;background:#f8fafc;color:#334155;border-radius:12px;padding:3px 8px;font-size:12px;cursor:pointer}
+.region-btn.active{background:#0f766e;color:#fff;border-color:#0f766e}
+.hot-country{cursor:pointer}
+.hot-country:focus circle{stroke:#0f766e;stroke-width:2}
+.topnav{position:sticky;top:0;z-index:35;display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin:6px 0 2px;background:rgba(255,255,255,.97);border-bottom:1px solid #e2e8f0;white-space:nowrap}
+.topnav a{font-size:12.5px;color:#0f766e;border:1px solid #e2e8f0;border-radius:14px;padding:3px 10px;text-decoration:none;background:#fff}
+.topnav a:hover{background:#f0fdfa}
+.top-hot .ev{padding:9px 0}
+@media (max-width:640px){.map-layout{grid-template-columns:1fr}.map-side{position:static;max-height:none}}
+</style></head><body><a class="back" href="../index.html">← 返回热点榜</a><header><h1>联合国相关动态</h1><div class="sub">279 篇报道 · 22 个出版方 · 7 种语言 · 268 个事件 · 自动发现</div><div class="stats">话题热度 24.86</div><div class="stats">推荐理由：涵盖中方代表发言、贸发会议报告及乡村旅游等议题。</div><div class="stats"><span class="chip c">联合国</span><span class="chip c">美国</span><span class="chip c">中国</span><span class="chip c">英国</span></div></header><h2>专题简要分析</h2><div class="stats">AI 基于当前标题样本生成，仅辅助理解，不构成事实确认。</div><div style="font-size:14px;line-height:1.8;background:#f8fafc;padding:10px 12px;border-radius:8px">该专题聚焦联合国人事、海地安全与欧洲移民议题，显示联合国在人事任命、地区安全和人道事务上持续受到关注。后续可能围绕美国提名的联合国代表人选、海地暴力事件应对以及欧盟对外联系项目调整对移民的影响展开。</div><h2>当前头条</h2><ul class="reports"><li><a href="https://tass.ru/mezhdunarodnaya-panorama/28421355" target="_blank" rel="noopener">WSJ: Трамп может предложить экс-главу Нацразведки на должность постпреда при ООН</a><div class="tr">中文：《华尔街日报》：特朗普可能提名前国家情报总监出任常驻联合国代表</div><div class="rsum">据该报报道，在华盛顿常驻联合国代表迈克·沃尔茨转任白宫新闻秘书后，威廉·普尔特进入候选人名单。</div></li><li><a href="https://www.bbc.co.uk/news/articles/cqly40gg0jglo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">UN decries Haiti raids that killed nearly 300 people</a></li><li><a href="https://tass.ru/mezhdunarodnaya-panorama/28418809" target="_blank" rel="noopener">В ООН опасаются усиления миграции из-за сокращения программы внешних связей ЕС</a><div class="tr">中文：联合国担心欧盟削减对外联系计划将加剧移民潮</div><div class="rsum">联合国难民事务副高级专员特蕾莎·雷·芬纳蒂指出，如果欧盟对邻近地区的支持枯竭，已在那里定居的流离失所者将被迫“继续前行”进入欧洲。</div></li></ul><h2>相关事件（10）</h2><a class="ev" href="../events/8338c1370863bcb5.html"><div><span class="t">Дмитриев отметил вклад Путина и Трампа в перемирие на Украине</span></div><div class="m">23 篇报道 · 11 个独立来源 · 热度 8.36</div></a><a class="ev" href="../events/560bcd684de02903.html"><div><span class="t">Russia confirms Christmas and New Year ceasefires in Ukraine</span></div><div class="m">29 篇报道 · 6 个独立来源 · 热度 5.37</div></a><a class="ev" href="../events/f8fb89bbcea114a6.html"><div><span class="t">Ucrania, y Putin, exponen las divisiones de un G-20 con Trump de anfitrión y Lula en rebeldía</span></div><div class="m">4 篇报道 · 3 个独立来源 · 热度 2.33</div></a><a class="ev" href="../events/ba1bb94986f487b8.html"><div><span class="t">North Korea blames US, South Korea, Japan for nuclear posture reset</span></div><div class="m">3 篇报道 · 3 个独立来源 · 热度 1.80</div></a><a class="ev" href="../events/50c9d50efed9c65b.html"><div><span class="t">Le Maroc nomme Zineb Bentahila ambassadrice en Israël, une première</span></div><div class="m">3 篇报道 · 3 个独立来源 · 热度 1.79</div></a><a class="ev" href="../events/22f2bcc08c9d2057.html"><div><span class="t">Occupied Ukraine: Russia used schools to erode children’s identity, UN inquiry finds</span></div><div class="m">2 篇报道 · 2 个独立来源 · 热度 1.40</div></a><a class="ev" href="../events/3b925437fb278997.html"><div><span class="t">En Haïti, trois soldats salvadoriens trouvent la mort dans un affrontement avec des gangs</span></div><div class="m">1 篇报道 · 1 个独立来源 · 热度 0.79</div></a><a class="ev" href="../events/e5b9ff9b36020802.html"><div><span class="t">Horror en una guardería: un mapache mata a una bebé tras causarle graves heridas</span></div><div class="m">1 篇报道 · 1 个独立来源 · 热度 0.69</div></a><a class="ev" href="../events/48c92b6e8b16fe73.html"><div><span class="t">&quot;No tengo ojos ahí&quot;: Lula niega haber ignorado a Trump y lo critica por no reconocer su victoria electoral</span></div><div class="m">1 篇报道 · 1 个独立来源 · 热度 0.69</div></a><a class="ev" href="../events/e83fe18219e0d298.html"><div><span class="t">Incendio estalla en una instalación de SpaceX, junto a su potente nave espacial (VIDEO)</span></div><div class="m">1 篇报道 · 1 个独立来源 · 热度 0.69</div></a><h2>出版方分布</h2><div><span class="chip">elpais_es 95</span><span class="chip">RT 58</span><span class="chip">France24 36</span><span class="chip">chinanews 19</span><span class="chip">rfi_afrique 16</span><span class="chip">hurriyet 15</span><span class="chip">BBC 14</span><span class="chip">un_news 5</span><span class="chip">tass_ru 4</span><span class="chip">AlJazeera 3</span><span class="chip">africanews 3</span><span class="chip">scmp 3</span></div><h2>语言分布</h2><div><span class="chip">西语 141</span><span class="chip">法语 68</span><span class="chip">英文 30</span><span class="chip">中文 20</span><span class="chip">土耳其语 15</span><span class="chip">阿拉伯语 7</span><span class="chip">俄语 6</span></div><h2>最新报道（287 篇）</h2><ul class="reports"><li><a href="https://actualidad-rt.com/actualidad/643060-tragedia-guarderia-licencia-mapache-mata?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=all" target="_blank" rel="noopener">Horror en una guardería: un mapache mata a una bebé tras causarle graves heridas</a><div class="meta">RT en Español · 西语 · 12-16 11:33 北京时间</div></li><li><a href="https://actualidad-rt.com/actualidad/643064-lula-niega-haber-ignorado-trump?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=all" target="_blank" rel="noopener">&quot;No tengo ojos ahí&quot;: Lula niega haber ignorado a Trump y lo critica por no reconocer su victoria electoral</a><div class="meta">RT en Español · 西语 · 12-16 11:16 北京时间</div></li><li><a href="https://actualidad-rt.com/actualidad/643065-captan-incendio-nave-espacial-spacex?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=all" target="_blank" rel="noopener">Incendio estalla en una instalación de SpaceX, junto a su potente nave espacial (VIDEO)</a><div class="meta">RT en Español · 西语 · 12-16 11:09 北京时间</div></li><li><a href="https://www.france24.com/fr/am%C3%A9riques/20261216-haiti-trois-soldats-salvadoriens-tues-affrontement-gangs" target="_blank" rel="noopener">En Haïti, trois soldats salvadoriens trouvent la mort dans un affrontement avec des gangs</a><div class="meta">France 24 (FR) · 法语 · 12-16 11:07 北京时间</div></li><li><a href="https://actualidad-rt.com/actualidad/643059-gran-error-enviado-putin-explica?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=all" target="_blank" rel="noopener">&quot;Gran error&quot;: Enviado de Putin explica qué calculó mal Biden en sus tratos con Rusia</a><div class="meta">RT en Español · 西语 · 12-16 09:46 北京时间</div></li><li><a href="https://www.france24.com/fr/am%C3%A9riques/20261216-cuba-annonce-grace-presidentielle-700-prisonniers" target="_blank" rel="noopener">Avant Noël, Cuba annonce une grâce présidentielle pour plus de 700 prisonniers</a><div class="meta">France 24 (FR) · 法语 · 12-16 09:34 北京时间</div></li><li><a href="https://actualidad-rt.com/actualidad/643057-entra-pelicula-acompano-influencer-publico?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=all" target="_blank" rel="noopener">Cinco hombres atan e inmovilizan a &#x27;influencer&#x27; en su gimnasio y roban un millón en joyas de su casa (VIDEO)</a><div class="meta">RT en Español · 西语 · 12-16 09:22 北京时间</div></li><li><a href="https://www.france24.com/fr/vid%C3%A9o/20261216-boxe-imane-khelif-r%C3%A9ussit-son-retour-sur-les-rings-deux-ans-apr%C3%A8s-la-pol%C3%A9mique" target="_blank" rel="noopener">Boxe : Imane Khelif réussit son retour sur les rings deux ans après la polémique</a><div class="meta">France 24 (FR) · 法语 · 12-16 09:02 北京时间</div></li><li><a href="https://elpais.com/us/2026-12-15/la-cumbre-del-g-20-deja-en-evidencia-las-discrepancias-entre-trump-y-sus-socios-europeos.html" target="_blank" rel="noopener">Ucrania, y Putin, exponen las divisiones de un G-20 con Trump de anfitrión y Lula en rebeldía</a><div class="meta">El País · 西语 · 12-16 08:32 北京时间</div></li><li><a href="https://actualidad-rt.com/actualidad/643055-lula-explicar-rechazo-brasil-declaracion-g20?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=all" target="_blank" rel="noopener">&quot;Fue un G20 pomposo&quot;: Lula explica por qué Brasil no firmó la declaración final</a><div class="meta">RT en Español · 西语 · 12-16 08:25 北京时间</div></li><li><a href="https://www.france24.com/fr/vid%C3%A9o/20261216-hommage-%C3%A0-ginette-kolinka-malgr%C3%A9-le-refus-de-la-famille-le-rn-maintient-sa-pr%C3%A9sence" target="_blank" rel="noopener">Hommage à Ginette Kolinka : malgré le refus de la famille, le RN maintient sa présence</a><div class="meta">France 24 (FR) · 法语 · 12-16 08:21 北京时间</div></li><li><a href="https://www.france24.com/fr/vid%C3%A9o/20261216-ukraine-russie-le-plus-grand-%C3%A9change-de-prisonniers-depuis-le-d%C3%A9but-de-la-guerre" target="_blank" rel="noopener">Ukraine-Russie : le plus grand échange de prisonniers depuis le début de la guerre</a><div class="meta">France 24 (FR) · 法语 · 12-16 08:17 北京时间</div></li><li><a href="https://actualidad-rt.com/actualidad/643032-nuevo-giro-esclavo-sexual-escandalo?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=all" target="_blank" rel="noopener">Nuevo giro en el el escándalo con el &quot;esclavo sexual&quot; de JPMorgan</a><div class="meta">RT en Español · 西语 · 12-16 07:38 北京时间</div></li><li><a href="https://www.france24.com/fr/sports/20261215-boxe-deux-ans-apr%C3%A8s-son-titre-olympique-l-alg%C3%A9rienne-imane-khelif-s-impose-%C3%A0-paris" target="_blank" rel="noopener">Boxe : deux ans après son titre olympique, l&#x27;Algérienne Imane Khelif s&#x27;impose à Paris</a><div class="meta">France 24 (FR) · 法语 · 12-16 07:37 北京时间</div></li><li><a href="https://elpais.com/salud-y-bienestar/2026-12-16/la-paradoja-de-la-alimentacion-comemos-peor-pero-muere-menos-gente-por-una-mala-dieta.html" target="_blank" rel="noopener">La paradoja de la alimentación: comemos peor, pero muere menos gente por una mala dieta</a><div class="meta">El País · 西语 · 12-16 07:30 北京时间</div></li><li><a href="https://www.rfi.fr/fr/podcasts/reportage-afrique/20261215-%C3%A9thiopie-dans-les-zones-rurales-occup%C3%A9es-par-les-combattants-fano-une-vie-rythm%C3%A9e-par-la-peur-1-2" target="_blank" rel="noopener">Éthiopie: dans les zones rurales occupées par les combattants Fano, une vie rythmée par la peur [1/2]</a><div class="meta">RFI Afrique · 法语 · 12-16 07:25 北京时间</div></li><li><a href="https://actualidad-rt.com/actualidad/643050-trump-va-pasar-cuba-proximos?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=all" target="_blank" rel="noopener">Trump: &quot;Algo va a pasar con Cuba en los próximos dos años&quot;</a><div class="meta">RT en Español · 西语 · 12-16 07:22 北京时间</div></li><li><a href="https://en.yna.co.kr/view/AEN20261216002200315" target="_blank" rel="noopener">N. Korea&#x27;s Kim visits new vegetable plant, leisure complex at Sinuiju greenhouse farm</a><div class="meta">Yonhap News · 英文 · 12-16 07:16 北京时间</div></li><li><a href="https://www.france24.com/fr/vid%C3%A9o/20261215-en-rd-congo-la-mode-se-mobilise-contre-ebola-%C3%A0-la-kivu-fashion-week" target="_blank" rel="noopener">En RD Congo, la mode se mobilise contre Ebola à la Kivu Fashion Week</a><div class="meta">France 24 (FR) · 法语 · 12-16 07:14 北京时间</div></li><li><a href="https://www.france24.com/fr/%C3%A9co-tech/20261215-g20-donald-trump-rejette-cat%C3%A9goriquement-toute-forme-de-r%C3%A9gulation-mondiale-de-l-ia" target="_blank" rel="noopener">G20 : Donald Trump rejette &quot;catégoriquement&quot; toute forme de régulation mondiale de l&#x27;IA</a><div class="meta">France 24 (FR) · 法语 · 12-16 07:13 北京时间</div></li><li><a href="https://www.france24.com/fr/vid%C3%A9o/20261215-isra%C3%ABl-et-l-union-europ%C3%A9enne-amorcent-ils-un-rapprochement" target="_blank" rel="noopener">Israël et l’Union européenne amorcent-ils un rapprochement ?</a><div class="meta">France 24 (FR) · 法语 · 12-16 07:05 北京时间</div></li><li><a href="https://www.rfi.fr/fr/podcasts/afrique-%C3%A9conomie/20261215-la-namibie-laboratoire-de-l-hydrog%C3%A8ne-vert-sur-le-continent-africain" target="_blank" rel="noopener">La Namibie, laboratoire de l&#x27;hydrogène vert sur le continent africain</a><div class="meta">RFI Afrique · 法语 · 12-16 07:04 北京时间</div></li><li><a href="https://actualidad-rt.com/actualidad/643047-trump-creo-putin-quiere-acuerdo?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=all" target="_blank" rel="noopener">Trump: &quot;Creo que Putin quiere un acuerdo, pero no creo que Zelenski lo quiera&quot;</a><div class="meta">RT en Español · 西语 · 12-16 07:04 北京时间</div></li><li><a href="https://elpais.com/salud-y-bienestar/2026-12-15/corchos-como-proyectiles-o-por-que-hay-que-tener-mas-cuidado-al-destapar-una-botella-de-champan.html" target="_blank" rel="noopener">Corchos como proyectiles o por qué hay que tener más cuidado al destapar una botella de champán</a><div class="meta">El País · 西语 · 12-16 06:59 北京时间</div></li><li><a href="https://actualidad-rt.com/actualidad/643044-trump-zelenski-va-hacer-mantener?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=all" target="_blank" rel="noopener">Trump sobre Zelenski: &quot;¿Qué va a hacer? ¿Mantener la guerra para siempre y nunca celebrar elecciones?&quot;</a><div class="meta">RT en Español · 西语 · 12-16 06:50 北京时间</div></li><li><a href="https://actualidad-rt.com/actualidad/643017-sheinbaum-popularidad-redes-china-mexico?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=all" target="_blank" rel="noopener">Sheinbaum viaja en clase económica al G20, rechaza hotel de lujo y gana millones de fans en China</a><div class="meta">RT en Español · 西语 · 12-16 06:42 北京时间</div></li><li><a href="https://www.france24.com/fr/europe/20261215-en-direct-ukraine-russie-attaques-missiles-balistiques-kiev-morts-zelensky-poutine" target="_blank" rel="noopener">Ukraine en direct : sept morts dans une attaque de missiles balistiques sur Kiev</a><div class="meta">France 24 (FR) · 法语 · 12-16 06:40 北京时间</div></li><li><a href="https://www.haaretz.com/israel-news/israel-security/2026-12-16/ty-article/.premium/sources-u-s-plan-for-lebanon-includes-private-security-firms-beirut-objects/000001a2-7b9e-df23-afba-7bfe00970000" target="_blank" rel="noopener">Sources: U.S. plan for Lebanon includes private security firms; Beirut objects</a><div class="meta">Haaretz · 英文 · 12-16 06:31 北京时间</div></li><li><a href="https://www.chinanews.com.cn/gn/2026/12-16/10749396.shtml" target="_blank" rel="noopener">中方代表“全球治理之友小组”就人工智能发展提三点建议</a><div class="meta">中国新闻网 · 中文 · 12-16 06:20 北京时间</div></li><li><a href="https://www.chinanews.com.cn/gn/2026/12-16/10749396.shtml" target="_blank" rel="noopener">中方代表“全球治理之友小组”就人工智能发展提三点建议</a><div class="meta">中国新闻网·国内 · 中文 · 12-16 06:20 北京时间</div></li><li><a href="https://www.france24.com/fr/vid%C3%A9o/20261215-face-%C3%A0-poutine-l-union-europ%C3%A9enne-fait-front-commun-au-g20" target="_blank" rel="noopener">Face à Poutine, l&#x27;Union européenne fait front commun au G20</a><div class="meta">France 24 (FR) · 法语 · 12-16 06:15 北京时间</div></li><li><a href="https://tass.ru/mezhdunarodnaya-panorama/28421355" target="_blank" rel="noopener">WSJ: Трамп может предложить экс-главу Нацразведки на должность постпреда при ООН</a><div class="meta">ТАСС (TASS) · 俄语 · 12-16 06:07 北京时间</div></li><li><a href="https://www.france24.com/fr/vid%C3%A9o/20261215-au-g20-les-%C3%A9tats-unis-s-opposent-%C3%A0-une-r%C3%A9gulation-mondiale-de-l-intelligence-artificielle" target="_blank" rel="noopener">Au G20, les États-Unis s’opposent à une régulation mondiale de l’intelligence artificielle</a><div class="meta">France 24 (FR) · 法语 · 12-16 06:02 北京时间</div></li><li><a href="https://www.france24.com/fr/vid%C3%A9o/20261215-arm%C3%A9nie-azerba%C3%AFdjan-la-route-trump-au-c%C5%93ur-d-un-nouvel-accord-de-paix" target="_blank" rel="noopener">Arménie-Azerbaïdjan, la &quot;route Trump&quot; au cœur d’un nouvel accord de paix</a><div class="meta">France 24 (FR) · 法语 · 12-16 05:59 北京时间</div></li><li><a href="https://www.france24.com/fr/%C3%A9missions/info-ou-intox/20261215-donald-trump-s-est-il-vraiment-endormi-au-g20" target="_blank" rel="noopener">Donald Trump s&#x27;est-il vraiment endormi au G20 ?</a><div class="meta">France 24 (FR) · 法语 · 12-16 05:59 北京时间</div></li><li><a href="https://www.france24.com/fr/%C3%A9missions/le-d%C3%A9bat/20261215-sommet-du-g20-le-monde-selon-donald-trump" target="_blank" rel="noopener">Sommet du G20 : le monde selon Donald Trump ?</a><div class="meta">France 24 (FR) · 法语 · 12-16 05:50 北京时间</div></li><li><a href="https://www.france24.com/fr/vid%C3%A9o/20261215-isra%C3%ABl-accueille-la-premi%C3%A8re-ambassadrice-du-maroc-une-nouvelle-%C3%A9tape-dans-leurs-relations" target="_blank" rel="noopener">Israël accueille la première ambassadrice du Maroc, une nouvelle étape dans leurs relations</a><div class="meta">France 24 (FR) · 法语 · 12-16 05:42 北京时间</div></li><li><a href="https://www.france24.com/fr/vid%C3%A9o/20261215-g20-poutine-s-offre-une-tribune-mondiale-les-europ%C3%A9ens-affichent-leur-unit%C3%A9-sur-l-ukraine" target="_blank" rel="noopener">G20 : Poutine s’offre une tribune mondiale, les Européens affichent leur unité sur l’Ukraine</a><div class="meta">France 24 (FR) · 法语 · 12-16 05:41 北京时间</div></li><li><a href="https://elpais.com/espana/2026-12-15/el-pp-de-ayuso-celebra-su-cena-de-navidad-con-feijoo-a-un-paso-de-la-moncloa-aplicamos-la-prioridad-humana.html" target="_blank" rel="noopener">El PP de Ayuso celebra su cena de Navidad con Feijóo a un paso de La Moncloa: “Aplicamos la prioridad humana”</a><div class="meta">El País · 西语 · 12-16 05:21 北京时间</div></li><li><a href="https://elpais.com/us/migracion/2026-12-15/el-agente-federal-que-mato-a-alex-pretti-en-minneapolis-es-acusado-de-asesinato-en-segundo-grado.html" target="_blank" rel="noopener">Un agente federal es acusado de asesinato en segundo grado por la muerte de Alex Pretti en Minneapolis</a><div class="meta">El País · 西语 · 12-16 04:03 北京时间</div></li></ul><footer>项目 A · 事件观察台 · 专题为关键词/实体聚合层，点击事件/报道查看原文。</footer><div id="gh-modal" class="gh-modal" hidden>
+<div class="gh-box"><h3>连接 GitHub（仅首次）</h3>
+<p class="stats" id="gh-msg"></p>
+<p class="stats">粘贴有本仓库 Issues 写权限的 GitHub Token（Fine-grained token 即可）。Token 只保存在本浏览器 localStorage，只发送到 api.github.com。<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">创建 Token →</a></p>
+<input id="gh-token" type="password" autocomplete="off" placeholder="github_pat_... 或 ghp_...">
+<div class="gh-actions"><button class="follow-btn" id="gh-save">保存并继续</button>
+<button class="follow-btn ghost" id="gh-cancel">取消</button></div></div></div>
+<script>
+(function(){
+  var REPO = "zuoleijiang/news";
+  var KEY = 'eventwatch_gh_token';
+  var pending = null;
+  var modal = document.getElementById('gh-modal');
+  var msg = document.getElementById('gh-msg');
+  var input = document.getElementById('gh-token');
+  function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+  function getToken() { try { return localStorage.getItem(KEY) || ''; } catch(e) { return ''; } }
+  function setToken(t) { try { localStorage.setItem(KEY, t); } catch(e) {} }
+  function status(text, color) {
+    var el = document.getElementById('action-status');
+    if (!el) return;
+    el.textContent = text || '';
+    el.style.color = color || '#0f766e';
+  }
+  function showModal(text, btn) {
+    pending = btn; msg.textContent = text; input.value = '';
+    if (modal) modal.hidden = false;
+    if (input) input.focus();
+  }
+  async function fetchComments(num, tok) {
+    try {
+      var r = await fetch('https://api.github.com/repos/' + REPO + '/issues/' + num + '/comments',
+        {headers: {'Authorization': 'Bearer ' + tok, 'Accept': 'application/vnd.github+json'}});
+      if (r.ok) { var a = await r.json(); if (a.length) return a[a.length - 1].body || ''; }
+    } catch(e) {}
+    return '';
+  }
+  async function waitIssue(num, tok) {
+    for (var i = 0; i < 60; i++) {
+      await sleep(5000);
+      try {
+        var r = await fetch('https://api.github.com/repos/' + REPO + '/issues/' + num,
+          {headers: {'Authorization': 'Bearer ' + tok, 'Accept': 'application/vnd.github+json'}});
+        if (!r.ok) continue;
+        var iss = await r.json();
+        if (iss.state === 'closed') return (await fetchComments(num, tok)) || '云端已处理';
+      } catch(e) {}
+      if (i % 4 === 0) status('云端处理中…（约 ' + ((i + 1) * 5) + ' 秒）');
+    }
+    throw new Error('云端处理超时，请稍后刷新页面');
+  }
+  async function runAction(btn) {
+    if (!REPO) { status('未配置 GitHub 仓库', '#b45309'); return; }
+    var tok = getToken();
+    if (!tok) {
+      showModal('首次使用需连接 GitHub：粘贴 Token 后会自动继续本次操作。', btn);
+      return;
+    }
+    var action = btn.dataset.action, id = btn.dataset.id;
+    var issueTitle, issueBody;
+    if (action === 'topic-add') {
+      var nameEl = document.getElementById('new-topic-name');
+      var termsEl = document.getElementById('new-topic-terms');
+      var name = (nameEl && nameEl.value || '').trim();
+      var terms = (termsEl && termsEl.value || '').trim();
+      if (!name || !terms) { status('请填写专题名称和关键词', '#b45309'); return; }
+      issueTitle = '[topic-add] ' + name;
+      issueBody = 'terms: ' + terms;
+    } else {
+      if (!id) { status('缺少目标 ID', '#b45309'); return; }
+      issueTitle = '[' + action + '] ' + id;
+      issueBody = '页面一键操作：' + action + ' ' + id;
+    }
+    var baseline = '';
+    try { baseline = await (await fetch(location.href, {cache:'no-store'})).text(); } catch(e) {}
+    btn.disabled = true;
+    status(action === 'follow' ? '正在提交关注…' : (action === 'unfollow' ? '正在提交取消关注…' :
+      (action === 'topic-add' ? '正在创建专题…' : (action === 'topic-remove' ? '正在停用专题…' : '正在提交事件更新…'))));
+    try {
+      var res = await fetch('https://api.github.com/repos/' + REPO + '/issues', {
+        method: 'POST',
+        headers: {'Authorization': 'Bearer ' + tok, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json'},
+        body: JSON.stringify({title: issueTitle, body: issueBody})
+      });
+      if (res.status === 401 || res.status === 403) throw new Error('Token 无效或权限不足（需要本仓库 Issues 写权限）');
+      var data = await res.json();
+      if (!res.ok) throw new Error(data.message || ('HTTP ' + res.status));
+      status('已提交（issue #' + data.number + '），云端处理中…');
+      var doneMsg = await waitIssue(data.number, tok);
+      status(doneMsg + '；等待页面发布…');
+      if (!baseline) { await sleep(45000); location.reload(); return; }
+      for (var i = 0; i < 36; i++) {
+        await sleep(5000);
+        try {
+          var rr = await fetch(location.href.split('#')[0] + '?t=' + Date.now(), {cache:'no-store'});
+          if (rr.ok && (await rr.text()) !== baseline) { location.reload(); return; }
+        } catch(e) {}
+      }
+      status('云端已处理，页面尚未同步，请稍后手动刷新', '#b45309');
+    } catch(e) {
+      if (String(e.message || '').indexOf('Token') >= 0) { try { localStorage.removeItem(KEY); } catch(x) {} }
+      status('操作失败：' + (e.message || e), '#b45309');
+    } finally {
+      if (document.body.contains(btn)) btn.disabled = false;
+    }
+  }
+  document.querySelectorAll('[data-action]').forEach(function(b){
+    b.addEventListener('click', function(ev){ ev.preventDefault(); runAction(b); });
+  });
+  var save = document.getElementById('gh-save');
+  if (save) save.addEventListener('click', function(){
+    var t = (input.value || '').trim();
+    if (!t) { msg.textContent = '请粘贴 GitHub Token'; return; }
+    setToken(t); modal.hidden = true;
+    var btn = pending; pending = null;
+    if (btn) runAction(btn);
+  });
+  var cancel = document.getElementById('gh-cancel');
+  if (cancel) cancel.addEventListener('click', function(){ modal.hidden = true; pending = null; });
+})();
+</script><p style="font-size:13px;margin:16px 0"><a href="../../archive.html">历史归档 →</a></p></body></html>
