@@ -1308,3 +1308,6 @@
 [2026-12-16 16:14:00] feishu[test] push ok
 [2026-12-16 16:22:06] weekly candidates: 397
 [2026-12-16 16:22:14] feishu[test] push ok
+[2026-12-16 16:28:02] weekly feed failed 科学网: HTTPSConnectionPool(host='news.sciencenet.cn', port=443): Read timed out. (read timeout=25)
+[2026-12-16 16:28:02] weekly candidates: 396
+[2026-12-16 16:28:13] feishu[test] push ok
