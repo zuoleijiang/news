@@ -79,6 +79,13 @@ def best_resolution(text: str) -> float | None:
 ANCHOR = re.compile(
     r"cryo|electron microscop|electron tomograph|single[- ]particle|subtomogram|"
     r"microed|freeze[- ]?fracture|frozen[- ]hydrated|negative[- ]stain", re.I)
+LLM_STRUCT_ANCHOR = re.compile(
+    r"llm[- ]guided|llm agent.{0,60}(?:structure|fold)|large language model.{0,60}(?:structure|fold)|"
+    r"rna.{0,20}(?:tertiary|3d|three[- ]dimensional|structure|fold|ensemble)|"
+    r"chemical probing|chemical reactivity|rna structure prediction", re.I)
+RNA_STRUCT_RE = re.compile(
+    r"rna.{0,20}(?:tertiary|3d|three[- ]dimensional|structure|fold|ensemble)|"
+    r"chemical probing|chemical reactivity|rna structure prediction", re.I)
 
 SIGNAL_PATTERNS = {
     "deposition": re.compile(r"\b(emd[-\s]?\d{4,}|pdb[:\s]?[0-9][a-z0-9]{3})\b|electron microscopy data bank", re.I),
@@ -140,7 +147,7 @@ def _hit(term: str, text: str) -> bool:
 
 def classify(rec: dict, rules: dict) -> dict:
     text = (rec["title"] + " " + rec["abstract"]).lower()
-    if not ANCHOR.search(text):
+    if not ANCHOR.search(text) and not LLM_STRUCT_ANCHOR.search(text):
         return {"ok": False, "reason": "no_anchor"}
     for bad in rules["exclude"]:
         if _hit(bad, text):
@@ -630,6 +637,11 @@ def screen(records: list, *, domain: str = "B3", domain_boost: float = 1.3,
         boost = 1.25 if v.get("translation_related") else 1.0
         rec["score"] = (relevance(v) * sw * novelty(rec["title"], recent)
                         * tech_value(v["signals"]) * domain_boost * boost)
+        # RNA 结构/LLM 结构建模作为 P0 候选保留，但 RNA 结构相关权重较低
+        full_text = ((rec.get("title") or "") + " " + (rec.get("abstract") or ""))
+        if RNA_STRUCT_RE.search(full_text):
+            rec["rna_structure_flag"] = True
+            rec["score"] *= 0.65
         kept.append(rec)
 
     kept.sort(key=lambda r: r["score"], reverse=True)

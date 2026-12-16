@@ -41,7 +41,10 @@ TERMS_B3 = (
     'OR "subtomogram averaging" OR "in situ cryo-ET" OR "single-particle analysis" '
     'OR cryoDRGN OR "particle picking" OR "cryo-FIB" OR lamella OR "visual proteomics" '
     'OR "ModelAngelo" OR "3DFlex" OR "MicroED" OR "phase plate" OR "time-resolved cryo-EM" '
-    'OR "cryo-electron" OR "electron cryo-microscopy")'
+    'OR "cryo-electron" OR "electron cryo-microscopy" OR "RNA tertiary structure" '
+    'OR "RNA 3D structure" OR "RNA structure prediction" OR "RNA tertiary ensembles" '
+    'OR "chemical probing" OR "chemical reactivity" OR "LLM-guided" OR "LLM agent" '
+    'OR "large language model")'
 )
 
 
@@ -211,11 +214,13 @@ ARXIV_QUERY = ('(abs:"cryo-EM" OR abs:"cryo-ET" OR abs:"cryo-electron" OR abs:"s
                'OR abs:"electron cryo-microscopy" OR abs:"cryo-FIB" OR abs:"MicroED" '
                'OR abs:"cryoSPARC" OR abs:"RELION" OR abs:"3D variability" OR abs:"helical reconstruction" '
                'OR abs:"tomogram segmentation" OR abs:"AlphaFold" OR abs:"foundation model" '
-               'OR abs:"deep learning" OR abs:"diffusion model")')
+               'OR abs:"deep learning" OR abs:"diffusion model" OR abs:"RNA tertiary structure" '
+               'OR abs:"RNA 3D structure" OR abs:"RNA structure prediction" OR abs:"chemical probing" '
+               'OR abs:"LLM-guided" OR abs:"LLM agent" OR abs:"large language model")')
 ARXIV_NS = {"a": "http://www.w3.org/2005/Atom"}
 
 
-def fetch_arxiv(limit: int = 150) -> list[dict]:
+def fetch_arxiv(limit: int = 300) -> list[dict]:
     """æŒ‰æ‘˜è¦æ£€ç´¢ arXivï¼ˆä¸æŒ‰åˆ†ç±»éåŽ†ï¼‰ï¼Œå‘½ä¸­çŽ‡è¿œé«˜äºŽåˆ†ç±»å…œåº•ã€‚"""
     s = session()
     out = []
