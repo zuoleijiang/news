@@ -24,9 +24,9 @@ KEY = os.environ.get("AD_LLM_KEY") or os.environ.get("DEEPSEEK_API_KEY") or ""
 MODEL = os.environ.get("AD_LLM_MODEL", "deepseek-chat")
 PROMPT_VERSION = "academic-daily-v2-batch"
 CACHE_PATH = ROOT / "data" / "ai_cache.json"
-BATCH_SIZE = max(1, int(os.environ.get("AD_AI_BATCH_SIZE", "8")))
+BATCH_SIZE = max(1, int(os.environ.get("AD_AI_BATCH_SIZE", "16")))
 MAX_NEW = max(0, int(os.environ.get("AD_AI_MAX_NEW_PER_RUN", "50")))
-MAX_CALLS = max(0, int(os.environ.get("AD_AI_MAX_CALLS_PER_RUN", "7")))
+MAX_CALLS = max(0, int(os.environ.get("AD_AI_MAX_CALLS_PER_RUN", "4")))
 
 SYS = ("你是结构生物学与冷冻电镜领域的资深研究者，为个人学术日报写要点。"
        "只依据给定摘要，不得补充摘要之外的信息，不得夸大结论。")
@@ -58,6 +58,13 @@ def _cache_key(rec: dict) -> str:
         "abstract": _norm(rec.get("abstract"))[:3000].lower(),
     }, ensure_ascii=False, sort_keys=True)
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+
+def _stable_key(rec: dict) -> str:
+    ident = _norm(rec.get("doi")).lower() or _norm(rec.get("title")).lower()
+    raw = json.dumps({"model": MODEL, "prompt_version": PROMPT_VERSION, "ident": ident},
+                     ensure_ascii=False, sort_keys=True)
+    return "stable:" + hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
 
 def _load_cache() -> dict:
@@ -155,24 +162,28 @@ def enrich(items: list, limit: int = 12, sleep: float = 0.3, max_consecutive_fai
             rec["ai_error"] = "abstract too short"
             continue
         key = _cache_key(rec)
-        got = cache.get(key) or {}
+        skey = _stable_key(rec)
+        got = cache.get(key) or cache.get(skey) or {}
         if got.get("takeaway"):
             _apply(rec, got)
             ok += 1
             hits += 1
+            if not cache.get(skey):
+                cache[skey] = got
         else:
-            pending.append((rec, key))
+            pending.append((rec, key, skey))
     calls = 0
     failures = 0
     log(f"ai enrich: selected={len(items)} cap={cap} cache_hits={hits} pending={len(pending)} batch={BATCH_SIZE} max_calls={MAX_CALLS}")
     for start in range(0, len(pending), BATCH_SIZE):
         if calls >= MAX_CALLS:
-            for rec, _ in pending[start:]:
+            for rec, _, _ in pending[start:]:
                 rec["ai_error"] = "AI call budget reached"
             break
         chunk = pending[start:start + BATCH_SIZE]
         try:
-            txt = _chat(SYS, _batch_prompt([r for r, _ in chunk]))
+            txt = _chat(SYS, _batch_prompt([r for r, _, _ in chunk]),
+                        max_tokens=max(1800, 220 * len(chunk)), timeout=120)
             arr = _extract_json(txt)
             if isinstance(arr, dict):
                 arr = arr.get("items") or arr.get("results") or []
@@ -189,14 +200,17 @@ def enrich(items: list, limit: int = 12, sleep: float = 0.3, max_consecutive_fai
                     continue
                 if not 1 <= i <= len(chunk):
                     continue
-                rec, key = chunk[i - 1]
+                rec, key, skey = chunk[i - 1]
                 got = {"takeaway": str(x.get("takeaway", "")).strip()[:160],
                        "points": [str(p).strip()[:80] for p in (x.get("points") or []) if str(p).strip()][:3]}
                 if not got["takeaway"]:
                     continue
                 _apply(rec, got)
-                cache[key] = {"takeaway": got["takeaway"], "points": got["points"],
-                              "model": MODEL, "prompt_version": PROMPT_VERSION, "ts": now}
+                entry = {"takeaway": got["takeaway"], "points": got["points"],
+                         "model": MODEL, "prompt_version": PROMPT_VERSION, "ts": now}
+                cache[key] = entry
+                if skey != key:
+                    cache[skey] = entry
                 ok += 1
                 got_any = True
             calls += 1
@@ -209,10 +223,10 @@ def enrich(items: list, limit: int = 12, sleep: float = 0.3, max_consecutive_fai
             calls += 1
             failures += 1
             log(f"ai batch failed: {e}")
-            for rec, _ in chunk:
+            for rec, _, _ in chunk:
                 rec["ai_error"] = str(e)[:120]
         if failures >= max_consecutive_failures:
-            for rec, _ in pending[start + BATCH_SIZE:]:
+            for rec, _, _ in pending[start + BATCH_SIZE:]:
                 rec["ai_error"] = "AI circuit open after consecutive failures"
             break
         if sleep:
