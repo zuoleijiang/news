@@ -50,6 +50,8 @@ jobs:
           AD_FEISHU_SECRET: ${{ secrets.AD_FEISHU_SECRET }}
           AD_FEISHU_WEBHOOK_STABLE: ${{ secrets.AD_FEISHU_WEBHOOK_STABLE }}
           AD_FEISHU_SECRET_STABLE: ${{ secrets.AD_FEISHU_SECRET_STABLE }}
+          AD_FEISHU_WEBHOOK_ZHANG_STABLE: ${{ secrets.AD_FEISHU_WEBHOOK_ZHANG_STABLE }}
+          AD_FEISHU_SECRET_ZHANG_STABLE: ${{ secrets.AD_FEISHU_SECRET_ZHANG_STABLE }}
           AD_PUSH_TARGET: test
         run: |
           cd event-watch
@@ -93,6 +95,8 @@ jobs:
           AD_FEISHU_SECRET: ${{ secrets.AD_FEISHU_SECRET }}
           AD_FEISHU_WEBHOOK_STABLE: ${{ secrets.AD_FEISHU_WEBHOOK_STABLE }}
           AD_FEISHU_SECRET_STABLE: ${{ secrets.AD_FEISHU_SECRET_STABLE }}
+          AD_FEISHU_WEBHOOK_ZHANG_STABLE: ${{ secrets.AD_FEISHU_WEBHOOK_ZHANG_STABLE }}
+          AD_FEISHU_SECRET_ZHANG_STABLE: ${{ secrets.AD_FEISHU_SECRET_ZHANG_STABLE }}
           AD_PUSH_TARGET: test
         run: |
           cd academic-daily
@@ -136,6 +140,8 @@ jobs:
           AD_FEISHU_SECRET: ${{ secrets.AD_FEISHU_SECRET }}
           AD_FEISHU_WEBHOOK_STABLE: ${{ secrets.AD_FEISHU_WEBHOOK_STABLE }}
           AD_FEISHU_SECRET_STABLE: ${{ secrets.AD_FEISHU_SECRET_STABLE }}
+          AD_FEISHU_WEBHOOK_ZHANG_STABLE: ${{ secrets.AD_FEISHU_WEBHOOK_ZHANG_STABLE }}
+          AD_FEISHU_SECRET_ZHANG_STABLE: ${{ secrets.AD_FEISHU_SECRET_ZHANG_STABLE }}
           AD_PUSH_TARGET: test
         run: |
           cd event-watch
@@ -182,6 +188,8 @@ jobs:
           AD_FEISHU_SECRET: ${{ secrets.AD_FEISHU_SECRET }}
           AD_FEISHU_WEBHOOK_STABLE: ${{ secrets.AD_FEISHU_WEBHOOK_STABLE }}
           AD_FEISHU_SECRET_STABLE: ${{ secrets.AD_FEISHU_SECRET_STABLE }}
+          AD_FEISHU_WEBHOOK_ZHANG_STABLE: ${{ secrets.AD_FEISHU_WEBHOOK_ZHANG_STABLE }}
+          AD_FEISHU_SECRET_ZHANG_STABLE: ${{ secrets.AD_FEISHU_SECRET_ZHANG_STABLE }}
           AD_PUSH_TARGET: test
         run: |
           cd academic-daily
