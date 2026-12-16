@@ -274,12 +274,13 @@ def render(selected: list, stats: dict, *, day: str | None = None,
     domain_header = cfg.get("domain_header", "B5 核糖体休眠（近30天） · B4 应激翻译调控 · B1 翻译调控 · B3 冷冻电镜 · B2 线粒体翻译")
     back_href = cfg.get("back_href", "index.html")
     extra_header = cfg.get("extra_header", ' · <a href="weekly.html">科研周报 →</a>')
+    archive_href = cfg.get("archive_href", "archive/lilab/index.html")
     feedback_endpoint = cfg.get("feedback_endpoint") or os.environ.get("FEEDBACK_ENDPOINT", "")
     parts = [f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="feedback-endpoint" content="{_esc(feedback_endpoint)}">
 <title>{doc_title} {day}</title><style>{CSS}</style></head><body>
-<header><a class="hub-link" href="{back_href}">← 返回统一入口</a><h1>{heading} · {day}</h1>
+<header><a class="hub-link" href="{back_href}">← 返回统一入口</a> · <a class="hub-link" href="{archive_href}">历史归档 →</a><h1>{heading} · {day}</h1>
 <div class="sub">{domain_header} · 每日 {len(selected)} 条（已发表 {len(published_all)} · 预印本 {len(preprints_all)}）{extra_header} · <a href="#classification">分类标准</a></div>
 <div class="stats">{stat_html}</div>
 {legend_html}

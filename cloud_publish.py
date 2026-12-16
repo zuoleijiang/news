@@ -76,7 +76,7 @@ def publish_b_daily() -> None:
     day = dated[-1].stem
     raw = dated[-1].read_text(encoding="utf-8")
     (ROOT / "b").mkdir(parents=True, exist_ok=True)
-    (ROOT / "b" / "latest.html").write_text(_footer_link(raw, "../archive/lilab/index.html"), encoding="utf-8")
+    (ROOT / "b" / "latest.html").write_text(raw, encoding="utf-8")
     stats_src = b_out / "stats.html"
     if stats_src.exists():
         stats_raw = stats_src.read_text(encoding="utf-8")
@@ -87,10 +87,11 @@ def publish_b_daily() -> None:
         arch_stats = (stats_raw.replace('href="latest.html"', f'href="{day}.html"')
                          .replace('href="stats.html', f'href="stats-{day}.html"')
                          .replace('href="index.html"', 'href="../../index.html"'))
-        (arch_dir / f"stats-{day}.html").write_text(_footer_link(arch_stats, "../../../archive.html"), encoding="utf-8")
+        (arch_dir / f"stats-{day}.html").write_text(_footer_link(arch_stats, "../lilab/index.html"), encoding="utf-8")
     arch_daily = (raw.replace('href="stats.html#', f'href="stats-{day}.html#')
                      .replace('href="weekly.html"', 'href="../../weekly.html"')
                      .replace('href="news.html"', 'href="../../news.html"')
+                     .replace('href="archive/lilab/index.html"', 'href="../lilab/index.html"')
                      .replace('href="index.html"', 'href="../../index.html"'))
     (arch_dir / f"{day}.html").write_text(_footer_link(arch_daily, "../lilab/index.html"), encoding="utf-8")
     print("B daily published + archive", day)
@@ -102,11 +103,12 @@ def publish_b_celegans() -> None:
         return
     (ROOT / "b").mkdir(parents=True, exist_ok=True)
     raw = src.read_text(encoding="utf-8")
-    (ROOT / "b" / "celegans.html").write_text(_footer_link(raw, "../archive/zhanglab/index.html"), encoding="utf-8")
+    (ROOT / "b" / "celegans.html").write_text(raw, encoding="utf-8")
     day = _today()
     arch_dir = ROOT / "b" / "archive" / "zhanglab"
     arch_dir.mkdir(parents=True, exist_ok=True)
     arch_page = (raw.replace('href="index.html"', 'href="../../index.html"')
+                    .replace('href="archive/zhanglab/index.html"', 'href="index.html"')
                     .replace('href="weekly.html"', 'href="../../weekly.html"'))
     (arch_dir / f"{day}.html").write_text(_footer_link(arch_page, "index.html"), encoding="utf-8")
     print("B celegans published + archive", day)
@@ -119,7 +121,7 @@ def publish_weekly() -> None:
         return
     raw = src.read_text(encoding="utf-8")
     (ROOT / "b").mkdir(parents=True, exist_ok=True)
-    (ROOT / "b" / "weekly.html").write_text(_footer_link(raw, "../archive/weekly/index.html"), encoding="utf-8")
+    (ROOT / "b" / "weekly.html").write_text(_footer_link(raw, "archive/weekly/index.html"), encoding="utf-8")
     day = _today()
     arch_dir = ROOT / "b" / "archive" / "weekly"
     arch_dir.mkdir(parents=True, exist_ok=True)

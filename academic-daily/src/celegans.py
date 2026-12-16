@@ -153,6 +153,7 @@ def main():
         "plain_stats": True,
         "extra_header": "",
         "back_href": "index.html",
+        "archive_href": "archive/zhanglab/index.html",
         "legend_html": """<details class="legend" id="classification"><summary>分类标准与标签说明</summary>
 <b>本独立日报主题：</b>W1 = 秀丽线虫（Caenorhabditis elegans，重点）；W2 = 应激响应（热激、氧化应激、ER 应激、UPR、ISR、渗透/饥饿/缺氧等）；W3 = 翻译调控（核糖体、翻译起始/延伸/终止、tRNA、翻译质控等）。<br>
 <b>重点：</b>三个栏目均要求与秀丽线虫强相关（标题出现线虫，或摘要中多次出现线虫）；W2 为线虫应激响应，W3 为线虫翻译调控；不满足线虫强相关的非线虫研究不入选。<br>
