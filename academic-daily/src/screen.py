@@ -105,6 +105,23 @@ def load_b3_rules() -> dict:
             "quota": b3.get("daily_quota", "8-15")}
 
 
+def _ensure_preprint_slots(picked: list, kept: list, quota: int = 2) -> list:
+    """在不改变 top_n 的前提下，为已通过筛选的预印本保留最多 quota 个位置。"""
+    have = sum(1 for r in picked if r.get("is_preprint"))
+    if have >= quota:
+        return picked
+    for cand in (r for r in kept if r.get("is_preprint") and r not in picked):
+        if have >= quota:
+            break
+        idxs = [i for i, r in enumerate(picked) if not r.get("is_preprint")]
+        if not idxs:
+            break
+        idx = min(idxs, key=lambda i: picked[i].get("score", 0.0))
+        picked[idx] = cand
+        have += 1
+    return picked
+
+
 def _hit(term: str, text: str) -> bool:
     """关键词匹配：支持连字符/空格变体与常见复数形式，降低因词形变化漏检。"""
     term = (term or "").lower().strip()
@@ -454,6 +471,7 @@ def _screen_simple(records: list, domain: str, top_n: int) -> tuple[list, dict]:
                 replace_idx = len(picked) - 1
             if replace_idx is not None:
                 picked[replace_idx] = cand
+        picked = _ensure_preprint_slots(picked, kept)
     stats["kept"] = len(kept)
     stats["selected"] = len(picked)
     detail["kept"] = [_brief(r, domain, r.get("priority", "")) for r in kept]
@@ -562,6 +580,7 @@ def screen(records: list, *, domain: str = "B3", domain_boost: float = 1.3,
             author_count[akey] = author_count.get(akey, 0) + 1
         if len(picked) >= top_n:
             break
+    picked = _ensure_preprint_slots(picked, kept)
 
     stats["kept"] = len(kept)
     stats["selected"] = len(picked)

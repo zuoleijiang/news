@@ -27,6 +27,9 @@ BASE = os.environ.get("AD_LLM_BASE", "https://api.deepseek.com/v1").rstrip("/")
 KEY = os.environ.get("AD_LLM_KEY", "")
 MODEL = os.environ.get("AD_LLM_MODEL", "deepseek-chat")
 USAGE = {"prompt_tokens": 0, "completion_tokens": 0, "calls": 0}
+_LLM_FAILS = 0
+_LLM_DISABLED = False
+MAX_LLM_FAILS = 2
 
 HTML_HEAD = """<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>科研周报</title><style>
@@ -92,20 +95,30 @@ transition:opacity .2s;text-decoration:none}
 
 
 def _chat(system: str, user: str, max_tokens: int = 1200) -> str:
-    r = requests.post(f"{BASE}/chat/completions",
-                      headers={"Authorization": f"Bearer {KEY}", "Content-Type": "application/json"},
-                      json={"model": MODEL, "temperature": 0.2, "max_tokens": max_tokens,
-                            "messages": [{"role": "system", "content": system},
-                                         {"role": "user", "content": user}]},
-                      timeout=120)
-    if r.status_code >= 400:
-        raise RuntimeError(f"LLM HTTP {r.status_code}: {r.text[:200]}")
-    d = r.json()
-    u = d.get("usage") or {}
-    USAGE["prompt_tokens"] += int(u.get("prompt_tokens") or 0)
-    USAGE["completion_tokens"] += int(u.get("completion_tokens") or 0)
-    USAGE["calls"] += 1
-    return d["choices"][0]["message"]["content"]
+    global _LLM_FAILS, _LLM_DISABLED
+    if _LLM_DISABLED:
+        raise RuntimeError("LLM circuit open after consecutive failures")
+    try:
+        r = requests.post(f"{BASE}/chat/completions",
+                          headers={"Authorization": f"Bearer {KEY}", "Content-Type": "application/json"},
+                          json={"model": MODEL, "temperature": 0.2, "max_tokens": max_tokens,
+                                "messages": [{"role": "system", "content": system},
+                                             {"role": "user", "content": user}]},
+                          timeout=60)
+        if r.status_code >= 400:
+            raise RuntimeError(f"LLM HTTP {r.status_code}: {r.text[:200]}")
+        d = r.json()
+        u = d.get("usage") or {}
+        USAGE["prompt_tokens"] += int(u.get("prompt_tokens") or 0)
+        USAGE["completion_tokens"] += int(u.get("completion_tokens") or 0)
+        USAGE["calls"] += 1
+        _LLM_FAILS = 0
+        return d["choices"][0]["message"]["content"]
+    except Exception:
+        _LLM_FAILS += 1
+        if _LLM_FAILS >= MAX_LLM_FAILS:
+            _LLM_DISABLED = True
+        raise
 
 
 def _parse_json(txt: str):

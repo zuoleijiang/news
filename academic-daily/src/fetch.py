@@ -76,9 +76,12 @@ def _epmc_record(it: dict) -> dict | None:
 
 
 def fetch_europepmc(days: int = 4, limit: int = 300, terms: str | None = None,
-                    domain: str = "B3") -> list[dict]:
+                    domain: str = "B3", preprints_only: bool = False) -> list[dict]:
     s = session()
-    q = f"{terms or TERMS_B3} AND (FIRST_PDATE:[{_from(days)} TO {_to()}])"
+    base_terms = terms or TERMS_B3
+    q = f"{base_terms} AND (FIRST_PDATE:[{_from(days)} TO {_to()}])"
+    if preprints_only:
+        q += " AND SRC:PPR"
     out, cursor, pages = [], "*", 0
     while len(out) < limit and pages < 6:
         params = {"query": q, "format": "json", "pageSize": 100,
@@ -104,9 +107,101 @@ def fetch_europepmc(days: int = 4, limit: int = 300, terms: str | None = None,
     return out[:limit]
 
 
+# PubMed 直接检索（作为 Europe PMC 的补充，按 PMID/DOI 在后续统一去重）
+PUBMED_ESEARCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi"
+PUBMED_EFETCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
+
+
+def _pubmed_date(art) -> str:
+    j = art.find(".//Journal/JournalIssue/PubDate")
+    if j is None:
+        return ""
+    y = (j.findtext("Year") or "").strip()
+    if not y:
+        return ""
+    m = (j.findtext("Month") or "").strip()
+    d = (j.findtext("Day") or "").strip()
+    months = {x: i for i, x in enumerate(
+        ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
+    mm = months.get(m[:3].lower(), None)
+    if mm is None:
+        try:
+            mm = int(m)
+        except Exception:  # noqa: BLE001
+            mm = 1
+    dd = int(d) if d.isdigit() else 1
+    return f"{y}-{mm:02d}-{dd:02d}"
+
+
+def fetch_pubmed(days: int = 5, limit: int = 100, terms: str | None = None,
+                 domain: str = "B3") -> list[dict]:
+    s = session()
+    q = f"({terms or TERMS_B3}) AND (\"last {days} days\"[PDat])"
+    r = get(s, PUBMED_ESEARCH, params={
+        "db": "pubmed", "term": q, "retmax": limit, "retmode": "json",
+        "sort": "pub+date", "tool": "biomed-daily"}, timeout=40)
+    ids = ((r.json().get("esearchresult") or {}).get("idlist") or [])
+    if not ids:
+        return []
+    r2 = get(s, PUBMED_EFETCH, params={
+        "db": "pubmed", "id": ",".join(ids), "retmode": "xml",
+        "tool": "biomed-daily"}, timeout=60)
+    root = ET.fromstring(r2.content)
+    out = []
+    for art in root.findall(".//PubmedArticle"):
+        title_el = art.find("./MedlineCitation/Article/ArticleTitle")
+        title = re.sub(r"\s+", " ", "".join(title_el.itertext()) if title_el is not None else "").strip()
+        if not title:
+            continue
+        abst = []
+        for ae in art.findall("./MedlineCitation/Article/Abstract/AbstractText"):
+            txt = "".join(ae.itertext()).strip()
+            if txt:
+                label = ae.get("Label")
+                abst.append((label + ": " if label else "") + txt)
+        journal = art.findtext("./MedlineCitation/Article/Journal/Title") or ""
+        pmid = art.findtext("./MedlineCitation/PMID") or ""
+        doi = ""
+        for eid in art.findall("./MedlineCitation/Article/ELocationID"):
+            if (eid.get("EIdType") or "").lower() == "doi":
+                doi = (eid.text or "").strip()
+                break
+        if not doi:
+            for aid in art.findall("./PubmedData/ArticleIdList/ArticleId"):
+                if (aid.get("IdType") or "").lower() == "doi":
+                    doi = (aid.text or "").strip()
+                    break
+        authors = []
+        for au in art.findall("./MedlineCitation/Article/AuthorList/Author"):
+            ln = (au.findtext("LastName") or "").strip()
+            ini = (au.findtext("Initials") or "").strip()
+            coll = (au.findtext("CollectiveName") or "").strip()
+            if coll:
+                authors.append(coll)
+            elif ln:
+                authors.append((ln + " " + ini).strip())
+        ptypes = [x.text or "" for x in art.findall("./MedlineCitation/Article/PublicationTypeList/PublicationType")]
+        ptype = "; ".join(ptypes)
+        rec = {
+            "source": "pubmed", "external_id": pmid, "doi": doi, "title": title,
+            "abstract": " ".join(abst), "journal": journal, "pub_date": _pubmed_date(art),
+            "pub_type": ptype, "authors": ", ".join(authors),
+            "url": f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/" if pmid else "",
+            "is_preprint": "preprint" in ptype.lower(), "cited_by": 0,
+            "domain": domain,
+        }
+        if rec["title"] and rec["abstract"]:
+            out.append(rec)
+    log(f"pubmed[{domain}]: {len(out)} records")
+    return out[:limit]
+
+
 ARXIV_QUERY = ('(abs:"cryo-EM" OR abs:"cryo-ET" OR abs:"cryo-electron" OR abs:"subtomogram" '
                'OR abs:"cryoDRGN" OR abs:"particle picking" OR abs:"single-particle" '
-               'OR abs:"electron cryo-microscopy" OR abs:"cryo-FIB" OR abs:"MicroED")')
+               'OR abs:"electron cryo-microscopy" OR abs:"cryo-FIB" OR abs:"MicroED" '
+               'OR abs:"cryoSPARC" OR abs:"RELION" OR abs:"3D variability" OR abs:"helical reconstruction" '
+               'OR abs:"tomogram segmentation" OR abs:"AlphaFold" OR abs:"foundation model" '
+               'OR abs:"deep learning" OR abs:"diffusion model")')
 ARXIV_NS = {"a": "http://www.w3.org/2005/Atom"}
 
 

@@ -63,18 +63,27 @@ def digest_one(rec: dict, timeout: int = 60) -> dict | None:
     return {"takeaway": str(data.get("takeaway", "")).strip()[:160], "points": points}
 
 
-def enrich(items: list, limit: int = 12, sleep: float = 0.3) -> int:
-    """就地补充 takeaway/points，返回成功条数。失败不抛出。"""
+def enrich(items: list, limit: int = 12, sleep: float = 0.3, max_consecutive_failures: int = 2) -> int:
+    """就地补充 takeaway/points，返回成功条数。失败不抛出；连续失败后本轮熔断。"""
     if not KEY:
         return 0
     ok = 0
+    failures = 0
     for rec in items[:limit]:
         try:
             got = digest_one(rec)
             if got and got.get("takeaway"):
                 rec.update(got)
                 ok += 1
+                failures = 0
+            else:
+                failures += 1
         except Exception as e:  # noqa: BLE001
             rec["ai_error"] = str(e)[:120]
+            failures += 1
+        if failures >= max_consecutive_failures:
+            for rest in items[items.index(rec) + 1:limit]:
+                rest["ai_error"] = "AI circuit open after consecutive failures"
+            break
         time.sleep(sleep)
     return ok

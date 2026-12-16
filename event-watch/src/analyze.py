@@ -125,8 +125,15 @@ def analyze_follow(conn, fid: int, sources: dict | None = None) -> dict:
         print("未配置 AD_LLM_KEY")
         return {}
 
-    txt = llm.chat("你是严格的新闻事实分析编辑。只根据给定证据作答，只输出 JSON。", prompt,
-                   max_tokens=2500, temperature=0.1)
+    txt = ""
+    try:
+        txt = llm.chat("你是严格的新闻事实分析编辑。只根据给定证据作答，只输出 JSON。", prompt,
+                       max_tokens=2500, temperature=0.1)
+    except Exception as e:  # noqa: BLE001
+        from .common import log
+        log(f"analyze LLM failed fid={fid}: {e}")
+        print(f"LLM 分析暂不可用，保留旧分析：{e}")
+        return {}
     try:
         raw = llm._parse_json(txt)
     except Exception as e:  # noqa: BLE001

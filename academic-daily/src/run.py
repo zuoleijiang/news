@@ -8,7 +8,8 @@ from datetime import datetime
 
 from . import ai, push
 from .common import db, fingerprint, log
-from .fetch import TERMS_B1, TERMS_B2, TERMS_B3, fetch_arxiv, fetch_europepmc
+from .fetch import (TERMS_B1, TERMS_B2, TERMS_B3, fetch_arxiv,
+                   fetch_europepmc, fetch_pubmed)
 from .news import fetch_news
 from .render import render, write_html, write_json, write_stats
 from .screen import _brief, persist, screen
@@ -35,9 +36,16 @@ def main(argv=None) -> int:
                                ("B2", TERMS_B2, 180)):
         try:
             records += fetch_europepmc(days=args.days, limit=lim, terms=terms, domain=domain)
+            records += fetch_europepmc(days=args.days, limit=min(lim, 120), terms=terms,
+                                       domain=domain, preprints_only=True)
         except Exception as e:  # noqa: BLE001
             log(f"europepmc {domain} failed: {e}")
             print(f"Europe PMC {domain} 失败:", e, file=sys.stderr)
+        try:
+            records += fetch_pubmed(days=args.days, limit=120, terms=terms, domain=domain)
+        except Exception as e:  # noqa: BLE001
+            log(f"pubmed {domain} failed: {e}")
+            print(f"PubMed {domain} 失败:", e, file=sys.stderr)
 
     if not args.no_arxiv:
         try:
