@@ -178,7 +178,9 @@ def render(selected: list, stats: dict, *, day: str | None = None,
 <div class="links">{''.join(links)}</div></article>""")
 
     parts.append('<h2>科研新闻与行业动态（非论文条目）</h2>')
-    parts.append('<div class="note">按重要性和时间排序，直接展示前 5 条；撤稿与科研诚信条目带红色标记，其余可点击展开。完整历史可在科研新闻检索页查看。</div>')
+    parts.append('<div class="note">常规科研新闻按重要性和时间排序，直接展示前 5 条；'
+                 '撤稿/更正/科研诚信条目与主新闻分开，默认折叠，不占用前 5 条名额。'
+                 '完整历史可在科研新闻检索页查看。</div>')
     if not news_items:
         parts.append('<div class="note">今日无匹配的科研新闻。</div>')
     else:
@@ -191,16 +193,29 @@ def render(selected: list, stats: dict, *, day: str | None = None,
                     f'{_esc((it.get("published_iso") or "")[:10])}</div>'
                     f'<div class="nt">{link}</div>'
                     f'<div class="nx">{_esc(it.get("summary"), 260)}</div></div>')
-        # 按重要性 + 时间排序；页面只直接展示前 5 条，其余折叠展开，避免新闻区过长
-        ranked = sorted(news_items,
+        # 撤稿/科研诚信与常规科研新闻分开，避免撤稿信息占据主新闻名额
+        regular = [it for it in news_items if not it.get("integrity")]
+        integrity = [it for it in news_items if it.get("integrity")]
+        ranked = sorted(regular,
                         key=lambda it: (_news_importance(it), it.get("published_iso") or ""),
                         reverse=True)
         top_news, rest_news = ranked[:5], ranked[5:]
+        if not ranked:
+            parts.append('<div class="note">今日暂无常规科研新闻。</div>')
         parts.extend(news_html(it) for it in top_news)
         if rest_news:
             parts.append(
                 f'<details style="margin:10px 0"><summary>展开其余 {len(rest_news)} 条科研新闻</summary>'
                 + "".join(news_html(it) for it in rest_news) + '</details>')
+        if integrity:
+            integrity_sorted = sorted(
+                integrity,
+                key=lambda it: (_news_importance(it), it.get("published_iso") or ""),
+                reverse=True)
+            parts.append(
+                f'<details style="margin:10px 0"><summary>撤稿与科研诚信（{len(integrity_sorted)} 条，默认折叠）</summary>'
+                '<div class="note">撤稿、更正、科研诚信相关条目，与常规科研新闻分开展示。</div>'
+                + "".join(news_html(it) for it in integrity_sorted) + '</details>')
 
     ai_note = ("AI 要点：本次已生成。" if any(r.get("takeaway") for r in selected)
                else "AI 要点：未启用（未设置 AD_LLM_KEY）。")
