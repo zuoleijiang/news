@@ -96,12 +96,18 @@ transition:opacity .2s;text-decoration:none}
 .tab{border:2px solid #cbd5e1;background:#fff;border-radius:16px;padding:7px 14px;font-size:13.5px;font-weight:650;color:#334155;cursor:pointer;box-shadow:0 1px 2px rgba(15,23,42,.05)}
 .tab:hover{border-color:var(--accent);color:var(--accent)}
 .tab.active{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 3px 8px rgba(15,118,110,.28)}
+.group-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.gtab{border:2px solid #cbd5e1;background:#fff;border-radius:14px;padding:5px 11px;font-size:12.5px;font-weight:650;color:#334155;cursor:pointer}
+.gtab:hover{border-color:var(--accent);color:var(--accent)}
+.gtab.active{background:#0f766e;color:#fff;border-color:#0f766e}
+
 .panel{display:none} .panel.active{display:block}
 font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 2px 6px rgba(15,118,110,.22)}
 
 .mobile-tabs{display:none}
 @media(max-width:640px){
-  .tabs{display:none}
+  .tabs{display:none;}
+  .group-tabs{display:none}
   .mobile-tabs{display:block;position:sticky;top:0;z-index:35;width:100%;margin:8px 0;padding:8px 10px;font-size:14px;font-weight:600;color:#0f172a;background:#f1f5f9;border:2px solid #cbd5e1;border-radius:10px;box-shadow:0 2px 5px rgba(15,23,42,.06);transition:transform .18s ease}
   .mobile-tabs.hidden{transform:translateY(-110%)}
 }
@@ -296,6 +302,17 @@ TR_SCRIPT = r"""
 """
 
 
+WEEKLY_GROUPS = [
+    ("life", "生命与医学", ["molcell", "compbio", "neuro", "immunomicro", "genome", "oncology", "clinical", "publichealth"]),
+    ("physical", "物质与工程", ["chemmat", "physastro", "earthclimate", "agrieco", "mech", "ee", "aero", "civil", "nuclear"]),
+    ("info", "数学与信息", ["math", "cs", "ai"]),
+    ("industry", "产业与学术", ["industry"]),
+    ("domestic", "国内新闻补充", ["domestic"]),
+]
+_GROUP_ORDER = {fid: (gi, fi) for gi, (_, _, ids) in enumerate(WEEKLY_GROUPS) for fi, fid in enumerate(ids)}
+_GROUP_NAMES = {gid: name for gid, name, _ in WEEKLY_GROUPS}
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="科研周报：各领域 1–3 条本周大事件")
     ap.add_argument("--days", type=int, default=7)
@@ -309,8 +326,11 @@ def main(argv=None) -> int:
 
     wcfg = yaml.safe_load(open(CONFIG / "weekly_fields.yml", encoding="utf-8")) or {}
     fields = wcfg.get("fields") or []
-    # 产业政策与学术动态仍排最后，但不再显示“固定栏目”标识
-    fields = sorted(fields, key=lambda f: 1 if f.get("id") == "industry" else 0)
+    # 按分级领域顺序排列；国内新闻补充固定放最后
+    fields = sorted(fields, key=lambda f: _GROUP_ORDER.get(f.get("id"), (99, 99)))
+    for _f in fields:
+        if _f.get("id") == "domestic":
+            _f["name"] = "国内新闻补充"
     cand_n = int(wcfg.get("candidate_per_field", 15))
     items = fetch_all(args.days)
     items = uniq_by_key(items)
@@ -412,13 +432,25 @@ def main(argv=None) -> int:
              f'<header class="hero" id="top"><a class="hub-link" href="index.html">← 返回统一入口</a><h1>科研周报 · 本周大事新闻</h1>'
              f'<div class="sub">{start} ~ {end} · 各主要领域本周大事新闻 · 每领域 5–10 条</div>'
              f'<div class="stats">共 {len(results)} 个栏目 · {sum(len(r["chosen"]) for r in results)} 条 · 点击领域标签切换，不在同一页平铺</div></header>']
+    present = {r["field"].get("id"): r for r in results}
+    active_groups = []
+    for gid, gname, ids in WEEKLY_GROUPS:
+        if any(i in present for i in ids):
+            active_groups.append((gid, gname, [i for i in ids if i in present]))
+    if not active_groups:
+        active_groups = [("other", "其他", [r["field"].get("id") for r in results])]
+    parts.append('<div class="group-tabs" role="tablist" aria-label="周报分类">' + "".join(
+        f'<button type="button" class="gtab{" active" if gi == 0 else ""}" data-wgroup="{gid}">{escape(gname)}</button>'
+        for gi, (gid, gname, _) in enumerate(active_groups)) + '</div>')
+    first_group = active_groups[0][0]
+    first_field = active_groups[0][2][0] if active_groups[0][2] else results[0]["field"].get("id")
     parts.append('<div class="tabs" role="tablist" aria-label="周报领域切换">' + "".join(
-        f'<button type="button" class="tab{" active" if i == 0 else ""}" data-wtab="{r["field"].get("id", f"f{i}")}" '
-        f'role="tab" aria-selected="{"true" if i == 0 else "false"}">{escape(r["field"]["name"])} {len(r["chosen"])}</button>'
+        f'<button type="button" class="tab{" active" if r["field"].get("id") == first_field else ""}" data-wtab="{r["field"].get("id", f"f{i}")}" data-wgroup="{next((g for g,n,ids in active_groups if r["field"].get("id") in ids), "other")}" role="tab" aria-selected="{"true" if r["field"].get("id") == first_field else "false"}">{escape(r["field"]["name"])} {len(r["chosen"])}</button>'
         for i, r in enumerate(results)) + '</div>')
     parts.append('<select class="mobile-tabs" id="mobile-tabs" aria-label="选择周报栏目">' + "".join(
-        f'<option value="{r["field"].get("id", f"f{i}")}">{escape(r["field"]["name"])}（{len(r["chosen"])}）</option>'
-        for i, r in enumerate(results)) + '</select>')
+        f'<optgroup label="{escape(gname)}">' + "".join(
+            f'<option value="{fid}">{escape(present[fid]["field"]["name"])}（{len(present[fid]["chosen"])}）</option>'
+            for fid in ids) + '</optgroup>' for gid, gname, ids in active_groups) + '</select>')
     for i, r in enumerate(results):
         f = r["field"]
         fid = f.get("id", f"f{i}")
@@ -444,6 +476,11 @@ def main(argv=None) -> int:
     parts.append("""<script>
 (function(){
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabs .tab'));
+  function setGroup(gid, activateFirst){
+    document.querySelectorAll('.gtab').forEach(function(g){ g.classList.toggle('active', g.dataset.wgroup === gid); });
+    document.querySelectorAll('.tabs .tab').forEach(function(t){ t.style.display = (t.dataset.wgroup === gid) ? '' : 'none'; });
+    if (activateFirst) { var first = document.querySelector('.tabs .tab[data-wgroup="' + gid + '"]'); if (first) first.click(); }
+  }
   tabs.forEach(function(b){ b.addEventListener('click', function(){
     tabs.forEach(function(x){ x.classList.remove('active'); x.setAttribute('aria-selected','false'); });
     document.querySelectorAll('.wpanel').forEach(function(x){ x.classList.remove('active'); });
@@ -451,10 +488,12 @@ def main(argv=None) -> int:
     var p = document.querySelector('.wpanel[data-wtab="' + b.dataset.wtab + '"]');
     if (p) p.classList.add('active');
   });});
+  document.querySelectorAll('.gtab').forEach(function(g){ g.addEventListener('click', function(){ setGroup(g.dataset.wgroup, true); }); });
+  setGroup(document.querySelector('.gtab.active') ? document.querySelector('.gtab.active').dataset.wgroup : 'life', false);
   var top = document.getElementById('to-top');
   window.addEventListener('scroll', function(){ if (top) top.classList.toggle('show', window.scrollY > 420); }, {passive:true});
   var msel = document.getElementById('mobile-tabs');
-  if (msel) { msel.addEventListener('change', function(){ var t = document.querySelector('.tabs .tab[data-wtab="' + msel.value + '"]'); if (t) t.click(); }); }
+  if (msel) { msel.addEventListener('change', function(){ var t = document.querySelector('.tabs .tab[data-wtab="' + msel.value + '"]'); if (t) { if (t.dataset.wgroup) setGroup(t.dataset.wgroup, false); t.click(); } }); }
   var mbar = document.querySelector('.mobile-tabs'); var lastY = window.scrollY || 0;
   window.addEventListener('scroll', function(){ if (!mbar) return; var y = window.scrollY || 0; if (y > 120 && y > lastY + 4) mbar.classList.add('hidden'); else if (y < lastY - 4 || y < 80) mbar.classList.remove('hidden'); lastY = y; }, {passive:true});
 })();
