@@ -148,6 +148,8 @@ _TR_SCRIPT = r"""
   var LS='news_tr_cache_v1';
   var cache={}; try{cache=JSON.parse(localStorage.getItem(LS)||'{}')||{};}catch(e){}
   function save(){try{localStorage.setItem(LS,JSON.stringify(cache));}catch(e){}}
+  function bad(z){return !z || /INVALID SOURCE|QUOTA|MYMEMORY WARNING|NO QUERY SPECIFIED|LANGUAGE PAIR|'AUTO'/i.test(String(z));}
+  Object.keys(cache).forEach(function(k){if(bad(cache[k])) delete cache[k];}); save();
   function addBtn(el,text,key){
     if(el.dataset.trDone)return; el.dataset.trDone='1';
     var btn=document.createElement('button'); btn.type='button'; btn.className='tr-btn'; btn.textContent='点击翻译';
@@ -161,7 +163,7 @@ _TR_SCRIPT = r"""
       fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text.slice(0,400))+'&langpair=autodetect|zh-CN',{cache:'no-store'})
         .then(function(r){return r.json();}).then(function(j){
           var z=j&&j.responseData&&j.responseData.translatedText;
-          if(!z) throw new Error('empty translation');
+          if(bad(z) || (j&&j.quotaFinished)) throw new Error('translation error');
           cache[key]=z; save(); box.textContent='中文：'+z; box.hidden=false; btn.disabled=false; btn.textContent='收起翻译';
         }).catch(function(){ btn.disabled=false; btn.textContent='翻译失败，重试'; });
     });
