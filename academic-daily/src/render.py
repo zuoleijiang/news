@@ -60,6 +60,19 @@ footer{margin-top:26px;font-size:12px;color:#94a3b8;line-height:1.9;border-top:1
 .news-item .nt{font-weight:600;font-size:14.5px;margin:2px 0 3px}
 .news-item .nt a{color:#1e293b}
 .news-item .nx{font-size:13px;color:#64748b}
+.stat-link{border:none;background:none;padding:0;margin:0;font:inherit;color:#64748b;cursor:pointer;border-bottom:1px dotted #94a3b8}
+.stat-link b{color:#334155;font-weight:600}
+.stat-link:hover{color:#0f766e;border-color:#0f766e}
+.stat-hint{color:#94a3b8;font-size:11.5px;margin-left:4px}
+.stat-modal{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:100;display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;overflow:auto}
+.stat-modal[hidden]{display:none}
+.stat-box{background:#fff;max-width:760px;width:100%;border-radius:12px;padding:16px 18px;box-shadow:0 10px 30px rgba(0,0,0,.2);max-height:86vh;overflow:auto}
+.stat-close{float:right;border:none;background:#f1f5f9;border-radius:50%;width:30px;height:30px;font-size:18px;line-height:28px;cursor:pointer;color:#475569}
+.bucket-head{font-size:14px;font-weight:600;color:#0f172a;margin:2px 0 6px}
+.bucket-list{list-style:none;padding:0;margin:6px 0 0}
+.bucket-list li{padding:9px 0;border-top:1px dashed #e2e8f0;font-size:13.5px;line-height:1.5}
+.bucket-list li a{color:#1e293b}
+.bucket-list .bm{display:block;font-size:11.5px;color:#94a3b8;margin-top:2px}
 """
 
 
@@ -71,21 +84,29 @@ def _esc(s, n: int | None = None) -> str:
 
 
 def render(selected: list, stats: dict, *, day: str | None = None,
-           params: str = "", news_items: list | None = None) -> str:
+           params: str = "", news_items: list | None = None,
+           details: dict | None = None) -> str:
     day = day or datetime.now().strftime("%Y-%m-%d")
     news_items = news_items or []
+    stat_defs = [
+        ("received", "抓取"), ("kept", "入库"), ("selected", "入选"),
+        ("dropped_no_anchor", "无锚点"), ("dropped_no_match", "未命中"),
+        ("dropped_admission", "未过准入"), ("dropped_insitu", "原位未达标"),
+    ]
+    if details is not None:
+        stat_html = " · ".join(
+            f'<button class="stat-link" data-bucket="{k}">{label} <b>{stats.get(k, 0)}</b></button>'
+            for k, label in stat_defs)
+        stat_html += ' <span class="stat-hint">（点击数字查看文章列表）</span>'
+    else:
+        stat_html = " · ".join(
+            f'{label} <b>{stats.get(k, 0)}</b>' for k, label in stat_defs)
     parts = [f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>学术日报 {day}</title><style>{CSS}</style></head><body>
 <header><h1>学术日报 · {day}</h1>
 <div class="sub">B1 翻译调控 · B2 线粒体翻译 · B3 冷冻电镜 · 每日 {stats.get('selected', 0)} 条 · <a href="weekly.html">科研周报 →</a></div>
-<div class="stats">抓取 <b>{stats.get('received', 0)}</b> ·
-入库 <b>{stats.get('kept', 0)}</b> ·
-入选 <b>{stats.get('selected', 0)}</b> ·
-无锚点 <b>{stats.get('dropped_no_anchor', 0)}</b> ·
-未命中 <b>{stats.get('dropped_no_match', 0)}</b> ·
-未过准入 <b>{stats.get('dropped_admission', 0)}</b> ·
-原位未达标 <b>{stats.get('dropped_insitu', 0)}</b></div>
+<div class="stats">{stat_html}</div>
 </header>"""]
 
     if not selected:
@@ -156,7 +177,51 @@ def render(selected: list, stats: dict, *, day: str | None = None,
 生成时间 {datetime.now().strftime('%Y-%m-%d %H:%M')} · 参数 {_esc(params)}<br>
 {ai_note} 原位结构门槛：优于 {6.0:.0f} Å，或与翻译机器相关。<br>
 准入判据：提出新方法 / 达到新能力边界 / 给出可复用工具，三选一；算法类须有成型应用。
-</footer></body></html>""")
+</footer>""")
+
+    if details is not None:
+        reason_zh = {
+            "no_anchor": "无 B3 锚点", "no_priority_match": "未命中优先规则",
+            "novelty_formulation": "纳米制剂/剂型排除", "novelty_no_evidence": "缺实验/机制证据",
+            "review/editorial": "综述/社论", "no_application": "缺应用证据",
+        }
+        for k, label in stat_defs:
+            items = details.get(k) or []
+            lis = []
+            for it in items:
+                title = it.get("title") or ""
+                url = it.get("url") or ""
+                ttl = (f'<a href="{_esc(url)}" target="_blank" rel="noopener">{_esc(title, 180)}</a>'
+                       if url else _esc(title, 180))
+                rsn = reason_zh.get(it.get("reason"), it.get("reason") or "")
+                bits = [it.get("domain"), it.get("source"), it.get("pub_date"), rsn]
+                meta = " · ".join(str(b) for b in bits if b)
+                lis.append(f'<li>{ttl}<span class="bm">{_esc(meta)}</span></li>')
+            empty = '<div class="note">本类暂无条目。</div>' if not lis else ""
+            parts.append(f'<template id="bucket-{k}"><div class="bucket-head">{label} · {len(items)} 篇</div>'
+                         f'{empty}<ul class="bucket-list">{"".join(lis)}</ul></template>')
+        parts.append('<div id="stat-modal" class="stat-modal" hidden><div class="stat-box">'
+                     '<button class="stat-close" aria-label="关闭">×</button>'
+                     '<div id="stat-body"></div></div></div>')
+        parts.append("""<script>
+(function(){
+  var modal=document.getElementById('stat-modal'); if(!modal) return;
+  var body=document.getElementById('stat-body');
+  function close(){modal.hidden=true;document.body.style.overflow='';}
+  document.querySelectorAll('.stat-link').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=document.getElementById('bucket-'+b.dataset.bucket); if(!t) return;
+      body.innerHTML=''; body.appendChild(t.content.cloneNode(true));
+      modal.hidden=false; document.body.style.overflow='hidden';
+    });
+  });
+  modal.addEventListener('click',function(e){
+    if(e.target===modal||e.target.classList.contains('stat-close')) close();
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape') close();});
+})();
+</script>""")
+    parts.append('</body></html>')
     return "".join(parts)
 
 

@@ -304,6 +304,18 @@ def classify_b2(rec: dict, rules: dict) -> dict:
             "signals": ["evidence:" + ev[0]], "n_hits": len(nov_title)}
 
 
+def _brief(rec: dict, domain: str = "", reason: str = "") -> dict:
+    return {
+        "title": rec.get("title") or "",
+        "source": rec.get("journal") or rec.get("source") or "",
+        "pub_date": rec.get("pub_date") or "",
+        "url": rec.get("url") or "",
+        "doi": rec.get("doi") or "",
+        "domain": rec.get("domain") or domain,
+        "reason": reason,
+    }
+
+
 def _screen_simple(records: list, domain: str, top_n: int) -> tuple[list, dict]:
     journals = load_journals()
     adm = (load_yaml("scoring.yml") or {}).get("admission") or {}
@@ -319,6 +331,9 @@ def _screen_simple(records: list, domain: str, top_n: int) -> tuple[list, dict]:
     stats = {"received": len(records), "dropped_excluded": 0, "dropped_no_match": 0,
              "dropped_admission": 0, "dropped_source": 0, "dropped_low_score": 0,
              "duplicate": 0, "already_sent": 0, "kept": 0, "selected": 0}
+    detail = {k: [] for k in ("received", "kept", "selected", "dropped_no_anchor",
+                               "dropped_no_match", "dropped_admission", "dropped_insitu")}
+    detail["received"] = [_brief(r, domain) for r in records]
     seen_fp, seen_doi, kept = set(), set(), []
     for rec in records:
         if NONARTICLE_TITLE.match(rec.get("title") or ""):
@@ -328,6 +343,7 @@ def _screen_simple(records: list, domain: str, top_n: int) -> tuple[list, dict]:
             pt = (rec.get("pub_type") or "").lower()
             if "review" in pt or "editorial" in pt or "comment" in pt:
                 stats["dropped_admission"] += 1
+                detail["dropped_admission"].append(_brief(rec, domain, "review/editorial"))
                 continue
         v = (classify_b1 if domain == "B1" else classify_b2)(rec, rules)
         if not v["ok"]:
@@ -335,8 +351,10 @@ def _screen_simple(records: list, domain: str, top_n: int) -> tuple[list, dict]:
                 stats["dropped_excluded"] += 1
             elif v["reason"] == "no_priority_match":
                 stats["dropped_no_match"] += 1
+                detail["dropped_no_match"].append(_brief(rec, domain, v["reason"]))
             else:
                 stats["dropped_admission"] += 1
+                detail["dropped_admission"].append(_brief(rec, domain, v["reason"]))
             continue
         fp = fingerprint(rec["title"])
         if fp in sent:
@@ -378,6 +396,9 @@ def _screen_simple(records: list, domain: str, top_n: int) -> tuple[list, dict]:
             break
     stats["kept"] = len(kept)
     stats["selected"] = len(picked)
+    detail["kept"] = [_brief(r, domain, r.get("priority", "")) for r in kept]
+    detail["selected"] = [_brief(r, domain, r.get("priority", "")) for r in picked]
+    stats["_detail"] = detail
     return picked, stats
 
 
@@ -402,6 +423,9 @@ def screen(records: list, *, domain: str = "B3", domain_boost: float = 1.3,
              "dropped_no_match": 0, "dropped_admission": 0, "dropped_insitu": 0,
              "dropped_source": 0, "dropped_low_score": 0, "dropped_no_app": 0,
              "duplicate": 0, "already_sent": 0}
+    detail = {k: [] for k in ("received", "kept", "selected", "dropped_no_anchor",
+                               "dropped_no_match", "dropped_admission", "dropped_insitu")}
+    detail["received"] = [_brief(r, "B3") for r in records]
 
     # 近 7 天已推送过的条目不再重复推送（当天重跑不受影响，保证结果可复现）
     sent = {r[0] for r in conn.execute(
@@ -416,14 +440,18 @@ def screen(records: list, *, domain: str = "B3", domain_boost: float = 1.3,
                 stats["dropped_excluded"] += 1
             elif v["reason"] == "no_anchor":
                 stats["dropped_no_anchor"] += 1
+                detail["dropped_no_anchor"].append(_brief(rec, "B3", v["reason"]))
             elif v["reason"] == "no_priority_match":
                 stats["dropped_no_match"] += 1
+                detail["dropped_no_match"].append(_brief(rec, "B3", v["reason"]))
             elif v["reason"].startswith("insitu_"):
                 stats["dropped_insitu"] += 1
+                detail["dropped_insitu"].append(_brief(rec, "B3", v["reason"]))
             elif v["reason"] == "no_application":
                 stats["dropped_no_app"] += 1
             else:
                 stats["dropped_admission"] += 1
+                detail["dropped_admission"].append(_brief(rec, "B3", v["reason"]))
             continue
         fp = fingerprint(rec["title"])
         if fp in sent:
@@ -453,6 +481,7 @@ def screen(records: list, *, domain: str = "B3", domain_boost: float = 1.3,
     before = len(kept)
     kept = [r for r in kept if r["score"] >= min_score]
     stats["dropped_low_score"] = before - len(kept)
+    detail["kept"] = [_brief(r, "B3", r.get("priority", "")) for r in kept]
 
     # 多样性：同通讯作者 <=2，同 bucket <=3，P0 两类各保 1
     picked, bucket_count, author_count = [], {}, {}
@@ -472,6 +501,8 @@ def screen(records: list, *, domain: str = "B3", domain_boost: float = 1.3,
 
     stats["kept"] = len(kept)
     stats["selected"] = len(picked)
+    detail["selected"] = [_brief(r, "B3", r.get("priority", "")) for r in picked]
+    stats["_detail"] = detail
     return picked, stats
 
 

@@ -11,7 +11,7 @@ from .common import db, fingerprint, log
 from .fetch import TERMS_B1, TERMS_B2, TERMS_B3, fetch_arxiv, fetch_europepmc
 from .news import fetch_news
 from .render import render, write_html, write_json
-from .screen import persist, screen
+from .screen import _brief, persist, screen
 
 
 def main(argv=None) -> int:
@@ -47,6 +47,8 @@ def main(argv=None) -> int:
             print("arXiv 失败:", e, file=sys.stderr)
 
     selected, stats = [], {"received": len(records), "kept": 0, "selected": 0}
+    details = {k: [] for k in ("received", "kept", "selected", "dropped_no_anchor",
+                               "dropped_no_match", "dropped_admission", "dropped_insitu")}
     per_stats = {}
     for domain in ("B1", "B2", "B3"):
         drows = [r for r in records if r.get("domain") == domain]
@@ -54,6 +56,8 @@ def main(argv=None) -> int:
             continue
         sel, st = screen(drows, domain=domain, top_n=args.top)
         selected += sel
+        for k in details:
+            details[k].extend((st.get("_detail") or {}).get(k) or [])
         per_stats[domain] = st
         stats["kept"] += st.get("kept", 0)
         stats["dropped_no_anchor"] = stats.get("dropped_no_anchor", 0) + st.get("dropped_no_anchor", 0)
@@ -100,6 +104,7 @@ def main(argv=None) -> int:
     stats["dropped_cross_domain_dup"] = len(selected) - len(deduped)
     selected = deduped
     stats["selected"] = len(selected)
+    details["selected"] = [_brief(r, r.get("domain") or "", r.get("priority") or "") for r in selected]
 
     ai_ok = 0
     if args.ai:
@@ -119,7 +124,8 @@ def main(argv=None) -> int:
             log("news failed: " + str(e))
 
     params = f"days={args.days} top={args.top} sources={len(records)} ai={ai_ok} news={len(news_items)}"
-    html_path = write_html(render(selected, stats, params=params, news_items=news_items))
+    html_path = write_html(render(selected, stats, params=params, news_items=news_items,
+                                  details=details))
     json_path = write_json(selected, stats, news_items=news_items)
 
     conn = db()
