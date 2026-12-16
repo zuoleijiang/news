@@ -368,6 +368,27 @@ def _action_ui_script() -> str:
 </script>"""
 
 
+def _title_key(s) -> str:
+    import re as _re
+    return _re.sub(r"\W+", "", (s or "").lower())[:100]
+
+
+def _dedupe_articles(articles):
+    """显示层去重：同一标题或同一 URL 只保留一条（避免同一媒体多个 feed 重复）。"""
+    out, seen_title, seen_url = [], set(), set()
+    for a in articles or []:
+        key = _title_key(a.get("title"))
+        url = (a.get("url") or "").strip().lower()
+        if (key and key in seen_title) or (url and url in seen_url):
+            continue
+        if key:
+            seen_title.add(key)
+        if url:
+            seen_url.add(url)
+        out.append(a)
+    return out
+
+
 def _pub_name(a, sources):
     src = sources.get(a.get("source_id"), {})
     return src.get("publisher") or a.get("source_id") or "?"
@@ -455,7 +476,7 @@ def render_event(ev: dict, members: list[dict], sources: dict, followed_id: int 
                   f'{extra}</li>')
 
     reports = []
-    for m in sorted(members, key=lambda x: -x["weight"]):
+    for m in sorted(_dedupe_articles(members), key=lambda x: -x["weight"]):
         src = sources.get(m["source_id"], {})
         reports.append(f'<li><a href="{esc(m["url"])}" target="_blank" rel="noopener">{esc(m["title"])}</a>'
                        f'<div class="meta">{esc(src.get("name", m["source_id"]))} · {esc(src.get("city", ""))} · '
@@ -905,7 +926,7 @@ TOPICS_OUT = OUT / "topics"
 
 
 def render_topic(tp: dict, events: list[dict], sources: dict) -> str:
-    arts = tp.get("articles") or []
+    arts = _dedupe_articles(tp.get("articles") or [])
     ev_by_id = {e["id"]: e for e in events}
     evs = [ev_by_id[i] for i in (tp.get("event_ids") or []) if i in ev_by_id]
     evs.sort(key=lambda e: e.get("heat", 0), reverse=True)

@@ -35,6 +35,9 @@ PROMPT = """事件：{title}
 }}
 
 规则：
+- 只围绕事件标题所指的核心主体和核心动作分析；只使用与之直接相关的证据；
+- 不要把报道中顺带提及的第三方、背景人物或相邻事件写进 confirmed_facts/differences/timeline；
+  除非该证据直接说明其与核心事件发生了行动或影响关系；无法确认关系时放入 gaps 或 unverified；
 - confirmed_facts 只写被至少两个独立来源或明确官方机构（标 T1）支持的事实；evidence 只能用 E 编号，且至少 1 个有效编号；
 - differences 写各方表述不同之处并标明谁说了什么，evidence 用 E 编号；
 - unverified 写单一来源、未经证实或相互冲突的说法，evidence 用 E 编号；

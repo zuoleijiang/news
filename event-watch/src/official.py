@@ -21,15 +21,18 @@ def build_official(conn, days: int = 2, limit: int = 8) -> list[dict]:
     since = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
     rows = conn.execute(
         "SELECT * FROM articles WHERE published >= ? ORDER BY published DESC", (since,)).fetchall()
-    out, seen = [], set()
+    out, seen, seen_urls = [], set(), set()
     for r in rows:
         sid = r["source_id"]
         if sid not in ids:
             continue
         key = re.sub(r"\W+", "", (r["title"] or "").lower())[:90]
-        if not key or key in seen:
+        url_key = (r["url"] or "").strip().lower()
+        if not key or key in seen or (url_key and url_key in seen_urls):
             continue
         seen.add(key)
+        if url_key:
+            seen_urls.add(url_key)
         s = src_cfg.get(sid, {})
         out.append({
             "id": r["id"], "source_id": sid,
