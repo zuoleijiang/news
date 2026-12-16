@@ -656,3 +656,10 @@
 [2026-12-16 10:21:50] europepmc[W3]: 34 records (days=5)
 [2026-12-16 10:21:51] pubmed[W3]: 80 records
 [2026-12-16 10:22:08] zhang stable feishu skipped: empty webhook
+[2026-12-16 10:23:55] weekly candidates: 393
+[2026-12-16 10:26:04] must-read fetch B1 failed: GET failed https://www.ebi.ac.uk/europepmc/webservices/rest/search: HTTP 503
+[2026-12-16 10:26:26] must-read fetch B2 failed: GET failed https://www.ebi.ac.uk/europepmc/webservices/rest/search: HTTP 503
+[2026-12-16 10:27:07] must-read fetch B3 failed: GET failed https://www.ebi.ac.uk/europepmc/webservices/rest/search: HTTP 503
+[2026-12-16 10:27:07] must-read pool: 0
+[2026-12-16 10:27:07] must-read: B1=0, B2=0, B3=0, cross=0
+[2026-12-16 10:27:54] feishu[test] push ok
