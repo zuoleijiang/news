@@ -521,3 +521,29 @@
 [2026-12-16 08:49:01] europepmc[W3]: 200 records (days=5)
 [2026-12-16 08:49:17] europepmc[W3]: 34 records (days=5)
 [2026-12-16 08:49:18] pubmed[W3]: 80 records
+[2026-12-16 09:00:30] run start days=5 top=8 ai=True
+[2026-12-16 09:01:25] europepmc[B3]: 162 records (days=5)
+[2026-12-16 09:01:54] europepmc[B3]: 51 records (days=5)
+[2026-12-16 09:01:55] pubmed[B3]: 117 records
+[2026-12-16 09:02:29] europepmc[B1]: 200 records (days=5)
+[2026-12-16 09:02:54] europepmc[B1]: 34 records (days=5)
+[2026-12-16 09:02:55] pubmed[B1]: 120 records
+[2026-12-16 09:03:27] europepmc[B2]: 34 records (days=5)
+[2026-12-16 09:05:19] europepmc[B2]: 2 records (days=5)
+[2026-12-16 09:05:20] pubmed[B2]: 68 records
+[2026-12-16 09:06:24] europepmc B4 failed: GET failed https://www.ebi.ac.uk/europepmc/webservices/rest/search: HTTP 503
+[2026-12-16 09:06:25] pubmed[B4]: 120 records
+[2026-12-16 09:06:27] arxiv: 300 records
+[2026-12-16 09:07:08] ai digest: 24/27
+[2026-12-16 09:07:14] news fetched: 13 matched, returning 13
+[2026-12-16 09:07:14] run done {'received': 1188, 'kept': 113, 'selected': 27, 'dropped_no_anchor': 444, 'dropped_no_match': 232, 'dropped_admission': 71, 'dropped_insitu': 0, 'dropped_cross_domain_dup': 5} ai=24
+[2026-12-16 09:07:15] feishu[test] push ok
+[2026-12-16 09:08:08] europepmc[W1]: 44 records (days=5)
+[2026-12-16 09:08:27] europepmc[W1]: 12 records (days=5)
+[2026-12-16 09:08:27] pubmed[W1]: 80 records
+[2026-12-16 09:10:39] europepmc[W2]: 200 records (days=5)
+[2026-12-16 09:10:40] europepmc[W2]: 66 records (days=5)
+[2026-12-16 09:10:41] pubmed[W2]: 80 records
+[2026-12-16 09:11:45] europepmc[W3]: 200 records (days=5)
+[2026-12-16 09:12:22] europepmc[W3]: 34 records (days=5)
+[2026-12-16 09:12:23] pubmed[W3]: 80 records
