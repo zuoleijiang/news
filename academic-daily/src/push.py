@@ -340,7 +340,7 @@ def send_zhang(selected: list, stats: dict, day: str | None = None) -> bool:
             log("zhang test feishu skipped: empty webhook")
             return False
         payload = _feishu_card(selected, stats, day, keyword=keyword, display_name=display,
-                               web_url=web_url, include_summary=False)
+                               web_url=web_url, include_summary=True)
         return _post_feishu("zhang-test", webhook, secret, payload)
     if not _stable_allowed():
         log("zhang stable feishu skipped: stable push disabled until AD_ALLOW_STABLE_PUSH=1")
@@ -354,7 +354,7 @@ def send_zhang(selected: list, stats: dict, day: str | None = None) -> bool:
         return False
     keyword = os.environ.get("AD_FEISHU_ZHANG_KEYWORD", "zhanglab学术日报").strip()
     payload = _feishu_card(selected, stats, day, keyword=keyword, display_name=display,
-                           web_url=web_url, include_summary=False)
+                           web_url=web_url, include_summary=True)
     ok = _post_feishu("zhang-stable", webhook, secret, payload)
     if ok:
         _mark_daily_push("zhang_daily")
