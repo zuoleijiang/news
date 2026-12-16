@@ -920,3 +920,34 @@
 [2026-12-16 11:47:28] europepmc[W3]: 34 records (days=5)
 [2026-12-16 11:47:29] pubmed[W3]: 80 records
 [2026-12-16 11:47:49] feishu zhang_daily skipped: outside daily 08:30 window (19:47)
+[2026-12-16 12:05:31] run start days=5 top=8 ai=True
+[2026-12-16 12:06:31] europepmc[B3]: 162 records (days=5)
+[2026-12-16 12:06:39] europepmc[B3]: 51 records (days=5)
+[2026-12-16 12:06:41] pubmed[B3]: 117 records
+[2026-12-16 12:07:11] europepmc[B1]: 200 records (days=5)
+[2026-12-16 12:07:43] europepmc[B1]: 34 records (days=5)
+[2026-12-16 12:07:43] pubmed[B1]: 120 records
+[2026-12-16 12:07:46] europepmc[B2]: 34 records (days=5)
+[2026-12-16 12:07:48] europepmc[B2]: 2 records (days=5)
+[2026-12-16 12:07:49] pubmed[B2]: 68 records
+[2026-12-16 12:08:00] europepmc[B4]: 200 records (days=5)
+[2026-12-16 12:08:05] europepmc[B4]: 13 records (days=5)
+[2026-12-16 12:08:07] pubmed[B4]: 120 records
+[2026-12-16 12:09:31] europepmc[B5]: 286 records (days=30)
+[2026-12-16 12:09:32] europepmc[B5]: 15 records (days=30)
+[2026-12-16 12:09:33] pubmed[B5]: 88 records
+[2026-12-16 12:10:54] arxiv failed: GET failed http://export.arxiv.org/api/query: HTTPSConnectionPool(host='export.arxiv.org', port=443): Read timed out. (read timeout=60)
+[2026-12-16 12:11:36] ai digest: 24/35
+[2026-12-16 12:11:38] news fetched: 14 matched, returning 14
+[2026-12-16 12:11:38] run done {'received': 1450, 'kept': 137, 'selected': 35, 'dropped_no_anchor': 155, 'dropped_no_match': 623, 'dropped_admission': 71, 'dropped_insitu': 0, 'dropped_cross_domain_dup': 7} ai=24
+[2026-12-16 12:11:38] feishu lilab_daily skipped: outside daily 08:30 window (20:11)
+[2026-12-16 12:11:44] europepmc[W1]: 44 records (days=5)
+[2026-12-16 12:11:46] europepmc[W1]: 12 records (days=5)
+[2026-12-16 12:11:47] pubmed[W1]: 80 records
+[2026-12-16 12:11:59] europepmc[W2]: 200 records (days=5)
+[2026-12-16 12:12:05] europepmc[W2]: 66 records (days=5)
+[2026-12-16 12:12:06] pubmed[W2]: 80 records
+[2026-12-16 12:12:22] europepmc[W3]: 200 records (days=5)
+[2026-12-16 12:12:31] europepmc[W3]: 34 records (days=5)
+[2026-12-16 12:12:32] pubmed[W3]: 80 records
+[2026-12-16 12:12:54] feishu zhang_daily skipped: outside daily 08:30 window (20:12)
