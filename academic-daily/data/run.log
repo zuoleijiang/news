@@ -45,3 +45,10 @@
 [2026-12-16 00:53:09] must-read pool: 131
 [2026-12-16 00:53:13] must-read: B1=2, B2=2, B3=2, cross=2
 [2026-12-16 00:53:40] weekly feishu push ok: 200
+[2026-12-16 00:59:33] weekly candidates: 374
+[2026-12-16 00:59:53] europepmc[B1]: 100 records (days=7)
+[2026-12-16 01:01:02] europepmc[B2]: 50 records (days=7)
+[2026-12-16 01:01:25] europepmc[B3]: 89 records (days=7)
+[2026-12-16 01:01:25] must-read pool: 131
+[2026-12-16 01:01:29] must-read: B1=2, B2=2, B3=2, cross=2
+[2026-12-16 01:01:58] weekly feishu push ok: 200
