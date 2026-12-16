@@ -39,13 +39,31 @@ def refresh_auto_topics(conn, days: int = 2, limit: int = 4) -> list[dict]:
     since = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
     rows = conn.execute(
         "SELECT title, summary FROM articles WHERE published >= ?", (since,)).fetchall()
+    row_ans = [(r, (r["title"] or "") + " " + (r["summary"] or ""),
+                entity_anchors((r["title"] or "") + " " + (r["summary"] or ""))) for r in rows]
     counts, pair_counts = Counter(), Counter()
-    for r in rows:
-        ans = entity_anchors((r["title"] or "") + " " + (r["summary"] or ""))
+    for r, text, ans in row_ans:
         for a in ans:
             counts[a] += 1
         for pair in combinations(sorted(ans), 2):
             pair_counts[pair] += 1
+    manual_terms = []
+    for tp in cfg.get("topics") or []:
+        ts = [str(x).strip().lower() for x in (tp.get("terms") or []) if str(x).strip()]
+        if ts:
+            manual_terms.append(ts)
+
+    def covered_by_manual(text: str) -> bool:
+        low = (text or "").lower()
+        return any(term in low for terms in manual_terms for term in terms)
+
+    def mostly_in_manual(anchors: list[str]) -> bool:
+        matched = [text for _, text, ans in row_ans if all(a in ans for a in anchors)]
+        if not matched:
+            return False
+        hits = sum(1 for text in matched if covered_by_manual(text))
+        return hits >= 2 and hits / len(matched) >= 0.30
+
     candidates = []
     for pair, n in pair_counts.items():
         if n < 3:
@@ -63,6 +81,8 @@ def refresh_auto_topics(conn, days: int = 2, limit: int = 4) -> list[dict]:
         # 同一轮自动发现中不重复使用同一实体，避免一个地区占据全部候选
         if any(a in covered or a in used_anchors for a in anchors):
             continue
+        if mostly_in_manual(anchors):
+            continue
         aid = "auto-" + "-".join(anchors)
         name = "自动发现：" + " × ".join(_label(a) for a in anchors)
         out.append({"id": aid, "name": name, "anchors": anchors, "terms": [], "score": score, "reason": ""})
@@ -70,6 +90,8 @@ def refresh_auto_topics(conn, days: int = 2, limit: int = 4) -> list[dict]:
     if len(out) < limit:
         for a, n in counts.most_common():
             if len(out) >= limit or a in covered or a in used_anchors or n < 5:
+                continue
+            if mostly_in_manual([a]):
                 continue
             out.append({"id": "auto-" + a, "name": "自动发现：" + _label(a),
                         "anchors": [a], "terms": [], "score": n, "reason": ""})

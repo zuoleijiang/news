@@ -222,6 +222,13 @@ def _similar_any(title: str, used_titles: list) -> bool:
     return any(_similar_titles(title, t) for t in used_titles)
 
 
+GLOBAL_PRIORITY_SOURCES = {
+    "Nature (News)", "Science (News)", "STAT News", "ScienceDaily", "Phys.org",
+    "MIT News (Research)", "IEEE Spectrum", "SpaceNews", "NASA", "World Nuclear News",
+    "New Atlas", "BBC Health", "NPR Health", "Ars Technica",
+    "36氪", "机器之心", "量子位", "科学网",
+}
+
 MR_KEYWORDS = {
     "B1": ["ribosom", "translation initiation", "translation elongation", "translation termination",
            "translation regulation", "trna", "eif2", "eif3", "eif4e", "eif4g", "4e-bp", "eef1",
@@ -462,15 +469,15 @@ def main(argv=None) -> int:
 
         chosen = []
         if cand and KEY and not args.no_llm:
-            lines = "\n".join(f"[{i}] {c['title']} — {c['source']}"
+            lines = "\n".join(f"[{i}] ({c.get('published_iso','')[:10]}) {c['title']} — {c['source']}"
                               for i, c in enumerate(cand, 1))
             prompt = f"""领域：{f['name']}
 本周候选新闻如下：
 {lines}
 
 请从候选里选出本周该领域最值得关注的 5–{f.get('quota', 2)} 条（候选不足时按实际数量；候选充足时尽量不少于 5 条，不凑数）。
-注意：候选是用关键词初筛的，可能混入不属于该领域的条目（如把免疫学论文放进结构生物学）；不属于该领域的不要选，若都不属于就返回空数组 []。
-判据：有实际进展或影响、不是点击量；避免与已选重复。
+注意：候选是用关键词初筛的，可能混入不属于该领域的条目；不属于该领域的不要选，若都不属于就返回空数组 []。
+判据：有实际进展、机制突破或明确影响；按重要性从高到低输出，不要因为发布日期更新而优先；避免重复。
 每条给：
 - i：序号
 - summary_zh：一句话中文结论（≤50 字）
@@ -520,10 +527,13 @@ def main(argv=None) -> int:
         results.append({"field": f, "chosen": chosen})
         print(f"{f['name']}: {len(chosen)} 条")
 
-    # 全领域重要大事：不区分学科，按关注度/影响力选 5–10 条
+    # 全领域重要大事：重点来源每日头条，不区分学科，按关注度/影响力选 5–10 条
     all_field = {"id": "all", "name": "全领域重要大事", "quota": 10}
     all_cand, all_sources, all_titles = [], set(), []
-    for it in sorted(items, key=lambda x: x.get("_dt") or "", reverse=True):
+    preferred_all = [it for it in items if (it.get("source") or "").strip() in GLOBAL_PRIORITY_SOURCES]
+    if len(preferred_all) < 5:
+        preferred_all = items
+    for it in sorted(preferred_all, key=lambda x: x.get("_dt") or "", reverse=True):
         if it["_key"] in used or _similar_any(it["title"], used_titles):
             continue
         src = (it.get("source") or "").strip()
@@ -539,13 +549,14 @@ def main(argv=None) -> int:
             break
     all_chosen = []
     if all_cand and KEY and not args.no_llm:
-        lines = "\n".join(f"[{i}] {c['title']} — {c['source']}"
+        lines = "\n".join(f"[{i}] ({c.get('published_iso','')[:10]}) {c['title']} — {c['source']}"
                           for i, c in enumerate(all_cand, 1))
-        prompt = f"""领域：全领域重要大事（不区分科目）
-本周全领域候选新闻如下：
+        prompt = f"""领域：全领域重要大事（不区分科目，重点来源每日头条）
+本周重点来源候选新闻如下：
 {lines}
 
-请从候选里选出本周最受关注的 5–10 条重要大事，不区分学科；优先看实际进展、影响力和关注度，避免重复。
+请从候选里选出本周最受关注的 5–10 条重要大事，不区分学科；优先看实际进展、影响力和突破性；
+按重要性从高到低输出，不要因为发布日期更新而优先；避免重复和同一来源刷屏。每来源最多 1 条。
 每条给：
 - i：序号
 - summary_zh：一句话中文结论（≤50 字）

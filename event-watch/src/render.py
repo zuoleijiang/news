@@ -104,6 +104,9 @@ h2[id],header[id]{scroll-margin-top:58px}
 .topnav{position:sticky;top:0;z-index:35;display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin:6px 0 2px;background:rgba(255,255,255,.97);border-bottom:1px solid #e2e8f0;white-space:nowrap}
 .topnav a{font-size:12.5px;color:#0f766e;border:1px solid #e2e8f0;border-radius:14px;padding:3px 10px;text-decoration:none;background:#fff}
 .topnav a:hover{background:#f0fdfa}
+.nav-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 2px}
+.nav-label{font-size:11.5px;color:#94a3b8;white-space:nowrap;font-weight:600}
+.nav-row .topnav,.nav-row .sec-tabs{flex:1;min-width:0;margin:0}
 .top-hot .ev{padding:9px 0}
 .ev .zh, .reports .zh, .tl .zh{font-size:12.5px;color:#64748b;margin-top:2px;line-height:1.45}
 .zh-title{font-size:14px;color:#475569;margin:0 0 5px;font-weight:500}
@@ -553,7 +556,7 @@ def render_event(ev: dict, members: list[dict], sources: dict, followed_id: int 
             f'<a class="back" href="../index.html">← 返回热点榜</a> · <a class="back" href="../../index.html">← 返回总入口</a>'
             f'<div class="stats">{follow_html}</div>'
             f'<div id="action-status" class="stats" style="color:#0f766e"></div>'
-            '<div class="sec-tabs" id="event-tabs"></div>'
+            '<div class="nav-row"><span class="nav-label">事件栏目</span><div class="sec-tabs" id="event-tabs"></div></div>'
             f'<header id="overview"><h1>{esc(ev["title"])}</h1>{_zh_line(ev.get("title_zh"), "zh-title")}'
             f'<div class="sub">{ev["n_articles"]} 篇报道 · {ev["n_sources"]} 个独立来源 · 转载 {ev.get("n_reposts", 0)} 篇 · 热度 {ev["heat"]:.2f} · {esc(dom)}</div>'
             f'<div class="stats">发生地：{country_chips or "未识别"} {tag_html}</div></header>'
@@ -745,11 +748,11 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
              f'<header><h1>事件观察台</h1><div class="sub">全球时政 · 科技 · 社会 —— 生成于 {now_cn().strftime("%Y-%m-%d %H:%M")}（北京时间）</div>'
              f'<div class="stats">文章 {meta.get("articles", 0)} · 事件 {meta.get("events", 0)} · 来源 {meta.get("sources", 0)} · 社区 {meta.get("community", 0)}</div></header>'
              '<div id="action-status" class="stats" style="color:#0f766e"></div>',
-             '<nav class="topnav" aria-label="外部页面导航">'
+             '<div class="nav-row"><span class="nav-label">跨项目入口</span><nav class="topnav" aria-label="跨项目入口">'
              '<a href="../index.html">← 返回总入口</a>'
              '<a href="../b/latest.html">学术日报</a><a href="../b/weekly.html">科研周报</a>'
-             '<a href="../b/index.html">统一入口</a><a href="../archive.html">历史归档</a></nav>'
-             '<div class="sec-tabs" id="home-tabs"></div>']
+             '<a href="../b/index.html">统一入口</a><a href="../archive.html">历史归档</a></nav></div>'
+             '<div class="nav-row"><span class="nav-label">本站栏目</span><div class="sec-tabs" id="home-tabs"></div></div>']
     # 首屏速览：先给最重要的多源热点，详细分领域榜单在后面
     top_hot = sorted([e for e in events if (e.get("n_sources") or 0) >= 2],
                      key=lambda e: e.get("heat") or 0, reverse=True)[:8]

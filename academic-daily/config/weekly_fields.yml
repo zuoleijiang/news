@@ -1,105 +1,541 @@
-# 项目 B · 科研周报：主类与标签
-# 主类唯一；标签多选；各领域收录 5–10 条本周大事。
 version: 1
 lookback_days: 7
 candidate_per_field: 40
-
 fields:
-  - id: molcell
-    name: 分子细胞与生化
-    quota: 10
-    keywords: [cell, cells, cellular, protein, proteins, enzyme, organelle, metabolism, metabolic,
-               phase separation, transcription, translation, ribosome, homeostasis, proteostasis,
-               autophagy, molecular biology, cell biology, organelle, signaling, structural, structure, cryo-em, cryo-et, cryo-electron, crystal structure, structural biology, protein structure, structure of, alphafold, electron microscopy, nmr, structural basis, binding site, allostery, molecular structure, biophysics, subtomogram, cryo, microscopy, protein folding, protein design, receptor, membrane protein, molecular complex]
-  - id: neuro
-    name: 神经科学
-    quota: 8
-    keywords: [brain, neuron, neuronal, neural, neuro, cognitive, cognition, memory, synapse,
-               alzheimer, parkinson, autism, spinal, neuroscience, mice, mouse brain]
-  - id: immunomicro
-    name: 免疫学与微生物学
-    quota: 8
-    keywords: [immune, immunology, immunity, antibody, t cell, b cell, vaccine, virus, viral,
-               bacteria, bacterial, microbe, microbiome, pathogen, infection, influenza, hiv, sars]
-  - id: genome
-    name: 遗传、基因组与基因编辑
-    quota: 8
-    keywords: [crispr, gene editing, genome, genomic, dna, rna, epigen, chromatin, gene therapy,
-               genetic, mutation, sequencing, gene expression]
-  - id: oncology
-    name: 肿瘤学
-    quota: 8
-    keywords: [cancer, tumor, tumour, oncolog, leukemia, lymphoma, carcinoma, metastasis,
-               tumor microenvironment, checkpoint inhibitor]
-  - id: clinical
-    name: 临床医学与药物
-    quota: 8
-    keywords: [clinical trial, drug, therapy, treatment, fda, approval, medicine, patient, hospital,
-               dose, compound, pharmaceutical, phase 1, phase 2, phase 3, biomarker]
-  - id: publichealth
-    name: 公共健康与流行病学
-    quota: 5
-    keywords: [public health, epidemiology, epidemiolog, outbreak, epidemic, pandemic, health policy,
-               disease burden, screening, measles, overdose, mortality, health, disease, WHO, CDC, vaccination, outbreak response]
-  - id: compbio
-    name: 计算生物学与 AI 方法
-    quota: 8
-    keywords: [machine learning, deep learning, foundation model, protein design, bioinformatics,
-               computational, algorithm, neural network, large language model, generative, ai model]
-  - id: chemmat
-    name: 化学、化工与材料
-    quota: 8
-    keywords: [chemistry, chemical, catalyst, catalysis, material, materials, battery, polymer,
-               nanomaterial, graphene, crystalliz, electrochem, membrane, chemical engineering,
-               process engineering, reactor design]
-  - id: physastro
-    name: 物理与天文
-    quota: 8
-    keywords: [physics, quantum, particle, astro, astronomy, cosmic, telescope, black hole,
-               gravitational, photon, laser, condensed matter, galaxy, planet, mars, exoplanet]
-  - id: earthclimate
-    name: 地球、气候与能源环境
-    quota: 5
-    keywords: [climate, earth, ocean, atmosphere, carbon, emissions, energy, renewable, solar,
-               wind, geology, earthquake, environment, warming, fossil]
-  - id: agrieco
-    name: 农业、植物、生态与进化
-    quota: 5
-    keywords: [agriculture, crop, plant, ecology, ecosystem, species, evolution, evolutionary,
-               biodiversity, wildlife, forest, soil, farm]
-  - id: industry
-    name: 产业政策与学术动态
-    quota: 8
-    keywords: [biotech, pharma, startup, funding, investment, merger, acquisition, layoffs, ipo,
-               market, regulatory, policy, retraction, reproducibility, preprint, peer review,
-               research funding, open access]
-  # ---------------- 工程类 ----------------
-  - id: mech
-    name: 机械与制造
-    quota: 5
-    keywords: [mechanical, manufacturing, machining, actuator, turbine, jet engine, 3d printing,
-               additive manufacturing, robotic, robotics, exoskeleton, cnc, assembly line,
-               precision engineering, hydraulic, combustion, powertrain]
-  - id: ee
-    name: 电子、电气与通信
-    quota: 5
-    keywords: [semiconductor, chip, transistor, circuit, photonics, laser, power electronics,
-               wireless, antenna, 5g, 6g, display, sensor, electrical, optoelectronic,
-               integrated circuit, microelectronic, fpga, chiplet, electronics]
-  - id: aero
-    name: 航空航天
-    quota: 5
-    keywords: [spacecraft, rocket, satellite, launch, orbit, mars, moon, nasa, esa, spacex,
-               aviation, aircraft, airline, jet, drone, hypersonic, aerospace, space station,
-               propulsion, reentry]
-  - id: civil
-    name: 土木、建筑与交通
-    quota: 5
-    keywords: [bridge, tunnel, concrete, construction, infrastructure, highway, railway, rail,
-               subway, metro, building, seismic, earthquake engineering, city planning,
-               water treatment, dam, port, airport, smart city, transportation]
-  - id: nuclear
-    name: 核科学与工程
-    quota: 5
-    keywords: [nuclear, reactor, fusion, fission, tokamak, plasma, isotope, radiation, uranium,
-               smr, small modular reactor, radwaste, nuclear power, nuclear fuel, refuel]
+- id: molcell
+  name: 分子细胞与生化
+  quota: 10
+  keywords:
+  - cell
+  - cells
+  - cellular
+  - protein
+  - proteins
+  - enzyme
+  - organelle
+  - metabolism
+  - metabolic
+  - phase separation
+  - transcription
+  - translation
+  - ribosome
+  - homeostasis
+  - proteostasis
+  - autophagy
+  - molecular biology
+  - cell biology
+  - organelle
+  - signaling
+  - structural
+  - structure
+  - cryo-em
+  - cryo-et
+  - cryo-electron
+  - crystal structure
+  - structural biology
+  - protein structure
+  - structure of
+  - alphafold
+  - electron microscopy
+  - nmr
+  - structural basis
+  - binding site
+  - allostery
+  - molecular structure
+  - biophysics
+  - subtomogram
+  - cryo
+  - microscopy
+  - protein folding
+  - protein design
+  - receptor
+  - membrane protein
+  - molecular complex
+- id: neuro
+  name: 神经科学
+  quota: 8
+  keywords:
+  - brain
+  - neuron
+  - neuronal
+  - neural
+  - neuro
+  - cognitive
+  - cognition
+  - memory
+  - synapse
+  - alzheimer
+  - parkinson
+  - autism
+  - spinal
+  - neuroscience
+  - mice
+  - mouse brain
+- id: immunomicro
+  name: 免疫学与微生物学
+  quota: 8
+  keywords:
+  - immune
+  - immunology
+  - immunity
+  - antibody
+  - t cell
+  - b cell
+  - vaccine
+  - virus
+  - viral
+  - bacteria
+  - bacterial
+  - microbe
+  - microbiome
+  - pathogen
+  - infection
+  - influenza
+  - hiv
+  - sars
+- id: genome
+  name: 遗传、基因组与基因编辑
+  quota: 8
+  keywords:
+  - crispr
+  - gene editing
+  - genome
+  - genomic
+  - dna
+  - rna
+  - epigen
+  - chromatin
+  - gene therapy
+  - genetic
+  - mutation
+  - sequencing
+  - gene expression
+- id: oncology
+  name: 肿瘤学
+  quota: 8
+  keywords:
+  - cancer
+  - tumor
+  - tumour
+  - oncolog
+  - leukemia
+  - lymphoma
+  - carcinoma
+  - metastasis
+  - tumor microenvironment
+  - checkpoint inhibitor
+- id: clinical
+  name: 临床医学与药物
+  quota: 8
+  keywords:
+  - clinical trial
+  - drug
+  - therapy
+  - treatment
+  - fda
+  - approval
+  - medicine
+  - patient
+  - hospital
+  - dose
+  - compound
+  - pharmaceutical
+  - phase 1
+  - phase 2
+  - phase 3
+  - biomarker
+- id: publichealth
+  name: 公共健康与流行病学
+  quota: 5
+  keywords:
+  - public health
+  - epidemiology
+  - epidemiolog
+  - outbreak
+  - epidemic
+  - pandemic
+  - health policy
+  - disease burden
+  - screening
+  - measles
+  - overdose
+  - mortality
+  - health
+  - disease
+  - WHO
+  - CDC
+  - vaccination
+  - outbreak response
+- id: compbio
+  name: 计算生物学与生物信息
+  quota: 8
+  keywords:
+  - bioinformatics
+  - computational biology
+  - genomics
+  - single-cell
+  - protein structure prediction
+  - molecular simulation
+  - systems biology
+  - sequence analysis
+  - phylogenetics
+  - biological network
+  - database
+  - algorithm
+  - structural bioinformatics
+  - genome-wide
+  - proteomics
+  - transcriptomics
+  - multi-omics
+  - omics
+  - virtual cell
+  - drug discovery
+  - AI for science
+  - machine learning
+  - deep learning
+  - data analysis
+  - bioinformatics tool
+  - computational method
+- id: chemmat
+  name: 化学、化工与材料
+  quota: 8
+  keywords:
+  - chemistry
+  - chemical
+  - catalyst
+  - catalysis
+  - material
+  - materials
+  - battery
+  - polymer
+  - nanomaterial
+  - graphene
+  - crystalliz
+  - electrochem
+  - membrane
+  - chemical engineering
+  - process engineering
+  - reactor design
+- id: physastro
+  name: 物理与天文
+  quota: 8
+  keywords:
+  - physics
+  - quantum
+  - particle
+  - astro
+  - astronomy
+  - cosmic
+  - telescope
+  - black hole
+  - gravitational
+  - photon
+  - laser
+  - condensed matter
+  - galaxy
+  - planet
+  - mars
+  - exoplanet
+- id: earthclimate
+  name: 地球、气候与能源环境
+  quota: 5
+  keywords:
+  - climate
+  - earth
+  - ocean
+  - atmosphere
+  - carbon
+  - emissions
+  - energy
+  - renewable
+  - solar
+  - wind
+  - geology
+  - earthquake
+  - environment
+  - warming
+  - fossil
+- id: agrieco
+  name: 农业、植物、生态与进化
+  quota: 5
+  keywords:
+  - agriculture
+  - crop
+  - plant
+  - ecology
+  - ecosystem
+  - species
+  - evolution
+  - evolutionary
+  - biodiversity
+  - wildlife
+  - forest
+  - soil
+  - farm
+- id: math
+  name: 数学与统计
+  quota: 6
+  keywords:
+  - mathematics
+  - mathematical
+  - theorem
+  - proof
+  - algebra
+  - geometry
+  - topology
+  - number theory
+  - combinatorics
+  - probability
+  - statistics
+  - statistical
+  - bayesian
+  - optimization
+  - numerical analysis
+  - differential equation
+  - dynamical system
+  - partial differential
+  - graph theory
+  - machine learning theory
+- id: cs
+  name: 计算机科学与系统
+  quota: 6
+  keywords:
+  - computer science
+  - programming
+  - compiler
+  - operating system
+  - database
+  - distributed system
+  - cryptography
+  - cybersecurity
+  - network
+  - cloud computing
+  - edge computing
+  - software engineering
+  - verification
+  - formal method
+  - theory of computation
+  - quantum computing
+  - human-computer interaction
+  - software
+  - hardware
+  - internet
+  - protocol
+  - architecture
+  - GPU
+  - data center
+  - open source
+  - mobile
+  - robot
+  - robotics
+  - autonomous
+  - drone
+  - semiconductor
+  - chip
+  - processor
+  - operating systems
+  - algorithms
+  - distributed computing
+- id: ai
+  name: AI 大模型与智能体
+  quota: 8
+  keywords:
+  - large language model
+  - llm
+  - foundation model
+  - gpt
+  - claude
+  - gemini
+  - deepseek
+  - qwen
+  - llama
+  - multimodal
+  - ai agent
+  - agentic
+  - rag
+  - reasoning model
+  - generative ai
+  - alignment
+  - benchmark
+  - inference
+  - training
+  - transformer
+  - 大模型
+  - 智能体
+  - 生成式
+- id: domestic
+  name: 国内科技进展补充
+  quota: 8
+  keywords:
+  - 生物医药
+  - 创新药
+  - 医疗器械
+  - 临床
+  - 农业
+  - 育种
+  - 种业
+  - 航天
+  - 火箭
+  - 卫星
+  - 空间站
+  - 机器人
+  - 人形机器人
+  - 具身智能
+  - 人工智能
+  - 大模型
+  - 芯片
+  - 半导体
+  - 量子
+  - 核能
+  - 核电
+  - 核工业
+  - 聚变
+  - 军工
+  - 国防
+  - 军事科技
+  - 无人机
+  - 新能源
+  - 电池
+  - 低空经济
+  - 科技
+  - 研发
+  - 突破
+  - China
+  - Chinese
+  - Beijing
+  - Shanghai
+  - Shenzhen
+- id: industry
+  name: 产业政策与学术动态
+  quota: 8
+  keywords:
+  - biotech
+  - pharma
+  - startup
+  - funding
+  - investment
+  - merger
+  - acquisition
+  - layoffs
+  - ipo
+  - market
+  - regulatory
+  - policy
+  - retraction
+  - reproducibility
+  - preprint
+  - peer review
+  - research funding
+  - open access
+- id: mech
+  name: 机械与制造
+  quota: 5
+  keywords:
+  - mechanical
+  - manufacturing
+  - machining
+  - actuator
+  - turbine
+  - jet engine
+  - 3d printing
+  - additive manufacturing
+  - robotic
+  - robotics
+  - exoskeleton
+  - cnc
+  - assembly line
+  - precision engineering
+  - hydraulic
+  - combustion
+  - powertrain
+- id: ee
+  name: 电子、电气与通信
+  quota: 5
+  keywords:
+  - semiconductor
+  - chip
+  - transistor
+  - circuit
+  - photonics
+  - laser
+  - power electronics
+  - wireless
+  - antenna
+  - 5g
+  - 6g
+  - display
+  - sensor
+  - electrical
+  - optoelectronic
+  - integrated circuit
+  - microelectronic
+  - fpga
+  - chiplet
+  - electronics
+- id: aero
+  name: 航空航天
+  quota: 5
+  keywords:
+  - spacecraft
+  - rocket
+  - satellite
+  - launch
+  - orbit
+  - mars
+  - moon
+  - nasa
+  - esa
+  - spacex
+  - aviation
+  - aircraft
+  - airline
+  - jet
+  - drone
+  - hypersonic
+  - aerospace
+  - space station
+  - propulsion
+  - reentry
+- id: civil
+  name: 土木、建筑与交通
+  quota: 5
+  keywords:
+  - bridge
+  - tunnel
+  - concrete
+  - construction
+  - infrastructure
+  - highway
+  - railway
+  - rail
+  - subway
+  - metro
+  - building
+  - seismic
+  - earthquake engineering
+  - city planning
+  - water treatment
+  - dam
+  - port
+  - airport
+  - smart city
+  - transportation
+- id: nuclear
+  name: 核科学与工程
+  quota: 5
+  keywords:
+  - nuclear
+  - reactor
+  - fusion
+  - fission
+  - tokamak
+  - plasma
+  - isotope
+  - radiation
+  - uranium
+  - smr
+  - small modular reactor
+  - radwaste
+  - nuclear power
+  - nuclear fuel
+  - refuel
