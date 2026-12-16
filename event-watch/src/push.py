@@ -14,7 +14,7 @@ from datetime import datetime
 
 import requests
 
-from .common import ROOT, db, load_yaml, log
+from .common import ROOT, db, load_yaml, log, now_cn
 from .topics import build_topics
 from .regions import build_regions
 
@@ -187,7 +187,7 @@ def send():
         log("feishu push skipped: empty webhook")
         return False
     conn = db()
-    day = datetime.now().strftime("%Y-%m-%d")
+    day = now_cn().strftime("%Y-%m-%d")
     payload = build_card(conn, day)
     secret = (os.environ.get("AD_FEISHU_SECRET") or cfg.get("feishu_secret") or "").strip()
     if secret:

@@ -7,6 +7,7 @@ import re
 import sqlite3
 import time
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 import requests
@@ -135,12 +136,19 @@ def log(msg: str) -> None:
         f.write(line + "\n")
 
 
+CN_TZ = ZoneInfo("Asia/Shanghai")
+
+
+def now_cn() -> datetime:
+    return datetime.now(CN_TZ)
+
+
 def today() -> str:
-    return datetime.now().strftime("%Y-%m-%d")
+    return now_cn().strftime("%Y-%m-%d")
 
 
 def days_ago(n: int) -> str:
-    return (datetime.now() - timedelta(days=n)).strftime("%Y-%m-%d")
+    return (now_cn() - timedelta(days=n)).strftime("%Y-%m-%d")
 
 
 def load_env_file(path: Path | None = None) -> None:

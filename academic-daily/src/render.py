@@ -5,7 +5,7 @@ import html
 import json
 from datetime import datetime
 
-from .common import OUT
+from .common import OUT, now_cn
 
 BADGE = {
     "P0_in_situ": ("原位", "#0f766e"),
@@ -88,7 +88,7 @@ def _esc(s, n: int | None = None) -> str:
 def render(selected: list, stats: dict, *, day: str | None = None,
            params: str = "", news_items: list | None = None,
            details: dict | None = None) -> str:
-    day = day or datetime.now().strftime("%Y-%m-%d")
+    day = day or now_cn().strftime("%Y-%m-%d")
     news_items = news_items or []
     stat_defs = [
         ("received", "抓取"), ("kept", "入库"), ("selected", "入选"),
@@ -176,7 +176,7 @@ def render(selected: list, stats: dict, *, day: str | None = None,
     ai_note = ("AI 要点：本次已生成。" if any(r.get("takeaway") for r in selected)
                else "AI 要点：未启用（未设置 AD_LLM_KEY）。")
     parts.append(f"""<footer>
-生成时间 {datetime.now().strftime('%Y-%m-%d %H:%M')} · 参数 {_esc(params)}<br>
+生成时间 {now_cn().strftime('%Y-%m-%d %H:%M')}（北京时间） · 参数 {_esc(params)}<br>
 {ai_note} 原位结构门槛：优于 {6.0:.0f} Å，或与翻译机器相关。<br>
 准入判据：提出新方法 / 达到新能力边界 / 给出可复用工具，三选一；算法类须有成型应用。
 </footer></body></html>""")
@@ -207,7 +207,7 @@ def _bucket_html(key: str, label: str, items: list) -> str:
 
 
 def render_stats(details: dict, stats: dict, day: str | None = None) -> str:
-    day = day or datetime.now().strftime("%Y-%m-%d")
+    day = day or now_cn().strftime("%Y-%m-%d")
     stat_defs = [
         ("received", "抓取"), ("kept", "入库"), ("selected", "入选"),
         ("dropped_no_anchor", "无锚点"), ("dropped_no_match", "未命中"),
@@ -222,19 +222,19 @@ def render_stats(details: dict, stats: dict, day: str | None = None) -> str:
 <div class="sub"><a href="latest.html">← 返回日报</a> · 点击分类可跳转到对应文章列表</div>
 <div class="stats">{nav}</div></header>
 {secs}
-<footer>统计明细页 · 生成时间 {datetime.now().strftime('%Y-%m-%d %H:%M')}</footer>
+<footer>统计明细页 · 生成时间 {now_cn().strftime('%Y-%m-%d %H:%M')}（北京时间）</footer>
 </body></html>"""
 
 
 def write_stats(details: dict, stats: dict, day: str | None = None) -> str:
-    day = day or datetime.now().strftime("%Y-%m-%d")
+    day = day or now_cn().strftime("%Y-%m-%d")
     path = OUT / "stats.html"
     path.write_text(render_stats(details, stats, day), encoding="utf-8")
     return str(path)
 
 
 def write_html(content: str, day: str | None = None) -> str:
-    day = day or datetime.now().strftime("%Y-%m-%d")
+    day = day or now_cn().strftime("%Y-%m-%d")
     path = OUT / f"{day}.html"
     path.write_text(content, encoding="utf-8")
     (OUT / "latest.html").write_text(content, encoding="utf-8")
@@ -243,7 +243,7 @@ def write_html(content: str, day: str | None = None) -> str:
 
 def write_json(selected: list, stats: dict, *, day: str | None = None,
                news_items: list | None = None) -> str:
-    day = day or datetime.now().strftime("%Y-%m-%d")
+    day = day or now_cn().strftime("%Y-%m-%d")
     payload = {"day": day, "stats": stats,
                "items": [{k: v for k, v in r.items() if k != "matched"} for r in selected],
                "news": news_items or []}

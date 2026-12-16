@@ -19,7 +19,7 @@ from datetime import datetime
 
 import requests
 
-from .common import ROOT, load_yaml, log
+from .common import ROOT, load_yaml, log, now_cn
 
 LIMIT = 3800
 
@@ -38,7 +38,7 @@ def _site_base() -> str:
 
 
 def _show_date() -> str:
-    return datetime.now().strftime("%Y-%m-%d")
+    return now_cn().strftime("%Y-%m-%d")
 
 
 def _item_block(i: int, r: dict) -> str:
@@ -201,7 +201,7 @@ def send_weekly() -> bool:
         log("weekly feishu skipped: empty webhook")
         return False
     base = _site_base()
-    day = datetime.now().strftime("%Y-%m-%d")
+    day = now_cn().strftime("%Y-%m-%d")
     if base:
         body = f"科研周报已更新（学术日报 · 科研周报）。\n\n[打开本周科研周报]({base}/b/weekly.html)"
     else:

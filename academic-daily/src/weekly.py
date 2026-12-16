@@ -18,7 +18,7 @@ from html import escape
 import requests
 import yaml
 
-from .common import CONFIG, OUT, load_env_file, log
+from .common import CONFIG, OUT, load_env_file, log, now_cn
 from .fetch import TERMS_B1, TERMS_B2, TERMS_B3, fetch_europepmc
 from .news import _parse, _session, parse_dt
 
@@ -464,8 +464,9 @@ def main(argv=None) -> int:
         results.append({"field": f, "chosen": chosen})
         print(f"{f['name']}: {len(chosen)} 条")
 
-    start = (datetime.now(timezone.utc) - timedelta(days=args.days)).strftime("%Y-%m-%d")
-    end = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    end_dt = now_cn()
+    start = (end_dt - timedelta(days=args.days)).strftime("%Y-%m-%d")
+    end = end_dt.strftime("%Y-%m-%d")
     parts = [HTML_HEAD,
              f'<header class="hero" id="top"><a class="hub-link" href="index.html">← 返回统一入口</a><h1>科研周报</h1>'
              f'<div class="sub">{start} ~ {end} · 各主要领域本周大事件 · 每领域 1–3 条</div>'
@@ -497,7 +498,7 @@ def main(argv=None) -> int:
                          + f'<div class="meta">{_clean(it.get("source"), 40)} · {it.get("published_iso", "")[:10]}</div>'
                          '</div>')
         parts.append('</section>')
-    parts.append(f'<footer>科研周报（项目 B 扩展）· 生成时间 {datetime.now().strftime("%Y-%m-%d %H:%M")} · '
+    parts.append(f'<footer>科研周报（项目 B 扩展）· 生成时间 {now_cn().strftime("%Y-%m-%d %H:%M")}（北京时间） · '
                  f'候选 {len(items)} 条 · 主类唯一、标签多选；「产业政策与学术生态」为固定栏目，不占主类</footer>')
     parts.append('<a class="to-top" id="to-top" href="#top" aria-label="返回顶部">↑ 顶部</a>')
     parts.append("""<script>

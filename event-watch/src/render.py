@@ -7,7 +7,7 @@ from collections import Counter, defaultdict
 from datetime import datetime
 
 from .cluster import COUNTRIES, classify_domain, detect_countries
-from .common import OUT, EVENTS_OUT, ROOT, parse_dt, to_local, jaccard, tokens
+from .common import OUT, EVENTS_OUT, ROOT, parse_dt, to_local, jaccard, tokens, now_cn
 from .entities import entity_anchors
 from .worldmap import WORLD_MAP_PATHS
 
@@ -90,6 +90,11 @@ def esc(s, n=None):
     if n and len(s) > n:
         s = s[:n].rstrip() + "…"
     return html.escape(s)
+
+
+def _fmt_local(s):
+    dt = parse_dt(s) if s else None
+    return to_local(dt) if dt else (s or "")[:16].replace("T", " ")
 
 
 def _head(title: str) -> str:
@@ -419,7 +424,7 @@ def render_event(ev: dict, members: list[dict], sources: dict, followed_id: int 
             f'<div class="sub">{ev["n_articles"]} 篇报道 · {ev["n_sources"]} 个独立来源 · 转载 {ev.get("n_reposts", 0)} 篇 · 热度 {ev["heat"]:.2f} · {esc(dom)}</div>'
             f'<div class="stats">发生地：{country_chips or "未识别"} {tag_html}</div></header>'
             f'<h2>媒体报道矩阵</h2>{matrix or "<div class=empty>无</div>"}'
-            f'<h2>时间线</h2><ul class="tl">{"".join(tl)}</ul>'
+            f'<h2>时间线（北京时间）</h2><ul class="tl">{"".join(tl)}</ul>'
             f'<h2>地点</h2><div class="stats">橙点=事件发生地，蓝点=媒体所在地（连线仅示意）</div>'
             + _map_svg(occ, mcodes) + net_html +
             f'<h2>全部报道</h2><ul class="reports">{"".join(reports)}</ul>'
@@ -483,19 +488,19 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
     topics = topics or []
     regions = regions or []
     parts = [_head("事件观察台"),
-             f'<header><h1>事件观察台</h1><div class="sub">全球时政 · 科技 · 社会 —— 生成于 {datetime.now().strftime("%Y-%m-%d %H:%M")}</div>'
+             f'<header><h1>事件观察台</h1><div class="sub">全球时政 · 科技 · 社会 —— 生成于 {now_cn().strftime("%Y-%m-%d %H:%M")}（北京时间）</div>'
              f'<div class="stats">文章 {meta.get("articles", 0)} · 事件 {meta.get("events", 0)} · 来源 {meta.get("sources", 0)} · 社区 {meta.get("community", 0)}</div></header>'
              '<div id="action-status" class="stats" style="color:#0f766e"></div>',
              '<h2>全球热点地图</h2><div class="stats">圆点=多源热点事件的发生地（按国家聚合，越大事件越多）· 国界底图：Natural Earth 110m 离线矢量</div>',
              _hot_map_svg(events),
              '<h2>关注事件（手动 · 跨语种聚合）</h2>']
     if not follows:
-        parts.append('<div class="empty">还没有关注事件。在事件页按提示运行 <code>python -m src.follow add &lt;事件id&gt;</code></div>')
+        parts.append('<div class="empty">还没有关注事件。打开任意事件页，点击“关注此事件”即可。</div>')
     for fo in follows:
         parts.append(f'<a class="ev" href="follows/{fo["id"]}.html">'
                      f'<div><span class="rank">★</span><span class="t">{esc(fo["title"], 150)}</span></div>'
                      f'<div class="m">{fo.get("n_articles", 0)} 篇 · {fo.get("n_langs", 0)} 种语言 · '
-                     f'{fo.get("n_sources", 0)} 个来源 · 刷新 {esc(fo.get("last_refresh", ""))}</div></a>')
+                     f'{fo.get("n_sources", 0)} 个来源 · 刷新 {esc(_fmt_local(fo.get("last_refresh")))}</div></a>')
 
     followed_topics = [t for t in topics if t.get("followed")]
     if followed_topics:
@@ -776,8 +781,8 @@ def render_follow(f: dict, articles: list, sources: dict) -> str:
                    f'<h3>⑤ 舆论概览（仅社区，非事实）</h3><div class="ai-li">{po_html}</div>'
                    f'<h3>⑥ 信息缺口与待验证</h3>{gaps_html}')
     else:
-        ai_html = ('<h2>AI 分析</h2><div class="stats">尚未生成：'
-                   f'<code>python -m src.analyze {f["id"]}</code></div>')
+        ai_html = ('<h2>AI 分析</h2><div class="stats">尚未生成 AI 分析：请点击上方“事件更新”'
+                   f'（开发者命令：<code>python -m src.analyze {f["id"]}</code>）</div>')
 
     active = (f.get("active", 1) or 0) != 0
     unfollow = _github_unfollow_url(f["id"]) if active else ""
@@ -807,12 +812,12 @@ def render_follow(f: dict, articles: list, sources: dict) -> str:
             + status_html +
             f'<header><h1>{esc(f["title"])}</h1>'
             f'<div class="sub">{len(articles)} 篇报道 · {src_count} 个独立来源 · {len(lang_counts)} 种语言</div>'
-            f'<div class="stats">发生地：{occ_chips or "未识别"}｜关注于 {esc((f.get("created") or "")[:16].replace("T", " "))} · '
-            f'最近刷新 {esc((f.get("last_refresh") or "")[:16].replace("T", " "))}</div></header>'
+            f'<div class="stats">发生地：{occ_chips or "未识别"}｜关注于 {esc(_fmt_local(f.get("created")))}（北京时间） · '
+            f'最近刷新 {esc(_fmt_local(f.get("last_refresh")))}（北京时间）</div></header>'
             + ai_html +
             f'<h2>语言分布</h2><div>{lang_chips or "无"}</div>'
             f'<h2>媒体报道矩阵（跨语种）</h2>{matrix or "<div class=empty>无</div>"}'
-            f'<h2>时间线</h2><ul class="tl">{"".join(tl)}</ul>'
+            f'<h2>时间线（北京时间）</h2><ul class="tl">{"".join(tl)}</ul>'
             f'<h2>地点</h2><div class="stats">橙点=发生地（由报道文本推断），蓝点=媒体所在地 · 国界底图 Natural Earth 110m</div>'
             + _map_svg(occ, mcodes) +
             f'<h2>全部报道</h2><ul class="reports">{"".join(reports)}</ul>'

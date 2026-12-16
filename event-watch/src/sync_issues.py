@@ -103,12 +103,18 @@ def sync() -> int:
                 msg = f"事件 #{row['id']} 已取消关注，先重新关注后再更新。"
             else:
                 added = follow.refresh(conn, row["id"], days=7, fetch_latest=True)
+                ai_ok, ai_err = True, ""
                 try:
                     from . import analyze as analyze_mod
                     analyze_mod.analyze_follow(conn, row["id"])
                 except Exception as e:  # noqa: BLE001
+                    ai_ok, ai_err = False, str(e)
                     log(f"refresh issue #{num} analyze failed: {e}")
-                msg = f"事件 #{row['id']} 更新完成：新增 {added} 篇报道，已重新生成 AI 分析。"
+                if ai_ok:
+                    msg = f"事件 #{row['id']} 更新完成：新增 {added} 篇报道，已重新生成 AI 分析。"
+                else:
+                    msg = (f"事件 #{row['id']} 内容已更新：新增 {added} 篇报道，但 AI 分析生成失败"
+                           f"（{ai_err[:80]}）；请稍后重试。")
         elif low.startswith("[follow-topic]"):
             m = re.search(r"\[follow-topic\]\s+([A-Za-z0-9_-]+)", title, re.I)
             cfg = load_yaml("topics.yml") or {}

@@ -6,6 +6,7 @@ import re
 import sqlite3
 import time
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 import requests
@@ -153,12 +154,20 @@ def log(msg: str) -> None:
         f.write(line + "\n")
 
 
+CN_TZ = ZoneInfo("Asia/Shanghai")
+
+
+def now_cn() -> datetime:
+    return datetime.now(CN_TZ)
+
+
 def now_utc() -> datetime:
     return datetime.now(timezone.utc)
 
 
 def to_local(dt: datetime) -> str:
-    return dt.astimezone().strftime("%m-%d %H:%M")
+    """统一按北京时间展示（数据库仍保存 UTC）。"""
+    return dt.astimezone(CN_TZ).strftime("%m-%d %H:%M")
 
 
 def parse_dt(s: str) -> datetime | None:
