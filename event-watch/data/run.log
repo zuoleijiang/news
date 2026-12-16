@@ -97,3 +97,6 @@
 [2026-12-16 01:29:32] classify: {'total': 5005, 'cached': 4977, 'classified': 28, 'todo': 28}
 [2026-12-16 01:29:33] done: {'articles': 5991, 'events': 5005, 'sources': 87, 'community': 200}
 [2026-12-16 01:29:41] feishu push ok 200: {"StatusCode":0,"StatusMessage":"success","code":0,"data":{},"msg":"success"}
+[2026-12-16 01:43:44] feed fail indianexpress: GET failed https://indianexpress.com/section/india/feed/: HTTP 403
+[2026-12-16 01:43:44] media fetched: 2199 from 87 sources
+[2026-12-16 01:43:45] targeted fetch follow #3: 2240 items
