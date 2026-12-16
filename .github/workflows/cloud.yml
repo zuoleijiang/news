@@ -201,7 +201,7 @@ jobs:
           AD_PUSH_TARGET: test
         run: |
           cd academic-daily
-          python -m src.weekly --days 7
+          python -m src.weekly --days 7 --no-llm
           cd ..
           python cloud_publish.py
       - name: Commit
