@@ -357,17 +357,28 @@ def classify_b4(rec: dict) -> dict:
 
 B5_HIB_TERMS = ("hibernation", "dormancy", "dormant", "raia", "yfia", "hpf", "rmf",
                 "stm1", "balon", "serz", "hibernation factor", "dormancy factor")
+B5_STRONG_RE = re.compile(
+    r"ribosom\w*\s+(?:hibernation|dormancy)\b|"
+    r"(?:hibernation|dormancy)\s+(?:of\s+)?ribosom\w*|"
+    r"(?:dormant|hibernating)\s+ribosom\w*|"
+    r"(?:hibernation|dormancy)\s+factors?\b|"
+    r"hibernation[- ]promoting\s+factor\b|"
+    r"100\s*s\s+ribosom\w*|"
+    r"\b(?:raia|yfia|hpf|rmf|stm1|balon|serz)\b.{0,120}\bribosom\w*|"
+    r"\bribosom\w*\b.{0,120}\b(?:raia|yfia|hpf|rmf|stm1|balon|serz)\b",
+    re.I | re.S,
+)
 
 
 def classify_b5(rec: dict) -> dict:
     text = ((rec.get("title") or "") + " " + (rec.get("abstract") or "")).lower()
     if not re.search(r"ribosom|ribosomal", text):
         return {"ok": False, "reason": "no_priority_match"}
+    if not B5_STRONG_RE.search(text):
+        return {"ok": False, "reason": "no_strong_hibernation_context"}
     hits = [t for t in B5_HIB_TERMS if t in text]
-    if not hits:
-        return {"ok": False, "reason": "no_priority_match"}
     return {"ok": True, "priority": "B5-core", "matched": {"hibernation": hits},
-            "signals": [], "n_hits": len(hits)}
+            "signals": ["strong-ribosome-hibernation"], "n_hits": len(hits)}
 
 
 def load_b2_rules() -> dict:
