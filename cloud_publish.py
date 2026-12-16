@@ -3,6 +3,7 @@
 """
 from __future__ import annotations
 
+import json
 import re
 import shutil
 from datetime import datetime
@@ -320,7 +321,7 @@ ul.history li:first-child{{border-top:none}}
 </style></head><body>
 <header><h1>学术日报 · 科研周报</h1>
 <div class="sub">B 项目统一入口 · 可切换学术日报与科研周报 · 历史记录标注有效日期/覆盖周期</div>
-<div class="links"><a href="../archive.html">历史归档索引</a><a href="../a/index.html">事件观察台</a><a href="latest.html" target="_blank">打开最新日报</a><a href="weekly.html" target="_blank">打开最新周报</a></div></header>
+<div class="links"><a href="../archive.html">历史归档索引</a><a href="news.html">科研新闻检索</a><a href="../a/index.html">事件观察台</a><a href="latest.html" target="_blank">打开最新日报</a><a href="weekly.html" target="_blank">打开最新周报</a></div></header>
 <div class="tabs" role="tablist" aria-label="B 项目日报与周报切换">
 <button class="tab active" data-tab="daily" role="tab" aria-selected="true">学术日报</button>
 <button class="tab" data-tab="weekly" role="tab" aria-selected="false">科研周报</button>
@@ -354,12 +355,99 @@ ul.history li:first-child{{border-top:none}}
     print("B hub: b/index.html")
 
 
+def build_b_news() -> None:
+    """汇总 B 日报 JSON 中的科研新闻，生成可检索归档页 b/news.html。"""
+    src_dir = ROOT / "academic-daily" / "data" / "out"
+    items, seen = [], set()
+    if src_dir.exists():
+        for p in sorted(src_dir.glob("????-??-??.json")):
+            try:
+                d = json.loads(p.read_text(encoding="utf-8"))
+            except Exception:  # noqa: BLE001
+                continue
+            day = d.get("day") or p.stem
+            for it in (d.get("news") or []):
+                if not isinstance(it, dict):
+                    continue
+                key = it.get("url") or (it.get("title") or "").lower()
+                if not key or key in seen:
+                    continue
+                seen.add(key)
+                x = dict(it)
+                x["day"] = day
+                items.append(x)
+    items.sort(key=lambda x: (x.get("published_iso") or x.get("day") or ""), reverse=True)
+    items = items[:500]
+    rows = []
+    for it in items:
+        title = escape(it.get("title") or "")
+        url = it.get("url") or ""
+        source = escape(it.get("source") or "")
+        date = escape((it.get("published_iso") or it.get("day") or "")[:10])
+        summary = escape((it.get("summary") or "")[:300])
+        integrity = bool(it.get("integrity"))
+        if not integrity:
+            low = (it.get("title") or "").lower()
+            integrity = any(k in low for k in (
+                "retraction", "retracted", "retract ", "corrigendum", "erratum", "author correction",
+                "research integrity", "scientific misconduct", "paper mill", "fabricated", "falsified"))
+        badge = '<span class="badge">撤稿/科研诚信</span>' if integrity else ""
+        link = (f'<a href="{escape(url)}" target="_blank" rel="noopener">{title}</a>'
+                if url else title)
+        rows.append(
+            f'<div class="news-item" data-kind="{"integrity" if integrity else "other"}" '
+            f'data-search="{escape((it.get("title") or "") + " " + (it.get("source") or "") + " " + (it.get("summary") or ""))}">'
+            f'<div class="ns">{badge}{source} · {date}</div>'
+            f'<div class="nt">{link}</div><div class="nx">{summary}</div></div>')
+    body = f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>科研新闻检索 · 学术日报</title>
+<style>
+:root{{--ink:#1e293b;--muted:#64748b;--line:#e2e8f0;--accent:#0f766e}}
+*{{box-sizing:border-box}}
+body{{margin:0 auto;padding:0 16px 48px;font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",sans-serif;color:var(--ink);background:#f8fafc;max-width:920px}}
+header{{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin:18px 0 10px}}
+h1{{font-size:22px;margin:0 0 6px}} .sub{{font-size:13px;color:var(--muted)}}
+.nav a{{color:var(--accent);text-decoration:none;margin-right:14px;font-size:13.5px}}
+.tools{{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}}
+input#q{{flex:1;min-width:200px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:14px inherit}}
+button.f{{border:1px solid var(--line);background:#fff;border-radius:14px;padding:5px 12px;font-size:13px;cursor:pointer;color:#334155}}
+button.f.active{{background:var(--accent);color:#fff;border-color:var(--accent)}}
+#count{{font-size:12.5px;color:var(--muted)}}
+.news-item{{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0}}
+.ns{{font-size:12px;color:var(--muted)}} .nt{{font-size:15px;font-weight:600;margin:3px 0}} .nt a{{color:#1e293b}}
+.nx{{font-size:13px;color:#475569}}
+.badge{{display:inline-block;background:#b91c1c;color:#fff;border-radius:4px;padding:1px 6px;font-size:11px;margin-right:6px}}
+.empty{{color:var(--muted);font-size:14px;padding:20px}}
+</style></head><body>
+<header><h1>科研新闻检索</h1>
+<div class="sub">汇总学术日报中的科研新闻（Nature / Science / Retraction Watch 等）；可按关键词筛选，撤稿与科研诚信单独标记。</div>
+<div class="nav"><a href="index.html">← 学术日报统一入口</a><a href="latest.html">最新日报</a><a href="../archive.html">历史归档</a></div></header>
+<div class="tools"><input id="q" placeholder="搜索标题、来源、摘要…">
+<button class="f active" data-kind="all">全部</button>
+<button class="f" data-kind="integrity">撤稿/科研诚信</button>
+<button class="f" data-kind="other">其他</button><span id="count"></span></div>
+<div id="list">{''.join(rows) or '<div class="empty">暂无新闻归档。</div>'}</div>
+<script>
+(function(){{var q=document.getElementById('q'),kind='all';
+function apply(){{var rows=document.querySelectorAll('.news-item'),s=(q.value||'').toLowerCase(),n=0;
+rows.forEach(function(el){{var ok=(kind==='all'||el.dataset.kind===kind)&&el.dataset.search.toLowerCase().indexOf(s)>=0;el.style.display=ok?'':'none';if(ok)n++;}});
+document.getElementById('count').textContent='显示 '+n+' 条';}}
+q.addEventListener('input',apply);
+document.querySelectorAll('button.f').forEach(function(b){{b.addEventListener('click',function(){{kind=b.dataset.kind;document.querySelectorAll('button.f').forEach(function(x){{x.classList.toggle('active',x===b);}});apply();}});}});
+apply();}})();
+</script></body></html>"""
+    (ROOT / "b").mkdir(parents=True, exist_ok=True)
+    (ROOT / "b" / "news.html").write_text(body, encoding="utf-8")
+    print(f"B news index: {len(items)} items")
+
+
 def main() -> None:
     publish_a()
     publish_b_daily()
     publish_weekly()
     build_archive_index()
     build_b_hub()
+    build_b_news()
 
 
 if __name__ == "__main__":

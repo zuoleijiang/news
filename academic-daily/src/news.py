@@ -95,6 +95,7 @@ def fetch_news(days: int | None = None, max_items: int | None = None) -> list[di
     proxy = cfg.get("proxy")
     since = datetime.now(timezone.utc) - timedelta(days=days)
     kws = [k.lower() for k in (cfg.get("keywords") or [])]
+    integrity_kws = [k.lower() for k in (cfg.get("integrity_keywords") or [])]
     excl = [k.lower() for k in (cfg.get("exclude") or [])]
     feeds = cfg.get("feeds") or []
 
@@ -113,12 +114,15 @@ def fetch_news(days: int | None = None, max_items: int | None = None) -> list[di
             text = (it["title"] + " " + it["summary"]).lower()
             if any(x in text for x in excl):
                 continue
-            if not any(k in text for k in kws):
+            title_low = (it["title"] or "").lower()
+            is_integrity = bool(feed.get("always")) or any(k in title_low for k in integrity_kws)
+            if not feed.get("always") and not any(k in text for k in kws) and not any(k in text for k in integrity_kws):
                 continue
             dt = parse_dt(it["published"])
             if dt and dt < since:
                 continue
             it["source"] = feed.get("name", "")
+            it["integrity"] = is_integrity
             it["published_iso"] = dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") if dt else ""
             res.append(it)
         return res

@@ -162,16 +162,28 @@ def render(selected: list, stats: dict, *, day: str | None = None,
 <div class="links">{''.join(links)}</div></article>""")
 
     parts.append('<h2>科研新闻与行业动态（非论文条目）</h2>')
+    parts.append('<div class="note">覆盖 Nature / Science / Retraction Watch 等来源；撤稿与科研诚信条目会单独标记。</div>')
     if not news_items:
         parts.append('<div class="note">今日无匹配的科研新闻。</div>')
     else:
-        for it in news_items:
+        def news_html(it):
             link = (f'<a href="{_esc(it.get("url"))}" target="_blank" rel="noopener">'
                     f'{_esc(it.get("title"))}</a>') if it.get("url") else _esc(it.get("title"))
-            parts.append(f'<div class="news-item"><div class="ns">{_esc(it.get("source"))} · '
-                         f'{_esc((it.get("published_iso") or "")[:10])}</div>'
-                         f'<div class="nt">{link}</div>'
-                         f'<div class="nx">{_esc(it.get("summary"), 260)}</div></div>')
+            badge = ('<span class="badge" style="background:#b91c1c">撤稿/科研诚信</span> '
+                     if it.get("integrity") else "")
+            return (f'<div class="news-item"><div class="ns">{badge}{_esc(it.get("source"))} · '
+                    f'{_esc((it.get("published_iso") or "")[:10])}</div>'
+                    f'<div class="nt">{link}</div>'
+                    f'<div class="nx">{_esc(it.get("summary"), 260)}</div></div>')
+        integrity = [it for it in news_items if it.get("integrity")]
+        others = [it for it in news_items if not it.get("integrity")]
+        if integrity:
+            parts.append('<h3>撤稿与科研诚信</h3>')
+            parts.extend(news_html(it) for it in integrity)
+        if others:
+            if integrity:
+                parts.append('<h3>其他科研新闻</h3>')
+            parts.extend(news_html(it) for it in others)
 
     ai_note = ("AI 要点：本次已生成。" if any(r.get("takeaway") for r in selected)
                else "AI 要点：未启用（未设置 AD_LLM_KEY）。")

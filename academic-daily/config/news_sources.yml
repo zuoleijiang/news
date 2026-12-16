@@ -1,8 +1,8 @@
 # 项目 B：科研新闻与行业动态（非论文条目）
 # 只收与 B 三领域相关的新闻/动态，不占论文名额。
 proxy: http://127.0.0.1:7897
-max_items: 8
-days: 4
+max_items: 18
+days: 5
 
 feeds:
   - name: STAT News
@@ -11,6 +11,9 @@ feeds:
     url: https://endpts.com/feed/
   - name: Nature (News)
     url: https://www.nature.com/nature.rss
+  - name: Retraction Watch
+    url: https://retractionwatch.com/feed/
+    always: true
   - name: Science (News)
     url: https://www.science.org/rss/news_current.xml
   - name: GEN
@@ -68,6 +71,47 @@ keywords:
   - "cryo-em"
   - "structural basis"
   - "molecular structure"
+  - "retraction"
+  - "retracted"
+  - "retract"
+  - "correction"
+  - "corrigendum"
+  - "erratum"
+  - "research integrity"
+  - "scientific misconduct"
+  - "misconduct"
+  - "paper mill"
+  - "fabricated"
+  - "falsified"
+  - "reproducibility"
+  - "replication"
+  - "peer review"
+  - "open access"
+  - "science policy"
+  - "research policy"
+  - "research funding"
+  - "biosecurity"
+  - "gene editing"
+  - "crispr"
+  - "protein design"
+  - "drug discovery"
+  - "clinical trial"
+
+# 命中即标记为“撤稿/科研诚信”新闻（仍须同时命中 keywords，或来自 always 源）
+integrity_keywords:
+  - "retraction"
+  - "retracted"
+  - "retract"
+  - "correction"
+  - "corrigendum"
+  - "erratum"
+  - "research integrity"
+  - "scientific misconduct"
+  - "misconduct"
+  - "paper mill"
+  - "fabricated"
+  - "falsified"
+  - "data integrity"
 
 exclude:
   - "podcast"

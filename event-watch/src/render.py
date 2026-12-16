@@ -97,6 +97,10 @@ footer{margin-top:26px;font-size:12px;color:#94a3b8;border-top:1px solid #e2e8f0
 .region-btn.active{background:#0f766e;color:#fff;border-color:#0f766e}
 .hot-country{cursor:pointer}
 .hot-country:focus circle{stroke:#0f766e;stroke-width:2}
+.topnav{position:sticky;top:0;z-index:35;display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin:6px 0 2px;background:rgba(255,255,255,.97);border-bottom:1px solid #e2e8f0;white-space:nowrap}
+.topnav a{font-size:12.5px;color:#0f766e;border:1px solid #e2e8f0;border-radius:14px;padding:3px 10px;text-decoration:none;background:#fff}
+.topnav a:hover{background:#f0fdfa}
+.top-hot .ev{padding:9px 0}
 @media (max-width:640px){.map-layout{grid-template-columns:1fr}.map-side{position:static;max-height:none}}
 """
 
@@ -642,9 +646,30 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
              f'<header><h1>事件观察台</h1><div class="sub">全球时政 · 科技 · 社会 —— 生成于 {now_cn().strftime("%Y-%m-%d %H:%M")}（北京时间）</div>'
              f'<div class="stats">文章 {meta.get("articles", 0)} · 事件 {meta.get("events", 0)} · 来源 {meta.get("sources", 0)} · 社区 {meta.get("community", 0)}</div></header>'
              '<div id="action-status" class="stats" style="color:#0f766e"></div>',
-             '<h2>全球热点地图</h2><div class="stats">圆点=多源热点事件的发生地（按区域聚合，越大事件越多）· 国界底图：Natural Earth 110m 离线矢量</div>',
+             '<nav class="topnav" aria-label="页面分区导航">'
+             '<a href="#top-hot">热点速览</a><a href="#map">地图</a><a href="#follows">关注</a>'
+             '<a href="#topics">专题</a><a href="#auto-topics">自动发现</a><a href="#official">官方发布</a>'
+             '<a href="#regions">区域头条</a><a href="#hot-tabs">领域/社区</a><a href="#health">来源健康</a></nav>']
+    # 首屏速览：先给最重要的多源热点，详细分领域榜单在后面
+    top_hot = sorted([e for e in events if (e.get("n_sources") or 0) >= 2],
+                     key=lambda e: e.get("heat") or 0, reverse=True)[:8]
+    if top_hot:
+        parts.append('<h2 id="top-hot">今日热点速览（多源事件）</h2>')
+        parts.append('<div class="stats">按媒体广度排序的前 8 个事件；完整榜单和社区热度见下方“领域/社区”。</div>')
+        dlabel = dict(DOMAIN_LABELS)
+        parts.append('<div class="top-hot">')
+        for i, ev in enumerate(top_hot, 1):
+            parts.append(
+                f'<a class="ev" href="events/{esc(ev["id"])}.html">'
+                f'<div><span class="rank">{i}</span><span class="t">{esc(ev.get("title"), 150)}</span></div>'
+                f'<div class="m">{esc(dlabel.get(ev.get("domain") or "society", ev.get("domain") or ""))} · '
+                f'{ev.get("n_articles", 0)} 篇 · {ev.get("n_sources", 0)} 出版方 · 热度 {float(ev.get("heat") or 0):.2f} '
+                f'{_tag_chips(ev)}</div></a>')
+        parts.append('</div>')
+    parts.extend([
+             '<h2 id="map">全球热点地图</h2><div class="stats">圆点=多源热点事件的发生地（按区域聚合，越大事件越多）· 国界底图：Natural Earth 110m 离线矢量；可显示/隐藏标注，点击圆点或区域列表查看事件</div>',
              _hot_map_svg(events),
-             '<h2>关注事件（手动 · 跨语种聚合）</h2>']
+             '<h2 id="follows">关注事件（手动 · 跨语种聚合）</h2>'])
     if not follows:
         parts.append('<div class="empty">还没有关注事件。打开任意事件页，点击“关注此事件”即可。</div>')
     for fo in follows:
@@ -708,11 +733,11 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
     manual_topics = [t for t in topics if t.get("source") != "自动发现"]
     auto_topics = [t for t in topics if t.get("source") == "自动发现"]
     if manual_topics:
-        parts.append('<h2>专题热点（手动设置）</h2>')
+        parts.append('<h2 id="topics">专题热点（手动设置）</h2>')
         parts.append('<div class="stats">配置专题与手动创建专题；点击专题名称进入专题页查看事件、内容和简要分析。</div>')
         parts.extend(topic_card(tp) for tp in manual_topics)
     if auto_topics:
-        parts.append('<h2>自动发现专题</h2>')
+        parts.append('<h2 id="auto-topics">自动发现专题</h2>')
         parts.append('<div class="stats">由近期高频实体自动生成，仅作候选；名称为 AI 辅助命名，不代表已确认事实。</div>')
         parts.extend(topic_card(tp) for tp in auto_topics)
     if topics:
@@ -764,7 +789,7 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
         errs = health.get("errors") or []
         empty = health.get("empty") or []
         parts.append(
-            f'<details><summary>来源健康（最近抓取：{health.get("ok", 0)}/{health.get("total", 0)} 正常，'
+            f'<details id="health"><summary>来源健康（最近抓取：{health.get("ok", 0)}/{health.get("total", 0)} 正常，'
             f'{len(errs)} 异常，{len(empty)} 空结果）</summary>')
         if errs:
             parts.append('<div class="stats">异常来源（最近一次抓取失败）：</div><ul class="reports">')
@@ -778,7 +803,7 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
                          + '</div>')
         parts.append('</details>')
 
-    parts.append('<div class="tabs">' + "".join(
+    parts.append('<div class="tabs" id="hot-tabs">' + "".join(
         f'<button class="tab{" active" if i == 0 else ""}" data-d="{d}">{label}</button>'
         for i, (d, label) in enumerate(DOMAIN_LABELS)) + '</div>')
 
