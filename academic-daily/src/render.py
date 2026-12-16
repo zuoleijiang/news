@@ -85,6 +85,22 @@ def _esc(s, n: int | None = None) -> str:
     return html.escape(s)
 
 
+def _news_importance(it: dict) -> float:
+    src = it.get("source") or ""
+    score = {"Nature (News)": 6.0, "Science (News)": 6.0, "Retraction Watch": 6.0,
+             "STAT News": 4.0, "Endpoints News": 4.0, "ScienceDaily": 3.0,
+             "MIT News (Research)": 3.0}.get(src, 2.0)
+    if it.get("integrity"):
+        score += 8.0
+    low = ((it.get("title") or "") + " " + (it.get("summary") or "")).lower()
+    for kw, w in (("retraction", 4.0), ("retracted", 4.0), ("research integrity", 3.0),
+                  ("misconduct", 3.0), ("correction", 2.0), ("policy", 1.0),
+                  ("funding", 1.0), ("crispr", 1.0), ("clinical trial", 1.0)):
+        if kw in low:
+            score += w
+    return score
+
+
 def render(selected: list, stats: dict, *, day: str | None = None,
            params: str = "", news_items: list | None = None,
            details: dict | None = None) -> str:
@@ -162,7 +178,7 @@ def render(selected: list, stats: dict, *, day: str | None = None,
 <div class="links">{''.join(links)}</div></article>""")
 
     parts.append('<h2>科研新闻与行业动态（非论文条目）</h2>')
-    parts.append('<div class="note">覆盖 Nature / Science / Retraction Watch 等来源；撤稿与科研诚信条目会单独标记。</div>')
+    parts.append('<div class="note">按重要性和时间排序，直接展示前 5 条；撤稿与科研诚信条目带红色标记，其余可点击展开。完整历史可在科研新闻检索页查看。</div>')
     if not news_items:
         parts.append('<div class="note">今日无匹配的科研新闻。</div>')
     else:
@@ -175,15 +191,16 @@ def render(selected: list, stats: dict, *, day: str | None = None,
                     f'{_esc((it.get("published_iso") or "")[:10])}</div>'
                     f'<div class="nt">{link}</div>'
                     f'<div class="nx">{_esc(it.get("summary"), 260)}</div></div>')
-        integrity = [it for it in news_items if it.get("integrity")]
-        others = [it for it in news_items if not it.get("integrity")]
-        if integrity:
-            parts.append('<h3>撤稿与科研诚信</h3>')
-            parts.extend(news_html(it) for it in integrity)
-        if others:
-            if integrity:
-                parts.append('<h3>其他科研新闻</h3>')
-            parts.extend(news_html(it) for it in others)
+        # 按重要性 + 时间排序；页面只直接展示前 5 条，其余折叠展开，避免新闻区过长
+        ranked = sorted(news_items,
+                        key=lambda it: (_news_importance(it), it.get("published_iso") or ""),
+                        reverse=True)
+        top_news, rest_news = ranked[:5], ranked[5:]
+        parts.extend(news_html(it) for it in top_news)
+        if rest_news:
+            parts.append(
+                f'<details style="margin:10px 0"><summary>展开其余 {len(rest_news)} 条科研新闻</summary>'
+                + "".join(news_html(it) for it in rest_news) + '</details>')
 
     ai_note = ("AI 要点：本次已生成。" if any(r.get("takeaway") for r in selected)
                else "AI 要点：未启用（未设置 AD_LLM_KEY）。")
