@@ -36,8 +36,10 @@ def build_regions(conn, days: int = 2, limit: int = 6) -> list[dict]:
                     seen.add(key)
                     src = src_by_id.get(sid, {})
                     items.append({
+                        "id": a.get("id"),
                         "title": a.get("title") or "",
                         "url": a.get("url") or "",
+                        "summary": a.get("summary") or "",
                         "source_id": sid,
                         "source_name": src.get("name") or sid,
                         "lang": a.get("lang") or "",

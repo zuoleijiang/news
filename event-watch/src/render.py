@@ -77,6 +77,8 @@ footer{margin-top:26px;font-size:12px;color:#94a3b8;border-top:1px solid #e2e8f0
 .region-card{border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;background:#fff}
 .region-card h4{margin:0 0 6px;font-size:14px;color:#0f172a}
 .region-card .rim{font-size:11px;color:#94a3b8;font-weight:400}
+.tr{font-size:12px;color:#475569;margin-top:2px;line-height:1.45}
+.rsum{font-size:11.5px;color:#94a3b8;margin-top:1px;line-height:1.45}
 .region-card ul{list-style:none;padding:0;margin:0}
 .region-card li{padding:7px 0;border-top:1px dashed #e2e8f0;font-size:13.5px;line-height:1.45}
 .region-card li:first-child{border-top:none}
@@ -328,17 +330,37 @@ def _action_ui_script() -> str:
 </script>"""
 
 
-def render_event(ev: dict, members: list[dict], sources: dict, followed_id: int | None = None,
-                 related: list | None = None) -> str:
-    occ = [c for c in (ev["countries"] or "").split(",") if c]
-    media_codes = Counter(m["country"] for m in members if m["country"])
-    mtypes = sorted({m["mtype"] for m in members})
-    mcodes = [c for c, _ in media_codes.most_common()]
+def _pub_name(a, sources):
+    src = sources.get(a.get("source_id"), {})
+    return src.get("publisher") or a.get("source_id") or "?"
 
-    # 矩阵：行=媒体所在国，列=媒体类型；单元格显示 总数（其中转载数），另加一行转载合计
-    cells = Counter((m["country"], m["mtype"]) for m in members)
-    rcells = Counter((m["country"], m["mtype"]) for m in members if m.get("is_repost"))
-    rcount = Counter(m["country"] for m in members if m.get("is_repost"))
+
+def _matrix_html(articles, sources):
+    """媒体矩阵：单元格统计独立出版方；括号中为仅转载出版方。"""
+    pubs = {}
+    for a in articles:
+        src = sources.get(a.get("source_id"), {})
+        pub = src.get("publisher") or a.get("source_id")
+        if not pub:
+            continue
+        info = pubs.setdefault(pub, {
+            "country": src.get("country") or a.get("country") or "?",
+            "mtype": src.get("mtype") or a.get("mtype") or "?",
+            "only_repost": True,
+        })
+        if not a.get("is_repost"):
+            info["only_repost"] = False
+    if not pubs:
+        return ""
+    cells, rcells, rcount = Counter(), Counter(), Counter()
+    for info in pubs.values():
+        c, t = info["country"], info["mtype"]
+        cells[(c, t)] += 1
+        if info["only_repost"]:
+            rcells[(c, t)] += 1
+            rcount[c] += 1
+    mcodes = sorted({c for c, _ in cells}, key=lambda c: -sum(v for (cc, _), v in cells.items() if cc == c))
+    mtypes = sorted({t for _, t in cells})
     rows = []
     for c in mcodes:
         tds = []
@@ -353,17 +375,46 @@ def render_event(ev: dict, members: list[dict], sources: dict, followed_id: int 
                 tds.append(f'<td class="n">{tot}</td>')
         rows.append(f"<tr><td>{esc(_country_zh(c))}</td>{''.join(tds)}"
                     f'<td class="n">{rcount.get(c, 0) or "–"}</td></tr>')
-    matrix = ("<table><tr><th>媒体所在国</th>" + "".join(f"<th>{esc(t)}</th>" for t in mtypes)
-              + "<th>转载合计</th></tr>" + "".join(rows) + "</table>") if members else ""
+    return ('<div class="stats">单元格=独立出版方数；括号=其中仅转载；同一出版方多 feed 只计一次。</div>'
+            '<table><tr><th>媒体所在国</th>' + "".join(f"<th>{esc(t)}</th>" for t in mtypes)
+            + "<th>仅转载合计</th></tr>" + "".join(rows) + "</table>")
 
-    # 时间线（按发布时间升序）
+
+def _timeline_groups(articles):
+    ids = {a.get("id") for a in articles if a.get("id")}
+    rep_counts = Counter()
+    kept = []
+    for a in sorted(articles, key=lambda x: x.get("published") or ""):
+        root = a.get("repost_root")
+        if a.get("is_repost") and root and root in ids:
+            rep_counts[root] += 1
+            continue
+        kept.append(a)
+    return kept, rep_counts
+
+
+def render_event(ev: dict, members: list[dict], sources: dict, followed_id: int | None = None,
+                 related: list | None = None, community_posts: list | None = None) -> str:
+    occ = [c for c in (ev["countries"] or "").split(",") if c]
+    media_codes = Counter(m["country"] for m in members if m["country"])
+    mtypes = sorted({m["mtype"] for m in members})
+    mcodes = [c for c, _ in media_codes.most_common()]
+
+    # 矩阵：按独立出版方统计
+    matrix = _matrix_html(members, sources)
+
+    # 时间线（按发布时间升序，转载家族折叠）
     tl = []
-    for m in sorted(members, key=lambda x: x["published"]):
+    tl_kept, rep_counts = _timeline_groups(members)
+    for m in tl_kept:
         dt = parse_dt(m["published"])
         when = to_local(dt) if dt else m["published"]
+        extra = (f'<span class="chip">+{rep_counts[m["id"]]} 转载</span>'
+                 if rep_counts.get(m.get("id")) else "")
         tl.append(f'<li><span class="when">{esc(when)}</span>'
                   f'<a href="{esc(m["url"])}" target="_blank" rel="noopener">{esc(m["title"])}</a>'
-                  f'<span class="src">{esc(sources.get(m["source_id"], {}).get("name", m["source_id"]))}</span></li>')
+                  f'<span class="src">{esc(sources.get(m["source_id"], {}).get("name", m["source_id"]))}</span>'
+                  f'{extra}</li>')
 
     reports = []
     for m in sorted(members, key=lambda x: -x["weight"]):
@@ -416,6 +467,19 @@ def render_event(ev: dict, members: list[dict], sources: dict, followed_id: int 
             net_html = ('<h2>相关事件网络（可单独追踪事件线）</h2>'
                         '<div class="stats">按共同实体或标题相似度关联；点击事件查看其时间线，或点“关注此线”单独追踪。</div>'
                         f'<ul class="reports">{"".join(net_items)}</ul>')
+    comm_html = ""
+    if community_posts:
+        c_items = []
+        for c in community_posts:
+            url = c.get("url") or f"https://news.ycombinator.com/item?id={c.get('id')}"
+            when = _fmt_local(c.get("created"))
+            c_items.append(
+                f'<li><a href="{esc(url)}" target="_blank" rel="noopener">{esc(c.get("title"), 140)}</a>'
+                f'<div class="meta">{int(c.get("points") or 0)} 分 · {int(c.get("comments") or 0)} 条讨论 · '
+                f'{esc(when)} · {esc(c.get("source") or "Hacker News")}</div></li>')
+        comm_html = ('<h2>社区讨论（Hacker News · 英文样本，非事实层）</h2>'
+                     '<div class="stats">仅展示与事件标题匹配的 HN 帖子；样本有限，不代表全球舆论。</div>'
+                     f'<ul class="reports">{"".join(c_items)}</ul>')
     return (_head(ev["title"]) +
             f'<a class="back" href="../index.html">← 返回热点榜</a>'
             f'<div class="stats">{follow_html}</div>'
@@ -426,7 +490,7 @@ def render_event(ev: dict, members: list[dict], sources: dict, followed_id: int 
             f'<h2>媒体报道矩阵</h2>{matrix or "<div class=empty>无</div>"}'
             f'<h2>时间线（北京时间）</h2><ul class="tl">{"".join(tl)}</ul>'
             f'<h2>地点</h2><div class="stats">橙点=事件发生地，蓝点=媒体所在地（连线仅示意）</div>'
-            + _map_svg(occ, mcodes) + net_html +
+            + _map_svg(occ, mcodes) + comm_html + net_html +
             f'<h2>全部报道</h2><ul class="reports">{"".join(reports)}</ul>'
             f'<footer>项目 A · 事件观察台（P0）· 自动聚类结果，可能有误；数据以原文为准。</footer>'
             + _action_ui_script() + '</body></html>')
@@ -520,9 +584,16 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
     if topics:
         parts.append('<h2>专题热点（跨来源、跨语言聚合）</h2>')
         for tp in topics:
-            heads = "".join(
-                f'<div class="m">· <a href="{esc(t.get("url"))}" target="_blank" rel="noopener">'
-                f'{esc(t.get("title"), 130)}</a></div>' for t in (tp.get("top") or [])[:3])
+            head_parts = []
+            for t in (tp.get("top") or [])[:3]:
+                zh_t = t.get("zh_title") or ""
+                zh_s = t.get("zh_summary") or ""
+                extra = ((f'<div class="tr">中文：{esc(zh_t)}</div>' if zh_t else "")
+                         + (f'<div class="rsum">{esc(zh_s)}</div>' if zh_s else ""))
+                head_parts.append(
+                    f'<div class="m">· <a href="{esc(t.get("url"))}" target="_blank" rel="noopener">'
+                    f'{esc(t.get("title"), 130)}</a>{extra}</div>')
+            heads = "".join(head_parts)
             ctry = tp.get("countries") or ""
             if tp.get("followed"):
                 follow_btn = (
@@ -548,9 +619,14 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
             lis = []
             for it in (rg.get("items") or []):
                 pub = (it.get("published") or "")[:16].replace("T", " ")
+                zh_t = it.get("zh_title") or ""
+                zh_s = it.get("zh_summary") or ""
+                extra = ((f'<div class="tr">中文：{esc(zh_t)}</div>' if zh_t else "")
+                         + (f'<div class="rsum">{esc(zh_s)}</div>' if zh_s else ""))
                 lis.append(f'<li><a href="{esc(it.get("url"))}" target="_blank" rel="noopener">'
                            f'{esc(it.get("title"), 140)}</a>'
-                           f'<span class="rmeta">{esc(it.get("source_name"))} · {esc(it.get("lang"))} · {esc(pub)}</span></li>')
+                           f'<span class="rmeta">{esc(it.get("source_name"))} · {esc(it.get("lang"))} · {esc(pub)}</span>'
+                           f'{extra}</li>')
             parts.append(f'<div class="region-card"><h4>{esc(rg.get("name"))} '
                          f'<span class="rim">({rg.get("n_sources", 0)} 源 / {rg.get("n_langs", 0)} 语言)</span></h4>'
                          f'<ul>{"".join(lis)}</ul></div>')
@@ -592,7 +668,7 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
                          f'<div><span class="rank">{i}</span><span class="t">{esc(ev["title"], 150)}</span></div>'
                          f'<div class="m">{ev["n_articles"]} 篇 · {ev["n_sources"]} 出版方 · 广度 {ev["heat"]:.2f}{chs} {_chips(ev)}{_tag_chips(ev)}</div></a>')
 
-        parts.append(f'<h2>{label} · 讨论热度榜（社区）</h2>')
+        parts.append(f'<h2>{label} · 讨论热度榜（Hacker News · 英文样本）</h2>')
         ch_evs = sorted([e for e in evs if (e.get("community_heat") or 0) > 0],
                         key=lambda x: x.get("community_heat") or 0, reverse=True)[:10]
         if ch_evs:
@@ -607,9 +683,10 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
                 url = c.get("url") or f"https://news.ycombinator.com/item?id={c.get('id')}"
                 parts.append(f'<div class="ev"><div><span class="rank">{i}</span>'
                              f'<a class="t" href="{esc(url)}" target="_blank" rel="noopener">{esc(c.get("title"), 140)}</a></div>'
-                             f'<div class="m">{pts} 分 · {cm} 条讨论</div></div>')
+                             f'<div class="m">{pts} 分 · {cm} 条讨论 · '
+                             f'{esc((c.get("created") or "")[:16].replace("T", " "))} · {esc(c.get("source") or "Hacker News")}</div></div>')
         else:
-            parts.append('<div class="empty">暂无社区讨论样本。</div>')
+            parts.append('<div class="empty">暂无匹配的 Hacker News 讨论样本（英文标题匹配）。</div>')
 
         if single:
             parts.append(f'<details open><summary>单源快讯（仅一家报道，未经交叉验证，共 {len(single)} 条；含官方发布/领导人活动等）</summary>')
@@ -679,11 +756,33 @@ def write_all(events, community, meta, sources_by_id, follows=None, topics=None,
              "shared": sorted(shared)}
             for _, o, shared in scored[:6]
         ]
+    comm_tokens = [(c, tokens(c.get("title") or "")) for c in (community or []) if c.get("title")]
+    comm_map = {}
+    for ev in events:
+        en_toks = [tokens(m.get("title") or "") for m in ev["members"] if m.get("lang") == "en"]
+        if not en_toks:
+            continue
+        hits = []
+        for c, ct in comm_tokens:
+            if not ct:
+                continue
+            best, shared = 0.0, 0
+            for t in en_toks:
+                if not t:
+                    continue
+                sim = 0.5 * jaccard(ct, t) + 0.5 * (len(ct & t) / min(len(ct), len(t)))
+                best = max(best, sim)
+                shared = max(shared, len(ct & t))
+            if best >= 0.5 or (best >= 0.35 and shared >= 3):
+                hits.append((best + (float(c.get("points") or 0) + 2.0 * float(c.get("comments") or 0)) / 100000.0, c))
+        hits.sort(key=lambda x: x[0], reverse=True)
+        comm_map[ev["id"]] = [c for _, c in hits[:6]]
     for ev in events:
         members = ev["members"]
         (EVENTS_OUT / f"{ev['id']}.html").write_text(
             render_event(ev, members, sources_by_id, followed_id=fmap.get(ev["id"]),
-                         related=related_map.get(ev["id"], [])), encoding="utf-8")
+                         related=related_map.get(ev["id"], []),
+                         community_posts=comm_map.get(ev["id"], [])), encoding="utf-8")
     return str(OUT / "index.html")
 
 
@@ -695,7 +794,7 @@ LANG_NAMES = {"en": "英文", "zh": "中文", "ru": "俄语", "ar": "阿拉伯�
 def render_follow(f: dict, articles: list, sources: dict) -> str:
     titles = {a["title"] for a in articles}
     lang_counts = Counter(a["lang"] for a in articles)
-    src_count = len({a["source_id"] for a in articles})
+    src_count = len({_pub_name(a, sources) for a in articles})
     mtypes = sorted({a["mtype"] for a in articles})
     mcodes = [c for c, _ in Counter(a["country"] for a in articles).most_common()]
     occ_counter = Counter()
@@ -704,25 +803,22 @@ def render_follow(f: dict, articles: list, sources: dict) -> str:
             occ_counter[c] += 1
     occ = [c for c, _ in occ_counter.most_common(4)]
 
-    cells = Counter((a["country"], a["mtype"]) for a in articles)
-    rows = []
-    for c in mcodes:
-        tds = "".join(f'<td class="n">{cells.get((c, t), 0) or "–"}</td>' for t in mtypes)
-        rows.append(f"<tr><td>{esc(_country_zh(c))}</td>{tds}</tr>")
-    matrix = ("<table><tr><th>媒体所在国</th>" + "".join(f"<th>{esc(t)}</th>" for t in mtypes)
-              + "</tr>" + "".join(rows) + "</table>") if articles else ""
+    matrix = _matrix_html(articles, sources)
 
     lang_chips = "".join(f'<span class="chip">{esc(LANG_NAMES.get(k, k))} {v}</span>'
                          for k, v in lang_counts.most_common())
     tl = []
-    for a in sorted(articles, key=lambda x: x["published"]):
+    tl_kept, rep_counts = _timeline_groups(articles)
+    for a in tl_kept:
         dt = parse_dt(a["published"])
         when = to_local(dt) if dt else a["published"]
         src = sources.get(a["source_id"], {})
+        extra = (f'<span class="chip">+{rep_counts[a["id"]]} 转载</span>'
+                 if rep_counts.get(a.get("id")) else "")
         tl.append(f'<li><span class="when">{esc(when)}</span>'
                   f'<a href="{esc(a["url"])}" target="_blank" rel="noopener">{esc(a["title"])}</a>'
                   f'<span class="src">{esc(src.get("name", a["source_id"]))} · '
-                  f'{esc(LANG_NAMES.get(a["lang"], a["lang"]))}</span></li>')
+                  f'{esc(LANG_NAMES.get(a["lang"], a["lang"]))}</span>{extra}</li>')
     reports = []
     for a in sorted(articles, key=lambda x: -(x.get("weight") or 0)):
         src = sources.get(a["source_id"], {})

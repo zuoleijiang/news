@@ -76,7 +76,9 @@ def build_topics(conn, days: int = 2, limit: int = 6) -> list[dict]:
                 continue
             seen.add(key)
             tops.append({"title": a.get("title") or "", "url": _topic_url(a),
-                         "source_id": a.get("source_id"), "published": a.get("published")})
+                         "source_id": a.get("source_id"), "published": a.get("published"),
+                         "id": a.get("id"), "lang": a.get("lang") or "",
+                         "summary": a.get("summary") or ""})
             if len(tops) >= 3:
                 break
         out.append({

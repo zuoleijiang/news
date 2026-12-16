@@ -53,9 +53,11 @@ def parse_feed(content: bytes, max_items: int = 80) -> list[dict]:
     return out
 
 
-def fetch_media(days: int = 2) -> list[dict]:
+def fetch_media(days: int = 2, source_ids: set | None = None) -> list[dict]:
     cfg = load_yaml("sources.yml") or {}
     sources = cfg.get("sources") or []
+    if source_ids:
+        sources = [s for s in sources if s.get("id") in source_ids]
     since = datetime.now(timezone.utc) - timedelta(days=days)
 
     def one(src):

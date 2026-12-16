@@ -122,6 +122,9 @@ def db() -> sqlite3.Connection:
     CREATE TABLE IF NOT EXISTS domain_cache(
       key TEXT PRIMARY KEY, domain TEXT, tags TEXT, ts TEXT
     );
+    CREATE TABLE IF NOT EXISTS translations(
+      article_id TEXT PRIMARY KEY, zh_title TEXT, zh_summary TEXT, model TEXT, ts TEXT
+    );
     """)
     cols = {r[1] for r in conn.execute("PRAGMA table_info(events)")}
     if "domain" not in cols:

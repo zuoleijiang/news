@@ -108,7 +108,9 @@ def _fetch_latest_news(conn, fid: int, days: int = 3) -> int:
     since = datetime.now(timezone.utc) - timedelta(days=days)
     media = []
     try:
-        media = fetch_media(days=days)
+        cfg = load_yaml("event_refresh_sources.yml") or {}
+        ids = set(cfg.get("sources") or [])
+        media = fetch_media(days=days, source_ids=ids)
     except Exception as e:  # noqa: BLE001
         log(f"targeted fetch_media failed: {e}")
     # Google News RSS search：补抓未在我们源列表中的媒体（标题直接作为查询）
@@ -168,7 +170,7 @@ def refresh(conn, fid: int, days: int = 7, max_cand: int = 30, batch: int = 8,
         print(f"关注事件 #{fid} 已取消关注，保留历史，不再刷新。")
         return 0
     if fetch_latest:
-        _fetch_latest_news(conn, fid, days=max(1, min(days, 3)))
+        _fetch_latest_news(conn, fid, days=max(1, min(days, 2)))
     followed = {r["article_id"] for r in conn.execute(
         "SELECT article_id FROM followed_articles WHERE follow_id = ?", (fid,))}
     seed_rows = [dict(r) for r in conn.execute(

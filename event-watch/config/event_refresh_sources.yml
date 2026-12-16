@@ -1,0 +1,37 @@
+# 事件更新（[refresh]）时的定向抓取源子集：覆盖全球/区域重点媒体；全量抓取仍由每日任务执行
+sources:
+  - bbc_world
+  - aljazeera
+  - aljazeera_ar
+  - haaretz
+  - jpost
+  - almonitor
+  - mee
+  - africanews
+  - rfi_afrique
+  - punchng
+  - allafrica
+  - bbcmundo
+  - agenciabrasil
+  - thehindu
+  - toi
+  - cna
+  - bangkokpost
+  - vnexpress
+  - nikkei_asia
+  - nhk_ja
+  - asahi_ja
+  - yonhap_en
+  - hani_en
+  - scmp
+  - tass_ru
+  - meduza_ru
+  - nyt_world
+  - npr_world
+  - france24
+  - dw_world
+  - elpais_es
+  - rt_en
+  - chinanews
+  - cgtn
+  - google_news_cn

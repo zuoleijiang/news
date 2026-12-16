@@ -6,6 +6,7 @@ from src.run import load_follows, load_for_render
 from src.render import write_all
 from src.topics import build_topics
 from src.regions import build_regions
+from src.localize import attach as attach_localizations
 
 
 def main() -> None:
@@ -19,7 +20,10 @@ def main() -> None:
         "sources": len(sources),
         "community": len(community),
     }
-    print(write_all(events, community, meta, sources, follows, build_topics(conn), build_regions(conn)))
+    topics = build_topics(conn)
+    regions = build_regions(conn)
+    attach_localizations(conn, topics, regions, max_new=0)
+    print(write_all(events, community, meta, sources, follows, topics, regions))
 
 
 if __name__ == "__main__":
