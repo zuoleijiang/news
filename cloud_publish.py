@@ -102,46 +102,127 @@ def publish_weekly() -> None:
     print("B weekly published + archive", day)
 
 
+def _collect_archives() -> dict:
+    a_dir = ROOT / "a" / "archive"
+    b_dir = ROOT / "b" / "archive" / "daily"
+    w_dir = ROOT / "b" / "archive" / "weekly"
+    a_days = {p.stem for p in a_dir.glob("????-??-??.html")} if a_dir.exists() else set()
+    b_days = {p.stem for p in b_dir.glob("????-??-??.html")} if b_dir.exists() else set()
+    b_stats = {p.stem[len("stats-"):] for p in b_dir.glob("stats-????-??-??.html")} \
+        if b_dir.exists() else set()
+    weekly = []
+    if w_dir.exists():
+        for p in sorted(w_dir.glob("weekly-????-??-??.html")):
+            pub = p.name[len("weekly-"):-len(".html")]
+            weekly.append({"pub": pub, "file": p.name, "period": _weekly_period(p) or pub})
+    weekly.sort(key=lambda x: x["pub"], reverse=True)
+    return {"a_days": a_days, "b_days": b_days, "b_stats": b_stats, "weekly": weekly}
+
+
+def _day_links(day: str, data: dict, prefix: str = "") -> str:
+    links = []
+    if day in data["a_days"]:
+        links.append(f'<a href="{prefix}a/archive/{day}.html">事件观察台日报</a>')
+    if day in data["b_days"]:
+        links.append(f'<a href="{prefix}b/archive/daily/{day}.html">学术日报</a>')
+    if day in data["b_stats"]:
+        links.append(f'<a href="{prefix}b/archive/daily/stats-{day}.html">学术日报统计明细</a>')
+    return " · ".join(links) or '<span class="muted">无记录</span>'
+
+
+def _archive_shell(title: str, body: str) -> str:
+    css = """
+body{margin:0 auto;padding:0 16px 48px;font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",sans-serif;color:#1e293b;background:#f8fafc;max-width:840px}
+header{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px 20px;margin:20px 0 14px}
+h1{font-size:23px;margin:0 0 6px} .sub{color:#64748b;font-size:13px}
+section{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px 18px;margin:14px 0}
+h2{font-size:17px;margin:0 0 6px} h3{font-size:14px;margin:12px 0 4px;color:#334155}
+ul{margin:0;padding-left:20px} li{padding:4px 0} a{color:#0f766e;text-decoration:none} a:hover{text-decoration:underline}
+.nav{font-size:13.5px;margin-top:8px} .nav a{margin-right:12px}
+.date{font-weight:600;color:#0f172a} .muted{color:#94a3b8;font-size:12.5px}
+details{margin:8px 0;padding:6px 10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px}
+summary{cursor:pointer;color:#475569;font-size:13px}
+"""
+    return (f'<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
+            f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)}</title>'
+            f'<style>{css}</style></head><body>{body}</body></html>')
+
+
 def build_archive_index() -> None:
-    a_days = sorted((p.stem for p in (ROOT / "a" / "archive").glob("????-??-??.html")), reverse=True) \
-        if (ROOT / "a" / "archive").exists() else []
-    b_days = sorted((p.stem for p in (ROOT / "b" / "archive" / "daily").glob("????-??-??.html")), reverse=True) \
-        if (ROOT / "b" / "archive" / "daily").exists() else []
-    w_days = sorted((p.name[len("weekly-"):-len(".html")] for p in (ROOT / "b" / "archive" / "weekly").glob("weekly-????-??-??.html")), reverse=True) \
-        if (ROOT / "b" / "archive" / "weekly").exists() else []
+    data = _collect_archives()
+    a_days, b_days, weekly = data["a_days"], data["b_days"], data["weekly"]
+    now = _today()
+    year, month = now[:4], now[:7]
+    arch_dir = ROOT / "archive"
+    arch_dir.mkdir(parents=True, exist_ok=True)
 
-    def a_li(days):
-        return "".join(f'<li><a href="a/archive/{d}.html">{d}</a></li>' for d in days) or "<li>暂无归档</li>"
+    # 年-月-日归档树：按所有归档日期（日报 + 周报发布日）生成
+    all_dates = set(a_days) | set(b_days) | {w["pub"] for w in weekly}
+    years = sorted({d[:4] for d in all_dates if len(d) >= 4}, reverse=True)
+    month_set = {d[:7] for d in all_dates if len(d) >= 7}
 
-    def b_li(days):
-        out = []
-        for d in days:
-            stats = f' · <a href="b/archive/daily/stats-{d}.html">统计明细</a>' if (ROOT / "b" / "archive" / "daily" / f"stats-{d}.html").exists() else ""
-            out.append(f'<li><a href="b/archive/daily/{d}.html">{d}</a>{stats}</li>')
-        return "".join(out) or "<li>暂无归档</li>"
+    # 当前月每日直达（最近 10 天）；更早的当月日期折叠
+    current_days = sorted((a_days | b_days) & {d for d in (a_days | b_days) if d.startswith(month)}, reverse=True)
+    recent_days, older_days = current_days[:10], current_days[10:]
 
-    def w_li(days):
-        return "".join(f'<li><a href="b/archive/weekly/weekly-{d}.html">{d} 周报</a></li>' for d in days) or "<li>暂无归档</li>"
+    def day_li(d: str, prefix: str = "") -> str:
+        return f'<li><span class="date">{d}</span> · {_day_links(d, data, prefix)}</li>'
 
-    html = f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>历史归档 · 事件观察台 / 学术日报 / 科研周报</title>
-<style>
-body{{margin:0 auto;padding:0 16px 48px;font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",sans-serif;color:#1e293b;background:#f8fafc;max-width:840px}}
-header{{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:20px;margin:20px 0 14px}}
-h1{{font-size:23px;margin:0 0 6px}} .sub{{color:#64748b;font-size:13px}}
-section{{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px 18px;margin:14px 0}}
-h2{{font-size:17px;margin:0 0 6px}} ul{{margin:0;padding-left:20px}} li{{padding:4px 0}} a{{color:#0f766e;text-decoration:none}} a:hover{{text-decoration:underline}}
-.nav{{font-size:13.5px;margin-top:8px}} .nav a{{margin-right:12px}}
-</style></head><body>
-<header><h1>历史归档</h1><div class="sub">每日热点 / 学术日报 / 科研周报的云端归档；点击日期查看。</div>
-<div class="nav"><a href="a/">事件观察台</a><a href="b/index.html">学术日报 / 科研周报</a><a href="a/index.html">A 首页</a></div></header>
-<section><h2>事件观察台 · 每日归档</h2><ul>{a_li(a_days)}</ul></section>
-<section><h2>学术日报 · 每日归档</h2><ul>{b_li(b_days)}</ul></section>
-<section><h2>科研周报 · 每周归档</h2><ul>{w_li(w_days)}</ul></section>
-<p style="color:#94a3b8;font-size:12px">归档目前保留全部记录；清理策略后续再定。</p>
-</body></html>"""
-    (ROOT / "archive.html").write_text(html, encoding="utf-8")
-    print(f"archive index: A={len(a_days)} B={len(b_days)} W={len(w_days)}")
+    recent_html = "".join(day_li(d) for d in recent_days) or '<li class="muted">本月暂无日报归档</li>'
+    older_html = ""
+    if older_days:
+        older_html = ('<details><summary>展开更早的 ' + str(len(older_days)) + ' 天</summary><ul>'
+                      + "".join(day_li(d) for d in older_days) + '</ul></details>')
+    cur_weeks = [w for w in weekly if w["pub"].startswith(month)]
+    week_html = ""
+    if cur_weeks:
+        week_html = '<h3>本月科研周报</h3><ul>' + "".join(
+            f'<li><a href="b/archive/weekly/{escape(w["file"])}">{escape(w["period"])}</a>'
+            f'<span class="muted"> · 发布 {w["pub"]}</span></li>' for w in cur_weeks) + '</ul>'
+
+    year_rows = []
+    for y in years:
+        ys = {d[:7] for d in month_set if d.startswith(y + "-")}
+        year_rows.append(f'<li><a href="archive/{y}.html">{y} 年</a> <span class="muted">· {len(ys)} 个月</span></li>')
+    year_html = "".join(year_rows) or '<li class="muted">暂无归档记录</li>'
+
+    main_body = f"""
+<header><h1>历史归档</h1>
+<div class="sub">当前月每日记录可直接进入；过去月份与年份通过年/月记录逐层进入（年 → 月 → 日）。</div>
+<div class="nav"><a href="a/index.html">事件观察台</a><a href="b/index.html">学术日报 / 科研周报</a><a href="archive.html">归档索引</a></div></header>
+<section><h2>当前月 · {month}</h2>
+<div class="muted"><a href="archive/{month}.html">查看本月完整记录 →</a></div>
+<ul>{recent_html}</ul>{older_html}{week_html}</section>
+<section><h2>年记录</h2><div class="muted">点击年份进入月记录；主界面不直接展开旧月份的每日条目。</div>
+<ul>{year_html}</ul></section>
+<p style="color:#94a3b8;font-size:12px">归档文件全部保留，不删除历史；清理策略后续再定。</p>"""
+    (ROOT / "archive.html").write_text(_archive_shell("历史归档 · 事件观察台 / 学术日报 / 科研周报", main_body), encoding="utf-8")
+
+    # 年记录页
+    for y in years:
+        months = sorted({d[:7] for d in month_set if d.startswith(y + "-")}, reverse=True)
+        rows = "".join(f'<li><a href="{m}.html">{m}</a></li>' for m in months)
+        body = (f'<header><h1>{y} 年 · 归档</h1>'
+                f'<div class="sub"><a href="../archive.html">← 返回归档索引</a></div></header>'
+                f'<section><h2>月记录</h2><ul>{rows or "<li class=muted>暂无</li>"}</ul></section>')
+        (arch_dir / f"{y}.html").write_text(_archive_shell(f"{y} 年归档", body), encoding="utf-8")
+
+    # 月记录页（年-月-日）
+    for m in sorted(month_set, reverse=True):
+        y = m[:4]
+        days = sorted((a_days | b_days) & {d for d in (a_days | b_days) if d.startswith(m)}, reverse=True)
+        day_rows = "".join(day_li(d, "../") for d in days) or '<li class="muted">本月暂无日报归档</li>'
+        ws = [w for w in weekly if w["pub"].startswith(m)]
+        wrows = "".join(
+            f'<li><a href="../b/archive/weekly/{escape(w["file"])}">{escape(w["period"])}</a>'
+            f'<span class="muted"> · 发布 {w["pub"]}</span></li>' for w in ws)
+        body = (f'<header><h1>{m} · 月记录</h1>'
+                f'<div class="sub"><a href="../archive.html">← 返回归档索引</a> · <a href="{y}.html">{y} 年</a></div></header>'
+                f'<section><h2>每日记录</h2><ul>{day_rows}</ul></section>'
+                + (f'<section><h2>科研周报</h2><ul>{wrows}</ul></section>' if wrows else ""))
+        (arch_dir / f"{m}.html").write_text(_archive_shell(f"{m} 归档", body), encoding="utf-8")
+
+    print(f"archive index: A={len(a_days)} B={len(b_days)} W={len(weekly)} years={len(years)} months={len(month_set)}")
 
 
 def _weekly_period(path: Path) -> str:
