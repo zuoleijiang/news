@@ -1054,5 +1054,16 @@
   "model": "deepseek-chat",
   "prompt_version": "academic-daily-v2-batch",
   "ts": "2026-12-16T15:12:23Z"
+ },
+ "stable:9994b22aa4e7dc194813040a82180f2cb5d955db1967d017dc5cf7f3d6d9ee70": {
+  "takeaway": "PERK通过翻译调控支持气道上皮细胞因子翻译，但体内抑制PERK反而加重病毒负荷与肺损伤。",
+  "points": [
+   "IAV感染增加PERK磷酸化与细胞因子释放，抑制PERK降低IL-6/IL-8/CCL20蛋白",
+   "多聚核糖体分析显示细胞因子mRNA从翻译组分中减少，非经典eIF2α途径",
+   "磷酸化蛋白组鉴定eIF4G1与RPS6为PERK介导事件；小鼠抑制PERK升高病毒滴度"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:11:35Z"
  }
 }
