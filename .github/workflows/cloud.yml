@@ -17,6 +17,10 @@ on:
         description: 'b | a | weekly | issues'
         required: false
         default: 'a'
+      test_push:
+        description: 'true = B daily test push (Lilab + ZhangLab) to test channel'
+        required: false
+        default: 'false'
 
 permissions:
   contents: write
@@ -98,7 +102,7 @@ jobs:
           AD_FEISHU_SECRET_STABLE: ${{ secrets.AD_FEISHU_SECRET_STABLE }}
           AD_FEISHU_WEBHOOK_ZHANG_STABLE: ${{ secrets.AD_FEISHU_WEBHOOK_ZHANG_STABLE }}
           AD_FEISHU_SECRET_ZHANG_STABLE: ${{ secrets.AD_FEISHU_SECRET_ZHANG_STABLE }}
-          AD_PUSH_TARGET: stable
+          AD_PUSH_TARGET: ${{ inputs.test_push == 'true' && 'test' || 'stable' }}
           AD_ALLOW_STABLE_PUSH: "1"
           FEEDBACK_ENDPOINT: ${{ secrets.FEEDBACK_ENDPOINT }}
         run: |
