@@ -26,6 +26,10 @@ FEISHU_KEYWORD = "lilab学术日报"
 DISPLAY_NAME = "Lilab学术日报"
 
 
+def _stable_allowed() -> bool:
+    return os.environ.get("AD_ALLOW_STABLE_PUSH", "").strip().lower() in ("1", "true", "yes")
+
+
 def _site_base() -> str:
     p = ROOT.parent / "github.env"
     if not p.exists():
@@ -182,6 +186,10 @@ def _feishu_targets(cfg: dict, allow_stable: bool = True) -> list[tuple[str, str
     else:
         # 配置了稳定机器人 webhook 后自动切换 stable；未配置时继续使用当前测试机器人
         wanted = ["stable"] if stable_webhook else ["test"]
+    if not _stable_allowed():
+        wanted = [x for x in wanted if x != "stable"]
+        if not wanted:
+            log("feishu stable skipped: stable push disabled until AD_ALLOW_STABLE_PUSH=1")
     out = []
     for name in wanted:
         webhook, secret = mapping[name]
@@ -257,7 +265,10 @@ def _send_ntfy(cfg: dict, selected: list, stats: dict) -> bool:
 
 
 def send_zhang(selected: list, stats: dict, day: str | None = None) -> bool:
-    """ZhangLab 学术日报独立稳定版推送（仅显式配置 ZhangLab 稳定 webhook 时发送）。"""
+    """ZhangLab 学术日报独立稳定版推送（仅显式允许稳定推送时发送）。"""
+    if not _stable_allowed():
+        log("zhang stable feishu skipped: stable push disabled until AD_ALLOW_STABLE_PUSH=1")
+        return False
     webhook = os.environ.get("AD_FEISHU_WEBHOOK_ZHANG_STABLE", "").strip()
     secret = os.environ.get("AD_FEISHU_SECRET_ZHANG_STABLE", "").strip()
     if not webhook:
