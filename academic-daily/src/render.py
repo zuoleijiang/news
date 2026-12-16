@@ -75,6 +75,17 @@ footer{margin-top:26px;font-size:12px;color:#94a3b8;line-height:1.9;border-top:1
 .bucket-list li{padding:9px 0;border-top:1px dashed #e2e8f0;font-size:13.5px;line-height:1.5}
 .bucket-list li a{color:#1e293b}
 .bucket-list .bm{display:block;font-size:11.5px;color:#94a3b8;margin-top:2px}
+.tabs{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;gap:6px;padding:8px 0;background:rgba(255,255,255,.97);border-bottom:1px solid #e2e8f0;margin:8px 0}
+.tab{border:1px solid #e2e8f0;background:#fff;border-radius:16px;padding:6px 11px;font-size:13px;color:#334155;cursor:pointer}
+.tab.active{background:#0f766e;color:#fff;border-color:#0f766e}
+.panel{display:none} .panel.active{display:block}
+.dtabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.dtb{border:1px solid #e2e8f0;background:#f8fafc;border-radius:12px;padding:4px 10px;font-size:12.5px;color:#475569;cursor:pointer}
+.dtb.active{background:#1e293b;color:#fff;border-color:#1e293b}
+.dpane{display:none} .dpane.active{display:block}
+.legend{font-size:12.5px;color:#64748b;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;margin:8px 0}
+.legend summary{cursor:pointer;color:#475569}
+.preprint-note{color:#64748b;font-size:12.5px;margin:8px 0;padding:6px 9px;background:#f8fafc;border-left:3px solid #64748b;border-radius:0 6px 6px 0}
 """
 
 
@@ -101,11 +112,23 @@ def _news_importance(it: dict) -> float:
     return score
 
 
+def _is_preprint(r: dict) -> bool:
+    if r.get("is_preprint"):
+        return True
+    if (r.get("source") or "").lower() == "arxiv":
+        return True
+    return "preprint" in (r.get("pub_type") or "").lower()
+
+
 def render(selected: list, stats: dict, *, day: str | None = None,
            params: str = "", news_items: list | None = None,
            details: dict | None = None) -> str:
     day = day or now_cn().strftime("%Y-%m-%d")
     news_items = news_items or []
+    published_all = [r for r in selected if not _is_preprint(r)]
+    preprints_all = [r for r in selected if _is_preprint(r)]
+    regular = [it for it in news_items if not it.get("integrity")]
+    integrity = [it for it in news_items if it.get("integrity")]
     stat_defs = [
         ("received", "抓取"), ("kept", "入库"), ("selected", "入选"),
         ("dropped_no_anchor", "无锚点"), ("dropped_no_match", "未命中"),
@@ -123,22 +146,23 @@ def render(selected: list, stats: dict, *, day: str | None = None,
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>学术日报 {day}</title><style>{CSS}</style></head><body>
 <header><a class="hub-link" href="index.html">← 返回统一入口</a><h1>学术日报 · {day}</h1>
-<div class="sub">B1 翻译调控 · B2 线粒体翻译 · B3 冷冻电镜 · 每日 {stats.get('selected', 0)} 条 · <a href="weekly.html">科研周报 →</a></div>
+<div class="sub">B1 翻译调控 · B2 线粒体翻译 · B3 冷冻电镜 · 每日 {len(selected)} 条（已发表 {len(published_all)} · 预印本 {len(preprints_all)}） · <a href="weekly.html">科研周报 →</a></div>
 <div class="stats">{stat_html}</div>
+<details class="legend"><summary>分栏与标签说明</summary>
+<b>分栏：</b>已发表论文 = 期刊正式发表论文；预印本 = arXiv / Europe PMC 预印本（<b>未经同行评审</b>，引用需谨慎）；科研新闻 = 行业新闻与动态；撤稿与科研诚信 = 撤稿、更正、学术诚信相关条目。<br>
+<b>领域：</b>B1 = 翻译调控；B2 = 线粒体翻译；B3 = 冷冻电镜技术与方法。<br>
+<b>标签：</b>原位 = 原位结构；AI/算法；方法；硬件；翻译调控/线粒体翻译 = 命中机制规则；<br>
+<b>Tier：</b>期刊/来源层级（A1 最高，A1–A4/S1；preprint = 预印本来源）。标签只表示筛选属性，不表示论文质量结论。
+</details>
 </header>"""]
-
-    if not selected:
-        parts.append('<div class="empty">今日无入选条目（抓取 0 条或全部未过准入）。</div>')
 
     DOMAINS = [("B1", "B1 · 翻译调控（翻译因子 / 休眠新因子 / 结构）"),
                ("B2", "B2 · 线粒体（核糖体 / 线粒体翻译 + 新奇方向）"),
                ("B3", "B3 · 冷冻电镜技术（原位与算法优先）")]
-    for dkey, dlabel in DOMAINS:
-        items = [r for r in selected if (r.get("domain") or "B3") == dkey]
-        parts.append(f'<h2>{dlabel}</h2>')
-        if not items:
-            parts.append('<div class="note">本领域今日无新入选条目。</div>')
-            continue
+    DOMAIN_SHORT = {"B1": "B1 翻译调控", "B2": "B2 线粒体翻译", "B3": "B3 冷冻电镜"}
+
+    def article_parts(items):
+        out = []
         for i, r in enumerate(items, 1):
             label, color = BADGE.get(r.get("priority", ""), ("—", "#94a3b8"))
             tier = str(r.get("tier", "unknown"))
@@ -158,7 +182,6 @@ def render(selected: list, stats: dict, *, day: str | None = None,
             links = [f'<a href="{_esc(r.get("url"))}" target="_blank" rel="noopener">原文</a>']
             if r.get("doi"):
                 links.append(f'<a href="https://doi.org/{_esc(r["doi"])}" target="_blank" rel="noopener">DOI</a>')
-
             if r.get("takeaway"):
                 body = f'<div class="takeaway">{_esc(r["takeaway"])}</div>'
                 pts = r.get("points") or []
@@ -166,9 +189,10 @@ def render(selected: list, stats: dict, *, day: str | None = None,
                     body += '<ul class="points">' + "".join(f"<li>{_esc(p)}</li>" for p in pts) + "</ul>"
             else:
                 body = f'<div class="abs">{_esc(r.get("abstract"), 340)}</div>'
-
-            parts.append(f"""<article>
-<div class="meta"><span class="badge" style="background:{color}">{label}</span>
+            pre_badge = ('<span class="badge" style="background:#475569">预印本</span> '
+                         if _is_preprint(r) else "")
+            out.append(f"""<article>
+<div class="meta">{pre_badge}<span class="badge" style="background:{color}">{label}</span>
 <span class="tier" style="background:{tcolor}">{_esc(tier)}</span>
 <span>{_esc(r.get('journal') or r.get('source'))}</span><span>{_esc(r.get('pub_date'))}</span>
 <span>score {r.get('score', 0):.2f}</span></div>
@@ -176,51 +200,119 @@ def render(selected: list, stats: dict, *, day: str | None = None,
 {body}
 <div class="chips">{chips}{sig}</div>
 <div class="links">{''.join(links)}</div></article>""")
+        return out
 
-    parts.append('<h2>科研新闻与行业动态（非论文条目）</h2>')
-    parts.append('<div class="note">常规科研新闻与撤稿/科研诚信分开展示，各自最多直接展示前 5 条，其余可展开；'
-                 '完整历史可在科研新闻检索页查看。</div>')
-    if not news_items:
-        parts.append('<div class="note">今日无匹配的科研新闻。</div>')
+    def domain_panel(group, items_all):
+        out = [
+            '<div class="dtabs" data-group="' + group + '">' + "".join(
+                f'<button type="button" class="dtb{" active" if di == 0 else ""}" data-d="{dkey}">'
+                f'{DOMAIN_SHORT[dkey]}</button>'
+                for di, (dkey, _) in enumerate(DOMAINS)) + '</div>'
+        ]
+        for di, (dkey, dlabel) in enumerate(DOMAINS):
+            items = [r for r in items_all if (r.get("domain") or "B3") == dkey]
+            out.append(f'<div class="dpane{" active" if di == 0 else ""}" data-group="{group}" data-d="{dkey}">')
+            out.append(f'<h2>{dlabel}</h2>')
+            if items:
+                out.extend(article_parts(items))
+            else:
+                out.append('<div class="note">本领域今日无新入选条目。</div>')
+            out.append('</div>')
+        return out
+
+    def news_html(it):
+        link = (f'<a href="{_esc(it.get("url"))}" target="_blank" rel="noopener">'
+                f'{_esc(it.get("title"))}</a>') if it.get("url") else _esc(it.get("title"))
+        badge = ('<span class="badge" style="background:#b91c1c">撤稿/科研诚信</span> '
+                 if it.get("integrity") else "")
+        return (f'<div class="news-item"><div class="ns">{badge}{_esc(it.get("source"))} · '
+                f'{_esc((it.get("published_iso") or "")[:10])}</div>'
+                f'<div class="nt">{link}</div>'
+                f'<div class="nx">{_esc(it.get("summary"), 260)}</div></div>')
+
+    ranked_regular = sorted(regular,
+                            key=lambda it: (_news_importance(it), it.get("published_iso") or ""),
+                            reverse=True)
+    ranked_integrity = sorted(integrity,
+                              key=lambda it: (_news_importance(it), it.get("published_iso") or ""),
+                              reverse=True)
+
+    tab_defs = [
+        ("published", "已发表论文", len(published_all)),
+        ("preprints", "预印本", len(preprints_all)),
+        ("news", "科研新闻", len(ranked_regular)),
+        ("integrity", "撤稿/科研诚信", len(ranked_integrity)),
+    ]
+    parts.append('<div class="tabs" role="tablist" aria-label="日报分栏">' + "".join(
+        f'<button type="button" class="tab{" active" if k == "published" else ""}" '
+        f'data-tab="{k}" role="tab" aria-selected="{"true" if k == "published" else "false"}">'
+        f'{label} {n}</button>'
+        for k, label, n in tab_defs) + '</div>')
+
+    # 1) 已发表论文
+    parts.append('<section class="panel active" id="panel-published" role="tabpanel">')
+    parts.append('<div class="note">已发表论文：期刊正式发表的研究型论文；新闻、社论、评论、综述、撤稿更正等已排除。</div>')
+    if published_all:
+        parts.extend(domain_panel("published", published_all))
     else:
-        def news_html(it):
-            link = (f'<a href="{_esc(it.get("url"))}" target="_blank" rel="noopener">'
-                    f'{_esc(it.get("title"))}</a>') if it.get("url") else _esc(it.get("title"))
-            badge = ('<span class="badge" style="background:#b91c1c">撤稿/科研诚信</span> '
-                     if it.get("integrity") else "")
-            return (f'<div class="news-item"><div class="ns">{badge}{_esc(it.get("source"))} · '
-                    f'{_esc((it.get("published_iso") or "")[:10])}</div>'
-                    f'<div class="nt">{link}</div>'
-                    f'<div class="nx">{_esc(it.get("summary"), 260)}</div></div>')
-        # 常规新闻与撤稿/科研诚信各占独立区块，各展示前 5 条，其余折叠
-        regular = [it for it in news_items if not it.get("integrity")]
-        integrity = [it for it in news_items if it.get("integrity")]
-        ranked = sorted(regular,
-                        key=lambda it: (_news_importance(it), it.get("published_iso") or ""),
-                        reverse=True)
-        top_news, rest_news = ranked[:5], ranked[5:]
-        if integrity:
-            parts.append('<h3>常规科研新闻</h3>')
-        if not ranked:
-            parts.append('<div class="note">今日暂无常规科研新闻。</div>')
-        parts.extend(news_html(it) for it in top_news)
+        parts.append('<div class="empty">今日无已发表入选条目。</div>')
+    parts.append('</section>')
+
+    # 2) 预印本
+    parts.append('<section class="panel" id="panel-preprints" role="tabpanel">')
+    parts.append('<div class="preprint-note">预印本：arXiv / Europe PMC 预印本，<b>未经同行评审</b>；与已发表论文分开展示，引用请谨慎。</div>')
+    if preprints_all:
+        parts.extend(domain_panel("preprints", preprints_all))
+    else:
+        parts.append('<div class="empty">今日无预印本入选条目。</div>')
+    parts.append('</section>')
+
+    # 3) 科研新闻
+    parts.append('<section class="panel" id="panel-news" role="tabpanel">')
+    parts.append('<h2>科研新闻与行业动态（非论文条目）</h2>')
+    parts.append('<div class="note">常规科研新闻按重要性 + 时间排序，直接展示前 5 条，其余可展开；新闻与论文分栏，不与论文混排。完整历史见科研新闻检索页。</div>')
+    if ranked_regular:
+        parts.extend(news_html(it) for it in ranked_regular[:5])
+        rest_news = ranked_regular[5:]
         if rest_news:
             parts.append(
                 f'<details style="margin:10px 0"><summary>展开其余 {len(rest_news)} 条科研新闻</summary>'
                 + "".join(news_html(it) for it in rest_news) + '</details>')
-        if integrity:
-            integrity_sorted = sorted(
-                integrity,
-                key=lambda it: (_news_importance(it), it.get("published_iso") or ""),
-                reverse=True)
-            parts.append('<h3>撤稿与科研诚信</h3>')
-            parts.append('<div class="note">撤稿、更正、科研诚信相关条目单独列出，不与常规科研新闻混排。</div>')
-            top_integrity, rest_integrity = integrity_sorted[:5], integrity_sorted[5:]
-            parts.extend(news_html(it) for it in top_integrity)
-            if rest_integrity:
-                parts.append(
-                    f'<details style="margin:10px 0"><summary>展开其余 {len(rest_integrity)} 条撤稿/科研诚信新闻</summary>'
-                    + "".join(news_html(it) for it in rest_integrity) + '</details>')
+    else:
+        parts.append('<div class="note">今日无匹配的常规科研新闻。</div>')
+    parts.append('</section>')
+
+    # 4) 撤稿与科研诚信
+    parts.append('<section class="panel" id="panel-integrity" role="tabpanel">')
+    parts.append('<h2>撤稿与科研诚信</h2>')
+    parts.append('<div class="note">撤稿、更正、科研诚信相关条目单独成栏，与常规新闻和论文分开；按重要性 + 时间排序，直接展示前 5 条。</div>')
+    if ranked_integrity:
+        parts.extend(news_html(it) for it in ranked_integrity[:5])
+        rest_integrity = ranked_integrity[5:]
+        if rest_integrity:
+            parts.append(
+                f'<details style="margin:10px 0"><summary>展开其余 {len(rest_integrity)} 条撤稿/科研诚信新闻</summary>'
+                + "".join(news_html(it) for it in rest_integrity) + '</details>')
+    else:
+        parts.append('<div class="note">今日无撤稿或科研诚信相关新闻。</div>')
+    parts.append('</section>')
+
+    parts.append("""<script>
+document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active');x.setAttribute('aria-selected','false');});
+  document.querySelectorAll('.panel').forEach(function(x){x.classList.remove('active');});
+  b.classList.add('active');b.setAttribute('aria-selected','true');
+  var p=document.getElementById('panel-'+b.dataset.tab);if(p)p.classList.add('active');
+});});
+document.querySelectorAll('.dtb').forEach(function(b){b.addEventListener('click',function(){
+  var wrap=b.closest('.dtabs');if(!wrap)return;var group=wrap.dataset.group;
+  wrap.querySelectorAll('.dtb').forEach(function(x){x.classList.remove('active');});
+  b.classList.add('active');
+  document.querySelectorAll('.dpane[data-group="'+group+'"]').forEach(function(x){
+    x.classList.toggle('active',x.dataset.d===b.dataset.d);
+  });
+});});
+</script>""")
 
     ai_note = ("AI 要点：本次已生成。" if any(r.get("takeaway") for r in selected)
                else "AI 要点：未启用（未设置 AD_LLM_KEY）。")
