@@ -100,3 +100,7 @@
 [2026-12-16 01:43:44] feed fail indianexpress: GET failed https://indianexpress.com/section/india/feed/: HTTP 403
 [2026-12-16 01:43:44] media fetched: 2199 from 87 sources
 [2026-12-16 01:43:45] targeted fetch follow #3: 2240 items
+[2026-12-16 01:54:34] feed fail rt_ar: GET failed https://arabic.rt.com/rss/: HTTPSConnectionPool(host='arabic.rt.com', port=443): Max retries exceeded with url: /rss/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='arabic.rt.com', port=443) at 0x76ea3bb58140>, 'Connection to arabic.rt.com timed out. (connect timeout=10)'))
+[2026-12-16 01:54:34] feed fail rt_fr: GET failed https://francais.rt.com/rss/: HTTPSConnectionPool(host='francais.rt.com', port=443): Max retries exceeded with url: /rss/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='francais.rt.com', port=443) at 0x76ea3bb5aea0>, 'Connection to francais.rt.com timed out. (connect timeout=10)'))
+[2026-12-16 01:54:34] media fetched: 2194 from 87 sources
+[2026-12-16 01:54:34] targeted fetch follow #3: 2235 items
