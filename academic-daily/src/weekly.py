@@ -90,6 +90,12 @@ footer{margin-top:24px;font-size:12px;color:#94a3b8;line-height:1.9;border-top:1
 padding:7px 12px;font-size:12.5px;box-shadow:0 4px 12px rgba(15,23,42,.25);opacity:0;pointer-events:none;
 transition:opacity .2s;text-decoration:none}
 .to-top.show{opacity:1;pointer-events:auto}
+.tabs{position:sticky;top:0;z-index:35;display:flex;flex-wrap:wrap;gap:6px;padding:8px 0;background:rgba(248,250,252,.97);border-bottom:1px solid var(--line);margin:8px 0}
+.tab{border:1px solid var(--line);background:#fff;border-radius:15px;padding:5px 11px;font-size:12.5px;color:#334155;cursor:pointer}
+.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.panel{display:none} .panel.active{display:block}
+.mustread-link{margin:20px 0 4px;font-size:14px}
+.mustread-link a{color:var(--accent);font-weight:600}
 @media(max-width:480px){h1{font-size:21px}.field-head h2{font-size:16.5px}.toc{margin-left:-8px;margin-right:-8px;padding-left:8px;padding-right:8px}.toc a{font-size:11.5px;padding:3px 8px}}
 </style></head><body>"""
 
@@ -370,9 +376,9 @@ def build_must_read_sections(pool: list[dict], no_llm: bool) -> list[dict]:
 
 def render_must_read(sections: list[dict]) -> str:
     parts = ['<section class="mustread" id="must-read"><div class="mr-head">'
-             '<h2>必读篇目 · 三个关注领域各自与交叉</h2>'
-             '<div class="sub">从本周 Europe PMC 研究型期刊论文中筛选（不含新闻/社论/评论/综述/撤稿更正）；'
-             'B1=翻译调控，B2=线粒体翻译，B3=冷冻电镜；交叉=任意两领域及以上。新闻与行业动态见下方各领域大事件。</div></div>']
+             '<h2>每周必读 · 文献</h2>'
+             '<div class="sub">仅收录本周 Europe PMC 研究型期刊论文（不含新闻/社论/评论/综述/撤稿更正）；'
+             '强调文献阅读，非新闻属性。新闻与行业动态见每周大事新闻。</div></div>']
     for sec in sections:
         parts.append(f'<div class="mr-block"><h3>{escape(sec["label"])}</h3>')
         if not sec["items"]:
@@ -406,8 +412,8 @@ def main(argv=None) -> int:
 
     wcfg = yaml.safe_load(open(CONFIG / "weekly_fields.yml", encoding="utf-8")) or {}
     fields = wcfg.get("fields") or []
-    # 固定栏目「产业政策与学术生态」始终放最后
-    fields = sorted(fields, key=lambda f: 1 if (f.get("fixed_column") or f.get("id") == "industry") else 0)
+    # 产业政策与学术动态仍排最后，但不再显示“固定栏目”标识
+    fields = sorted(fields, key=lambda f: 1 if f.get("id") == "industry" else 0)
     cand_n = int(wcfg.get("candidate_per_field", 15))
     items = fetch_all(args.days)
     items = uniq_by_key(items)
@@ -452,7 +458,7 @@ def main(argv=None) -> int:
 - why：为什么重要（≤30 字）
 输出 JSON 数组：[{{"i": 1, "summary_zh": "...", "why": "..."}}]。只输出 JSON。"""
             try:
-                txt = _chat("你是科技编辑，负责从一周的新闻里选出领域内最重要的大事件。只输出 JSON。", prompt, 1500)
+                txt = _chat("你是科技编辑，负责从一周的新闻里选出领域内最重要的大事件。只输出 JSON。", prompt, 3000)
                 arr = _parse_json(txt)
                 if isinstance(arr, list):
                     for x in arr:
@@ -488,21 +494,17 @@ def main(argv=None) -> int:
     start = (end_dt - timedelta(days=args.days)).strftime("%Y-%m-%d")
     end = end_dt.strftime("%Y-%m-%d")
     parts = [HTML_HEAD,
-             f'<header class="hero" id="top"><a class="hub-link" href="index.html">← 返回统一入口</a><h1>科研周报</h1>'
-             f'<div class="sub">{start} ~ {end} · 各主要领域本周大事件 · 每领域 1–3 条</div>'
-             f'<div class="stats">共 {len(results)} 个栏目 · {sum(len(r["chosen"]) for r in results)} 条 · 不深入分析</div></header>']
-    parts.append('<nav class="toc" aria-label="周报分类导航">'
-                 '<a class="toplink" href="#top">↑ 顶部</a>'
-                 + ('<a href="#must-read">必读篇目</a>' if must_sections else '') + "".join(
-        f'<a href="#f-{r["field"].get("id", i)}">{r["field"]["name"]}</a>'
-        for i, r in enumerate(results)) + '</nav>')
-    if must_sections:
-        parts.append(render_must_read(must_sections))
+             f'<header class="hero" id="top"><a class="hub-link" href="index.html">← 返回统一入口</a><h1>科研周报 · 本周大事新闻</h1>'
+             f'<div class="sub">{start} ~ {end} · 各主要领域本周大事新闻 · 每领域 5–10 条</div>'
+             f'<div class="stats">共 {len(results)} 个栏目 · {sum(len(r["chosen"]) for r in results)} 条 · 点击领域标签切换，不在同一页平铺</div></header>']
+    parts.append('<div class="tabs" role="tablist" aria-label="周报领域切换">' + "".join(
+        f'<button type="button" class="tab{" active" if i == 0 else ""}" data-wtab="{r["field"].get("id", f"f{i}")}" '
+        f'role="tab" aria-selected="{"true" if i == 0 else "false"}">{escape(r["field"]["name"])} {len(r["chosen"])}</button>'
+        for i, r in enumerate(results)) + '</div>')
     for i, r in enumerate(results):
         f = r["field"]
         fid = f.get("id", f"f{i}")
-        fixed = " fixed" if f.get("fixed_column") else ""
-        parts.append(f'<section class="field{fixed}" id="f-{fid}">')
+        parts.append(f'<section class="panel wpanel{" active" if i == 0 else ""}" data-wtab="{fid}" id="f-{fid}">')
         parts.append(f'<div class="field-head"><h2>{f["name"]}</h2>'
                      f'<span class="count">{len(r["chosen"])} 条</span></div>')
         if not r["chosen"]:
@@ -518,34 +520,41 @@ def main(argv=None) -> int:
                          + f'<div class="meta">{_clean(it.get("source"), 40)} · {it.get("published_iso", "")[:10]}</div>'
                          '</div>')
         parts.append('</section>')
+    parts.append('<p class="mustread-link"><a href="mustread.html">每周必读 · 文献篇 →</a></p>')
     parts.append(f'<footer>科研周报（项目 B 扩展）· 生成时间 {now_cn().strftime("%Y-%m-%d %H:%M")}（北京时间） · '
-                 f'候选 {len(items)} 条 · 主类唯一、标签多选；「产业政策与学术生态」为固定栏目，不占主类</footer>')
+                 f'候选 {len(items)} 条 · 各领域 5–10 条（候选不足时按实际显示）；每周必读见文献专页</footer>')
     parts.append('<a class="to-top" id="to-top" href="#top" aria-label="返回顶部">↑ 顶部</a>')
     parts.append("""<script>
 (function(){
-  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]:not(.toplink)'));
-  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
-  var nav = document.querySelector('.toc');
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabs .tab'));
+  tabs.forEach(function(b){ b.addEventListener('click', function(){
+    tabs.forEach(function(x){ x.classList.remove('active'); x.setAttribute('aria-selected','false'); });
+    document.querySelectorAll('.wpanel').forEach(function(x){ x.classList.remove('active'); });
+    b.classList.add('active'); b.setAttribute('aria-selected','true');
+    var p = document.querySelector('.wpanel[data-wtab="' + b.dataset.wtab + '"]');
+    if (p) p.classList.add('active');
+  });});
   var top = document.getElementById('to-top');
-  function setNavHeight(){
-    var h = (nav ? nav.offsetHeight : 64) + 8;
-    document.documentElement.style.setProperty('--toc-h', h + 'px');
-  }
-  function update(){
-    var offset = (nav ? nav.offsetHeight : 64) + 28;
-    var y = window.scrollY + offset, cur = secs[0] || null;
-    secs.forEach(function(s){ if(s.getBoundingClientRect().top + window.scrollY <= y) cur = s; });
-    links.forEach(function(a){ a.classList.toggle('active', !!(cur && a.getAttribute('href') === '#' + cur.id)); });
-    if (top) top.classList.toggle('show', window.scrollY > 420);
-  }
-  window.addEventListener('scroll', update, {passive:true});
-  window.addEventListener('resize', function(){ setNavHeight(); update(); });
-  setNavHeight(); update();
+  window.addEventListener('scroll', function(){ if (top) top.classList.toggle('show', window.scrollY > 420); }, {passive:true});
 })();
 </script></body></html>""")
     out = OUT / "weekly.html"
     out.write_text("".join(parts), encoding="utf-8")
     print("HTML:", out)
+
+    # 必读文献单独成页，强调文献而不是新闻属性
+    must_parts = [HTML_HEAD,
+                  f'<header class="hero" id="top"><a class="hub-link" href="index.html">← 返回统一入口</a> '
+                  f'<a class="hub-link" href="weekly.html">← 返回本周大事新闻</a>'
+                  f'<h1>每周必读 · 文献</h1>'
+                  f'<div class="sub">{start} ~ {end} · 研究型期刊论文精选；强调文献阅读，不含新闻/社论/评论/综述/撤稿更正</div></header>',
+                  render_must_read(must_sections),
+                  '<a class="to-top" id="to-top" href="#top" aria-label="返回顶部">↑ 顶部</a>',
+                  '<script>window.addEventListener("scroll",function(){var t=document.getElementById("to-top");if(t)t.classList.toggle("show",window.scrollY>420);},{passive:true});</script>',
+                  '</body></html>']
+    must_out = OUT / "mustread.html"
+    must_out.write_text("".join(must_parts), encoding="utf-8")
+    print("HTML:", must_out)
     if not args.no_push:
         try:
             from . import push as push_mod
