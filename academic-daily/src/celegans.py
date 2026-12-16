@@ -11,7 +11,9 @@ from .common import OUT, load_journals, log, now_cn
 from .fetch import TERMS_B1, fetch_europepmc, fetch_pubmed
 from .news import fetch_news
 from .render import render
-from .screen import _brief, _nonresearch_reason, source_weight
+from .screen import (_brief, _nonresearch_reason, source_weight,
+                     B1_DISEASE_TITLE_RE, B1_BASIC_TITLE_RE, B1_RIBOSOME_RE,
+                     B1_NEW_RE, B1_MECH_RE, best_resolution)
 
 WORM_TERMS = '("Caenorhabditis elegans" OR "C. elegans" OR "C elegans" OR nematode OR nematodes)'
 STRESS_TERMS = '("stress response" OR "heat shock" OR "oxidative stress" OR "ER stress" OR "unfolded protein response" OR "integrated stress response" OR "osmotic stress" OR "starvation" OR "hypoxia" OR "proteostasis" OR "stress granule" OR "DNA damage response" OR "UPR" OR "HSF-1" OR "SKN-1" OR "DAF-16")'
@@ -62,6 +64,18 @@ def _screen(records, domain, top_n=8):
         else:
             hits = len(TRANS_RE.findall(text)) + 1
         score = min(2.0, 0.55 + 0.12 * hits) * sw
+        # 与 Lilab 日报现有标准对齐：基础机制优先；纯疾病降权；W3 核糖体/机制加分
+        title = rec.get("title") or ""
+        if domain == "W3":
+            if B1_RIBOSOME_RE.search(text):
+                score *= 1.08
+            if B1_NEW_RE.search(text) or B1_MECH_RE.search(text):
+                score *= 1.06
+            res = best_resolution(text)
+            if res is not None and res <= 2.5:
+                score *= 1.08
+        if B1_DISEASE_TITLE_RE.search(title) and not B1_BASIC_TITLE_RE.search(title):
+            score *= 0.75
         rec.update({"domain": domain, "tier": tier, "score": score,
                     "priority": domain + "-core", "matched": {domain: []}})
         kept.append(rec)
