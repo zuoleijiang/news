@@ -195,7 +195,7 @@ def _feedback_ui() -> str:
     if(!ep){msg('已记录；未配置线上接收端');return;}
     var isFeishu = ep.indexOf('feishu.cn')>=0 || ep.indexOf('open.feishu.cn')>=0;
     var payload = isFeishu
-      ? {msg_type:'text', content:{text:'lilab学术日报 · 用户反馈\n'+action+' | '+item.verdict+' | '+item.title+' | '+item.source+' | '+item.url+' | '+item.date}}
+      ? {msg_type:'text', content:{text:'lilab学术日报 · 用户反馈 | '+action+' | '+item.verdict+' | '+item.title+' | '+item.source+' | '+item.url+' | '+item.date}}
       : {page:'Lilab/ZhangLab学术日报', action:action, items:[item]};
     msg('正在提交线上反馈...');
     fetch(ep,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
