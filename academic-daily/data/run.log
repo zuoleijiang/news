@@ -663,3 +663,10 @@
 [2026-12-16 10:27:07] must-read pool: 0
 [2026-12-16 10:27:07] must-read: B1=0, B2=0, B3=0, cross=0
 [2026-12-16 10:27:54] feishu[test] push ok
+[2026-12-16 10:28:57] weekly candidates: 393
+[2026-12-16 10:29:30] europepmc[B1]: 100 records (days=7)
+[2026-12-16 10:29:30] europepmc[B2]: 50 records (days=7)
+[2026-12-16 10:29:55] europepmc[B3]: 100 records (days=7)
+[2026-12-16 10:29:56] must-read pool: 136
+[2026-12-16 10:30:00] must-read: B1=2, B2=2, B3=2, cross=2
+[2026-12-16 10:30:54] feishu[test] push ok
