@@ -7,6 +7,93 @@ from . import llm
 from .common import log
 
 
+def _has_cjk(s: str) -> bool:
+    return any("\u4e00" <= ch <= "\u9fff" for ch in (s or ""))
+
+
+def attach_all_titles(conn, events, extra=None, max_new: int = 800) -> int:
+    """为渲染用事件标题、成员文章标题和关注事件标题补充中文译文（缓存优先）。"""
+    import json
+    import re
+    conn.execute("CREATE TABLE IF NOT EXISTS translations("
+                 "article_id TEXT PRIMARY KEY, zh_title TEXT, zh_summary TEXT, model TEXT, ts TEXT)")
+    cache = {r["article_id"]: r["zh_title"] for r in conn.execute(
+        "SELECT article_id, zh_title FROM translations").fetchall()}
+    seen, order = set(), []
+
+    def add(key, title, lang=""):
+        if not key or not title or key in seen:
+            return
+        seen.add(key)
+        if _has_cjk(title):
+            return
+        if key.startswith("art:") and lang == "zh":
+            return
+        if key in cache and cache.get(key):
+            return
+        order.append({"key": key, "title": title})
+
+    for ev in events or []:
+        add("ev:" + str(ev.get("id")), ev.get("title") or "")
+        for m in ev.get("members") or []:
+            if m.get("id"):
+                add(str(m["id"]), m.get("title") or "", m.get("lang") or "")
+    for fo in extra or []:
+        if fo.get("id"):
+            add("fo:" + str(fo["id"]), fo.get("title") or "")
+
+    need = order[:max_new]
+    if need and llm.available():
+        from datetime import datetime, timezone
+        for start in range(0, len(need), 50):
+            chunk = need[start:start + 50]
+            lines = "\n".join(f"[{i}] {x['title']}" for i, x in enumerate(chunk, 1))
+            prompt = ("请将下列新闻标题翻译成简洁、准确的中文标题，保留专名、数字和机构名；"
+                      "只翻译标题，不添加解释或事实。输出 JSON 数组："
+                      "[{\"i\": 1, \"zh_title\": \"...\"}]，只输出 JSON。\n\n" + lines)
+            try:
+                arr = llm._parse_json(llm.chat(
+                    "你是新闻标题中文翻译编辑。只输出 JSON。", prompt,
+                    max_tokens=3000, temperature=0.1))
+                if isinstance(arr, list):
+                    ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                    for x in arr:
+                        if not isinstance(x, dict):
+                            continue
+                        try:
+                            i = int(x.get("i"))
+                        except Exception:  # noqa: BLE001
+                            continue
+                        if not 1 <= i <= len(chunk):
+                            continue
+                        it = chunk[i - 1]
+                        zh = re.sub(r"\s+", " ", str(x.get("zh_title") or "")).strip()[:180]
+                        if not zh:
+                            continue
+                        conn.execute("INSERT OR REPLACE INTO translations"
+                                     "(article_id, zh_title, zh_summary, model, ts) VALUES (?,?,?,?,?)",
+                                     (it["key"], zh, "", getattr(llm, "MODEL", "llm"), ts))
+                        cache[it["key"]] = zh
+                    conn.commit()
+            except Exception as e:  # noqa: BLE001
+                log(f"title translation failed: {e}")
+                break
+
+    for ev in events or []:
+        zh = cache.get("ev:" + str(ev.get("id")), "")
+        if zh:
+            ev["title_zh"] = zh
+        for m in ev.get("members") or []:
+            zh_m = cache.get(str(m.get("id")), "")
+            if zh_m:
+                m["zh_title"] = zh_m
+    for fo in extra or []:
+        zh = cache.get("fo:" + str(fo.get("id")), "")
+        if zh:
+            fo["title_zh"] = zh
+    return len(need)
+
+
 def _small_lang(lang: str) -> bool:
     return bool(lang) and lang not in ("zh", "en")
 
@@ -53,7 +140,7 @@ def attach(conn, topics, regions, max_new: int = 20) -> int:
         cache = {}
 
     if max_new > 0 and llm.available():
-        need = [items[i] for i in order if i not in cache and _small_lang(items[i]["lang"])][:max_new]
+        need = [items[i] for i in order if i not in cache and (items[i].get("lang") or "") != "zh"][:max_new]
         if need:
             lines = []
             for i, it in enumerate(need, 1):

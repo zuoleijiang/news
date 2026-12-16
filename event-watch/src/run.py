@@ -12,7 +12,7 @@ from .fetch import fetch_community, fetch_media
 from .render import write_all
 from .topics import build_topics
 from .regions import build_regions
-from .localize import attach as attach_localizations
+from .localize import attach as attach_localizations, attach_all_titles
 from .official import build_official, build_source_health
 from .auto_topics import refresh_auto_topics
 from .topic_brief import attach_briefs
@@ -98,6 +98,10 @@ def main(argv=None) -> int:
     events, community_rows = load_for_render(conn, top=args.top)
     sources = {s["id"]: s for s in (load_yaml("sources.yml") or {}).get("sources", [])}
     follows = load_follows(conn)
+    try:
+        attach_all_titles(conn, events, extra=follows, max_new=800)
+    except Exception as e:  # noqa: BLE001
+        log(f"attach_all_titles failed: {e}")
     meta = {"articles": conn.execute("SELECT COUNT(*) FROM articles").fetchone()[0],
             "events": n_events, "sources": len(sources), "community": len(community_rows)}
     refresh_auto_topics(conn)

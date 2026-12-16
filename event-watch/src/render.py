@@ -105,6 +105,16 @@ h2[id],header[id]{scroll-margin-top:58px}
 .topnav a{font-size:12.5px;color:#0f766e;border:1px solid #e2e8f0;border-radius:14px;padding:3px 10px;text-decoration:none;background:#fff}
 .topnav a:hover{background:#f0fdfa}
 .top-hot .ev{padding:9px 0}
+.ev .zh, .reports .zh, .tl .zh{font-size:12.5px;color:#64748b;margin-top:2px;line-height:1.45}
+.zh-title{font-size:14px;color:#475569;margin:0 0 5px;font-weight:500}
+.sec-tabs{position:sticky;top:0;z-index:36;display:flex;flex-wrap:wrap;gap:6px;padding:8px 0;margin:6px 0 8px;background:rgba(255,255,255,.97);border-bottom:1px solid #e2e8f0}
+.sec-tab{border:1px solid #e2e8f0;background:#fff;color:#334155;border-radius:15px;padding:5px 12px;font-size:12.5px;cursor:pointer}
+.sec-tab.active{background:#0f766e;color:#fff;border-color:#0f766e}
+.ev-pane{display:none}.ev-pane.active{display:block}
+.sec-pane{display:none}.sec-pane.active{display:block}
+.pager{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:12.5px;color:#64748b}
+.pager button{border:1px solid #e2e8f0;background:#fff;border-radius:10px;padding:3px 10px;font-size:12.5px;cursor:pointer;color:#0f766e}
+.pager button[disabled]{opacity:.4;cursor:default}
 @media (max-width:640px){.map-layout{grid-template-columns:1fr}.map-side{position:static;max-height:none}}
 """
 
@@ -114,6 +124,10 @@ def esc(s, n=None):
     if n and len(s) > n:
         s = s[:n].rstrip() + "…"
     return html.escape(s)
+
+
+def _zh_line(zh, cls="zh"):
+    return f'<div class="{cls}">中文：{esc(zh)}</div>' if zh else ""
 
 
 def _fmt_local(s):
@@ -154,27 +168,6 @@ def _map_svg(occ: list[str], media: list[str], base: str = "../world.svg") -> st
                 continue
             tip = label + "：" + _country_zh(code)
             parts.append(f'<circle class="{cls}" data-layer="{layer}" cx="{p[0]:.1f}" cy="{p[1]:.1f}" r="{rr}" fill="{color}" opacity="0.85"><title>{esc(tip)}</title></circle>')
-    # 以事件为中心扩散到媒体所在区域，避免发生地×媒体两两连线交叉
-    occ_pts = [xy(c) for c in occ if xy(c)]
-    media_codes_seen = []
-    for mc in media:
-        if mc not in media_codes_seen:
-            media_codes_seen.append(mc)
-    if occ_pts:
-        cx = sum(p[0] for p in occ_pts) / len(occ_pts)
-        cy = sum(p[1] for p in occ_pts) / len(occ_pts)
-        parts.append(
-            f'<circle class="ev-marker ev-center" data-layer="ev" cx="{cx:.1f}" cy="{cy:.1f}" r="6" '
-            f'fill="#ea580c" stroke="#fff" stroke-width="1.5" opacity="0.95">'
-            f'<title>事件中心（发生地平均位置）</title></circle>'
-            f'<text class="ev-label" data-layer="ev" x="{cx + 8:.1f}" y="{cy + 3:.1f}">事件</text>')
-        for mc in media_codes_seen:
-            mp = xy(mc)
-            if not mp:
-                continue
-            parts.append(
-                f'<line class="media-line" data-layer="media" x1="{cx:.1f}" y1="{cy:.1f}" '
-                f'x2="{mp[0]:.1f}" y2="{mp[1]:.1f}" stroke="#2563eb" stroke-width="0.9" opacity="0.4"/>')
     for code in set(occ):
         p = xy(code)
         if p:
@@ -489,12 +482,13 @@ def render_event(ev: dict, members: list[dict], sources: dict, followed_id: int 
         tl.append(f'<li><span class="when">{esc(when)}</span>'
                   f'<a href="{esc(m["url"])}" target="_blank" rel="noopener">{esc(m["title"])}</a>'
                   f'<span class="src">{esc(sources.get(m["source_id"], {}).get("name", m["source_id"]))}</span>'
-                  f'{extra}</li>')
+                  f'{extra}{_zh_line(m.get("zh_title"))}</li>')
 
     reports = []
     for m in sorted(_dedupe_articles(members), key=lambda x: -x["weight"]):
         src = sources.get(m["source_id"], {})
         reports.append(f'<li><a href="{esc(m["url"])}" target="_blank" rel="noopener">{esc(m["title"])}</a>'
+                       f'{_zh_line(m.get("zh_title"))}'
                        f'<div class="meta">{esc(src.get("name", m["source_id"]))} · {esc(src.get("city", ""))} · '
                        f'{esc(m["country"])} · {esc(m["mtype"])}'
                        f'{" · 转载" if m.get("is_repost") else ""}</div></li>')
@@ -537,7 +531,7 @@ def render_event(ev: dict, members: list[dict], sources: dict, followed_id: int 
                 meta += f' · 共同实体 {esc(shared)}'
             net_items.append(
                 f'<li><a href="events/{esc(rel_id)}.html">{esc(rel.get("title"), 130)}</a>'
-                f' {action}<div class="meta">{meta}</div></li>')
+                f'{_zh_line(rel.get("title_zh"))} {action}<div class="meta">{meta}</div></li>')
         if net_items:
             net_html = ('<h2 id="related">相关事件网络（可单独追踪事件线）</h2>'
                         '<div class="stats">按共同实体或标题相似度关联；点击事件查看其时间线，或点“关注此线”单独追踪。</div>'
@@ -559,16 +553,13 @@ def render_event(ev: dict, members: list[dict], sources: dict, followed_id: int 
             f'<a class="back" href="../index.html">← 返回热点榜</a> · <a class="back" href="../../index.html">← 返回总入口</a>'
             f'<div class="stats">{follow_html}</div>'
             f'<div id="action-status" class="stats" style="color:#0f766e"></div>'
-            '<nav class="topnav event-nav" aria-label="事件页面导航">'
-            '<a href="#overview">概览</a><a href="#matrix">媒体矩阵</a><a href="#timeline">时间线</a>'
-            '<a href="#map">地图</a><a href="#community">社区</a><a href="#related">相关事件</a>'
-            '<a href="#reports">全部报道</a></nav>'
-            f'<header id="overview"><h1>{esc(ev["title"])}</h1>'
+            '<div class="sec-tabs" id="event-tabs"></div>'
+            f'<header id="overview"><h1>{esc(ev["title"])}</h1>{_zh_line(ev.get("title_zh"), "zh-title")}'
             f'<div class="sub">{ev["n_articles"]} 篇报道 · {ev["n_sources"]} 个独立来源 · 转载 {ev.get("n_reposts", 0)} 篇 · 热度 {ev["heat"]:.2f} · {esc(dom)}</div>'
             f'<div class="stats">发生地：{country_chips or "未识别"} {tag_html}</div></header>'
             f'<h2 id="matrix">媒体报道矩阵</h2>{matrix or "<div class=empty>无</div>"}'
             f'<h2 id="timeline">时间线（北京时间）</h2><ul class="tl">{"".join(tl)}</ul>'
-            f'<h2 id="map">地点</h2><div class="stats">橙点=事件发生地（中心为事件扩散点），蓝点=媒体所在区域；连线从事件中心指向媒体所在区域（可用复选框显示/隐藏）</div>'
+            f'<h2 id="map">地点</h2><div class="stats">橙点=事件发生地，蓝点=媒体所在区域；取消连线，避免视觉拥挤（可用复选框显示/隐藏）</div>'
             '<div class="map-tools"><label><input type="checkbox" checked data-layer-toggle="ev"> 显示事件发生地</label>'
             '<label><input type="checkbox" checked data-layer-toggle="media"> 显示媒体所在区域</label></div>'
             + _map_svg(occ, mcodes) + _map_toggle_script() + comm_html + net_html +
@@ -576,7 +567,7 @@ def render_event(ev: dict, members: list[dict], sources: dict, followed_id: int 
             f'<ul class="reports">{"".join(reports)}</ul></details>'
             f'<div class="stats"><a href="#overview">↑ 返回顶部</a></div>'
             f'<footer>项目 A · 事件观察台（P0）· 自动聚类结果，可能有误；数据以原文为准。</footer>'
-            + _action_ui_script() + '</body></html>')
+            + _event_tabs_script() + _action_ui_script() + '</body></html>')
 
 
 DOMAIN_LABELS = [("politics", "时政"), ("tech", "科技"), ("society", "社会")]
@@ -593,6 +584,70 @@ def _tag_chips(ev):
     except Exception:  # noqa: BLE001
         tags = []
     return "".join(f'<span class="chip">{esc(t)}</span>' for t in tags)
+
+
+def _tabs_group_script(bar_id: str, defs: list, pane_class: str, btn_class: str) -> str:
+    """把平铺的页面区块按给定锚点分组成标签页，仅显示当前页。"""
+    import json as _json
+    return f"""<script>(function(){{
+var defs={_json.dumps(defs, ensure_ascii=False)};
+var bar=document.getElementById({_json.dumps(bar_id)});
+var anchors=defs.map(function(d){{return document.getElementById(d[0]);}}).filter(Boolean);
+if(!bar||!anchors.length)return;
+var panes=[];
+anchors.forEach(function(a,idx){{
+  var d=defs.filter(function(x){{return x[0]===a.id;}})[0]||[a.id,a.id];
+  var pane=document.createElement('section');
+  pane.className='{pane_class}'; pane.setAttribute('data-pane',a.id);
+  a.parentNode.insertBefore(pane,a);
+  var cur=a;
+  while(cur){{
+    var nxt=cur.nextSibling;
+    if(nxt&&nxt.nodeType===1&&(anchors.indexOf(nxt)>=0||nxt.tagName==='FOOTER'||nxt.classList.contains('sec-tabs')))break;
+    pane.appendChild(cur); cur=nxt;
+  }}
+  var b=document.createElement('button'); b.type='button'; b.className='{btn_class}'; b.textContent=d[1];
+  b.addEventListener('click',function(){{
+    panes.forEach(function(p){{p.classList.remove('active');}});
+    bar.querySelectorAll('.'+'{btn_class}').forEach(function(x){{x.classList.remove('active');}});
+    pane.classList.add('active'); b.classList.add('active');
+  }});
+  bar.appendChild(b); panes.push(pane);
+}});
+panes[0].classList.add('active'); bar.querySelector('.'+'{btn_class}').classList.add('active');
+}})();</script>"""
+
+
+def _event_tabs_script() -> str:
+    body = _tabs_group_script("event-tabs",
+        [["matrix","媒体矩阵"],["timeline","时间线"],["map","地图"],
+         ["community","社区"],["related","相关事件"],["reports","全部报道"]],
+        "ev-pane", "sec-tab")
+    pager = """<script>(function(){
+var pane=document.querySelector('.ev-pane[data-pane="reports"]');
+if(!pane)return; var ul=pane.querySelector('ul.reports'); if(!ul)return;
+var items=Array.prototype.slice.call(ul.children); if(items.length<=10)return;
+var per=10, page=1;
+var bar=document.createElement('div'); bar.className='pager';
+var prev=document.createElement('button'); prev.textContent='上一页';
+var next=document.createElement('button'); next.textContent='下一页';
+var info=document.createElement('span'); bar.appendChild(prev);bar.appendChild(info);bar.appendChild(next);
+ul.parentNode.insertBefore(bar,ul.nextSibling);
+function render(){items.forEach(function(it,i){it.style.display=(i>=(page-1)*per&&i<page*per)?'':'none';});
+var pages=Math.max(1,Math.ceil(items.length/per)); info.textContent='第 '+page+' / '+pages+' 页';
+prev.disabled=page<=1; next.disabled=page>=pages;}
+prev.onclick=function(){if(page>1){page--;render();}};
+next.onclick=function(){if(page<Math.ceil(items.length/per)){page++;render();}};
+render();})();</script>"""
+    return body + pager
+
+
+def _home_tabs_script() -> str:
+    return _tabs_group_script("home-tabs",
+        [["top-hot","热点速览"],["map","地图"],["follows","关注"],["topics","专题"],
+         ["auto-topics","自动发现"],["official","官方发布"],["regions","区域头条"],
+         ["health","来源健康"],["hot-tabs","领域/社区"]],
+        "sec-pane", "sec-tab")
 
 
 def _map_toggle_script() -> str:
@@ -690,13 +745,11 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
              f'<header><h1>事件观察台</h1><div class="sub">全球时政 · 科技 · 社会 —— 生成于 {now_cn().strftime("%Y-%m-%d %H:%M")}（北京时间）</div>'
              f'<div class="stats">文章 {meta.get("articles", 0)} · 事件 {meta.get("events", 0)} · 来源 {meta.get("sources", 0)} · 社区 {meta.get("community", 0)}</div></header>'
              '<div id="action-status" class="stats" style="color:#0f766e"></div>',
-             '<nav class="topnav" aria-label="页面分区导航">'
+             '<nav class="topnav" aria-label="外部页面导航">'
              '<a href="../index.html">← 返回总入口</a>'
-             '<a href="#top-hot">热点速览</a><a href="#map">地图</a><a href="#follows">关注</a>'
-             '<a href="#topics">专题</a><a href="#auto-topics">自动发现</a><a href="#official">官方发布</a>'
-             '<a href="#regions">区域头条</a><a href="#hot-tabs">领域/社区</a><a href="#health">来源健康</a>'
              '<a href="../b/latest.html">学术日报</a><a href="../b/weekly.html">科研周报</a>'
-             '<a href="../b/index.html">统一入口</a><a href="../archive.html">历史归档</a></nav>']
+             '<a href="../b/index.html">统一入口</a><a href="../archive.html">历史归档</a></nav>'
+             '<div class="sec-tabs" id="home-tabs"></div>']
     # 首屏速览：先给最重要的多源热点，详细分领域榜单在后面
     top_hot = sorted([e for e in events if (e.get("n_sources") or 0) >= 2],
                      key=lambda e: e.get("heat") or 0, reverse=True)[:8]
@@ -709,6 +762,7 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
             parts.append(
                 f'<a class="ev" href="events/{esc(ev["id"])}.html">'
                 f'<div><span class="rank">{i}</span><span class="t">{esc(ev.get("title"), 150)}</span></div>'
+                f'{_zh_line(ev.get("title_zh"))}'
                 f'<div class="m">{esc(dlabel.get(ev.get("domain") or "society", ev.get("domain") or ""))} · '
                 f'{ev.get("n_articles", 0)} 篇 · {ev.get("n_sources", 0)} 出版方 · 热度 {float(ev.get("heat") or 0):.2f} '
                 f'{_tag_chips(ev)}</div></a>')
@@ -722,6 +776,7 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
     for fo in follows:
         parts.append(f'<a class="ev" href="follows/{fo["id"]}.html">'
                      f'<div><span class="rank">★</span><span class="t">{esc(fo["title"], 150)}</span></div>'
+                     f'{_zh_line(fo.get("title_zh"))}'
                      f'<div class="m">{fo.get("n_articles", 0)} 篇 · {fo.get("n_langs", 0)} 种语言 · '
                      f'{fo.get("n_sources", 0)} 个来源 · 刷新 {esc(_fmt_local(fo.get("last_refresh")))}</div></a>')
 
@@ -892,6 +947,7 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
                 tags = []
             parts.append(f'<a class="ev multi-item" data-tags="{esc(",".join(tags))}" href="events/{ev["id"]}.html">'
                          f'<div><span class="rank">{i}</span><span class="t">{esc(ev["title"], 150)}</span></div>'
+                         f'{_zh_line(ev.get("title_zh"))}'
                          f'<div class="m">{ev["n_articles"]} 篇 · {ev["n_sources"]} 出版方 · 广度 {ev["heat"]:.2f}{chs} {_chips(ev)}{_tag_chips(ev)}</div></a>')
 
         parts.append(f'<h2>{label} · 讨论热度榜（Hacker News / Lobsters · 英文样本）</h2>')
@@ -901,6 +957,7 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
             for i, ev in enumerate(ch_evs, 1):
                 parts.append(f'<a class="ev" href="events/{ev["id"]}.html">'
                              f'<div><span class="rank">{i}</span><span class="t">{esc(ev["title"], 150)}</span></div>'
+                             f'{_zh_line(ev.get("title_zh"))}'
                              f'<div class="m">社区讨论 {ev.get("community_heat", 0):.0f} · {ev["n_sources"]} 出版方报道 {_tag_chips(ev)}</div></a>')
         elif comm:
             parts.append('<div class="stats" style="margin-bottom:4px">尚未有匹配到事件；以下为社区原帖</div>')
@@ -919,6 +976,7 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
             for i, ev in enumerate(single[:30], 1):
                 parts.append(f'<a class="ev" href="events/{ev["id"]}.html">'
                              f'<div><span class="rank">{i}</span><span class="t">{esc(ev["title"], 150)}</span></div>'
+                             f'{_zh_line(ev.get("title_zh"))}'
                              f'<div class="m">{esc(ev["first_ts"][:16].replace("T", " "))} · 单源 {_chips(ev)}</div></a>')
             parts.append('</details>')
         parts.append('</div>')
@@ -936,8 +994,9 @@ var pane=document.getElementById('pane-'+bar.dataset.d);
 pane.querySelectorAll('.multi-item').forEach(function(a){var ts=a.dataset.tags||'';
 a.style.display=(!t||ts.split(',').indexOf(t)>=0)?'':'none';});});});});
 </script>""")
-    parts.append('<footer>项目 A · 事件观察台：广度=出版方去重×权重×48h衰减；讨论=社区帖 points+评论（独立于媒体，不进事实层）。领域由关键词分类。</footer>'
-                 + _action_ui_script() + '</body></html>')
+    parts.append('<footer>项目 A · 事件观察台：广度=出版方去重×权重×48h衰减；讨论=社区帖 points+评论（独立于媒体，不进事实层）。领域由关键词分类。</footer>')
+    parts.append(_home_tabs_script())
+    parts.append(_action_ui_script() + '</body></html>')
     return "".join(parts)
 
 
@@ -1052,7 +1111,8 @@ def write_all(events, community, meta, sources_by_id, follows=None, topics=None,
             scored.append((score, o, shared))
         scored.sort(key=lambda x: x[0], reverse=True)
         related_map[ev["id"]] = [
-            {"id": o["id"], "title": o.get("title") or "", "n_sources": o.get("n_sources", 0),
+            {"id": o["id"], "title": o.get("title") or "", "title_zh": o.get("title_zh") or "",
+             "n_sources": o.get("n_sources", 0),
              "first_ts": o.get("first_ts") or "", "followed_id": fmap.get(o["id"]),
              "shared": sorted(shared)}
             for _, o, shared in scored[:6]
