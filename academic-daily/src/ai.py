@@ -24,9 +24,10 @@ KEY = os.environ.get("AD_LLM_KEY") or os.environ.get("DEEPSEEK_API_KEY") or ""
 MODEL = os.environ.get("AD_LLM_MODEL", "deepseek-chat")
 PROMPT_VERSION = "academic-daily-v2-batch"
 CACHE_PATH = ROOT / "data" / "ai_cache.json"
-BATCH_SIZE = max(1, int(os.environ.get("AD_AI_BATCH_SIZE", "16")))
+STATS_PATH = ROOT / "data" / "ai_stats.json"
+BATCH_SIZE = max(1, int(os.environ.get("AD_AI_BATCH_SIZE", "25")))
 MAX_NEW = max(0, int(os.environ.get("AD_AI_MAX_NEW_PER_RUN", "50")))
-MAX_CALLS = max(0, int(os.environ.get("AD_AI_MAX_CALLS_PER_RUN", "4")))
+MAX_CALLS = max(0, int(os.environ.get("AD_AI_MAX_CALLS_PER_RUN", "2")))
 
 SYS = ("你是结构生物学与冷冻电镜领域的资深研究者，为个人学术日报写要点。"
        "只依据给定摘要，不得补充摘要之外的信息，不得夸大结论。")
@@ -83,6 +84,34 @@ def _save_cache(cache: dict) -> None:
         os.replace(tmp, CACHE_PATH)
     except Exception as e:  # noqa: BLE001
         log(f"ai cache save failed: {e}")
+
+
+def _prune_cache(cache: dict, max_entries: int = 5000, max_age_days: int = 180) -> dict:
+    """保留近期缓存，避免缓存文件无限增长。"""
+    cutoff = time.time() - max_age_days * 86400
+    kept = {}
+    for k, v in cache.items():
+        ts = str((v or {}).get("ts") or "")
+        # 没有时间戳的旧缓存保留，交给 max_entries 限制
+        if ts:
+            try:
+                if time.mktime(time.strptime(ts[:19], "%Y-%m-%dT%H:%M:%S")) < cutoff:
+                    continue
+            except Exception:  # noqa: BLE001
+                pass
+        kept[k] = v
+    if len(kept) > max_entries:
+        ordered = sorted(kept.items(), key=lambda kv: str((kv[1] or {}).get("ts") or ""), reverse=True)
+        kept = dict(ordered[:max_entries])
+    return kept
+
+
+def _save_stats(stats: dict) -> None:
+    try:
+        STATS_PATH.parent.mkdir(parents=True, exist_ok=True)
+        STATS_PATH.write_text(json.dumps(stats, ensure_ascii=False, indent=1), encoding="utf-8")
+    except Exception as e:  # noqa: BLE001
+        log(f"ai stats save failed: {e}")
 
 
 def _chat(system: str, user: str, max_tokens: int = 2000, timeout: int = 90) -> str:
@@ -153,6 +182,7 @@ def enrich(items: list, limit: int = 12, sleep: float = 0.3, max_consecutive_fai
         return 0
     cap = min(len(items), max(0, limit), MAX_NEW)
     cache = _load_cache()
+    cache = _prune_cache(cache)
     ok = 0
     hits = 0
     pending = []
@@ -232,5 +262,12 @@ def enrich(items: list, limit: int = 12, sleep: float = 0.3, max_consecutive_fai
         if sleep:
             time.sleep(sleep)
     _save_cache(cache)
-    log(f"ai enrich done: ok={ok} cache_hits={hits} api_calls={calls} pending={len(pending)}")
+    _save_stats({
+        "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "selected": len(items), "cap": cap, "cache_hits": hits,
+        "pending": len(pending), "api_calls": calls, "ok": ok,
+        "batch_size": BATCH_SIZE, "max_calls": MAX_CALLS,
+        "cache_entries": len(cache),
+    })
+    log(f"ai enrich done: ok={ok} cache_hits={hits} api_calls={calls} pending={len(pending)} cache_entries={len(cache)}")
     return ok
