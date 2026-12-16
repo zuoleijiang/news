@@ -1,0 +1,208 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>中东局势 · 专题</title><style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:0 14px 48px;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",sans-serif;
+     color:#1e293b;background:#fff;max-width:820px;-webkit-text-size-adjust:100%}
+header{padding:20px 0 12px;border-bottom:1px solid #e2e8f0}
+h1{font-size:21px;margin:0 0 6px}
+h2{font-size:16px;margin:26px 0 8px;color:#334155}
+h3{font-size:13px;margin:16px 0 6px;color:#64748b;font-weight:600;letter-spacing:.5px}
+.sub{color:#64748b;font-size:13px}
+.stats{font-size:12px;color:#64748b;margin-top:6px}
+a{color:#1d4ed8;text-decoration:none}
+.ev{display:block;padding:12px 0;border-bottom:1px solid #f1f5f9;color:inherit}
+.ev:hover{background:#f8fafc}
+.ev .rank{display:inline-block;min-width:26px;color:#94a3b8;font-variant-numeric:tabular-nums}
+.ev .t{font-weight:600;font-size:16px;line-height:1.45}
+.ev .m{font-size:12.5px;color:#64748b;margin-top:4px}
+.chip{display:inline-block;background:#f1f5f9;color:#475569;font-size:11.5px;padding:1px 7px;
+      border-radius:10px;margin:3px 4px 0 0}
+.chip.c{background:#fff7ed;color:#c2410c}
+.badge{display:inline-block;padding:1px 7px;border-radius:4px;color:#fff;font-size:11.5px;background:#0f766e}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:6px 0}
+th,td{border:1px solid #e2e8f0;padding:5px 7px;text-align:left}
+th{background:#f8fafc;font-weight:600;color:#334155}
+td.n{text-align:center;font-variant-numeric:tabular-nums}
+.tl{list-style:none;padding:0;margin:0;font-size:14px}
+.tl li{padding:7px 0;border-left:2px solid #e2e8f0;padding-left:12px;position:relative}
+.tl li:before{content:"";position:absolute;left:-5px;top:13px;width:8px;height:8px;border-radius:50%;background:#38bdf8}
+.tl .when{color:#64748b;font-size:12px;margin-right:6px}
+.tl .src{color:#0f766e;font-size:12.5px;margin-left:4px}
+.reports{font-size:14px}
+.reports li{margin:8px 0}
+.reports .meta{font-size:12px;color:#64748b}
+.map{margin:8px 0}
+.map text{font-size:9px;fill:#475569}
+.empty{color:#94a3b8;padding:24px 0}
+.back{font-size:14px;display:inline-block;margin:14px 0}
+.tabs{display:flex;gap:8px;margin:18px 0 6px;position:sticky;top:0;background:#fff;padding:8px 0;z-index:5}
+.tab{padding:6px 14px;border:1px solid #e2e8f0;border-radius:16px;background:#f8fafc;font-size:14px;cursor:pointer;color:#334155}
+.tab.active{background:#0f766e;color:#fff;border-color:#0f766e}
+.pane{display:none}
+.pane.active{display:block}
+.tagbar{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+.tagb{padding:3px 10px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;font-size:12.5px;cursor:pointer;color:#475569}
+.tagb.active{background:#0f766e;color:#fff;border-color:#0f766e}
+h3{font-size:13px;margin:14px 0 4px;color:#64748b;font-weight:600;letter-spacing:.5px}
+.ai-li{font-size:14px;margin:5px 0;line-height:1.6}
+.ai-li ul{margin:4px 0}
+.follow-btn{display:inline-block;padding:7px 16px;border-radius:18px;background:#0f766e;color:#fff;
+            font-size:14px;font-weight:600;text-decoration:none;margin:6px 0 2px;border:none;cursor:pointer;font-family:inherit}
+.follow-btn[disabled]{opacity:.55;cursor:wait}
+.follow-btn.ghost{background:#64748b}
+.follow-note{font-size:12px;color:#94a3b8;margin-left:8px}
+.follow-fallback{font-size:12px;color:#94a3b8;margin-left:8px}
+.gh-modal{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:120;display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;overflow:auto}
+.gh-modal[hidden]{display:none}
+.gh-box{background:#fff;border-radius:12px;max-width:440px;width:100%;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.gh-box h3{margin:0 0 8px;font-size:16px;color:#0f172a}
+.gh-box input{width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font:13px/1.4 monospace;margin:8px 0}
+.gh-box .gh-actions{display:flex;gap:8px;margin-top:8px}
+details{margin:10px 0}
+summary{cursor:pointer;color:#64748b;font-size:14px;padding:4px 0}
+footer{margin-top:26px;font-size:12px;color:#94a3b8;border-top:1px solid #e2e8f0;padding-top:12px;line-height:1.9}
+.region-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:8px 0}
+.region-card{border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;background:#fff}
+.region-card h4{margin:0 0 6px;font-size:14px;color:#0f172a}
+.region-card .rim{font-size:11px;color:#94a3b8;font-weight:400}
+.tr{font-size:12px;color:#475569;margin-top:2px;line-height:1.45}
+.rsum{font-size:11.5px;color:#94a3b8;margin-top:1px;line-height:1.45}
+.region-card ul{list-style:none;padding:0;margin:0}
+.region-card li{padding:7px 0;border-top:1px dashed #e2e8f0;font-size:13.5px;line-height:1.45}
+.region-card li:first-child{border-top:none}
+.region-card .rmeta{display:block;font-size:11.5px;color:#94a3b8;margin-top:2px}
+.region-card a{color:#1e293b}
+.map-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:12.5px;color:#475569;margin:6px 0}
+.map-tools label{display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+.map-layout{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:12px;align-items:start}
+.map-side{position:sticky;top:10px;max-height:430px;overflow:auto;border:1px solid #e2e8f0;border-radius:8px;padding:8px;background:#fff}
+.map-side .side-title{font-size:12px;color:#475569;font-weight:600;margin:4px 0 6px}
+.map-panel .ev{padding:8px 0;border-bottom:1px solid #f1f5f9}
+.map-panel a.ev-link{display:block;color:#1e293b;font-size:13px;line-height:1.4;padding:4px 0}
+.map-panel a.ev-link:hover{color:#0f766e}
+.region-btns{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.region-btn{border:1px solid #e2e8f0;background:#f8fafc;color:#334155;border-radius:12px;padding:3px 8px;font-size:12px;cursor:pointer}
+.region-btn.active{background:#0f766e;color:#fff;border-color:#0f766e}
+.hot-country{cursor:pointer}
+.hot-country:focus circle{stroke:#0f766e;stroke-width:2}
+@media (max-width:640px){.map-layout{grid-template-columns:1fr}.map-side{position:static;max-height:none}}
+</style></head><body><a class="back" href="../index.html">← 返回热点榜</a><header><h1>中东局势</h1><div class="sub">356 篇报道 · 29 个出版方 · 9 种语言 · 328 个事件 · 配置</div><div class="stats">话题热度 31.92</div><div class="stats"><span class="chip c">以色列</span><span class="chip c">伊朗</span><span class="chip c">美国</span><span class="chip c">沙特</span></div></header><h2>专题简要分析</h2><div class="stats">AI 基于当前标题样本生成，仅辅助理解，不构成事实确认。</div><div style="font-size:14px;line-height:1.8;background:#f8fafc;padding:10px 12px;border-radius:8px">标题涉及伊朗人被遣送至阿曼、以色列与欧盟修复关系以及以色列政坛人物动向。关注点在于中东外交缓和与地区政治变动，后续可能围绕以欧关系修复和以色列政局发展。</div><h2>当前头条</h2><ul class="reports"><li><a href="https://www.nytimes.com/2026/12/15/world/middleeast/iran-deportation-flight-oman.html" target="_blank" rel="noopener">ICE Deportation Flight Carrying Iranians Heads to Oman</a></li><li><a href="https://www.bbc.co.uk/news/articles/c3x29wgd4rewo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Israel and EU&#x27;s top diplomats promise to repair strained relations</a></li><li><a href="https://www.nytimes.com/2026/12/15/world/middleeast/israel-eisenkot-prime-minister.html" target="_blank" rel="noopener">How Gadi Eisenkot Navigated Intrigue and Deception to Become Israel’s Prime Minister</a></li></ul><h2>相关事件（14）</h2><a class="ev" href="../events/ad887fd7d357170d.html"><div><span class="t">Morocco appoints first ambassador to Israel after Eisenkot becomes PM</span></div><div class="m">5 篇报道 · 5 个独立来源 · 热度 3.33</div></a><a class="ev" href="../events/c09889bed9b055cc.html"><div><span class="t">Three people injured after planes clip tails at JFK airport in New York</span></div><div class="m">4 篇报道 · 4 个独立来源 · 热度 2.76</div></a><a class="ev" href="../events/cb65b54b6350a9ec.html"><div><span class="t">Israel Starts Oct. 7 Inquiry, Including Into Netanyahu’s Actions Before</span></div><div class="m">4 篇报道 · 4 个独立来源 · 热度 2.07</div></a><a class="ev" href="../events/50c9d50efed9c65b.html"><div><span class="t">Le Maroc nomme Zineb Bentahila ambassadrice en Israël, une première</span></div><div class="m">3 篇报道 · 3 个独立来源 · 热度 1.82</div></a><a class="ev" href="../events/8a1b482620e5a51e.html"><div><span class="t">Saudi airstrike on Yemen hospital killed seven, Houthis say</span></div><div class="m">3 篇报道 · 3 个独立来源 · 热度 1.52</div></a><a class="ev" href="../events/6cf3a1188b1153c8.html"><div><span class="t">Saudi Arabia says it will host G20 in 2030</span></div><div class="m">3 篇报道 · 2 个独立来源 · 热度 1.42</div></a><a class="ev" href="../events/9a8ba74d9cc941da.html"><div><span class="t">Israeli singer Noga Erez performs on Jimmy Fallon&#x27;s &#x27;Tonight Show&#x27;</span></div><div class="m">2 篇报道 · 2 个独立来源 · 热度 1.34</div></a><a class="ev" href="../events/de3371ca7c893043.html"><div><span class="t">耶路撒冷一高层建筑发生火灾 28人受伤 - 新华网</span></div><div class="m">2 篇报道 · 2 个独立来源 · 热度 1.18</div></a><a class="ev" href="../events/6f01206f5f798573.html"><div><span class="t">Iraqi PM al-Zaidi orders three Kataib Hezbollah-linked brigades to disband</span></div><div class="m">1 篇报道 · 1 个独立来源 · 热度 0.89</div></a><a class="ev" href="../events/5d84efac77c95176.html"><div><span class="t">大范围雨雪冰冻来袭，如何做好应对？</span></div><div class="m">1 篇报道 · 1 个独立来源 · 热度 0.75</div></a><a class="ev" href="../events/9dd630382e425e99.html"><div><span class="t">Desalojan a mujer de 91 años del apartamento donde vivió 48 años: lo vendieron a inversor israelí</span></div><div class="m">1 篇报道 · 1 个独立来源 · 热度 0.69</div></a><a class="ev" href="../events/d0fc4f1a8edec44d.html"><div><span class="t">هل يتغير موقف إسرائيل من إيران في عهد رئيس الوزراء الجديد؟</span></div><div class="m">1 篇报道 · 1 个独立来源 · 热度 0.69</div></a><h2>出版方分布</h2><div><span class="chip">RT 70</span><span class="chip">AlJazeera 65</span><span class="chip">haaretz 64</span><span class="chip">mee 33</span><span class="chip">jpost 25</span><span class="chip">almonitor 15</span><span class="chip">chinanews 11</span><span class="chip">France24 9</span><span class="chip">google_news_cn 9</span><span class="chip">africanews 8</span><span class="chip">thehindu 8</span><span class="chip">NYT 7</span></div><h2>语言分布</h2><div><span class="chip">英文 228</span><span class="chip">阿拉伯语 88</span><span class="chip">中文 25</span><span class="chip">西语 8</span><span class="chip">法语 7</span><span class="chip">德语 2</span><span class="chip">土耳其语 2</span><span class="chip">vi 2</span><span class="chip">葡语 1</span></div><h2>最新报道（363 篇）</h2><ul class="reports"><li><a href="https://www.chinanews.com.cn/sh/2026/12-16/10749523.shtml" target="_blank" rel="noopener">大范围雨雪冰冻来袭，如何做好应对？</a><div class="meta">中国新闻网 · 中文 · 12-16 11:01 北京时间</div></li><li><a href="https://actualidad-rt.com/actualidad/643061-desalojan-anciana-grecia-decadas-alquiler?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=all" target="_blank" rel="noopener">Desalojan a mujer de 91 años del apartamento donde vivió 48 años: lo vendieron a inversor israelí</a><div class="meta">RT en Español · 西语 · 12-16 10:44 北京时间</div></li><li><a href="https://rtarabic.com/press/1864019-%D9%87%D9%84-%D9%8A%D8%AA%D8%BA%D9%8A%D8%B1-%D9%85%D9%88%D9%82%D9%81-%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84-%D9%85%D9%86-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86-%D9%81%D9%8A-%D8%B9%D9%87%D8%AF-%D8%B1%D8%A6%D9%8A%D8%B3-%D8%A7%D9%84%D9%88%D8%B2%D8%B1%D8%A7%D8%A1-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF/" target="_blank" rel="noopener">هل يتغير موقف إسرائيل من إيران في عهد رئيس الوزراء الجديد؟</a><div class="meta">RT Arabic · 阿拉伯语 · 12-16 10:27 北京时间</div></li><li><a href="https://www.aljazeera.com/news/2026/12/16/iraqi-pm-al-zaidi-orders-three-kataib-hezbollah-linked-brigades-to-disband?traffic_source=rss" target="_blank" rel="noopener">Iraqi PM al-Zaidi orders three Kataib Hezbollah-linked brigades to disband</a><div class="meta">Al Jazeera · 英文 · 12-16 10:07 北京时间</div></li><li><a href="https://www.chinanews.com.cn/sh/2026/12-16/10749443.shtml" target="_blank" rel="noopener">长江沿线雨雪暂歇 17日起新一轮雨雪冰冻天气将影响南方地区</a><div class="meta">中国新闻网 · 中文 · 12-16 09:12 北京时间</div></li><li><a href="https://rtarabic.com/world/1864237-%D8%B1%D8%A6%D9%8A%D8%B3-%D8%A7%D9%84%D8%A8%D8%B1%D8%A7%D8%B2%D9%8A%D9%84-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D9%88%D9%84%D8%A7%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AA%D8%AD%D8%AF%D8%A9-%D8%A3%D9%86-%D8%AA%D9%82%D9%88%D9%85-%D8%A8%D8%A7%D9%84%D8%AE%D8%B7%D9%88%D8%A9-%D8%A7%D9%84%D8%A3%D9%88%D9%84%D9%89-%D9%86%D8%AD%D9%88-%D9%88%D9%82%D9%81-%D8%A7%D9%84%D8%AD%D8%B1%D8%A8-%D9%85%D8%B9-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86/" target="_blank" rel="noopener">رئيس البرازيل يصف الولايات المتحدة بـ&quot;ملاذ الفاسدين&quot; ويطالبها بوقف الحرب التي أشعلتها مع إيران</a><div class="meta">RT Arabic · 阿拉伯语 · 12-16 08:59 北京时间</div></li><li><a href="https://www.haaretz.com/israel-news/israel-politics/2026-12-16/ty-article/.premium/israels-coalition-set-to-fill-four-supreme-court-seats-after-years-of-deadlock/000001a2-7b04-d3e4-adb3-ffcdb3b80000" target="_blank" rel="noopener">Israel&#x27;s coalition prepares to fill four Supreme Court vacancies after years of deadlock</a><div class="meta">Haaretz · 英文 · 12-16 08:06 北京时间</div></li><li><a href="https://rtarabic.com/world/1864228-/" target="_blank" rel="noopener">ترامب يلوح برفض الاتفاق مع إيران ويهدد بضربها مجددا وتدمير جبل الفأس</a><div class="meta">RT Arabic · 阿拉伯语 · 12-16 08:05 北京时间</div></li><li><a href="https://www.nytimes.com/2026/12/15/world/middleeast/iran-deportation-flight-oman.html" target="_blank" rel="noopener">ICE Deportation Flight Carrying Iranians Heads to Oman</a><div class="meta">New York Times World · 英文 · 12-16 08:01 北京时间</div></li><li><a href="https://www.aljazeera.com/news/liveblog/2026/12/16/iran-war-live-tehran-moves-to-break-the-blockade-as-orders-go-out?traffic_source=rss" target="_blank" rel="noopener">Iran war live: Tehran moves to ‘break’ US blockade as orders go out</a><div class="meta">Al Jazeera · 英文 · 12-16 08:00 北京时间</div></li><li><a href="https://rtarabic.com/middle_east/1864231-%D8%AC%D9%86%D9%88%D8%A8-%D9%84%D8%A8%D9%86%D8%A7%D9%86-%D9%82%D8%B5%D9%81-%D9%85%D8%AF%D9%81%D8%B9%D9%8A-%D9%88%D8%B9%D9%85%D9%84%D9%8A%D8%A7%D8%AA-%D8%AA%D9%85%D8%B4%D9%8A%D8%B7-%D9%88%D8%AA%D9%81%D8%AC%D9%8A%D8%B1%D8%A7%D8%AA-%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84%D9%8A%D8%A9-%D9%85%D8%AA%D9%88%D8%A7%D8%B5%D9%84%D8%A9-%D8%AD%D8%AA%D9%89-%D9%81%D8%AC%D8%B1-%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1/" target="_blank" rel="noopener">جنوب لبنان.. قصف مدفعي وعمليات تمشيط وتفجيرات إسرائيلية متواصلة</a><div class="meta">RT Arabic · 阿拉伯语 · 12-16 07:55 北京时间</div></li><li><a href="https://www.aljazeera.com/video/newsfeed/2026/12/15/protesters-target-british-company-with-links-to-israeli-arms-firm?traffic_source=rss" target="_blank" rel="noopener">Protesters target British company with links to Israeli arms firm</a><div class="meta">Al Jazeera · 英文 · 12-16 07:38 北京时间</div></li><li><a href="https://www.aljazeera.net/news/2026/12/16/%d8%aa%d8%b1%d9%85%d8%a8-%d9%8a%d9%84%d9%88%d8%ad-%d9%85%d8%ac%d8%af%d8%af%d8%a7-%d8%a8%d8%b6%d8%b1%d8%a8-%d8%ac%d8%a8%d9%84-%d8%a7%d9%84%d9%81%d8%a3%d8%b3-%d9%88%d8%b7%d9%87%d8%b1%d8%a7%d9%86?traffic_source=rss" target="_blank" rel="noopener">ترمب يلوّح مجددا بضرب جبل الفأس وطهران تتأهب لكسر الحصار</a><div class="meta">الجزيرة (Al Jazeera Arabic) · 阿拉伯语 · 12-16 07:33 北京时间</div></li><li><a href="https://www.aljazeera.com/video/newsfeed/2026/12/15/palestinian-vp-urges-israel-to-lift-gaza-siege-and-end-settler-violence?traffic_source=rss" target="_blank" rel="noopener">Palestinian VP urges Israel to lift Gaza siege and end settler violence</a><div class="meta">Al Jazeera · 英文 · 12-16 07:22 北京时间</div></li><li><a href="https://www.haaretz.com/opinion/2026-12-16/ty-article-opinion/.premium/the-more-israel-controls-gaza-the-stronger-hamas-becomes/000001a2-7ad1-de8a-abe2-7ad101e90000" target="_blank" rel="noopener">The more Israel controls Gaza, the stronger Hamas becomes</a><div class="meta">Haaretz · 英文 · 12-16 07:06 北京时间</div></li><li><a href="https://www.middleeasteye.net/live-blog/live-blog-update/ukmto-reports-illegal-boarding-vessel-gulf-aden" target="_blank" rel="noopener">UKMTO reports &#x27;illegal boarding&#x27; of vessel off Gulf of Aden</a><div class="meta">Middle East Eye · 英文 · 12-16 06:56 北京时间</div></li><li><a href="https://www.jpost.com/israel-news/article-918346" target="_blank" rel="noopener">Board of Peace says Israel agreed to Gaza plan under Netanyahu, reaffirms demand to disarm Hamas</a><div class="meta">The Jerusalem Post · 英文 · 12-16 06:48 北京时间</div></li><li><a href="https://www.al-monitor.com/originals/2026/12/saudi-arabia-says-it-will-host-g20-2030" target="_blank" rel="noopener">Saudi Arabia says it will host G20 in 2030</a><div class="meta">Al-Monitor · 英文 · 12-16 06:46 北京时间</div></li><li><a href="https://www.aljazeera.com/news/2026/12/15/what-is-tripp-the-asia-europe-trade-corridor-trump-expanded-at-the-g20?traffic_source=rss" target="_blank" rel="noopener">What is TRIPP, the Asia-Europe trade corridor Trump expanded at the G20?</a><div class="meta">Al Jazeera · 英文 · 12-16 06:40 北京时间</div></li><li><a href="https://www.haaretz.com/israel-news/israel-security/2026-12-16/ty-article/.premium/sources-u-s-plan-for-lebanon-includes-private-security-firms-beirut-objects/000001a2-7b9e-df23-afba-7bfe00970000" target="_blank" rel="noopener">Sources: U.S. plan for Lebanon includes private security firms; Beirut objects</a><div class="meta">Haaretz · 英文 · 12-16 06:31 北京时间</div></li><li><a href="https://www.haaretz.com/opinion/2026-12-16/ty-article-opinion/.premium/for-palestinians-israels-return-to-liberal-ambiguity-is-an-existential-trap/000001a2-7b58-d04e-adbf-7b5bfb8e0000" target="_blank" rel="noopener">For Palestinians, Israel&#x27;s return to liberal ambiguity is an existential trap</a><div class="meta">Haaretz · 英文 · 12-16 06:27 北京时间</div></li><li><a href="https://www.chinanews.com.cn/sh/2026/12-16/10749401.shtml" target="_blank" rel="noopener">胎压勿乱调、油门别狠踩、智驾快关掉 雪天开车指南请收好</a><div class="meta">中国新闻网 · 中文 · 12-16 06:19 北京时间</div></li><li><a href="https://www.haaretz.com/opinion/2026-12-16/ty-article-opinion/.premium/the-netanyahu-playbook-for-undermining-democracy-delegitimize-incite-deny/000001a2-7aee-d3e4-adb3-ffef4b5f0000" target="_blank" rel="noopener">The Netanyahu playbook for undermining democracy: delegitimize, incite, deny</a><div class="meta">Haaretz · 英文 · 12-16 06:12 北京时间</div></li><li><a href="https://www.haaretz.com/opinion/editorial/2026-12-16/ty-article-opinion/eisenkot-must-defuse-netanyahus-settlement-time-bombs-before-they-go-off/000001a2-7b76-d04e-adbf-7b7fcbb20000" target="_blank" rel="noopener">Eisenkot must defuse Netanyahu&#x27;s settlement time bombs before they go off</a><div class="meta">Haaretz · 英文 · 12-16 06:10 北京时间</div></li><li><a href="https://www.middleeasteye.net/live-blog/live-blog-update/israeli-settlers-chop-down-olive-trees-southern-west-bank-village" target="_blank" rel="noopener">Israeli settlers chop down olive trees in southern West Bank village</a><div class="meta">Middle East Eye · 英文 · 12-16 06:03 北京时间</div></li><li><a href="https://rtarabic.com/middle_east/1864215-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D8%AA%D8%B1%D8%AD%D8%A8-%D8%A8%D8%AA%D9%88%D9%84%D9%8A%D9%87%D8%A7-%D8%B1%D8%A6%D8%A7%D8%B3%D8%A9-%D9%85%D8%AC%D9%85%D9%88%D8%B9%D8%A9-%D8%A7%D9%84%D8%B9%D8%B4%D8%B1%D9%8A%D9%86-%D9%88%D8%A7%D8%B3%D8%AA%D8%B6%D8%A7%D9%81%D8%A9-%D9%82%D9%85%D8%A9-%D9%82%D8%A7%D8%AF%D8%AA%D9%87%D8%A7-%D8%B9%D8%A7%D9%85-2030/" target="_blank" rel="noopener">السعودية ترحب بتوليها رئاسة مجموعة العشرين واستضافة قمة قادتها عام 2030</a><div class="meta">RT Arabic · 阿拉伯语 · 12-16 05:53 北京时间</div></li><li><a href="https://rtarabic.com/middle_east/1864209-%D8%A7%D9%84%D9%8A%D9%85%D9%86-%D9%82%D8%AA%D9%8A%D9%84%D8%A7%D9%86-%D8%AC%D8%B1%D8%A7%D8%A1-%D8%BA%D8%A7%D8%B1%D8%A9-%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D8%B9%D9%84%D9%89-%D9%85%D8%B1%D9%83%D8%B2-%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA-%D8%A7%D9%84%D8%B7%D8%A8%D9%8A-%D9%81%D9%8A-%D9%85%D8%AF%D9%8A%D9%86%D8%A9-%D8%A7%D9%84%D9%85%D8%AE%D8%A7/" target="_blank" rel="noopener">اليمن.. قتيلان جراء غارة سعودية على مركز &quot;الكويت الطبي&quot; في مدينة المخا</a><div class="meta">RT Arabic · 阿拉伯语 · 12-16 05:37 北京时间</div></li><li><a href="https://www.aljazeera.com/video/inside-story/2026/12/15/whos-in-control-of-the-strait-of-hormuz?traffic_source=rss" target="_blank" rel="noopener">Who’s in control of the Strait of Hormuz?</a><div class="meta">Al Jazeera · 英文 · 12-16 05:36 北京时间</div></li><li><a href="https://rtarabic.com/world/1864198-%D9%85%D9%83%D8%AA%D8%A8-%D8%A2%D9%8A%D8%B2%D9%86%D9%83%D9%88%D8%AA-%D9%8A%D9%86%D9%81%D9%8A-%D8%A5%D9%82%D8%B1%D8%A7%D8%B1-%D8%A7%D9%84%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%AE%D8%B7%D8%B7%D8%A7-%D8%A8%D8%B4%D8%A3%D9%86-%D8%BA%D8%B2%D8%A9/" target="_blank" rel="noopener">مكتب آيزنكوت ينفي إقرار الحكومة خططا بشأن غزة</a><div class="meta">RT Arabic · 阿拉伯语 · 12-16 05:29 北京时间</div></li><li><a href="https://rtarabic.com/world/1864200-%D8%B9%D8%B1%D8%A7%D9%82%D8%AC%D9%8A-%D9%8A%D9%86%D8%AA%D9%82%D8%AF-%D8%AA%D8%AF%D8%AE%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%B3%D9%81%D9%8A%D8%B1-%D8%A7%D9%84%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D9%8A-%D8%A8%D8%A8%D9%8A%D8%B1%D9%88%D8%AA-%D9%81%D9%8A-%D8%B4%D8%A4%D9%88%D9%86-%D9%84%D8%A8%D9%86%D8%A7%D9%86-%D9%88%D9%8A%D9%87%D8%A7%D8%AC%D9%85-%D9%85%D8%AF%D8%B9%D9%8A-%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%AF%D8%A9/" target="_blank" rel="noopener">عراقجي ينتقد تدخلات السفير الأمريكي ببيروت في شؤون لبنان ويهاجم &quot; مدعي السيادة&quot;</a><div class="meta">RT Arabic · 阿拉伯语 · 12-16 05:24 北京时间</div></li><li><a href="https://www.middleeasteye.net/live-blog/live-blog-update/saudi-arabia-says-it-will-host-g20-2030" target="_blank" rel="noopener">Saudi Arabia says it will host G20 in 2030</a><div class="meta">Middle East Eye · 英文 · 12-16 05:24 北京时间</div></li><li><a href="https://www.middleeasteye.net/live-blog/live-blog-update/iran-accuses-us-envoy-meddling-lebanons-affairs" target="_blank" rel="noopener">Iran accuses US envoy of meddling in Lebanon’s affairs</a><div class="meta">Middle East Eye · 英文 · 12-16 05:13 北京时间</div></li><li><a href="https://en.yna.co.kr/view/AEN20261215010200320" target="_blank" rel="noopener">(Yonhap Interview) Israeli chipmaker Valens eyes S. Korean ties in autonomous driving, physical AI</a><div class="meta">Yonhap News · 英文 · 12-16 05:00 北京时间</div></li><li><a href="http://www.africanews.com/2026/12/15/ghana-urges-end-to-strait-of-hormuz-stand-off-as-iran-puts-blame-on-us/" target="_blank" rel="noopener">Ghana urges end to Strait of Hormuz stand off as Iran puts blame on US</a><div class="meta">Africanews · 英文 · 12-16 04:58 北京时间</div></li><li><a href="https://www.haaretz.com/israel-news/israel-politics/2026-12-15/ty-article/.premium/3-arrested-after-right-wing-protesters-block-jerusalem-road-attack-bystanders/000001a2-7b68-d3e4-adb3-ffe911700000" target="_blank" rel="noopener">Three arrested after right-wing protesters block Jerusalem entrance, attack bystanders</a><div class="meta">Haaretz · 英文 · 12-16 04:47 北京时间</div></li><li><a href="https://rtarabic.com/middle_east/1864190-%D8%B3%D9%88%D8%B1%D9%8A%D8%A7-%D8%AA%D8%B7%D8%A7%D9%84%D8%A8-%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84-%D8%A8%D8%AE%D8%B7%D9%88%D8%A7%D8%AA-%D8%AD%D8%B3%D9%86-%D9%86%D9%8A%D8%A9-%D9%84%D8%A7%D8%B3%D8%AA%D8%A6%D9%86%D8%A7%D9%81-%D8%A7%D9%84%D9%85%D9%81%D8%A7%D9%88%D8%B6%D8%A7%D8%AA-%D9%81%D9%8A-%D8%B9%D9%87%D8%AF-%D8%A2%D8%B2%D9%8A%D9%86%D9%83%D9%88%D8%AA/" target="_blank" rel="noopener">سوريا تطالب إسرائيل بخطوات &quot;حسن نية&quot; لاستئناف المفاوضات في عهد آزينكوت</a><div class="meta">RT Arabic · 阿拉伯语 · 12-16 04:40 北京时间</div></li><li><a href="https://www.haaretz.com/us-news/2026-12-15/ty-article-magazine/.premium/reform-jews-see-new-hope-in-israel-as-one-of-their-own-joins-eisenkots-cabinet/000001a2-7b2b-df23-afba-7bff8e5b0000" target="_blank" rel="noopener">Reform Jews see new hope in Israel as one of their own joins Eisenkot&#x27;s cabinet</a><div class="meta">Haaretz · 英文 · 12-16 04:39 北京时间</div></li><li><a href="https://rtarabic.com/middle_east/1864187-%D8%B3%D9%88%D8%B1%D9%8A%D8%A7-%D8%A7%D9%84%D9%85%D8%A4%D8%A8%D8%AF-%D9%84%D9%82%D8%A7%D8%AA%D9%84%D8%A9-%D8%B7%D9%81%D9%84-%D8%B2%D9%88%D8%AC%D9%87%D8%A7/" target="_blank" rel="noopener">سوريا.. المؤبد لقاتلة طفل زوجها</a><div class="meta">RT Arabic · 阿拉伯语 · 12-16 04:32 北京时间</div></li><li><a href="https://rtarabic.com/world/1864188-/" target="_blank" rel="noopener">طهران تصدر أوامر عسكرية لكسر الحصار البحري الأمريكي</a><div class="meta">RT Arabic · 阿拉伯语 · 12-16 04:30 北京时间</div></li><li><a href="https://www.middleeasteye.net/live-blog/live-blog-update/eus-kallas-says-israeli-settlement-expansion-eroding-foundations-future" target="_blank" rel="noopener">EU&#x27;s Kallas says Israeli settlement expansion eroding foundations of future Palestinian State</a><div class="meta">Middle East Eye · 英文 · 12-16 04:28 北京时间</div></li></ul><footer>项目 A · 事件观察台 · 专题为关键词/实体聚合层，点击事件/报道查看原文。</footer><div id="gh-modal" class="gh-modal" hidden>
+<div class="gh-box"><h3>连接 GitHub（仅首次）</h3>
+<p class="stats" id="gh-msg"></p>
+<p class="stats">粘贴有本仓库 Issues 写权限的 GitHub Token（Fine-grained token 即可）。Token 只保存在本浏览器 localStorage，只发送到 api.github.com。<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">创建 Token →</a></p>
+<input id="gh-token" type="password" autocomplete="off" placeholder="github_pat_... 或 ghp_...">
+<div class="gh-actions"><button class="follow-btn" id="gh-save">保存并继续</button>
+<button class="follow-btn ghost" id="gh-cancel">取消</button></div></div></div>
+<script>
+(function(){
+  var REPO = "zuoleijiang/news";
+  var KEY = 'eventwatch_gh_token';
+  var pending = null;
+  var modal = document.getElementById('gh-modal');
+  var msg = document.getElementById('gh-msg');
+  var input = document.getElementById('gh-token');
+  function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+  function getToken() { try { return localStorage.getItem(KEY) || ''; } catch(e) { return ''; } }
+  function setToken(t) { try { localStorage.setItem(KEY, t); } catch(e) {} }
+  function status(text, color) {
+    var el = document.getElementById('action-status');
+    if (!el) return;
+    el.textContent = text || '';
+    el.style.color = color || '#0f766e';
+  }
+  function showModal(text, btn) {
+    pending = btn; msg.textContent = text; input.value = '';
+    if (modal) modal.hidden = false;
+    if (input) input.focus();
+  }
+  async function fetchComments(num, tok) {
+    try {
+      var r = await fetch('https://api.github.com/repos/' + REPO + '/issues/' + num + '/comments',
+        {headers: {'Authorization': 'Bearer ' + tok, 'Accept': 'application/vnd.github+json'}});
+      if (r.ok) { var a = await r.json(); if (a.length) return a[a.length - 1].body || ''; }
+    } catch(e) {}
+    return '';
+  }
+  async function waitIssue(num, tok) {
+    for (var i = 0; i < 60; i++) {
+      await sleep(5000);
+      try {
+        var r = await fetch('https://api.github.com/repos/' + REPO + '/issues/' + num,
+          {headers: {'Authorization': 'Bearer ' + tok, 'Accept': 'application/vnd.github+json'}});
+        if (!r.ok) continue;
+        var iss = await r.json();
+        if (iss.state === 'closed') return (await fetchComments(num, tok)) || '云端已处理';
+      } catch(e) {}
+      if (i % 4 === 0) status('云端处理中…（约 ' + ((i + 1) * 5) + ' 秒）');
+    }
+    throw new Error('云端处理超时，请稍后刷新页面');
+  }
+  async function runAction(btn) {
+    if (!REPO) { status('未配置 GitHub 仓库', '#b45309'); return; }
+    var tok = getToken();
+    if (!tok) {
+      showModal('首次使用需连接 GitHub：粘贴 Token 后会自动继续本次操作。', btn);
+      return;
+    }
+    var action = btn.dataset.action, id = btn.dataset.id;
+    var issueTitle, issueBody;
+    if (action === 'topic-add') {
+      var nameEl = document.getElementById('new-topic-name');
+      var termsEl = document.getElementById('new-topic-terms');
+      var name = (nameEl && nameEl.value || '').trim();
+      var terms = (termsEl && termsEl.value || '').trim();
+      if (!name || !terms) { status('请填写专题名称和关键词', '#b45309'); return; }
+      issueTitle = '[topic-add] ' + name;
+      issueBody = 'terms: ' + terms;
+    } else {
+      if (!id) { status('缺少目标 ID', '#b45309'); return; }
+      issueTitle = '[' + action + '] ' + id;
+      issueBody = '页面一键操作：' + action + ' ' + id;
+    }
+    var baseline = '';
+    try { baseline = await (await fetch(location.href, {cache:'no-store'})).text(); } catch(e) {}
+    btn.disabled = true;
+    status(action === 'follow' ? '正在提交关注…' : (action === 'unfollow' ? '正在提交取消关注…' :
+      (action === 'topic-add' ? '正在创建专题…' : (action === 'topic-remove' ? '正在停用专题…' : '正在提交事件更新…'))));
+    try {
+      var res = await fetch('https://api.github.com/repos/' + REPO + '/issues', {
+        method: 'POST',
+        headers: {'Authorization': 'Bearer ' + tok, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json'},
+        body: JSON.stringify({title: issueTitle, body: issueBody})
+      });
+      if (res.status === 401 || res.status === 403) throw new Error('Token 无效或权限不足（需要本仓库 Issues 写权限）');
+      var data = await res.json();
+      if (!res.ok) throw new Error(data.message || ('HTTP ' + res.status));
+      status('已提交（issue #' + data.number + '），云端处理中…');
+      var doneMsg = await waitIssue(data.number, tok);
+      status(doneMsg + '；等待页面发布…');
+      if (!baseline) { await sleep(45000); location.reload(); return; }
+      for (var i = 0; i < 36; i++) {
+        await sleep(5000);
+        try {
+          var rr = await fetch(location.href.split('#')[0] + '?t=' + Date.now(), {cache:'no-store'});
+          if (rr.ok && (await rr.text()) !== baseline) { location.reload(); return; }
+        } catch(e) {}
+      }
+      status('云端已处理，页面尚未同步，请稍后手动刷新', '#b45309');
+    } catch(e) {
+      if (String(e.message || '').indexOf('Token') >= 0) { try { localStorage.removeItem(KEY); } catch(x) {} }
+      status('操作失败：' + (e.message || e), '#b45309');
+    } finally {
+      if (document.body.contains(btn)) btn.disabled = false;
+    }
+  }
+  document.querySelectorAll('[data-action]').forEach(function(b){
+    b.addEventListener('click', function(ev){ ev.preventDefault(); runAction(b); });
+  });
+  var save = document.getElementById('gh-save');
+  if (save) save.addEventListener('click', function(){
+    var t = (input.value || '').trim();
+    if (!t) { msg.textContent = '请粘贴 GitHub Token'; return; }
+    setToken(t); modal.hidden = true;
+    var btn = pending; pending = null;
+    if (btn) runAction(btn);
+  });
+  var cancel = document.getElementById('gh-cancel');
+  if (cancel) cancel.addEventListener('click', function(){ modal.hidden = true; pending = null; });
+})();
+</script><p style="font-size:13px;margin:16px 0"><a href="../../archive.html">历史归档 →</a></p></body></html>
