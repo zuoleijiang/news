@@ -22,6 +22,7 @@ import requests
 from .common import ROOT, load_yaml, log, now_cn
 
 LIMIT = 3800
+FEISHU_KEYWORD = "lilab学术日报"
 
 
 def _site_base() -> str:
@@ -73,7 +74,7 @@ def build_messages(selected: list, stats: dict, day: str) -> list[str]:
 def _feishu_card(selected: list, stats: dict, day: str, news_items: list | None = None) -> dict:
     news_items = news_items or []
     if not selected:
-        md = "今天没有新入选条目。"
+        md = f"**{FEISHU_KEYWORD} {day}**\n\n今天没有新入选条目。"
     else:
         blocks = []
         for i, r in enumerate(selected, 1):
@@ -91,7 +92,7 @@ def _feishu_card(selected: list, stats: dict, day: str, news_items: list | None 
                 block += "\n" + "\n".join(f"· {p}" for p in pts[:3])
             blocks.append(block)
         md = "\n\n".join(blocks)
-        md = f"**学术日报 {day} · {stats.get('selected', len(selected))} 条**\n\n" + md
+        md = f"**{FEISHU_KEYWORD} {day} · {stats.get('selected', len(selected))} 条**\n\n" + md
     if news_items:
         nl = ["**科研新闻与动态**"]
         for it in news_items[:3]:
@@ -107,7 +108,7 @@ def _feishu_card(selected: list, stats: dict, day: str, news_items: list | None 
         "card": {
             "header": {
                 "title": {"tag": "plain_text",
-                          "content": f"学术日报 {day} · {stats.get('selected', len(selected))} 条"},
+                          "content": f"{FEISHU_KEYWORD} {day} · {stats.get('selected', len(selected))} 条"},
                 "template": "blue",
             },
             "elements": [{"tag": "markdown", "content": md}],
@@ -234,14 +235,14 @@ def send_weekly() -> bool:
     base = _site_base()
     day = now_cn().strftime("%Y-%m-%d")
     if base:
-        body = f"科研周报已更新（学术日报 · 科研周报）。\n\n[打开本周科研周报]({base}/b/weekly.html)"
+        body = f"{FEISHU_KEYWORD} · 科研周报已更新（学术日报 · 科研周报）。\n\n[打开本周科研周报]({base}/b/weekly.html)"
     else:
-        body = "科研周报已更新（学术日报 · 科研周报）。公网链接未配置。"
+        body = f"{FEISHU_KEYWORD} · 科研周报已更新（学术日报 · 科研周报）。公网链接未配置。"
     payload = {
         "msg_type": "interactive",
         "card": {
             "header": {"title": {"tag": "plain_text",
-                                 "content": f"科研周报 · 学术日报 {day}"},
+                                 "content": f"{FEISHU_KEYWORD} · 科研周报 · 学术日报 {day}"},
                        "template": "purple"},
             "elements": [{"tag": "markdown", "content": body}],
         },

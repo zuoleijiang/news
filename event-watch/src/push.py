@@ -20,6 +20,7 @@ from .regions import build_regions
 from .official import build_official
 
 DOMAIN_LABELS = [("politics", "时政"), ("tech", "科技"), ("society", "社会")]
+FEISHU_KEYWORD = "lilab学术日报"
 
 
 def _site_base() -> str:
@@ -157,6 +158,7 @@ def build_card(conn, day: str) -> dict:
         sections.append("\n".join(lines))
 
     md = "\n\n".join(sections) if sections else "今日暂无事件。"
+    md = f"{FEISHU_KEYWORD} · 事件观察台日报 {day}\n\n" + md
     base = _site_base()
     if base:
         md += f"\n\n[打开事件观察台 · 网页版]({base}/a/)"
@@ -164,7 +166,7 @@ def build_card(conn, day: str) -> dict:
         "msg_type": "interactive",
         "card": {
             "header": {
-                "title": {"tag": "plain_text", "content": f"事件观察台 · 日报 {day}"},
+                "title": {"tag": "plain_text", "content": f"{FEISHU_KEYWORD} · 事件观察台 · 日报 {day}"},
                 "template": "green",
             },
             "elements": [
