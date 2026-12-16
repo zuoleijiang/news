@@ -5,7 +5,7 @@ import re
 
 from .common import db, fingerprint, jaccard, load_journals, load_yaml, norm_name, tokens
 
-PRIORITY_BASE = {"P0_in_situ": 1.00, "P0_ai_tools": 0.95, "P1_methods": 0.70, "P2_hardware": 0.30}
+PRIORITY_BASE = {"P0_in_situ": 1.00, "P0_ai_tools": 0.95, "P1_methods": 0.70, "P2_hardware": 0.20}
 
 CAPABILITY_WORDS = ("high-resolution", "higher resolution", "throughput", "sensitivity",
                     "faster", "angstrom", "å", "sub-nanometer", "routine")
@@ -86,8 +86,18 @@ def load_b3_rules() -> dict:
 
 
 def _hit(term: str, text: str) -> bool:
-    if re.fullmatch(r"[a-z0-9\- ]+", term):
-        return re.search(r"(?<![a-z0-9])" + re.escape(term) + r"(?![a-z0-9])", text) is not None
+    """关键词匹配：支持连字符/空格变体与常见复数形式，降低因词形变化漏检。"""
+    term = (term or "").lower().strip()
+    text = (text or "").lower()
+    if not term:
+        return False
+    if re.fullmatch(r"[a-z0-9\-\s]+", term):
+        parts = [re.escape(p) for p in re.split(r"[\-\s]+", term) if p]
+        if not parts:
+            return False
+        pat = r"[\-\s]+".join(parts)
+        # 允许末尾 s/es；匹配边界仍要求完整词，避免把 ribosome 匹配到 ribosomal
+        return re.search(r"(?<![a-z0-9])" + pat + r"(?:s|es)?(?![a-z0-9])", text) is not None
     return term in text
 
 
@@ -219,7 +229,7 @@ def classify_b1(rec: dict, rules: dict) -> dict:
     hib_mech = [t for t in rules["hib_mech"] if _hit(t, text)]
     hib_disc = [t for t in rules["hib_disc"] if _hit(t, text)]
     structural = any(_hit(t, text) for t in rules["structural"])
-    if hib_disc and (hib_mech or "hibern" in text or "dormancy" in text):
+    if hib_disc and (hib_mech or "hibern" in text or "dormancy" in text or "dormant" in text):
         priority = "B1-hibernation"
         n_hits += len(hib_disc) + len(hib_mech)
     elif n_hits > 0:
