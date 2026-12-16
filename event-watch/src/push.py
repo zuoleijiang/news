@@ -112,12 +112,13 @@ def build_card(conn, day: str) -> dict:
                          f"{t['n_langs']} 语言 · 热度 {t['heat']:.2f}）")
         sections.append("\n".join(lines))
 
-    official = build_official(conn, limit=5)
+    official = build_official(conn, limit=8)
     if official:
-        lines = ["**官方发布（中文官方来源）**"]
+        lines = ["**官方发布（中文官方来源 · 分板块）**"]
         for i, it in enumerate(official, 1):
             tag = "（Google News 聚合）" if it.get("aggregate") else ""
-            lines.append(f"{i}. {_md_link(it.get('title', ''), it.get('url', ''))}"
+            sec = f"[{it.get('section')}] " if it.get("section") else ""
+            lines.append(f"{i}. {sec}{_md_link(it.get('title', ''), it.get('url', ''))}"
                          f"（{it.get('source_name', '')}{tag}）")
         sections.append("\n".join(lines))
 

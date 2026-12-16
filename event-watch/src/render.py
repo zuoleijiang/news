@@ -780,10 +780,11 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
         parts.append('<div class="stats">来自已配置的中文官方媒体/官方聚合源；Google News 聚合条目会经过聚合器跳转。</div>')
         for it in official:
             tag = ' <span class="chip">Google News 聚合</span>' if it.get("aggregate") else ""
+            sec = f'<span class="chip">{esc(it.get("section"))}</span> ' if it.get("section") else ""
             parts.append(
                 f'<div class="ev"><div><a class="t" href="{esc(it.get("url"))}" target="_blank" rel="noopener">'
                 f'{esc(it.get("title"), 150)}</a></div>'
-                f'<div class="m">{esc(it.get("source_name"))}{tag} · '
+                f'<div class="m">{sec}{esc(it.get("source_name"))}{tag} · '
                 f'{esc(_fmt_local(it.get("published")))} 北京时间</div></div>')
 
     if regions:
