@@ -3,8 +3,10 @@ from __future__ import annotations
 
 import html
 import json
+import os
 import re
 from datetime import datetime
+from urllib.parse import quote
 
 from .common import OUT, now_cn
 
@@ -93,6 +95,11 @@ footer{margin-top:26px;font-size:12px;color:#94a3b8;line-height:1.9;border-top:1
 .supp-item{padding:10px 0;border-bottom:1px dashed #e2e8f0}
 .supp-title{font-size:14px;line-height:1.5} .supp-title a{color:#1e293b}
 .supp-meta{font-size:12px;color:#64748b;margin-top:3px}
+.feedback{margin-top:9px;font-size:12.5px;color:#64748b;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fb{border:1px solid #e2e8f0;border-radius:12px;padding:2px 10px;text-decoration:none;font-size:12.5px;background:#fff}
+.fb.up{color:#047857;border-color:#a7f3d0;background:#ecfdf5}
+.fb.down{color:#b91c1c;border-color:#fecaca;background:#fef2f2}
+.fb:hover{text-decoration:none;filter:brightness(.97)}
 """
 
 
@@ -117,6 +124,30 @@ def _news_importance(it: dict) -> float:
         if kw in low:
             score += w
     return score
+
+
+def _feedback_url(r: dict, verdict: str, day: str = "") -> str:
+    repo = os.environ.get("GITHUB_REPOSITORY") or "zuoleijiang/news"
+    title = r.get("title") or ""
+    url = r.get("url") or (f"https://doi.org/{r['doi']}" if r.get("doi") else "")
+    issue_title = f"[feedback] {verdict} | {title[:80]}"
+    body = (f"反馈：{verdict}\n"
+            f"标题：{title}\n"
+            f"来源：{r.get('journal') or r.get('source') or ''}\n"
+            f"日期：{r.get('pub_date') or ''}\n"
+            f"链接：{url}\n"
+            f"反馈日期：{day}\n")
+    return (f"https://github.com/{repo}/issues/new?title={quote(issue_title)}"
+            f"&body={quote(body)}")
+
+
+def _feedback_html(r: dict, day: str = "") -> str:
+    up = _esc(_feedback_url(r, "适合", day))
+    down = _esc(_feedback_url(r, "不适合", day))
+    return (f'<div class="feedback"><span>这篇适合我：</span>'
+            f'<a class="fb up" href="{up}" target="_blank" rel="noopener">适合</a>'
+            f'<a class="fb down" href="{down}" target="_blank" rel="noopener">不适合</a>'
+            f'<span style="font-size:11px;color:#94a3b8">点击后通过 GitHub Issue 提交</span></div>')
 
 
 def _is_preprint(r: dict) -> bool:
@@ -224,7 +255,7 @@ def render(selected: list, stats: dict, *, day: str | None = None,
 <div class="t">{i}. {_esc(r.get('title'))}</div>
 {body}
 <div class="chips">{chips}{sig}</div>
-<div class="links">{''.join(links)}</div></article>""")
+<div class="links">{''.join(links)}</div>{_feedback_html(r, day)}</article>""")
         return out
 
     def domain_panel(group, items_all):
@@ -346,7 +377,8 @@ def render(selected: list, stats: dict, *, day: str | None = None,
                 journal = it.get("source") or "—"
                 out.append(
                     f'<li class="supp-item"><div class="supp-title">{title_html}</div>'
-                    f'<div class="supp-meta">作者：{_esc(authors)} · 杂志：{_esc(journal)}</div></li>')
+                    f'<div class="supp-meta">作者：{_esc(authors)} · 杂志：{_esc(journal)}</div>'
+                    f'{_feedback_html(it, day)}</li>')
             return "".join(out)
 
         domain_labels = DOMAIN_SHORT

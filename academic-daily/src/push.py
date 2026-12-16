@@ -121,13 +121,17 @@ def _web_action(url: str, text: str = "进入网页版") -> dict:
          "text": {"tag": "plain_text", "content": text}, "url": url}]}
 
 
-def _feishu_card(selected: list, stats: dict, day: str, news_items: list | None = None) -> dict:
+def _feishu_card(selected: list, stats: dict, day: str, news_items: list | None = None,
+                 keyword: str | None = None, display_name: str | None = None,
+                 web_url: str | None = None) -> dict:
+    kw = keyword or FEISHU_KEYWORD
+    disp = display_name or DISPLAY_NAME
     news_items = news_items or []
     published = [r for r in selected if not _is_preprint_item(r)]
     preprints = [r for r in selected if _is_preprint_item(r)]
     total = len(selected)
     if not selected:
-        md = f"**{FEISHU_KEYWORD} {day}**\n\n今天没有新入选条目。"
+        md = f"**{kw} {day}**\n\n今天没有新入选条目。"
     else:
         blocks = []
         if published:
@@ -137,19 +141,19 @@ def _feishu_card(selected: list, stats: dict, day: str, news_items: list | None 
             blocks.append(f"**预印本（{len(preprints)}，未经同行评审）**")
             blocks.extend(_feishu_item_block(i, r) for i, r in enumerate(preprints, 1))
         md = "\n\n".join(blocks)
-        md = (f"**{DISPLAY_NAME} {day} · 共 {total} 条"
+        md = (f"**{disp} {day} · 共 {total} 条"
               f"（已发表 {len(published)} · 预印本 {len(preprints)}）**\n\n" + md)
     elements = [{"tag": "markdown", "content": md}]
     base = _site_base()
-    if base:
-        elements.append(_web_action(f"{base}/b/latest.html"))
-    elements.append({"tag": "note", "elements": [{"tag": "plain_text", "content": "lilab学术日报"}]})
+    if web_url if web_url is not None else base:
+        elements.append(_web_action(web_url if web_url is not None else f"{base}/b/latest.html"))
+    elements.append({"tag": "note", "elements": [{"tag": "plain_text", "content": kw}]})
     return {
         "msg_type": "interactive",
         "card": {
             "header": {
                 "title": {"tag": "plain_text",
-                          "content": f"{DISPLAY_NAME} {day} · 共 {total} 条"
+                          "content": f"{disp} {day} · 共 {total} 条"
                                      f"（已发表 {len(published)} · 预印本 {len(preprints)}）"},
                 "template": "blue",
             },
@@ -250,6 +254,22 @@ def _send_ntfy(cfg: dict, selected: list, stats: dict) -> bool:
             ok_all = False
             log(f"push error: {e}")
     return ok_all
+
+
+def send_zhang(selected: list, stats: dict, day: str | None = None) -> bool:
+    """ZhangLab 学术日报独立稳定版推送（仅显式配置 ZhangLab 稳定 webhook 时发送）。"""
+    webhook = os.environ.get("AD_FEISHU_WEBHOOK_ZHANG_STABLE", "").strip()
+    secret = os.environ.get("AD_FEISHU_SECRET_ZHANG_STABLE", "").strip()
+    if not webhook:
+        log("zhang stable feishu skipped: empty webhook")
+        return False
+    day = day or now_cn().strftime("%Y-%m-%d")
+    keyword = os.environ.get("AD_FEISHU_ZHANG_KEYWORD", "ZhangLab学术日报").strip()
+    display = os.environ.get("AD_FEISHU_ZHANG_DISPLAY", "ZhangLab学术日报").strip()
+    base = _site_base()
+    web_url = f"{base}/b/celegans.html" if base else ""
+    payload = _feishu_card(selected, stats, day, keyword=keyword, display_name=display, web_url=web_url)
+    return _post_feishu("zhang-stable", webhook, secret, payload)
 
 
 def send(selected: list, stats: dict, news_items: list | None = None) -> bool:

@@ -314,7 +314,7 @@ def _b1_rank_flags(rec: dict) -> dict:
 B1_RIBOSOME_RE = re.compile(r"ribosom\w*|ribosomal\w*|polysome\w*|ribo-seq|ribosome profiling", re.I)
 B1_DISEASE_TITLE_RE = re.compile(r"\b(?:cancer|tumou?r|leukemia|lymphoma|carcinoma|metastasis|disease|disorder|syndrome|patient|clinical|therapy|treatment|drug|inhibitor|vaccine|diagnosis|prognosis)\b", re.I)
 B1_BASIC_TITLE_RE = re.compile(r"ribosom|translation|trna|initiation|elongation|termination|factor|mechanism|structure|structural|assembly|quality control|rescue|decoding|frameshift|readthrough", re.I)
-ETHICS_SOCIAL_RE = re.compile(r"\b(?:bioethics?|research ethics?|ethical, legal|social implications?|sociology|sociological|science and technology studies|public opinion|pedagogy|philosophy|history of science|legal studies|governance|policy analysis)\b", re.I)
+ETHICS_SOCIAL_RE = re.compile(r"\b(?:bioethics?|research ethics?|ethical, legal|legalisation|legalization|social|societal|social implications?|sociology|sociological|science and technology studies|public opinion|pedagogy|philosophy|history of science|legal studies|governance|policy analysis|public engagement)\b", re.I)
 
 
 def _adjust_b1_score(rec: dict, score: float) -> float:

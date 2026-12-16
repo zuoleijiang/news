@@ -165,6 +165,11 @@ def main():
     out = OUT / "celegans.html"
     out.write_text(body, encoding="utf-8")
     print("HTML:", out)
+    try:
+        from . import push as push_mod
+        push_mod.send_zhang(selected, stats_all, day=day)
+    except Exception as e:  # noqa: BLE001
+        log(f"zhang stable push failed: {e}")
     print("selected", len(selected), {d: sum(1 for r in selected if r.get("domain") == d) for d in ("W1", "W2", "W3")})
 
 
