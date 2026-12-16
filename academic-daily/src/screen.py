@@ -304,9 +304,19 @@ def _b1_rank_flags(rec: dict) -> dict:
             "mechanism": mech, "struct_limited": bool(direct and not strong)}
 
 
+B1_RIBOSOME_RE = re.compile(r"ribosom\w*|ribosomal\w*|polysome\w*|ribo-seq|ribosome profiling", re.I)
+B1_DISEASE_TITLE_RE = re.compile(r"\b(?:cancer|tumou?r|leukemia|lymphoma|carcinoma|metastasis|disease|disorder|syndrome|patient|clinical|therapy|treatment|drug|inhibitor|vaccine|diagnosis|prognosis)\b", re.I)
+B1_BASIC_TITLE_RE = re.compile(r"ribosom|translation|trna|initiation|elongation|termination|factor|mechanism|structure|structural|assembly|quality control|rescue|decoding|frameshift|readthrough", re.I)
+ETHICS_SOCIAL_RE = re.compile(r"\b(?:bioethics?|research ethics?|ethical, legal|social implications?|sociology|sociological|science and technology studies|public opinion|pedagogy|philosophy|history of science|legal studies|governance|policy analysis)\b", re.I)
+
+
 def _adjust_b1_score(rec: dict, score: float) -> float:
     flags = _b1_rank_flags(rec)
     rec["b1_rank_flags"] = flags
+    text = (rec.get("title") or "") + " " + (rec.get("abstract") or "")
+    if B1_RIBOSOME_RE.search(text):
+        # 翻译调控以核糖体机制为核心
+        score *= 1.08
     if flags["direct_struct"]:
         # 与核糖体结构直接相关：优先；但若只是有限结构增量则降权
         score *= 1.12
@@ -314,6 +324,10 @@ def _adjust_b1_score(rec: dict, score: float) -> float:
     elif flags["high_res"] or flags["new_factor"] or flags["mechanism"]:
         # 机制创新/机制明确/新因子/极高分辨率是翻译调控的重点
         score *= 1.08
+    title = rec.get("title") or ""
+    if B1_DISEASE_TITLE_RE.search(title) and not B1_BASIC_TITLE_RE.search(title):
+        # 只与疾病/临床相关、缺少基础机制信号的条目降低优先级
+        score *= 0.75
     return score
 
 
@@ -357,6 +371,8 @@ def _nonresearch_reason(rec: dict) -> str:
     for bad in NONRESEARCH_PUBTYPES:
         if bad in pt:
             return "nonresearch-pubtype:" + bad
+    if ETHICS_SOCIAL_RE.search((rec.get("title") or "") + " " + (rec.get("abstract") or "")):
+        return "ethical-social"
     return ""
 NOVELTY_EVIDENCE = (
     "mechanism", "we show", "we demonstrate", "we found", "we report", "mice", "mouse",
