@@ -1235,3 +1235,37 @@
 [2026-12-16 15:12:17] ai enrich: selected=13 cap=13 cache_hits=0 pending=13 batch=8 max_calls=7
 [2026-12-16 15:12:24] ai enrich done: ok=13 cache_hits=0 api_calls=2 pending=13
 [2026-12-16 15:12:24] feishu zhang_daily skipped: outside daily 08:30 window (23:12)
+[2026-12-16 15:40:31] run start days=5 top=8 ai=True
+[2026-12-16 15:41:45] europepmc[B3]: 190 records (days=5)
+[2026-12-16 15:41:54] europepmc[B3]: 51 records (days=5)
+[2026-12-16 15:41:55] pubmed[B3]: 117 records
+[2026-12-16 15:42:13] europepmc[B1]: 200 records (days=5)
+[2026-12-16 15:42:19] europepmc[B1]: 34 records (days=5)
+[2026-12-16 15:42:21] pubmed[B1]: 120 records
+[2026-12-16 15:42:39] europepmc[B2]: 36 records (days=5)
+[2026-12-16 15:42:46] europepmc[B2]: 2 records (days=5)
+[2026-12-16 15:42:47] pubmed[B2]: 68 records
+[2026-12-16 15:44:10] europepmc B4 failed: GET failed https://www.ebi.ac.uk/europepmc/webservices/rest/search: HTTP 503
+[2026-12-16 15:44:12] pubmed[B4]: 120 records
+[2026-12-16 15:45:55] europepmc[B5]: 299 records (days=30)
+[2026-12-16 15:46:27] europepmc[B5]: 15 records (days=30)
+[2026-12-16 15:46:28] pubmed[B5]: 88 records
+[2026-12-16 15:46:30] arxiv: 300 records
+[2026-12-16 15:46:32] ai enrich: selected=36 cap=36 cache_hits=31 pending=3 batch=25 max_calls=2
+[2026-12-16 15:46:34] ai enrich done: ok=34 cache_hits=31 api_calls=1 pending=3 cache_entries=83
+[2026-12-16 15:46:34] ai digest: 34/36
+[2026-12-16 15:46:38] news fetched: 12 matched, returning 12
+[2026-12-16 15:46:38] run done {'received': 1620, 'kept': 119, 'selected': 36, 'dropped_no_anchor': 455, 'dropped_no_match': 569, 'dropped_admission': 72, 'dropped_insitu': 0, 'dropped_cross_domain_dup': 6} ai=34
+[2026-12-16 15:46:38] feishu lilab_daily skipped: outside daily 08:30 window (23:46)
+[2026-12-16 15:46:40] europepmc[W1]: 59 records (days=5)
+[2026-12-16 15:46:48] europepmc[W1]: 12 records (days=5)
+[2026-12-16 15:46:49] pubmed[W1]: 80 records
+[2026-12-16 15:48:37] europepmc[W2]: 200 records (days=5)
+[2026-12-16 15:48:40] europepmc[W2]: 66 records (days=5)
+[2026-12-16 15:48:41] pubmed[W2]: 80 records
+[2026-12-16 15:48:49] europepmc[W3]: 200 records (days=5)
+[2026-12-16 15:48:53] europepmc[W3]: 34 records (days=5)
+[2026-12-16 15:48:54] pubmed[W3]: 80 records
+[2026-12-16 15:48:54] ai enrich: selected=13 cap=13 cache_hits=13 pending=0 batch=25 max_calls=2
+[2026-12-16 15:48:54] ai enrich done: ok=13 cache_hits=13 api_calls=0 pending=0 cache_entries=96
+[2026-12-16 15:48:54] feishu zhang_daily skipped: outside daily 08:30 window (23:48)

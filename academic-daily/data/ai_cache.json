@@ -504,5 +504,555 @@
   "model": "deepseek-chat",
   "prompt_version": "academic-daily-v2-batch",
   "ts": "2026-12-16T15:12:23Z"
+ },
+ "stable:96ce69414e46ca020ff8fe810e894b48d5f1de8477c7e91ca8207a2731e3cb63": {
+  "takeaway": "休眠因子在细菌中常丢失或结构分化，并非普遍保守。",
+  "points": [
+   "超10%代表性细菌缺失全部已知休眠因子，小基因组菌尤甚",
+   "许多注释为长HPF/RaiA的蛋白实为N端结构域与其他应激蛋白片段融合",
+   "这类替代因子在稳定期沉默，缺氧等特定胁迫下被激活"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:11:30Z"
+ },
+ "stable:72e72531446d24d274445f6bd2ff77e27d2a7339a4e73aee32875edc9692232b": {
+  "takeaway": "光合谱系核糖体演化显示蓝细菌与叶绿体共有及新获特征。",
+  "points": [
+   "bS1、bS21、bS23起始区在蓝细菌与叶绿体间保守，区别于其他细菌",
+   "鉴定bS24、cL38及陆生植物特有cL37、cS22、bTHXc的潜在作用",
+   "陆生植物谱系变异重塑肽出口通道，rRNA修饰位点增减，休眠因子结合模式部分保守"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:11:30Z"
+ },
+ "stable:63d3646c329ac6b15dc9fc428ea0b847cfb15b0ccde6227f6cc4351d2de28236": {
+  "takeaway": "烟草叶绿体核糖体2.1–3.0 Å结构揭示翻译延伸的保守核心与特异特征。",
+  "points": [
+   "解析九个天然延伸中间态，含经典、杂合与旋转态及mRNA、tRNA、新生肽",
+   "构象采样符合细菌与真核翻译的经典模式",
+   "mRNA进出口蛋白架构、rRNA修饰及大亚基结构与大肠杆菌和菠菜不同"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:11:30Z"
+ },
+ "stable:2492bb2d1dbc05985197d205865dbdefee78f8f0b4fd3063d3725a566dc5441a": {
+  "takeaway": "休眠核糖体仍可采取旋转构象，HPF/RaiA结合不阻碍回收因子结合。",
+  "points": [
+   "HPF/RaiA结合核糖体保留旋转能力，各物种偏好旋转或非旋转态不同",
+   "休眠核糖体呈亚基旋转至约12°、头部摆动至约6.5°的连续构象谱",
+   "头部摆动时HPF/RaiA仍附着小亚基体部，使解码中心不可及氨基糖苷类"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:11:30Z"
+ },
+ "stable:b5b29d0b953958fbd23035da940d2d99c4929e8b33504164278504017922b3e6": {
+  "takeaway": "EF-G2与Balon等失活翻译因子旁系同源物可能参与细菌休眠期核糖体储存。",
+  "points": [
+   "近半数研究细菌携带EF-G与aeRF1的催化失活旁系同源物",
+   "EF-G2和Balon的生物学活性此前存在争议",
+   "新证据提示其帮助细菌在休眠中储存失活核糖体以耐受饥饿"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:11:30Z"
+ },
+ "stable:cd3358d7a173b678c468a290909ea86b6ab7947c95974647c946f02563f22f89": {
+  "takeaway": "RiBoltz2可在单GPU五分钟内预测核糖体结合蛋白结构。",
+  "points": [
+   "以参考核糖体切出的支架折叠蛋白，简化预测任务",
+   "预测Hel2、Cue2、eIF2A结构，提示eIF2A或为40S休眠因子",
+   "在大肠杆菌筛出未知结合蛋白并实验验证YigA结合核糖体"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:11:30Z"
+ },
+ "stable:8ea5b38c8c6eb893185ec8598912ad1b5b49f624bb932eb8dcaf08d0270dbca3": {
+  "takeaway": "载药纳米颗粒声动力疗法通过膜损伤与代谢扰动杀伤休眠分枝杆菌。",
+  "points": [
+   "LEV@CAT-NPs联合低强度超声使休眠BCG数量降约两个数量级",
+   "机制含膜通透性升高、流动性下降、胞内成分泄漏与ROS氧化损伤",
+   "转录组显示休眠相关基因改变及核糖体功能、氧化磷酸化基因受抑"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:11:30Z"
+ },
+ "stable:87f5d28ff21d1c257ca5ef6d14e2f9568ea7719324ee1584a4230f189bd7a293": {
+  "takeaway": "光化学消毒中波长决定VBNC形成与复苏风险，而非仅氧化应激强度。",
+  "points": [
+   "UV/BD快速灭活但主要诱导VBNC状态",
+   "Vis/BD需更长照射但致细胞死亡、完全丧失复苏潜力",
+   "UV/BD代谢重编程维持基础供能；Vis/BD过度激活致ATP耗竭与代谢崩溃"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:11:30Z"
+ },
+ "stable:9cfab8e303a207aeb77b3709c1f2305d9a727ab848f3d009092ba80506fa5b11": {
+  "takeaway": "提供高压冷冻树脂包埋样品电镜断层中核糖体分割计数的半自动图像分析流程。",
+  "points": [
+   "流程涵盖HPF、冷冻替代、树脂包埋、连续半薄切片与双轴断层成像",
+   "核心为IMOD重建拼接、Fiji裁剪与arivis Pro半自动分割",
+   "计数与rRNA生化测量同数量级，但存在重金属染色导致的假阳/假阴局限"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:11:35Z"
+ },
+ "stable:0e7faaf763791c5c1cbdf9155a930bcc0d3678cbca7ae3ea28a00eeadef8321b": {
+  "takeaway": "Cl⁻与SO₄²⁻通过调控微生物代谢转录增强胞外电子传递，协同加速X65钢腐蚀。",
+  "points": [
+   "腐蚀速率W4>W2>W3>W1，复合离子下最大点蚀深度8.77 μm",
+   "Cl⁻破坏钝化膜致点蚀，SO₄²⁻促进SRB代谢形成50 μm致密生物膜",
+   "复合离子上调硫代谢、能量产生、跨膜运输与生物膜合成基因"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:11:35Z"
+ },
+ "stable:e7c760f237e30bf8b7316b5378db62e1b119b5120a7ba8ce9dfe253b99cb5d2a": {
+  "takeaway": "具核梭杆菌经MMP1-NRF2通路驱动CD8⁺T细胞耗竭并促进食管鳞癌化疗耐药。",
+  "points": [
+   "具核梭杆菌上调MMP1，激活NRF2，降低ROS并削弱化疗诱导凋亡",
+   "微针递送MMP抑制剂Ilomastat可恢复化疗敏感性并增强抗肿瘤免疫",
+   "揭示微生物-肿瘤互作促进ESCC化疗耐药的机制与转化策略"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:11:35Z"
+ },
+ "stable:a22b2742fe193e3aaf0bb1addb4a5f050cb20df658d3bdf7cfdeb6eb19174e2d": {
+  "takeaway": "嗜热真核生物冷胁迫下翻译状态重新平衡，eIF5A升高并富集eEF2结合的休眠核糖体。",
+  "points": [
+   "用细胞冷冻电子断层定量评估50-55°C生长的嗜热真菌翻译过程",
+   "整体翻译状态分布与中温生物相当，显示翻译机制深度保守",
+   "冷胁迫下eIF5A升高，长期冷胁迫富集eEF2结合休眠核糖体"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:11:35Z"
+ },
+ "stable:6a6f08c0a518ded05c730402eba2f26e90e27e0dda0a4f1c5f653226de40eca3": {
+  "takeaway": "沙门氏菌缺失12个tRNA后，通过近同源tRNA适应与解码机器突变补偿翻译缺陷。",
+  "points": [
+   "ΔT12菌株仅剩28个必需tRNA，生长缓慢且tRNA池与密码子用法失配",
+   "补偿途径一：近同源tRNA经序列改变或拷贝数变化改善解码",
+   "核糖体蛋白S3/S4/S5/L7/L12及EF-Tu反复突变，提示优先保速度而非保真"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:11:35Z"
+ },
+ "stable:e449ee83d220d30fef4d1431fcdafc7d47c92dca18e87305d1b84643b2b06f37": {
+  "takeaway": "核仁应激产生核糖体DNA来源的RNA-DNA杂交体，部分激活cGAS与TLR3形成免疫静默预激活。",
+  "points": [
+   "RRN3或核糖体蛋白功能异常致胞质ribo-RNA-DNA杂交体积累",
+   "杂交体以XP蛋白依赖方式生成，激活NF-κB但不引起IRF3磷酸化",
+   "DBA患者细胞、部分癌细胞及mRNA-LNP疫苗暴露髓系细胞中杂交体增多"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:11:35Z"
+ },
+ "stable:59c222108200674a33a1f57ed448458b1152d7acd543c77c43e2e4ab1b278b37": {
+  "takeaway": "NOP2选择性促进28S和5.8S rRNA加工与60S组装，是ccRCC的选择性治疗弱点。",
+  "points": [
+   "NOP2缺失破坏ccRCC细胞核仁结构并抑制翻译和生长，对正常肾细胞影响小",
+   "NOP2与NOP56、NOP58、DDX21互作，后两者支持两个核糖体亚基成熟",
+   "NOP2缺失对核糖体生物发生和ccRCC生长的影响强于NOP56或NOP58缺失"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:11:39Z"
+ },
+ "stable:6a24b6ee3f53c2d131360f41aa18188bc87ca542abd4e489bf6b2e0ad3c793e1": {
+  "takeaway": "冷冻电镜揭示DDX60与硫氧还蛋白参与顶复门寄生虫翻译起始，DDX60为复制所必需。",
+  "points": [
+   "3.0 Å分辨率解析弓形虫天然翻译前起始复合物结构",
+   "DDX60缺失致核糖体在AUG起始密码子堆积，影响部分mRNA翻译效率",
+   "DDX60对寄生虫复制必需，寄生虫特异性特征或可作治疗靶点"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:11:35Z"
+ },
+ "stable:4c3a229196f52d39588eaeaeee4a5ee20bd4bbdf458a76f598fdd31e6e05618a": {
+  "takeaway": "1.3 Å冷冻电镜结构解析了核糖体翻译中的氢原子与质子化状态，支持肽酰-tRNA反应性门控模型。",
+  "points": [
+   "在延伸暂停的大肠杆菌核糖体上解析超过4万个氢原子",
+   "肽基转移酶中心发现保守A-C摆动配对中的质子化腺嘌呤，定位肽酰-tRNA的CCA端",
+   "该几何构型不利于肽键水解，支持延伸期间肽酰-tRNA反应性的门控模型"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:11:39Z"
+ },
+ "stable:03cf66f78cec59b581cd6fd8f3e86d520f3f4e2e0080a223466374b2f8e3d6ee": {
+  "takeaway": "碳或铝涂层可将薄片充电降低十倍以上，使激光相位板成像成为可能并提升断层分辨率。",
+  "points": [
+   "基于LPP Ronchigram建立定量模型，显示充电持续增长直至介电击穿",
+   "碳或铝涂层使充电降低十倍以上，信噪比损失极小",
+   "碳涂层减少束致运动，使4.4 Å亚断层平均所需颗粒数减半，并可实现LPP成像"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:11:39Z"
+ },
+ "stable:809ea08b85cdcd505ea9916ab09a606caf2a9f23a55619cc3a8f47c39fe2e8ff": {
+  "takeaway": "FlashVESPER实现亚埃级连续拟合与蛋白质组规模搜索，速度较现有方法快百倍以上。",
+  "points": [
+   "57链基准中恢复96-98%图-图部分拟合，中位RMSD 0.22-0.23 Å",
+   "结构-图拟合恢复71%，中位RMSD 0.56 Å，单次拟合不足一秒",
+   "11.6分钟筛选21,615个AlphaFold小鼠蛋白，可集成于ChimeraX"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:11:39Z"
+ },
+ "stable:9d19ae4354565989db57cf6b9ab3b19d800f6166bda219d13993152f6638247b": {
+  "takeaway": "利用随机精修的自我一致性筛选颗粒，可有效去除假阳性并优于3D分类。",
+  "points": [
+   "基于Relion-5精修的非确定性，选择姿态和位置一致的颗粒",
+   "在Kaggle低排名提交和模板匹配高假阳性数据上验证",
+   "在三种原位物种中比3D分类更可靠地分离目标颗粒"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:11:39Z"
+ },
+ "stable:6c0fd588ce68ea1b845768281a48ec7296eb9ef38581d17ea2e20b6927440b39": {
+  "takeaway": "TL2通过结构化域随机化与在线模拟训练网络，仅用模拟即可接近甚至超越监督方法。",
+  "points": [
+   "自配置结构化域随机化变化目标组成、构象、丰度和拥挤度",
+   "单GPU约一天训练，可直接使用或在实验标注上微调",
+   "模拟网络检测核糖体F1中位0.77，微调后达0.85；核小体回收率显著提升"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:11:39Z"
+ },
+ "stable:a003fc76da84e49d221213b96045f8ed76545060b6b80db676ed0dee76443668": {
+  "takeaway": "冷冻OBF-STEM可解析微管原丝周期与驱动蛋白结合，获得15 Å原丝段图谱。",
+  "points": [
+   "单次扫描OBF-STEM图像解析微管原丝周期性",
+   "二维分类显示微管蛋白约4 nm轴向重复及驱动蛋白约8 nm重复",
+   "对称性扩展与聚焦精修得到15 Å原丝段图谱，可对接原子模型"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:11:39Z"
+ },
+ "stable:815102c1a1c45a0d2b0d7c2b23563df304edc3c14c5d33b1873348c4b1533acb": {
+  "takeaway": "提出surround volume搜索，无需可见密度即可系统检测冷冻电镜重构中的结合伙伴。",
+  "points": [
+   "通过高分辨率候选模型互相关检测结合伙伴",
+   "在人类细胞核糖体与蛋白酶体重构中报告低分子量靶点的位置与取向",
+   "包含AlphaFold3预测，并以对映体对照给出统计置信度"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:11:43Z"
+ },
+ "stable:2a02ca367344858d7277921e459910054c4bb04e120a638e2bc56a78cb4df7d7": {
+  "takeaway": "提出任务感知自回放框架，缓解LLM推理微调中的灾难性遗忘。",
+  "points": [
+   "原模型按任务输入生成多样回放响应，近似完整行为分布",
+   "理论表明旧任务性能下降受条件KL散度上界约束",
+   "以逐任务KL约束做约束优化，在八项基线中取得更好适配-保持权衡"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:11:43Z"
+ },
+ "stable:8ce1649d4b3e8cf0e483f34466cf3695bdbeb13b228cca575d7c2c8daf751440": {
+  "takeaway": "冷冻电镜揭示植物mtIF3结合起始tRNA并促进其进入解码中心。",
+  "points": [
+   "表征植物线粒体预起始复合物",
+   "mtIF3与起始tRNA相互作用获体内功能数据支持",
+   "mtIF3突变体线粒体翻译整体受损，提示植物特有起始途径"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:11:43Z"
+ },
+ "stable:961974720afc8ca3bbed9fb124cb525b435726abe8815242604d25127a736589": {
+  "takeaway": "构建酵母线粒体tRNA完整修饰图谱，揭示应激适应性调控。",
+  "points": [
+   "分离全部24种mt-tRNA，鉴定185位点213个修饰事件、16种类型",
+   "定位73个Ψ位点并确定Ψ40与Ψ72形成酶",
+   "SAM耗竭与热应激引起修饰动态重塑"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:11:43Z"
+ },
+ "stable:06af88800456a82a5aaaecb333e9642880dc4192095e8b359b2493fa83a45ec2": {
+  "takeaway": "工程化线粒体囊泡靶向炎症内皮，恢复泡沫巨噬细胞稳态以减缓动脉粥样硬化。",
+  "points": [
+   "Mito@euMVs-Vt改善线粒体结构与生物能量功能",
+   "减轻脂滴积累、细胞衰老与炎症激活",
+   "小鼠模型中减少斑块负荷、改善血管顺应性且无全身毒性"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:11:43Z"
+ },
+ "stable:5175a6fb6c584fee17aa6e5ef00f380c9e1233f5c64c1b680fb19ffca92e2677": {
+  "takeaway": "高糖激活RhoA，经Drp1致线粒体分裂并抑制Cx43介导的线粒体转移。",
+  "points": [
+   "高糖激活RhoA上调Drp1，线粒体碎片化、膜电位下降",
+   "Cx43减少、间隙连接受损，线粒体转移减少",
+   "抑制RhoA/Drp1或RhoA/Cx43可恢复转移并抑制破骨细胞"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:11:43Z"
+ },
+ "stable:a1fdccd27cef12e3d2fb889cbbf0385c9eb28e2156ca3c87f0cf9b04d2970b1e": {
+  "takeaway": "凝聚层原始细胞封装线粒体，经直肠给药恢复溃疡性结肠炎肠上皮能量稳态。",
+  "points": [
+   "HTP@Mito在37°C下维持线粒体膜电位与ATP合成达72小时",
+   "经脂筏介导内吞增强线粒体胞内递送",
+   "DSS模型中恢复ATP与膜电位、清除ROS、修复紧密连接并调节菌群"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:11:43Z"
+ },
+ "stable:3b2c1870b6f4fc9546895cbd163ddb5f8b4ac31f96182ce1e9546f75a538ec8a": {
+  "takeaway": "藁本内酯增强TNT介导的线粒体转移，促进睡眠剥夺产后小鼠TEC再激活。",
+  "points": [
+   "产后睡眠剥夺致TEC线粒体超微结构损伤与生物发生下降",
+   "双色线粒体示踪与共培养定位细胞间线粒体转移",
+   "细胞松弛素D破坏TNT，并评估Cdc42等Rho-GTPase激活"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:11:43Z"
+ },
+ "stable:f2699b6fa945024399a54a7c6d726500283a92d0e21a8135b3d4ec550c0526b6": {
+  "takeaway": "MOTS-c肽水凝胶递送线粒体，经巨噬细胞代谢重编程促进心梗后心脏修复",
+  "points": [
+   "MQgel延长离体线粒体存活并维持代谢酶活性至少8小时",
+   "MQgel经AMPK依赖机制增强巨噬细胞对线粒体的内化",
+   "MQgel@Mito抑制促炎糖酵解、增强氧化磷酸化，减轻M1极化"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:11:46Z"
+ },
+ "7c83eebdcc70df7c8d0c1c3d347171e85c07b9031a66369cb5e8f0d5811bad80": {
+  "takeaway": "GNAT-RHH毒素-抗毒素系统中赖氨酸乙酰化构成动态写入-擦除调控，CobB为主要去乙酰化酶。",
+  "points": [
+   "两种毒素可乙酰化同源及非同源抗毒素的特定赖氨酸位点",
+   "CobB是逆转毒素介导乙酰化的主要去乙酰化酶，其自身可被毒素乙酰化",
+   "CobB活性受c-di-GMP抑制，提示额外调控层"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:46:34Z"
+ },
+ "stable:c9730054a72292df1cf299ab08845a2d966559276c5899b8758b6e66adc7b8a7": {
+  "takeaway": "GNAT-RHH毒素-抗毒素系统中赖氨酸乙酰化构成动态写入-擦除调控，CobB为主要去乙酰化酶。",
+  "points": [
+   "两种毒素可乙酰化同源及非同源抗毒素的特定赖氨酸位点",
+   "CobB是逆转毒素介导乙酰化的主要去乙酰化酶，其自身可被毒素乙酰化",
+   "CobB活性受c-di-GMP抑制，提示额外调控层"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:46:34Z"
+ },
+ "e7226cfb0768bc8397936325b9d8c599f41d357258c0956e2f749b2c67ec6962": {
+  "takeaway": "盲鼹鼠肠道菌株EIR/Spx-1后生元选择性诱导肝癌细胞凋亡，涉及ROS-内质网应激轴。",
+  "points": [
+   "对HepG2有选择性毒性，LX-2在1000 µg/mL内不受影响",
+   "HepG2凋亡比例由6.98%升至37.14%，G1期阻滞，克隆存活降22%",
+   "ROS升高1.5倍，GRP78、CHOP等内质网应激基因显著上调"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:46:34Z"
+ },
+ "stable:3cc1b44987448aed75d2b428a4cc2a49670644abb0e44abbf079805a9e9768fc": {
+  "takeaway": "盲鼹鼠肠道菌株EIR/Spx-1后生元选择性诱导肝癌细胞凋亡，涉及ROS-内质网应激轴。",
+  "points": [
+   "对HepG2有选择性毒性，LX-2在1000 µg/mL内不受影响",
+   "HepG2凋亡比例由6.98%升至37.14%，G1期阻滞，克隆存活降22%",
+   "ROS升高1.5倍，GRP78、CHOP等内质网应激基因显著上调"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:46:34Z"
+ },
+ "0f062f2dd90fa26b23ae91738c2c70ea61406b9d49ccf47bef13495ebe0dd32d": {
+  "takeaway": "鸢尾II型核糖体失活蛋白在U2OS和HeLa细胞中诱导凋亡，激活内源性通路。",
+  "points": [
+   "靶向蛋白质组学确认其为鸢尾II型RIP，具翻译抑制活性与热稳定性",
+   "U2OS和HeLa中annexin V/PI及核浓缩证实凋亡",
+   "caspase-3/9激活与Bax表达提示内源性凋亡通路"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:46:34Z"
+ },
+ "stable:9ece14adb19edf2cddd9db2fb5543ccc7b1fa0e176c46a9a8637dee0bedc9eec": {
+  "takeaway": "鸢尾II型核糖体失活蛋白在U2OS和HeLa细胞中诱导凋亡，激活内源性通路。",
+  "points": [
+   "靶向蛋白质组学确认其为鸢尾II型RIP，具翻译抑制活性与热稳定性",
+   "U2OS和HeLa中annexin V/PI及核浓缩证实凋亡",
+   "caspase-3/9激活与Bax表达提示内源性凋亡通路"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:46:34Z"
+ },
+ "stable:24082238708efa7926c99ea92316a2af92d32c8a5a4a4fd2ad6fee8f66786437": {
+  "takeaway": "全球194个秀丽隐杆线虫品系的聚集行为存在显著变异，与海拔相关，支持自然选择塑造该集体行为。",
+  "points": [
+   "194个遗传多样品系聚集行为的空间幅度与时间动态差异显著",
+   "变异可由来源生境海拔显著解释，校正遗传与地理相似性后仍支持选择作用",
+   "两行为性状高度可遗传，GWAS定位到含氧响应与觅食候选基因的QTL"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:12:21Z"
+ },
+ "stable:fcfb1f09b736aafde2de9e2aab49a9147cec9758dbe510dae1af1f6c682030b7": {
+  "takeaway": "用活性探针在秀丽隐杆线虫中鉴定出可降解葡萄糖神经酰胺的保留型β-葡萄糖苷酶GBA-3和GBA-4。",
+  "points": [
+   "生物素标记ABP富集后经蛋白质组学鉴定GBA-3为hGBA1样酶，约52 kDa",
+   "重组表达显示仅GBA-3与GBA-4可降解4-MU-β-D-Glc和NBD-GlcCer",
+   "还鉴定出人GBA2同源候选基因，线虫或可作为相关酶研究模型"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:12:21Z"
+ },
+ "stable:6a712ec72c6101d511fee42b85d895b4e5675a8203b57dc83c03fb236f2521e2": {
+  "takeaway": "EMERGE数据库整合秀丽隐杆线虫胚胎发育的单细胞形态与基因表达数据，支持谱系解析的交互查询。",
+  "points": [
+   "基于37个胚胎延时形态，提供12项3D细胞形态特征与20222个基因单细胞RNA数据",
+   "覆盖至550细胞期，含形态、体积、表面积、接触网络、谱系与命运信息",
+   "可按细胞名或谱系树检索，并探索细胞间接触与信号分子表达"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:12:21Z"
+ },
+ "stable:6b4503bc1c06f742fa4c1b8db3e17c40f57c809e0cf2c92bc76763a8ce9ac4ca": {
+  "takeaway": "介绍在秀丽隐杆线虫机械感觉神经元中活体成像评估LRK-1/LRRK2功能及遗传互作的方法。",
+  "points": [
+   "线虫透明且神经解剖明确，适合神经元基因的形态与功能分析",
+   "lrk-1为帕金森病相关LRRK2的线虫同源基因，参与部分神经元轴突形态调控",
+   "方法涵盖LRK-1功能评估与涉及lrk-1的遗传互作分析"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:12:21Z"
+ },
+ "stable:5178d09c90aebab0cbb7399fa10a1d09854f1e7ecc68268139252bf825427e30": {
+  "takeaway": "实验室评估显示商业制剂S. carpocapsae对致倦库蚊幼虫呈剂量与时间依赖性致死，高剂量96小时死亡率超80%。",
+  "points": [
+   "高剂量96小时后死亡率>80%，呈显著剂量与时间依赖性",
+   "水深6–50 cm对幼虫死亡率无显著影响",
+   "新鲜线虫效果优于老化线虫，对1、2龄幼虫无显著效果"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:12:21Z"
+ },
+ "stable:76639b81632a6567bec130f1d763cc13b6508ed24a240cb0053b1e95ceb29a97": {
+  "takeaway": "以秀丽隐杆线虫中通量筛选EAT-2调节剂，192个化合物中6个为候选，部分可抑制马铃薯金线虫口针伸缩。",
+  "points": [
+   "筛选出6个候选，属异黄酮、氨基乙腈衍生物和氮杂双环庚烷类",
+   "在爪蟾卵母细胞重组EAT-2/EAT-18上呈微摩尔级拮抗活性",
+   "候选化合物抑制马铃薯金线虫口针伸缩，具干扰寄生生活史潜力"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:12:21Z"
+ },
+ "stable:a66b0e5487368159d2072c584dc44e4b5c80a61d5541d5beca3333b814261aea": {
+  "takeaway": "秀丽隐杆线虫可利用大肠杆菌K-12在渗透胁迫下积累的甜菜碱增强自身抗渗透能力。",
+  "points": [
+   "K-12菌株在渗透胁迫下积累甜菜碱，缺失该能力则保护作用消失",
+   "保守转运体SNF-3介导膳食甜菜碱摄取，高渗胁迫下在渗透调节组织诱导",
+   "甜菜碱抑制gpdh-1表达并抑制蛋白聚集，甘油补充无此效果"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:12:21Z"
+ },
+ "stable:eb742720c59ebbc6cd63da04be7f70b081f260859a7a220ed0a16dfa179e4420": {
+  "takeaway": "改进的BiFC方法实现秀丽隐杆线虫中定量、时空可控的蛋白互作检测。",
+  "points": [
+   "转基因单拷贝表达，降低多拷贝表达带来的变异",
+   "加入双顺反子参照荧光蛋白，实现互作信号归一化与定量",
+   "引入生长素诱导降解系统，实现小分子诱导的互作信号控制"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:12:21Z"
+ },
+ "stable:d32d70dcc0bd28768a7da796b424c81546555a26f1d0e1421226f58d15e7a6c7": {
+  "takeaway": "二陈汤经肠道菌群-宿主信号通路减轻高糖诱导的秀丽隐杆线虫脂毒性。",
+  "points": [
+   "高糖下二陈汤改善寿命与运动，减少脂质积累和氧化应激",
+   "改善肠道屏障完整性并调节菌群组成",
+   "保护作用依赖肠道p38 MAPK及AMPK、DAF-16激活"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:12:23Z"
+ },
+ "stable:6a97dbd54b3854a854cda67d11e3021215f6cc83959a2b705ff752f4dfc3605b": {
+  "takeaway": "AHTN在秀丽隐杆线虫中引起多层面毒性，涉及氧化损伤与凋亡。",
+  "points": [
+   "0.025-25 mg/L暴露降低寿命、抑制生长、损害生殖",
+   "增加脂褐素、ROS和凋亡，运动与应激耐受下降",
+   "转录组显示sqt-1、rol-6、fmo-2、ugt-15等基因差异表达"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:12:23Z"
+ },
+ "stable:acf1010656f6fcfd46d91e79e061bfe5f340713e7c8a3dbaa73e9b0d406cdeba": {
+  "takeaway": "转座子转录呈双向重塑，24位点TE转录时钟可预测线虫年龄。",
+  "points": [
+   "TE转录变化依赖TE身份与组织背景，非全局单向升高",
+   "TE-WormAge在独立队列中追踪实际年龄",
+   "TE程序关联翻译、蛋白稳态、RNA监视与神经元功能"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:12:23Z"
+ },
+ "stable:bf251cb6a1cbe04e79f8f974416588cb02c767afdd576f7844e39899ded8fabf": {
+  "takeaway": "短ALFA标签阵列可高灵敏检测线虫胚胎内源母源mRNA翻译位点。",
+  "points": [
+   "8次重复检测灵敏度最高且对mRNA水平影响最小",
+   "zif-1翻译在AB卵裂球显著、P1中基本沉默",
+   "估算延伸速率1.8 aa/s，起始约每60秒一次"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:12:23Z"
+ },
+ "stable:89ab0a6f54a8c90d02a3e390b0bb1b2b55b2ab178e11ddc8082043f8a6e6b6fe": {
+  "takeaway": "纳米比亚Rhabdias线虫显示宿主相关遗传结构，或为分化早期。",
+  "points": [
+   "ITS与COI系统发育将样本置于R. engelbrechti附近",
+   "来自Hemisus与Xenopus的样本形成不同宿主相关谱系",
+   "COI分歧1.5%-2.4%且均为同义替换，支持种群结构"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T15:12:23Z"
  }
 }
