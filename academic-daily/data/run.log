@@ -1198,3 +1198,5 @@
 [2026-12-16 14:36:07] europepmc[W3]: 34 records (days=5)
 [2026-12-16 14:36:09] pubmed[W3]: 80 records
 [2026-12-16 14:36:09] feishu zhang_daily skipped: outside daily 08:30 window (22:36)
+[2026-12-16 14:48:19] weekly candidates: 394
+[2026-12-16 14:48:27] feishu[test] push ok
