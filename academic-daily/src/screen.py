@@ -256,8 +256,26 @@ def load_b2_rules() -> dict:
 
 
 NONARTICLE_TITLE = re.compile(
-    r"^\s*(corrigendum|erratum|retraction|retracted|correction|author correction|publisher correction|"
-    r"editorial|comment|reply|letter|perspective|commentary)\b", re.I)
+    r"^\s*(corrigendum|erratum|retraction|retracted|retraction note|correction|author correction|"
+    r"publisher correction|expression of concern|editorial|comment|commentary|reply|letter|"
+    r"perspective|opinion|viewpoint|news and views|news|book review|interview|feature|"
+    r"podcast|video|correspondence|review)\b", re.I)
+NONRESEARCH_PUBTYPES = (
+    "news", "editorial", "comment", "letter", "review", "perspective", "opinion",
+    "viewpoint", "correspondence", "correction", "erratum", "retract", "book",
+    "interview", "feature", "podcast", "video",
+)
+
+
+def _nonresearch_reason(rec: dict) -> str:
+    """返回非研究型条目的原因；空字符串表示允许进入学术筛选。"""
+    if NONARTICLE_TITLE.match(rec.get("title") or ""):
+        return "nonarticle-title"
+    pt = (rec.get("pub_type") or "").lower()
+    for bad in NONRESEARCH_PUBTYPES:
+        if bad in pt:
+            return "nonresearch-pubtype:" + bad
+    return ""
 NOVELTY_EVIDENCE = (
     "mechanism", "we show", "we demonstrate", "we found", "we report", "mice", "mouse",
     "in vivo", "in vitro", "patient", "clinical trial", "knockout", "rescue", "restore",
@@ -336,15 +354,10 @@ def _screen_simple(records: list, domain: str, top_n: int) -> tuple[list, dict]:
     detail["received"] = [_brief(r, domain) for r in records]
     seen_fp, seen_doi, kept = set(), set(), []
     for rec in records:
-        if NONARTICLE_TITLE.match(rec.get("title") or ""):
+        bad = _nonresearch_reason(rec)
+        if bad:
             stats["dropped_excluded"] += 1
             continue
-        if domain == "B2":
-            pt = (rec.get("pub_type") or "").lower()
-            if "review" in pt or "editorial" in pt or "comment" in pt:
-                stats["dropped_admission"] += 1
-                detail["dropped_admission"].append(_brief(rec, domain, "review/editorial"))
-                continue
         v = (classify_b1 if domain == "B1" else classify_b2)(rec, rules)
         if not v["ok"]:
             if v["reason"].startswith("excluded"):
@@ -434,6 +447,10 @@ def screen(records: list, *, domain: str = "B3", domain_boost: float = 1.3,
 
     seen_fp, seen_doi, kept = set(), set(), []
     for rec in records:
+        bad = _nonresearch_reason(rec)
+        if bad:
+            stats["dropped_excluded"] += 1
+            continue
         v = classify(rec, conf)
         if not v["ok"]:
             if v["reason"].startswith("excluded"):
