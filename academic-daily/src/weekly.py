@@ -426,20 +426,26 @@ def main(argv=None) -> int:
     except Exception as e:  # noqa: BLE001
         log(f"must-read failed: {e}")
 
-    used, used_titles, results = set(), [], []
+    # 先为每个领域独立构建候选池，避免前面的宽泛领域把后续专业领域的候选吃完
+    field_pools = {}
     for f in fields:
+        fid = f.get("id") or f.get("name")
         kws = [k.lower() for k in (f.get("keywords") or [])]
         scored = []
         for it in items:
-            if it["_key"] in used or _similar_any(it["title"], used_titles):
-                continue
             text = (it["title"] + " " + (it.get("summary") or "")).lower()
             hits = sum(1 for k in kws if k in text)
             if hits == 0:
                 continue
             scored.append((hits, it["_dt"], it))
         scored.sort(key=lambda x: (x[0], x[1]), reverse=True)
-        cand = [x[2] for x in scored[:cand_n]]
+        field_pools[fid] = [x[2] for x in scored[:cand_n]]
+
+    used, used_titles, results = set(), [], []
+    for f in fields:
+        fid = f.get("id") or f.get("name")
+        cand = [it for it in field_pools.get(fid, [])
+                if it["_key"] not in used and not _similar_any(it["title"], used_titles)][:cand_n]
 
         chosen = []
         if cand and KEY and not args.no_llm:
