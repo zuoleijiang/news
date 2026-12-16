@@ -141,7 +141,7 @@ def _is_preprint_item(r: dict) -> bool:
     return "preprint" in (r.get("pub_type") or "").lower()
 
 
-def _feishu_item_block(i: int, r: dict) -> str:
+def _feishu_item_block(i: int, r: dict, include_summary: bool = True) -> str:
     title = r.get("title", "")
     if r.get("resolution"):
         title += f" [{r['resolution']:.1f} Å]"
@@ -152,9 +152,10 @@ def _feishu_item_block(i: int, r: dict) -> str:
     authors = _short_authors(r.get("authors") or "")
     if authors:
         block += f"\n作者：{authors}"
-    summary = _one_sentence(r.get("takeaway") or r.get("abstract") or "")
-    if summary:
-        block += f"\n摘要：{summary}"
+    if include_summary:
+        summary = _one_sentence(r.get("takeaway") or r.get("abstract") or "")
+        if summary:
+            block += f"\n摘要：{summary}"
     return block
 
 
@@ -166,7 +167,7 @@ def _web_action(url: str, text: str = "进入网页版") -> dict:
 
 def _feishu_card(selected: list, stats: dict, day: str, news_items: list | None = None,
                  keyword: str | None = None, display_name: str | None = None,
-                 web_url: str | None = None) -> dict:
+                 web_url: str | None = None, include_summary: bool = True) -> dict:
     kw = keyword or FEISHU_KEYWORD
     disp = display_name or DISPLAY_NAME
     news_items = news_items or []
@@ -191,16 +192,16 @@ def _feishu_card(selected: list, stats: dict, day: str, news_items: list | None 
         other_pre = [r for r in preprints if r.get("domain") != "B5"]
         if hib_pub:
             blocks.append(f"**核糖体休眠 · 已发表（{len(hib_pub)}）**")
-            blocks.extend(_feishu_item_block(i, r) for i, r in enumerate(hib_pub, 1))
+            blocks.extend(_feishu_item_block(i, r, include_summary) for i, r in enumerate(hib_pub, 1))
         if hib_pre:
             blocks.append(f"**核糖体休眠 · 预印本（{len(hib_pre)}，未经同行评审）**")
-            blocks.extend(_feishu_item_block(i, r) for i, r in enumerate(hib_pre, 1))
+            blocks.extend(_feishu_item_block(i, r, include_summary) for i, r in enumerate(hib_pre, 1))
         if other_pub:
             blocks.append(f"**已发表论文（{len(other_pub)}）**")
-            blocks.extend(_feishu_item_block(i, r) for i, r in enumerate(other_pub, 1))
+            blocks.extend(_feishu_item_block(i, r, include_summary) for i, r in enumerate(other_pub, 1))
         if other_pre:
             blocks.append(f"**预印本（{len(other_pre)}，未经同行评审）**")
-            blocks.extend(_feishu_item_block(i, r) for i, r in enumerate(other_pre, 1))
+            blocks.extend(_feishu_item_block(i, r, include_summary) for i, r in enumerate(other_pre, 1))
         md = "\n\n".join(blocks)
         if remaining > 0:
             link = f"[查看所有文章]({web})" if web else "请到网页版查看所有文章"
@@ -338,7 +339,8 @@ def send_zhang(selected: list, stats: dict, day: str | None = None) -> bool:
         if not webhook:
             log("zhang test feishu skipped: empty webhook")
             return False
-        payload = _feishu_card(selected, stats, day, keyword=keyword, display_name=display, web_url=web_url)
+        payload = _feishu_card(selected, stats, day, keyword=keyword, display_name=display,
+                               web_url=web_url, include_summary=False)
         return _post_feishu("zhang-test", webhook, secret, payload)
     if not _stable_allowed():
         log("zhang stable feishu skipped: stable push disabled until AD_ALLOW_STABLE_PUSH=1")
@@ -351,7 +353,8 @@ def send_zhang(selected: list, stats: dict, day: str | None = None) -> bool:
     if not _daily_push_allowed("zhang_daily"):
         return False
     keyword = os.environ.get("AD_FEISHU_ZHANG_KEYWORD", "zhanglab学术日报").strip()
-    payload = _feishu_card(selected, stats, day, keyword=keyword, display_name=display, web_url=web_url)
+    payload = _feishu_card(selected, stats, day, keyword=keyword, display_name=display,
+                           web_url=web_url, include_summary=False)
     ok = _post_feishu("zhang-stable", webhook, secret, payload)
     if ok:
         _mark_daily_push("zhang_daily")
