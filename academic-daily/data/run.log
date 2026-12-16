@@ -547,3 +547,30 @@
 [2026-12-16 09:11:45] europepmc[W3]: 200 records (days=5)
 [2026-12-16 09:12:22] europepmc[W3]: 34 records (days=5)
 [2026-12-16 09:12:23] pubmed[W3]: 80 records
+[2026-12-16 09:30:37] run start days=5 top=8 ai=True
+[2026-12-16 09:31:37] europepmc[B3]: 162 records (days=5)
+[2026-12-16 09:32:00] europepmc[B3]: 51 records (days=5)
+[2026-12-16 09:32:01] pubmed[B3]: 117 records
+[2026-12-16 09:32:36] europepmc[B1]: 200 records (days=5)
+[2026-12-16 09:32:50] europepmc[B1]: 34 records (days=5)
+[2026-12-16 09:32:52] pubmed[B1]: 120 records
+[2026-12-16 09:33:06] europepmc[B2]: 34 records (days=5)
+[2026-12-16 09:33:09] europepmc[B2]: 2 records (days=5)
+[2026-12-16 09:33:10] pubmed[B2]: 68 records
+[2026-12-16 09:33:27] europepmc[B4]: 200 records (days=5)
+[2026-12-16 09:33:58] europepmc[B4]: 13 records (days=5)
+[2026-12-16 09:34:00] pubmed[B4]: 120 records
+[2026-12-16 09:34:02] arxiv: 300 records
+[2026-12-16 09:34:39] ai digest: 24/26
+[2026-12-16 09:34:42] news fetched: 13 matched, returning 13
+[2026-12-16 09:34:42] run done {'received': 1361, 'kept': 129, 'selected': 26, 'dropped_no_anchor': 444, 'dropped_no_match': 317, 'dropped_admission': 71, 'dropped_insitu': 0, 'dropped_cross_domain_dup': 6} ai=24
+[2026-12-16 09:34:43] feishu[test] push ok
+[2026-12-16 09:35:44] europepmc[W1]: 44 records (days=5)
+[2026-12-16 09:36:09] europepmc[W1]: 12 records (days=5)
+[2026-12-16 09:36:10] pubmed[W1]: 80 records
+[2026-12-16 09:37:54] europepmc[W2]: 200 records (days=5)
+[2026-12-16 09:38:23] europepmc[W2]: 66 records (days=5)
+[2026-12-16 09:38:24] pubmed[W2]: 80 records
+[2026-12-16 09:38:27] europepmc[W3]: 200 records (days=5)
+[2026-12-16 09:38:29] europepmc[W3]: 34 records (days=5)
+[2026-12-16 09:38:31] pubmed[W3]: 80 records
