@@ -168,3 +168,5 @@
 [2026-12-16 04:07:07] classify: {'total': 5412, 'cached': 5266, 'classified': 146, 'todo': 146}
 [2026-12-16 04:07:26] done: {'articles': 6595, 'events': 5413, 'sources': 87, 'community': 200}
 [2026-12-16 04:07:44] feishu push ok 200: {"StatusCode":0,"StatusMessage":"success","code":0,"data":{},"msg":"success"}
+[2026-12-16 04:09:19] media fetched: 1173 from 35 sources
+[2026-12-16 04:09:20] targeted fetch follow #3: 1215 items
