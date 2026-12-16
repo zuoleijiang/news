@@ -90,9 +90,11 @@ footer{margin-top:24px;font-size:12px;color:#94a3b8;line-height:1.9;border-top:1
 padding:7px 12px;font-size:12.5px;box-shadow:0 4px 12px rgba(15,23,42,.25);opacity:0;pointer-events:none;
 transition:opacity .2s;text-decoration:none}
 .to-top.show{opacity:1;pointer-events:auto}
-.tabs{position:sticky;top:0;z-index:35;display:flex;flex-wrap:wrap;gap:6px;padding:8px 0;background:rgba(248,250,252,.97);border-bottom:1px solid var(--line);margin:8px 0}
-.tab{border:1px solid var(--line);background:#fff;border-radius:15px;padding:5px 11px;font-size:12.5px;color:#334155;cursor:pointer}
-.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tabs{position:sticky;top:0;z-index:35;display:flex;flex-wrap:wrap;gap:8px;padding:9px 10px;background:#f1f5f9;border:2px solid #cbd5e1;border-radius:10px;margin:8px 0;box-shadow:0 2px 5px rgba(15,23,42,.06)}
+.tabs::before{content:"点击切换：";font-size:11.5px;color:#64748b;align-self:center;font-weight:600}
+.tab{border:2px solid #cbd5e1;background:#fff;border-radius:16px;padding:7px 14px;font-size:13.5px;font-weight:650;color:#334155;cursor:pointer;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+.tab:hover{border-color:var(--accent);color:var(--accent)}
+.tab.active{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 3px 8px rgba(15,118,110,.28)}
 .panel{display:none} .panel.active{display:block}
 .mustread-link{margin:20px 0 4px;font-size:14px}
 .mustread-link a{color:var(--accent);font-weight:600}
