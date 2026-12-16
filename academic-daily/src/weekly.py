@@ -225,11 +225,21 @@ def _similar_any(title: str, used_titles: list) -> bool:
 
 
 GLOBAL_PRIORITY_SOURCES = {
-    "Nature (News)", "Science (News)", "STAT News", "ScienceDaily", "Phys.org",
-    "MIT News (Research)", "IEEE Spectrum", "SpaceNews", "NASA", "World Nuclear News",
-    "New Atlas", "BBC Health", "NPR Health", "Ars Technica",
+    "Nature (News)", "Science (News)", "STAT News", "Endpoints News", "GEN",
+    "ScienceDaily", "Phys.org", "MIT News (Research)", "IEEE Spectrum", "EE Times",
+    "SpaceNews", "NASA", "World Nuclear News", "New Atlas", "Ars Technica",
     "36氪", "机器之心", "量子位", "科学网",
 }
+GLOBAL_SOCIAL_SOURCES = {"hacker news", "lobsters", "reddit", "x", "twitter", "weibo", "微博"}
+GLOBAL_ENTERTAINMENT_RE = re.compile(
+    r"\b(?:celebrity|entertainment|movie|film|tv series|television|music|album|concert|"
+    r"box office|oscar|grammy|awards?|sports?|football|soccer|basketball|tennis|cricket|"
+    r"olympics?|league|player|coach|transfer)\b|娱乐|明星|电影|电视剧|综艺|音乐|演唱会|"
+    r"票房|足球|篮球|体育|赛事|奥运|球员|教练|转会", re.I)
+GLOBAL_IMPORTANT_RE = re.compile(
+    r"breakthrough|major|launch|approval|recall|ban|emergency|acquisition|merger|"
+    r"first|record|discovery|clinical trial|policy|safety|funding|重大|突破|首次|"
+    r"批准|召回事|禁令|紧急|收购|合并|临床|安全|融资", re.I)
 
 MR_KEYWORDS = {
     "B1": ["ribosom", "translation initiation", "translation elongation", "translation termination",
@@ -534,11 +544,17 @@ def main(argv=None) -> int:
     all_cand, all_sources, all_titles = [], set(), []
     preferred_all = [it for it in items if (it.get("source") or "").strip() in GLOBAL_PRIORITY_SOURCES]
     if len(preferred_all) < 5:
-        preferred_all = items
+        preferred_all = [it for it in items
+                         if not GLOBAL_ENTERTAINMENT_RE.search((it.get("title") or "") + " " + (it.get("summary") or ""))]
     for it in sorted(preferred_all, key=lambda x: x.get("_dt") or "", reverse=True):
         if it["_key"] in used or _similar_any(it["title"], used_titles):
             continue
+        full = (it.get("title") or "") + " " + (it.get("summary") or "")
+        if GLOBAL_ENTERTAINMENT_RE.search(full):
+            continue
         src = (it.get("source") or "").strip()
+        if src.lower() in GLOBAL_SOCIAL_SOURCES and not GLOBAL_IMPORTANT_RE.search(full):
+            continue
         if src and src.lower() in all_sources:
             continue
         if _similar_any(it["title"], all_titles):
@@ -558,7 +574,8 @@ def main(argv=None) -> int:
 {lines}
 
 请从候选里选出本周最受关注的 5–10 条重要大事，不区分学科；优先看实际进展、影响力和突破性；
-按重要性从高到低输出，不要因为发布日期更新而优先；避免重复和同一来源刷屏。每来源最多 1 条。
+只保留科技、科研、产业和公共政策相关重大进展；娱乐、明星、影视、体育等娱乐性内容不要选；
+社媒来源除非特别重要否则不要选；按重要性从高到低输出，不要因为发布日期更新而优先；避免重复和同一来源刷屏。每来源最多 1 条。
 每条给：
 - i：序号
 - summary_zh：一句话中文结论（≤50 字）
