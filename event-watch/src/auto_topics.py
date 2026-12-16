@@ -28,9 +28,14 @@ def _label(anchor: str) -> str:
 def refresh_auto_topics(conn, days: int = 2, limit: int = 4) -> list[dict]:
     cfg = load_yaml("topics.yml") or {}
     covered = set()
+    cfg_ids = set()
     for tp in cfg.get("topics") or []:
+        cfg_ids.add(str(tp.get("id") or ""))
         for term in tp.get("terms") or []:
             covered |= entity_anchors(str(term))
+    # 已有“乌克兰战争与停火”人工专题时，俄/普/北约相关候选不再单独生成自动专题，避免单一地区刷屏
+    if "ukraine" in cfg_ids:
+        covered |= {"russia", "putin", "nato"}
     since = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
     rows = conn.execute(
         "SELECT title, summary FROM articles WHERE published >= ?", (since,)).fetchall()
@@ -51,20 +56,24 @@ def refresh_auto_topics(conn, days: int = 2, limit: int = 4) -> list[dict]:
         candidates.append((score, n, list(pair)))
     candidates.sort(key=lambda x: x[0], reverse=True)
     out = []
+    used_anchors = set()
     for score, n, anchors in candidates:
         if len(out) >= limit:
             break
+        # 同一轮自动发现中不重复使用同一实体，避免一个地区占据全部候选
+        if any(a in covered or a in used_anchors for a in anchors):
+            continue
         aid = "auto-" + "-".join(anchors)
         name = "自动发现：" + " × ".join(_label(a) for a in anchors)
         out.append({"id": aid, "name": name, "anchors": anchors, "terms": [], "score": score, "reason": ""})
+        used_anchors.update(anchors)
     if len(out) < limit:
         for a, n in counts.most_common():
-            if len(out) >= limit or a in covered or n < 5:
-                continue
-            if any(a in x["anchors"] for x in out):
+            if len(out) >= limit or a in covered or a in used_anchors or n < 5:
                 continue
             out.append({"id": "auto-" + a, "name": "自动发现：" + _label(a),
                         "anchors": [a], "terms": [], "score": n, "reason": ""})
+            used_anchors.add(a)
 
     # 让自动专题名更自然：LLM 只做命名/理由，失败时保留规则名
     if out:

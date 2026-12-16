@@ -51,6 +51,10 @@ def build_regions(conn, days: int = 2, limit: int = 6) -> list[dict]:
             if len(items) >= limit:
                 break
         if not items:
+            out.append({
+                "id": rg.get("id"), "name": rg.get("name"),
+                "n_sources": 0, "n_langs": 0, "items": [], "empty": True,
+            })
             continue
         items.sort(key=lambda x: x.get("published") or "", reverse=True)
         out.append({

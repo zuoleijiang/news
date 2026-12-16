@@ -770,6 +770,13 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
         parts.append('<div class="region-grid">')
         for rg in regions:
             lis = []
+            if not (rg.get("items") or []):
+                parts.append(
+                    f'<div class="region-card"><h4>{esc(rg.get("name"))} '
+                    f'<span class="rim">暂无可用头条</span></h4>'
+                    '<div class="note">该区域暂无可用头条（主要来源最近抓取失败或时间窗口内无新条目）；'
+                    '可在上方“来源健康”查看失败与空结果来源。</div></div>')
+                continue
             for it in (rg.get("items") or []):
                 pub = (it.get("published") or "")[:16].replace("T", " ")
                 zh_t = it.get("zh_title") or ""
