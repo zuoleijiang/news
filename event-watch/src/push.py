@@ -17,6 +17,7 @@ import requests
 from .common import ROOT, db, load_yaml, log, now_cn
 from .topics import build_topics
 from .regions import build_regions
+from .official import build_official
 
 DOMAIN_LABELS = [("politics", "时政"), ("tech", "科技"), ("society", "社会")]
 
@@ -111,17 +112,13 @@ def build_card(conn, day: str) -> dict:
                          f"{t['n_langs']} 语言 · 热度 {t['heat']:.2f}）")
         sections.append("\n".join(lines))
 
-    official = conn.execute(
-        """SELECT id, title, heat FROM events
-           WHERE domain = 'politics' AND n_sources = 1
-             AND (title LIKE '%习近平%' OR title LIKE '%李强%' OR title LIKE '%政治局%'
-                  OR title LIKE '%国务院%' OR title LIKE '%领导人%' OR title LIKE '%会见%'
-                  OR title LIKE '%出席%' OR title LIKE '%考察%' OR title LIKE '%讲话%')
-           ORDER BY first_ts DESC LIMIT 3""").fetchall()
+    official = build_official(conn, limit=5)
     if official:
-        lines = ["**时政 · 官方动态（单源）**"]
-        for i, r in enumerate(official, 1):
-            lines.append(f"{i}. {_md_link(r['title'], _event_url(conn, r['id']))}")
+        lines = ["**官方发布（中文官方来源）**"]
+        for i, it in enumerate(official, 1):
+            tag = "（Google News 聚合）" if it.get("aggregate") else ""
+            lines.append(f"{i}. {_md_link(it.get('title', ''), it.get('url', ''))}"
+                         f"（{it.get('source_name', '')}{tag}）")
         sections.append("\n".join(lines))
 
     regions = build_regions(conn)

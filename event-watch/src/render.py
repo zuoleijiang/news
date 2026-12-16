@@ -477,7 +477,7 @@ def render_event(ev: dict, members: list[dict], sources: dict, followed_id: int 
                 f'<li><a href="{esc(url)}" target="_blank" rel="noopener">{esc(c.get("title"), 140)}</a>'
                 f'<div class="meta">{int(c.get("points") or 0)} 分 · {int(c.get("comments") or 0)} 条讨论 · '
                 f'{esc(when)} · {esc(c.get("source") or "Hacker News")}</div></li>')
-        comm_html = ('<h2>社区讨论（Hacker News · 英文样本，非事实层）</h2>'
+        comm_html = ('<h2>社区讨论（Hacker News / Lobsters · 英文样本，非事实层）</h2>'
                      '<div class="stats">仅展示与事件标题匹配的 HN 帖子；样本有限，不代表全球舆论。</div>'
                      f'<ul class="reports">{"".join(c_items)}</ul>')
     return (_head(ev["title"]) +
@@ -547,10 +547,12 @@ def _hot_map_svg(events: list[dict], base: str = "world.svg") -> str:
 
 
 def render_index(events: list[dict], community: list[dict], meta: dict, follows: list | None = None,
-                 topics: list | None = None, regions: list | None = None) -> str:
+                 topics: list | None = None, regions: list | None = None,
+                 official: list | None = None, health: dict | None = None) -> str:
     follows = follows or []
     topics = topics or []
     regions = regions or []
+    official = official or []
     parts = [_head("事件观察台"),
              f'<header><h1>事件观察台</h1><div class="sub">全球时政 · 科技 · 社会 —— 生成于 {now_cn().strftime("%Y-%m-%d %H:%M")}（北京时间）</div>'
              f'<div class="stats">文章 {meta.get("articles", 0)} · 事件 {meta.get("events", 0)} · 来源 {meta.get("sources", 0)} · 社区 {meta.get("community", 0)}</div></header>'
@@ -611,6 +613,17 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
                 + (f' · {esc(ctry)}' if ctry else "") + '</div>' + heads + '</div>')
         parts.append('<div class="stats">专题是关键词聚合层，不替代事件级跨语种归并；点击标题看原文。</div>')
 
+    if official:
+        parts.append('<h2 id="official">官方发布（中文官方来源）</h2>')
+        parts.append('<div class="stats">来自已配置的中文官方媒体/官方聚合源；Google News 聚合条目会经过聚合器跳转。</div>')
+        for it in official:
+            tag = ' <span class="chip">Google News 聚合</span>' if it.get("aggregate") else ""
+            parts.append(
+                f'<div class="ev"><div><a class="t" href="{esc(it.get("url"))}" target="_blank" rel="noopener">'
+                f'{esc(it.get("title"), 150)}</a></div>'
+                f'<div class="m">{esc(it.get("source_name"))}{tag} · '
+                f'{esc(_fmt_local(it.get("published")))} 北京时间</div></div>')
+
     if regions:
         parts.append('<h2 id="regions">区域头条合集（按区域主要媒体最新头条）</h2>')
         parts.append('<div class="stats">每个区域轮流取主要媒体的最新头条，让小语种/非热门地区稳定露出；不是热度排行。</div>')
@@ -631,6 +644,24 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
                          f'<span class="rim">({rg.get("n_sources", 0)} 源 / {rg.get("n_langs", 0)} 语言)</span></h4>'
                          f'<ul>{"".join(lis)}</ul></div>')
         parts.append('</div>')
+
+    if health and health.get("total"):
+        errs = health.get("errors") or []
+        empty = health.get("empty") or []
+        parts.append(
+            f'<details><summary>来源健康（最近抓取：{health.get("ok", 0)}/{health.get("total", 0)} 正常，'
+            f'{len(errs)} 异常，{len(empty)} 空结果）</summary>')
+        if errs:
+            parts.append('<div class="stats">异常来源（最近一次抓取失败）：</div><ul class="reports">')
+            for x in errs:
+                parts.append(f'<li>{esc(x.get("source_name") or x.get("source_id"))}'
+                             f'<div class="meta">{esc(x.get("status"))} · {esc((x.get("error") or "")[:160])}</div></li>')
+            parts.append('</ul>')
+        if empty:
+            parts.append('<div class="stats">抓取成功但最近窗口无条目：</div><div class="m">'
+                         + esc("、".join(str(x.get("source_name") or x.get("source_id")) for x in empty))
+                         + '</div>')
+        parts.append('</details>')
 
     parts.append('<div class="tabs">' + "".join(
         f'<button class="tab{" active" if i == 0 else ""}" data-d="{d}">{label}</button>'
@@ -668,7 +699,7 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
                          f'<div><span class="rank">{i}</span><span class="t">{esc(ev["title"], 150)}</span></div>'
                          f'<div class="m">{ev["n_articles"]} 篇 · {ev["n_sources"]} 出版方 · 广度 {ev["heat"]:.2f}{chs} {_chips(ev)}{_tag_chips(ev)}</div></a>')
 
-        parts.append(f'<h2>{label} · 讨论热度榜（Hacker News · 英文样本）</h2>')
+        parts.append(f'<h2>{label} · 讨论热度榜（Hacker News / Lobsters · 英文样本）</h2>')
         ch_evs = sorted([e for e in evs if (e.get("community_heat") or 0) > 0],
                         key=lambda x: x.get("community_heat") or 0, reverse=True)[:10]
         if ch_evs:
@@ -686,7 +717,7 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
                              f'<div class="m">{pts} 分 · {cm} 条讨论 · '
                              f'{esc((c.get("created") or "")[:16].replace("T", " "))} · {esc(c.get("source") or "Hacker News")}</div></div>')
         else:
-            parts.append('<div class="empty">暂无匹配的 Hacker News 讨论样本（英文标题匹配）。</div>')
+            parts.append('<div class="empty">暂无匹配的 Hacker News / Lobsters 讨论样本（英文社区样本）。</div>')
 
         if single:
             parts.append(f'<details open><summary>单源快讯（仅一家报道，未经交叉验证，共 {len(single)} 条；含官方发布/领导人活动等）</summary>')
@@ -722,10 +753,12 @@ def _world_svg() -> str:
             f'<path d="{WORLD_MAP_PATHS}" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="0.4" fill-rule="evenodd"/></svg>')
 
 
-def write_all(events, community, meta, sources_by_id, follows=None, topics=None, regions=None) -> str:
+def write_all(events, community, meta, sources_by_id, follows=None, topics=None, regions=None,
+              official=None, health=None) -> str:
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "world.svg").write_text(_world_svg(), encoding="utf-8")
-    (OUT / "index.html").write_text(render_index(events, community, meta, follows, topics, regions), encoding="utf-8")
+    (OUT / "index.html").write_text(
+        render_index(events, community, meta, follows, topics, regions, official, health), encoding="utf-8")
     from .common import db
     try:
         fmap = {r["seed_event_id"]: r["id"] for r in db().execute(
@@ -756,16 +789,18 @@ def write_all(events, community, meta, sources_by_id, follows=None, topics=None,
              "shared": sorted(shared)}
             for _, o, shared in scored[:6]
         ]
-    comm_tokens = [(c, tokens(c.get("title") or "")) for c in (community or []) if c.get("title")]
+    comm_tokens = [(c, tokens(c.get("title") or ""), entity_anchors(c.get("title") or ""))
+                   for c in (community or []) if c.get("title")]
     comm_map = {}
     for ev in events:
         en_toks = [tokens(m.get("title") or "") for m in ev["members"] if m.get("lang") == "en"]
-        if not en_toks:
+        ev_anchors = set()
+        for m in ev["members"]:
+            ev_anchors |= entity_anchors(m.get("title") or "")
+        if not en_toks and not ev_anchors:
             continue
         hits = []
-        for c, ct in comm_tokens:
-            if not ct:
-                continue
+        for c, ct, ca in comm_tokens:
             best, shared = 0.0, 0
             for t in en_toks:
                 if not t:
@@ -773,8 +808,10 @@ def write_all(events, community, meta, sources_by_id, follows=None, topics=None,
                 sim = 0.5 * jaccard(ct, t) + 0.5 * (len(ct & t) / min(len(ct), len(t)))
                 best = max(best, sim)
                 shared = max(shared, len(ct & t))
-            if best >= 0.5 or (best >= 0.35 and shared >= 3):
-                hits.append((best + (float(c.get("points") or 0) + 2.0 * float(c.get("comments") or 0)) / 100000.0, c))
+            shared_a = ev_anchors & ca
+            if best >= 0.5 or (best >= 0.35 and shared >= 3) or len(shared_a) >= 1:
+                hits.append((best + len(shared_a) * 0.6
+                             + (float(c.get("points") or 0) + 2.0 * float(c.get("comments") or 0)) / 100000.0, c))
         hits.sort(key=lambda x: x[0], reverse=True)
         comm_map[ev["id"]] = [c for _, c in hits[:6]]
     for ev in events:

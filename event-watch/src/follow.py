@@ -110,7 +110,7 @@ def _fetch_latest_news(conn, fid: int, days: int = 3) -> int:
     try:
         cfg = load_yaml("event_refresh_sources.yml") or {}
         ids = set(cfg.get("sources") or [])
-        media = fetch_media(days=days, source_ids=ids)
+        media = fetch_media(days=days, source_ids=ids, conn=conn)
     except Exception as e:  # noqa: BLE001
         log(f"targeted fetch_media failed: {e}")
     # Google News RSS search：补抓未在我们源列表中的媒体（标题直接作为查询）

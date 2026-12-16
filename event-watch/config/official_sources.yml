@@ -1,0 +1,12 @@
+sources:
+  - google_news_cn
+  - chinanews
+  - chinanews_china
+  - chinanews_world
+  - cgtn
+  - cgtn_china
+  - globaltimes
+  - xinhua
+  - xinhua_tech
+  - people
+  - people_scitech

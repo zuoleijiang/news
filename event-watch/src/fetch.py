@@ -53,12 +53,13 @@ def parse_feed(content: bytes, max_items: int = 80) -> list[dict]:
     return out
 
 
-def fetch_media(days: int = 2, source_ids: set | None = None) -> list[dict]:
+def fetch_media(days: int = 2, source_ids: set | None = None, conn=None) -> list[dict]:
     cfg = load_yaml("sources.yml") or {}
     sources = cfg.get("sources") or []
     if source_ids:
         sources = [s for s in sources if s.get("id") in source_ids]
     since = datetime.now(timezone.utc) - timedelta(days=days)
+    health = {}
 
     def one(src):
         try:
@@ -66,6 +67,7 @@ def fetch_media(days: int = 2, source_ids: set | None = None) -> list[dict]:
             items = parse_feed(r.content)
         except Exception as e:  # noqa: BLE001
             log(f"feed fail {src['id']}: {e}")
+            health[src["id"]] = ("error", 0, str(e)[:300])
             return []
         res = []
         for it in items:
@@ -78,12 +80,33 @@ def fetch_media(days: int = 2, source_ids: set | None = None) -> list[dict]:
             it.update({"source_id": src["id"], "lang": src["lang"], "country": src["country"],
                        "mtype": src["mtype"], "weight": src["weight"], "published_iso": iso(dt)})
             res.append(it)
+        health[src["id"]] = ("ok" if res else "empty", len(res), "")
         return res
 
     all_items = []
     with cf.ThreadPoolExecutor(max_workers=8) as ex:
         for r in ex.map(one, sources):
             all_items.extend(r)
+    if conn is not None:
+        now = iso(datetime.now(timezone.utc))
+        for sid, (status, n, err) in health.items():
+            if status in ("ok", "empty"):
+                conn.execute(
+                    """INSERT INTO source_health(source_id,last_attempt,last_success,status,n_items,error)
+                       VALUES(?,?,?,?,?,?)
+                       ON CONFLICT(source_id) DO UPDATE SET
+                         last_attempt=excluded.last_attempt, last_success=excluded.last_success,
+                         status=excluded.status, n_items=excluded.n_items, error=''""",
+                    (sid, now, now, status, n, ""))
+            else:
+                conn.execute(
+                    """INSERT INTO source_health(source_id,last_attempt,last_success,status,n_items,error)
+                       VALUES(?,?,NULL,?,?,?)
+                       ON CONFLICT(source_id) DO UPDATE SET
+                         last_attempt=excluded.last_attempt, status=excluded.status,
+                         n_items=excluded.n_items, error=excluded.error""",
+                    (sid, now, "error", n, err))
+        conn.commit()
     log(f"media fetched: {len(all_items)} from {len(sources)} sources")
     return all_items
 
@@ -106,5 +129,25 @@ def fetch_community() -> list[dict]:
             out.append({"id": str(h.get("objectID")), "title": title, "url": h.get("url") or "",
                         "points": int(h.get("points") or 0), "comments": int(h.get("num_comments") or 0),
                         "created": h.get("created_at") or "", "source": c["name"]})
+    # 第二个英文社区样本：Lobsters（技术社区）；失败不影响 HN
+    try:
+        r = get(s, "https://lobste.rs/hottest.json", tries=1, timeout=(5, 12))
+        arr = r.json()
+        for h in (arr or [])[:40]:
+            title = (h.get("title") or "").strip()
+            if not title:
+                continue
+            sid = str(h.get("short_id") or h.get("short_id_url") or h.get("url") or title)
+            out.append({
+                "id": "lob_" + sid,
+                "title": title,
+                "url": h.get("url") or h.get("short_id_url") or "",
+                "points": int(h.get("score") or 0),
+                "comments": int(h.get("comment_count") or 0),
+                "created": h.get("created_at") or "",
+                "source": "Lobsters",
+            })
+    except Exception as e:  # noqa: BLE001
+        log(f"community lobsters fail: {e}")
     log(f"community fetched: {len(out)}")
     return out

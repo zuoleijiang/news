@@ -7,6 +7,7 @@ from src.render import write_all
 from src.topics import build_topics
 from src.regions import build_regions
 from src.localize import attach as attach_localizations
+from src.official import build_official, build_source_health
 
 
 def main() -> None:
@@ -23,7 +24,8 @@ def main() -> None:
     topics = build_topics(conn)
     regions = build_regions(conn)
     attach_localizations(conn, topics, regions, max_new=0)
-    print(write_all(events, community, meta, sources, follows, topics, regions))
+    print(write_all(events, community, meta, sources, follows, topics, regions,
+                    official=build_official(conn), health=build_source_health(conn)))
 
 
 if __name__ == "__main__":

@@ -13,6 +13,7 @@ from .render import write_all
 from .topics import build_topics
 from .regions import build_regions
 from .localize import attach as attach_localizations
+from .official import build_official, build_source_health
 
 
 def load_follows(conn) -> list[dict]:
@@ -73,7 +74,7 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
 
     conn = db()
-    media = fetch_media(days=args.days)
+    media = fetch_media(days=args.days, conn=conn)
     community = fetch_community()
     persist(media, community, conn)
     n_events = build_events(days=args.days)
@@ -100,7 +101,10 @@ def main(argv=None) -> int:
     topics = build_topics(conn)
     regions = build_regions(conn)
     attach_localizations(conn, topics, regions, max_new=20)
-    path = write_all(events, community_rows, meta, sources, follows, topics, regions)
+    official = build_official(conn)
+    health = build_source_health(conn)
+    path = write_all(events, community_rows, meta, sources, follows, topics, regions,
+                     official=official, health=health)
     log(f"done: {meta}")
     print(f"抓取 {len(media)} 篇 · 事件 {n_events} · 列表页 {path}")
     return 0
