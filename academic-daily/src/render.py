@@ -40,6 +40,8 @@ article{padding:18px 0;border-bottom:1px solid #f1f5f9}
 .t{font-size:17px;font-weight:600;line-height:1.45;margin:6px 0 8px;letter-spacing:.2px}
 .meta{font-size:12.5px;color:#64748b;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .src{font-weight:600;color:#334155}
+.authors{font-size:12.5px;color:#475569;margin:2px 0;line-height:1.5}
+.affil{font-size:12px;color:#64748b;margin:2px 0 4px;line-height:1.45}
 .badge{display:inline-block;padding:1px 7px;border-radius:4px;color:#fff;font-size:11.5px;font-weight:600}
 .tier{display:inline-block;padding:1px 6px;border-radius:3px;color:#fff;font-size:11px;font-weight:600}
 .takeaway{font-size:15px;color:#0f172a;background:#f0f9ff;border-left:3px solid #38bdf8;
@@ -326,6 +328,8 @@ def render(selected: list, stats: dict, *, day: str | None = None,
 <span class="src">来源：{_esc(r.get('journal') or r.get('source'))}</span><span>{_esc(r.get('pub_date'))}</span>
 <span>score {r.get('score', 0):.2f}</span></div>
 <div class="t">{i}. {_esc(r.get('title'))}</div>
+{(f'<div class="authors">作者：{_esc(r.get("authors"), 320)}</div>' if r.get("authors") else "")}
+{(f'<div class="affil">通讯单位：{_esc(r.get("affiliation") or r.get("corresponding_institution"), 240)}</div>' if (r.get("affiliation") or r.get("corresponding_institution")) else "")}
 {body}
 <div class="chips">{chips}{sig}</div>
 <div class="links">{''.join(links)}</div>{_feedback_html(r, day)}</article>""")
@@ -451,7 +455,8 @@ def render(selected: list, stats: dict, *, day: str | None = None,
                 out.append(
                     f'<li class="supp-item"><div class="supp-title">{title_html}</div>'
                     f'<div class="supp-meta">作者：{_esc(authors)} · 杂志：{_esc(journal)}</div>'
-                    f'{_feedback_html(it, day)}</li>')
+                    + (f'<div class="supp-meta">通讯单位：{_esc(it.get("affiliation"), 220)}</div>' if it.get("affiliation") else "")
+                    + f'{_feedback_html(it, day)}</li>')
             return "".join(out)
 
         domain_labels = DOMAIN_SHORT

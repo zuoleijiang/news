@@ -64,6 +64,18 @@ TERMS_B5 = (
 )
 
 
+def _epmc_affiliation(it: dict) -> str:
+    affs = []
+    for a in ((it.get("authorList") or {}).get("author") or []):
+        for aa in ((a.get("authorAffiliationDetailsList") or {}).get("authorAffiliation") or []):
+            v = (aa.get("affiliation") or "").strip()
+            if v:
+                affs.append(v)
+    if affs:
+        return affs[-1]
+    return (it.get("affiliation") or "").strip()
+
+
 def _epmc_record(it: dict) -> dict | None:
     title = (it.get("title") or "").strip()
     if not title:
@@ -88,6 +100,7 @@ def _epmc_record(it: dict) -> dict | None:
         "pub_date": it.get("firstPublicationDate") or it.get("electronicPublicationDate") or "",
         "pub_type": ",".join((it.get("pubTypeList") or {}).get("pubType") or []),
         "authors": it.get("authorString") or "",
+        "affiliation": _epmc_affiliation(it),
         "url": url,
         "is_preprint": src == "PPR",
         "cited_by": int(it.get("citedByCount") or 0),
@@ -205,6 +218,7 @@ def fetch_pubmed(days: int = 5, limit: int = 100, terms: str | None = None,
                     doi = (aid.text or "").strip()
                     break
         authors = []
+        affs = []
         for au in art.findall("./MedlineCitation/Article/AuthorList/Author"):
             ln = (au.findtext("LastName") or "").strip()
             ini = (au.findtext("Initials") or "").strip()
@@ -213,12 +227,17 @@ def fetch_pubmed(days: int = 5, limit: int = 100, terms: str | None = None,
                 authors.append(coll)
             elif ln:
                 authors.append((ln + " " + ini).strip())
+            for af in au.findall("./AffiliationInfo/Affiliation"):
+                v = (af.text or "").strip()
+                if v:
+                    affs.append(v)
         ptypes = [x.text or "" for x in art.findall("./MedlineCitation/Article/PublicationTypeList/PublicationType")]
         ptype = "; ".join(ptypes)
         rec = {
             "source": "pubmed", "external_id": pmid, "doi": doi, "title": title,
             "abstract": " ".join(abst), "journal": journal, "pub_date": _pubmed_date(art),
             "pub_type": ptype, "authors": ", ".join(authors),
+            "affiliation": affs[-1] if affs else "",
             "url": f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/" if pmid else "",
             "is_preprint": "preprint" in ptype.lower(), "cited_by": 0,
             "domain": domain,

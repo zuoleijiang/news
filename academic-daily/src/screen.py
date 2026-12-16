@@ -463,6 +463,7 @@ def _brief(rec: dict, domain: str = "", reason: str = "") -> dict:
     return {
         "title": rec.get("title") or "",
         "authors": rec.get("authors") or "",
+        "affiliation": rec.get("affiliation") or rec.get("corresponding_institution") or "",
         "source": rec.get("journal") or rec.get("source") or "",
         "pub_date": rec.get("pub_date") or "",
         "url": rec.get("url") or "",
