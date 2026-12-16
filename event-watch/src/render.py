@@ -97,6 +97,10 @@ footer{margin-top:26px;font-size:12px;color:#94a3b8;border-top:1px solid #e2e8f0
 .region-btn.active{background:#0f766e;color:#fff;border-color:#0f766e}
 .hot-country{cursor:pointer}
 .hot-country:focus circle{stroke:#0f766e;stroke-width:2}
+.table-wrap{overflow-x:auto}
+h2[id],header[id]{scroll-margin-top:58px}
+#reports{padding-bottom:8px}
+.event-nav{margin-bottom:4px}
 .topnav{position:sticky;top:0;z-index:35;display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin:6px 0 2px;background:rgba(255,255,255,.97);border-bottom:1px solid #e2e8f0;white-space:nowrap}
 .topnav a{font-size:12.5px;color:#0f766e;border:1px solid #e2e8f0;border-radius:14px;padding:3px 10px;text-decoration:none;background:#fff}
 .topnav a:hover{background:#f0fdfa}
@@ -150,15 +154,27 @@ def _map_svg(occ: list[str], media: list[str], base: str = "../world.svg") -> st
                 continue
             tip = label + "：" + _country_zh(code)
             parts.append(f'<circle class="{cls}" data-layer="{layer}" cx="{p[0]:.1f}" cy="{p[1]:.1f}" r="{rr}" fill="{color}" opacity="0.85"><title>{esc(tip)}</title></circle>')
-    # 简单连线：发生地 ↔ 媒体所在区域
+    # 以事件为中心扩散到媒体所在区域，避免发生地×媒体两两连线交叉
     occ_pts = [xy(c) for c in occ if xy(c)]
+    media_codes_seen = []
     for mc in media:
-        mp = xy(mc)
-        if not mp:
-            continue
-        for op in occ_pts:
-            parts.append(f'<line class="media-line" data-layer="media" x1="{op[0]:.1f}" y1="{op[1]:.1f}" x2="{mp[0]:.1f}" y2="{mp[1]:.1f}" '
-                         f'stroke="#2563eb" stroke-width="0.8" opacity="0.35"/>')
+        if mc not in media_codes_seen:
+            media_codes_seen.append(mc)
+    if occ_pts:
+        cx = sum(p[0] for p in occ_pts) / len(occ_pts)
+        cy = sum(p[1] for p in occ_pts) / len(occ_pts)
+        parts.append(
+            f'<circle class="ev-marker ev-center" data-layer="ev" cx="{cx:.1f}" cy="{cy:.1f}" r="6" '
+            f'fill="#ea580c" stroke="#fff" stroke-width="1.5" opacity="0.95">'
+            f'<title>事件中心（发生地平均位置）</title></circle>'
+            f'<text class="ev-label" data-layer="ev" x="{cx + 8:.1f}" y="{cy + 3:.1f}">事件</text>')
+        for mc in media_codes_seen:
+            mp = xy(mc)
+            if not mp:
+                continue
+            parts.append(
+                f'<line class="media-line" data-layer="media" x1="{cx:.1f}" y1="{cy:.1f}" '
+                f'x2="{mp[0]:.1f}" y2="{mp[1]:.1f}" stroke="#2563eb" stroke-width="0.9" opacity="0.4"/>')
     for code in set(occ):
         p = xy(code)
         if p:
@@ -435,8 +451,8 @@ def _matrix_html(articles, sources):
         rows.append(f"<tr><td>{esc(_country_zh(c))}</td>{''.join(tds)}"
                     f'<td class="n">{rcount.get(c, 0) or "–"}</td></tr>')
     return ('<div class="stats">单元格=独立出版方数；括号=其中仅转载；同一出版方多 feed 只计一次。</div>'
-            '<table><tr><th>媒体所在区域</th>' + "".join(f"<th>{esc(t)}</th>" for t in mtypes)
-            + "<th>仅转载合计</th></tr>" + "".join(rows) + "</table>")
+            '<div class="table-wrap"><table><tr><th>媒体所在区域</th>' + "".join(f"<th>{esc(t)}</th>" for t in mtypes)
+            + "<th>仅转载合计</th></tr>" + "".join(rows) + "</table></div>")
 
 
 def _timeline_groups(articles):
@@ -523,7 +539,7 @@ def render_event(ev: dict, members: list[dict], sources: dict, followed_id: int 
                 f'<li><a href="events/{esc(rel_id)}.html">{esc(rel.get("title"), 130)}</a>'
                 f' {action}<div class="meta">{meta}</div></li>')
         if net_items:
-            net_html = ('<h2>相关事件网络（可单独追踪事件线）</h2>'
+            net_html = ('<h2 id="related">相关事件网络（可单独追踪事件线）</h2>'
                         '<div class="stats">按共同实体或标题相似度关联；点击事件查看其时间线，或点“关注此线”单独追踪。</div>'
                         f'<ul class="reports">{"".join(net_items)}</ul>')
     comm_html = ""
@@ -536,23 +552,29 @@ def render_event(ev: dict, members: list[dict], sources: dict, followed_id: int 
                 f'<li><a href="{esc(url)}" target="_blank" rel="noopener">{esc(c.get("title"), 140)}</a>'
                 f'<div class="meta">{int(c.get("points") or 0)} 分 · {int(c.get("comments") or 0)} 条讨论 · '
                 f'{esc(when)} · {esc(c.get("source") or "Hacker News")}</div></li>')
-        comm_html = ('<h2>社区讨论（Hacker News / Lobsters · 英文样本，非事实层）</h2>'
+        comm_html = ('<h2 id="community">社区讨论（Hacker News / Lobsters · 英文样本，非事实层）</h2>'
                      '<div class="stats">仅展示与事件标题匹配的 HN 帖子；样本有限，不代表全球舆论。</div>'
                      f'<ul class="reports">{"".join(c_items)}</ul>')
     return (_head(ev["title"]) +
             f'<a class="back" href="../index.html">← 返回热点榜</a>'
             f'<div class="stats">{follow_html}</div>'
             f'<div id="action-status" class="stats" style="color:#0f766e"></div>'
-            f'<header><h1>{esc(ev["title"])}</h1>'
+            '<nav class="topnav event-nav" aria-label="事件页面导航">'
+            '<a href="#overview">概览</a><a href="#matrix">媒体矩阵</a><a href="#timeline">时间线</a>'
+            '<a href="#map">地图</a><a href="#community">社区</a><a href="#related">相关事件</a>'
+            '<a href="#reports">全部报道</a></nav>'
+            f'<header id="overview"><h1>{esc(ev["title"])}</h1>'
             f'<div class="sub">{ev["n_articles"]} 篇报道 · {ev["n_sources"]} 个独立来源 · 转载 {ev.get("n_reposts", 0)} 篇 · 热度 {ev["heat"]:.2f} · {esc(dom)}</div>'
             f'<div class="stats">发生地：{country_chips or "未识别"} {tag_html}</div></header>'
-            f'<h2>媒体报道矩阵</h2>{matrix or "<div class=empty>无</div>"}'
-            f'<h2>时间线（北京时间）</h2><ul class="tl">{"".join(tl)}</ul>'
-            f'<h2>地点</h2><div class="stats">橙点=事件发生地，蓝点=媒体所在区域（连线仅示意；可用复选框显示/隐藏）</div>'
+            f'<h2 id="matrix">媒体报道矩阵</h2>{matrix or "<div class=empty>无</div>"}'
+            f'<h2 id="timeline">时间线（北京时间）</h2><ul class="tl">{"".join(tl)}</ul>'
+            f'<h2 id="map">地点</h2><div class="stats">橙点=事件发生地（中心为事件扩散点），蓝点=媒体所在区域；连线从事件中心指向媒体所在区域（可用复选框显示/隐藏）</div>'
             '<div class="map-tools"><label><input type="checkbox" checked data-layer-toggle="ev"> 显示事件发生地</label>'
             '<label><input type="checkbox" checked data-layer-toggle="media"> 显示媒体所在区域</label></div>'
             + _map_svg(occ, mcodes) + _map_toggle_script() + comm_html + net_html +
-            f'<h2>全部报道</h2><ul class="reports">{"".join(reports)}</ul>'
+            f'<details id="reports" style="margin-top:18px"><summary>全部报道（{len(reports)} 篇）</summary>'
+            f'<ul class="reports">{"".join(reports)}</ul></details>'
+            f'<div class="stats"><a href="#overview">↑ 返回顶部</a></div>'
             f'<footer>项目 A · 事件观察台（P0）· 自动聚类结果，可能有误；数据以原文为准。</footer>'
             + _action_ui_script() + '</body></html>')
 
@@ -671,7 +693,9 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
              '<nav class="topnav" aria-label="页面分区导航">'
              '<a href="#top-hot">热点速览</a><a href="#map">地图</a><a href="#follows">关注</a>'
              '<a href="#topics">专题</a><a href="#auto-topics">自动发现</a><a href="#official">官方发布</a>'
-             '<a href="#regions">区域头条</a><a href="#hot-tabs">领域/社区</a><a href="#health">来源健康</a></nav>']
+             '<a href="#regions">区域头条</a><a href="#hot-tabs">领域/社区</a><a href="#health">来源健康</a>'
+             '<a href="../b/latest.html">学术日报</a><a href="../b/weekly.html">科研周报</a>'
+             '<a href="../b/index.html">统一入口</a><a href="../archive.html">历史归档</a></nav>']
     # 首屏速览：先给最重要的多源热点，详细分领域榜单在后面
     top_hot = sorted([e for e in events if (e.get("n_sources") or 0) >= 2],
                      key=lambda e: e.get("heat") or 0, reverse=True)[:8]
