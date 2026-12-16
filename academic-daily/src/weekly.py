@@ -19,7 +19,7 @@ import requests
 import yaml
 
 from .common import CONFIG, OUT, load_env_file, log, now_cn
-from .fetch import TERMS_B1, TERMS_B2, TERMS_B3, TERMS_B4, TERMS_B5, fetch_europepmc
+from .fetch import TERMS_B1, TERMS_B2, TERMS_B3, fetch_europepmc
 from .news import _parse, _session, parse_dt
 
 load_env_file()
@@ -51,7 +51,7 @@ padding:3px 9px;text-decoration:none;white-space:nowrap}
 .toc a:hover{border-color:var(--accent);color:var(--accent)}
 .toc a.active{background:var(--accent);color:#fff;border-color:var(--accent)}
 .toc a.toplink{background:#0f766e;color:#fff;border-color:#0f766e;font-weight:600}
-section.field, section.mustread{scroll-margin-top:var(--toc-h,72px)}
+section.field{scroll-margin-top:var(--toc-h,72px)}
 section.field{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 18px 8px;margin:16px 0;
 border-top:4px solid var(--accent)}
 section.field.fixed{border-top-color:#c2410c}
@@ -71,7 +71,6 @@ border-bottom:2px solid #e2e8f0;margin-bottom:4px}
 .w:before{content:"为什么重要 · ";color:#94a3b8}
 .meta{font-size:12px;color:#94a3b8;margin-top:5px}
 .empty{font-size:13.5px;color:#94a3b8;padding:12px 0 14px}
-section.mustread{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px 8px;margin:16px 0;border-top:4px solid #0f766e}
 .mr-head h2{font-size:18px;margin:0 0 4px;color:#0f172a}
 .mr-head .sub{font-size:13px}
 .mr-block{border-top:1px dashed var(--line);padding:10px 0 2px;margin-top:8px}
@@ -96,12 +95,7 @@ transition:opacity .2s;text-decoration:none}
 .tab:hover{border-color:var(--accent);color:var(--accent)}
 .tab.active{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 3px 8px rgba(15,118,110,.28)}
 .panel{display:none} .panel.active{display:block}
-.mustread-link{margin:20px 0 4px;font-size:14px}
-.mustread-link a{color:var(--accent);font-weight:600}
-.mustread-banner-wrap{margin:12px 0 4px}
-.mustread-banner{display:inline-block;padding:9px 16px;border-radius:8px;background:var(--accent);color:#fff;
 font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 2px 6px rgba(15,118,110,.22)}
-.mustread-banner:hover{background:#0b5f59;color:#fff}
 @media(max-width:480px){h1{font-size:21px}.field-head h2{font-size:16.5px}.toc{margin-left:-8px;margin-right:-8px;padding-left:8px;padding-right:8px}.toc a{font-size:11.5px;padding:3px 8px}}
 </style></head><body>"""
 
@@ -241,187 +235,6 @@ GLOBAL_IMPORTANT_RE = re.compile(
     r"first|record|discovery|clinical trial|policy|safety|funding|重大|突破|首次|"
     r"批准|召回事|禁令|紧急|收购|合并|临床|安全|融资", re.I)
 
-MR_KEYWORDS = {
-    "hibernation": ["ribosome hibernation", "ribosome dormancy", "hibernation factor",
-                    "dormancy factor", "hibernation", "dormancy", "dormant", "raia",
-                    "yfia", "hpf", "rmf", "stm1", "balon", "serz"],
-    "stress_translation": ["stress", "heat shock", "oxidative stress", "er stress", "upr",
-                           "unfolded protein response", "integrated stress response", "starvation",
-                           "hypoxia", "proteostasis", "stress granule", "eif2", "gcn2", "perk",
-                           "ire1", "atf4", "translation", "ribosome", "ribosomal", "trna", "polysome"],
-}
-MR_SECTIONS = [
-    ("hibernation", "核糖体休眠必读", "ribosome hibernation / dormancy factors", 4),
-    ("stress_translation", "翻译应激调控必读（新机制/新结构）", "应激 × 翻译；仅收录有新机制或新结构证据的研究", 4),
-]
-MR_STRUCT_RE = re.compile(r"structure|structural|cryo[-\s]?em|cryo[-\s]?et|crystal|atomic|high[- ]resolution|conformation", re.I)
-MR_MECH_RE = re.compile(r"mechanism|mechanistic|pathway|kinetic|proofreading|translocation|frameshift|reinitiation|quality control|rescue|decoding|recognition|accommodation|assembly", re.I)
-MR_NEW_RE = re.compile(r"\b(?:novel|new|unexpected|unprecedented|previously unknown|first|rewire|redefine|discover|identif|uncover|reveal|resolve|elucidat)\w*\b", re.I)
-
-
-def _mr_mechanism_or_structure(rec: dict) -> bool:
-    text = ((rec.get("title") or "") + " " + (rec.get("abstract") or ""))
-    new = bool(MR_NEW_RE.search(text))
-    mech = bool(MR_MECH_RE.search(text))
-    struct = bool(MR_STRUCT_RE.search(text))
-    high = bool(re.search(r"high[- ]resolution|atomic[- ]resolution|near-atomic|≤\s*2\.5|<=?\s*2\.5", text, re.I))
-    return bool((mech and new) or (struct and (new or high)))
-
-
-def _mr_key(rec: dict) -> str:
-    return (rec.get("doi") or re.sub(r"\W+", "", (rec.get("title") or "").lower())[:80]).lower()
-
-
-def fetch_must_read_pool(days: int) -> list[dict]:
-    pool = {}
-    for dom, terms in (("hibernation", TERMS_B5), ("stress_translation", TERMS_B4)):
-        try:
-            recs = fetch_europepmc(days=days, limit=100, terms=terms, domain=dom)
-        except Exception as e:  # noqa: BLE001
-            log(f"must-read fetch {dom} failed: {e}")
-            continue
-        for r in recs:
-            if r.get("is_preprint"):
-                continue
-            title = r.get("title") or ""
-            if re.match(r"^\s*(corrigendum|erratum|retraction|retracted|correction|editorial|comment|reply|letter|perspective|commentary|news|news and views|book review)\b", title, re.I):
-                continue
-            ptype = (r.get("pub_type") or "").lower()
-            if any(x in ptype for x in ("news", "editorial", "comment", "letter", "review",
-                                         "perspective", "correspondence", "correction",
-                                         "erratum", "retract", "book")):
-                continue
-            if len(r.get("abstract") or "") < 80:
-                continue
-            if dom == "stress_translation" and not _mr_mechanism_or_structure(r):
-                continue
-            key = _mr_key(r)
-            if not key:
-                continue
-            entry = pool.get(key)
-            if not entry:
-                entry = {"key": key, "rec": r, "domains": set(), "query_domains": set()}
-                pool[key] = entry
-            entry["query_domains"].add(dom)
-            text = (title + " " + (r.get("abstract") or "")).lower()
-            if any(k in text for k in MR_KEYWORDS[dom]):
-                entry["domains"].add(dom)
-    for e in pool.values():
-        e["domains"] |= e["query_domains"]
-    log(f"must-read pool: {len(pool)}")
-    return list(pool.values())
-
-
-def _mr_rank(pool: list[dict], dom: str, limit: int = 14) -> list[dict]:
-    arr = [p for p in pool if dom in p["domains"]]
-    if dom == "stress_translation":
-        arr = [p for p in arr if _mr_mechanism_or_structure(p["rec"])]
-
-    def score(p):
-        r = p["rec"]
-        text = ((r.get("title") or "") + " " + (r.get("abstract") or "")).lower()
-        title = (r.get("title") or "").lower()
-        hits = title_hits = 0
-        for k in MR_KEYWORDS[dom]:
-            if k in text:
-                hits += 1
-                if k in title:
-                    title_hits += 1
-        return (title_hits, hits, r.get("pub_date") or "")
-
-    arr.sort(key=score, reverse=True)
-    return arr[:limit]
-
-
-def _mr_pick(label: str, desc: str, candidates: list[dict], quota: int,
-             no_llm: bool) -> list[dict]:
-    if not candidates:
-        return []
-    fallback = [{"entry": p, "summary_zh": "", "why": ""} for p in candidates[:quota]]
-    if no_llm or not KEY:
-        return fallback
-    lines = []
-    for i, p in enumerate(candidates, 1):
-        r = p["rec"]
-        abs_txt = re.sub(r"\s+", " ", r.get("abstract") or "")[:420]
-        lines.append(f"[{i}] {r.get('title')} — {r.get('journal', '')} ({r.get('pub_date', '')})\n摘要：{abs_txt}")
-    prompt = f"""栏目：{label}（{desc}）
-以下是本周 Europe PMC 候选论文，请选出最值得读的至多 {quota} 篇。
-要求：只选与栏目主题直接相关、有实质进展的论文；stress_translation 只选有新机制或新结构证据的文章；不相关不要选，宁缺毋滥。
-输出 JSON 数组，每条 {{"i": 序号, "summary_zh": "中文一句话结论（≤60字）", "why": "为什么必读（≤35字）"}}。只输出 JSON，不要复述候选。
-
-{chr(10).join(lines)}"""
-    try:
-        txt = _chat("你是科研编辑，负责从一周论文中挑选领域必读篇目。只输出 JSON。", prompt, 1400)
-        arr = _parse_json(txt)
-        out, seen = [], set()
-        if isinstance(arr, list):
-            for x in arr:
-                if len(out) >= quota or not isinstance(x, dict):
-                    continue
-                try:
-                    i = int(x.get("i"))
-                except Exception:  # noqa: BLE001
-                    continue
-                if not 1 <= i <= len(candidates):
-                    continue
-                p = candidates[i - 1]
-                if p["key"] in seen:
-                    continue
-                seen.add(p["key"])
-                out.append({"entry": p, "summary_zh": str(x.get("summary_zh") or "")[:140],
-                            "why": str(x.get("why") or "")[:90]})
-        if out:
-            return out
-    except Exception as e:  # noqa: BLE001
-        log(f"must-read pick failed {label}: {e}")
-    return fallback
-
-
-def build_must_read_sections(pool: list[dict], no_llm: bool) -> list[dict]:
-    used = set()
-    chosen = {}
-    for sid, label, desc, quota in MR_SECTIONS:
-        cands = [p for p in _mr_rank(pool, sid) if p["key"] not in used]
-        picked = _mr_pick(label, desc, cands, quota, no_llm)
-        chosen[sid] = picked
-        used.update(x["entry"]["key"] for x in picked)
-    return [
-        {"id": sid, "label": label, "desc": desc, "items": chosen.get(sid) or []}
-        for sid, label, desc, quota in MR_SECTIONS
-    ]
-
-
-def render_must_read(sections: list[dict]) -> str:
-    parts = ['<section class="mustread" id="must-read"><div class="mr-head">'
-             '<h2>每周必读 · 文献</h2>'
-             '<div class="sub">只关注核糖体休眠与翻译应激调控；翻译应激调控仅收录有新机制或新结构证据的研究型期刊论文；'
-             '不含新闻/社论/评论/综述/撤稿更正。</div></div>']
-    for sec in sections:
-        parts.append(f'<div class="mr-block"><h3>{escape(sec["label"])}</h3>')
-        if not sec["items"]:
-            parts.append('<div class="empty">本周暂无匹配论文</div>')
-        for ch in sec["items"]:
-            p = ch["entry"]
-            r = p["rec"]
-            url = r.get("url") or (f"https://doi.org/{r['doi']}" if r.get("doi") else "")
-            title = f'<a href="{escape(url)}" target="_blank" rel="noopener">{escape(r.get("title") or "")}</a>' if url else escape(r.get("title") or "")
-            lab = {"hibernation": "核糖体休眠", "stress_translation": "翻译应激调控"}
-            doms = " × ".join(lab.get(d, d) for d in sorted(p["domains"]))
-            meta = " · ".join(x for x in [r.get("journal") or "", r.get("pub_date") or ""] if x)
-            doi = (f' · <a href="https://doi.org/{escape(r["doi"])}" target="_blank" rel="noopener">DOI</a>'
-                   if r.get("doi") else "")
-            parts.append(
-                f'<div class="mr-item"><div class="t"><span class="mr-badge">{escape(doms)}</span>'
-                f'{title}</div>'
-                + (f'<div class="s">{escape(ch["summary_zh"])}</div>' if ch.get("summary_zh") else "")
-                + (f'<div class="w">为什么必读：{escape(ch["why"])}</div>' if ch.get("why") else "")
-                + f'<div class="meta">{escape(meta)}{doi}</div></div>')
-        parts.append('</div>')
-    parts.append('</section>')
-    return "".join(parts)
-
-
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="科研周报：各领域 1–3 条本周大事件")
     ap.add_argument("--days", type=int, default=7)
@@ -436,14 +249,6 @@ def main(argv=None) -> int:
     cand_n = int(wcfg.get("candidate_per_field", 15))
     items = fetch_all(args.days)
     items = uniq_by_key(items)
-
-    must_sections = []
-    try:
-        must_pool = fetch_must_read_pool(args.days)
-        must_sections = build_must_read_sections(must_pool, no_llm=args.no_llm)
-        log("must-read: " + ", ".join(f"{s['id']}={len(s['items'])}" for s in must_sections))
-    except Exception as e:  # noqa: BLE001
-        log(f"must-read failed: {e}")
 
     # 先为每个领域独立构建候选池，避免前面的宽泛领域把后续专业领域的候选吃完
     field_pools = {}
@@ -651,7 +456,7 @@ def main(argv=None) -> int:
                          '</div>')
         parts.append('</section>')
     parts.append(f'<footer>科研周报（项目 B 扩展）· 生成时间 {now_cn().strftime("%Y-%m-%d %H:%M")}（北京时间） · '
-                 f'候选 {len(items)} 条 · 各领域 5–10 条（候选不足时按实际显示）；每周必读见文献专页</footer>')
+                 f'候选 {len(items)} 条 · 各领域 5–10 条（候选不足时按实际显示）</footer>')
     parts.append('<a class="to-top" id="to-top" href="#top" aria-label="返回顶部">↑ 顶部</a>')
     parts.append("""<script>
 (function(){
@@ -671,19 +476,6 @@ def main(argv=None) -> int:
     out.write_text("".join(parts), encoding="utf-8")
     print("HTML:", out)
 
-    # 必读文献单独成页，强调文献而不是新闻属性
-    must_parts = [HTML_HEAD,
-                  f'<header class="hero" id="top"><a class="hub-link" href="index.html">← 返回统一入口</a> '
-                  f'<a class="hub-link" href="weekly.html">← 返回本周大事新闻</a>'
-                  f'<h1>每周必读 · 文献</h1>'
-                  f'<div class="sub">{start} ~ {end} · 研究型期刊论文精选；强调文献阅读，不含新闻/社论/评论/综述/撤稿更正</div></header>',
-                  render_must_read(must_sections),
-                  '<a class="to-top" id="to-top" href="#top" aria-label="返回顶部">↑ 顶部</a>',
-                  '<script>window.addEventListener("scroll",function(){var t=document.getElementById("to-top");if(t)t.classList.toggle("show",window.scrollY>420);},{passive:true});</script>',
-                  '</body></html>']
-    must_out = OUT / "mustread.html"
-    must_out.write_text("".join(must_parts), encoding="utf-8")
-    print("HTML:", must_out)
     if not args.no_push:
         try:
             from . import push as push_mod

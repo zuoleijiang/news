@@ -114,20 +114,11 @@ def publish_weekly() -> None:
     raw = src.read_text(encoding="utf-8")
     (ROOT / "b").mkdir(parents=True, exist_ok=True)
     (ROOT / "b" / "weekly.html").write_text(_footer_link(raw, "../archive.html"), encoding="utf-8")
-    must_src = b_out / "mustread.html"
-    must_raw = must_src.read_text(encoding="utf-8") if must_src.exists() else ""
-    if must_raw:
-        (ROOT / "b" / "mustread.html").write_text(_footer_link(must_raw, "../archive.html"), encoding="utf-8")
     day = _today()
     arch_dir = ROOT / "b" / "archive" / "weekly"
     arch_dir.mkdir(parents=True, exist_ok=True)
-    arch_weekly = (raw.replace('href="index.html"', 'href="../../index.html"')
-                      .replace('href="mustread.html"', f'href="mustread-{day}.html"'))
+    arch_weekly = raw.replace('href="index.html"', 'href="../../index.html"')
     (arch_dir / f"weekly-{day}.html").write_text(_footer_link(arch_weekly, "../../../archive.html"), encoding="utf-8")
-    if must_raw:
-        arch_must = (must_raw.replace('href="index.html"', 'href="../../index.html"')
-                              .replace('href="weekly.html"', f'href="weekly-{day}.html"'))
-        (arch_dir / f"mustread-{day}.html").write_text(_footer_link(arch_must, "../../../archive.html"), encoding="utf-8")
     print("B weekly published + archive", day)
 
 
