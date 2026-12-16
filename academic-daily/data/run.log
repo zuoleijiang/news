@@ -852,3 +852,9 @@
 [2026-12-16 11:28:09] europepmc[W3]: 34 records (days=5)
 [2026-12-16 11:28:10] pubmed[W3]: 80 records
 [2026-12-16 11:28:30] feishu zhang_daily skipped: outside daily 08:30 window (19:28)
+[2026-12-16 11:29:22] weekly candidates: 393
+[2026-12-16 11:29:43] europepmc[hibernation]: 6 records (days=7)
+[2026-12-16 11:29:45] europepmc[stress_translation]: 100 records (days=7)
+[2026-12-16 11:29:45] must-read pool: 28
+[2026-12-16 11:29:48] must-read: hibernation=1, stress_translation=4
+[2026-12-16 11:30:42] feishu[test] push ok
