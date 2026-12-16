@@ -376,7 +376,7 @@ def _matrix_html(articles, sources):
         rows.append(f"<tr><td>{esc(_country_zh(c))}</td>{''.join(tds)}"
                     f'<td class="n">{rcount.get(c, 0) or "–"}</td></tr>')
     return ('<div class="stats">单元格=独立出版方数；括号=其中仅转载；同一出版方多 feed 只计一次。</div>'
-            '<table><tr><th>媒体所在国</th>' + "".join(f"<th>{esc(t)}</th>" for t in mtypes)
+            '<table><tr><th>媒体所在区域</th>' + "".join(f"<th>{esc(t)}</th>" for t in mtypes)
             + "<th>仅转载合计</th></tr>" + "".join(rows) + "</table>")
 
 
@@ -489,7 +489,7 @@ def render_event(ev: dict, members: list[dict], sources: dict, followed_id: int 
             f'<div class="stats">发生地：{country_chips or "未识别"} {tag_html}</div></header>'
             f'<h2>媒体报道矩阵</h2>{matrix or "<div class=empty>无</div>"}'
             f'<h2>时间线（北京时间）</h2><ul class="tl">{"".join(tl)}</ul>'
-            f'<h2>地点</h2><div class="stats">橙点=事件发生地，蓝点=媒体所在地（连线仅示意）</div>'
+            f'<h2>地点</h2><div class="stats">橙点=事件发生地，蓝点=媒体所在区域（连线仅示意）</div>'
             + _map_svg(occ, mcodes) + comm_html + net_html +
             f'<h2>全部报道</h2><ul class="reports">{"".join(reports)}</ul>'
             f'<footer>项目 A · 事件观察台（P0）· 自动聚类结果，可能有误；数据以原文为准。</footer>'
@@ -914,7 +914,7 @@ def render_follow(f: dict, articles: list, sources: dict) -> str:
             f'<h2>语言分布</h2><div>{lang_chips or "无"}</div>'
             f'<h2>媒体报道矩阵（跨语种）</h2>{matrix or "<div class=empty>无</div>"}'
             f'<h2>时间线（北京时间）</h2><ul class="tl">{"".join(tl)}</ul>'
-            f'<h2>地点</h2><div class="stats">橙点=发生地（由报道文本推断），蓝点=媒体所在地 · 国界底图 Natural Earth 110m</div>'
+            f'<h2>地点</h2><div class="stats">橙点=发生地（由报道文本推断），蓝点=媒体所在区域 · 国界底图 Natural Earth 110m</div>'
             + _map_svg(occ, mcodes) +
             f'<h2>全部报道</h2><ul class="reports">{"".join(reports)}</ul>'
             f'<footer>关注事件 · 跨语种聚合：关键词扩展召回 + LLM 边界判定；结果可能有误，以原文为准。</footer>'
