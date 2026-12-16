@@ -170,11 +170,19 @@ def _feishu_card(selected: list, stats: dict, day: str, news_items: list | None 
     kw = keyword or FEISHU_KEYWORD
     disp = display_name or DISPLAY_NAME
     news_items = news_items or []
-    published = [r for r in selected if not _is_preprint_item(r)]
-    preprints = [r for r in selected if _is_preprint_item(r)]
+    base = _site_base()
+    web = web_url if web_url is not None else (f"{base}/b/latest.html" if base else "")
+    published_all = [r for r in selected if not _is_preprint_item(r)]
+    preprints_all = [r for r in selected if _is_preprint_item(r)]
+    priority = [r for r in selected if r.get("domain") == "B5"]
+    priority += [r for r in selected if r.get("domain") not in ("B5", "B2")]
+    shown = priority[:15]
+    remaining = max(0, len(selected) - len(shown))
+    published = [r for r in shown if not _is_preprint_item(r)]
+    preprints = [r for r in shown if _is_preprint_item(r)]
     total = len(selected)
-    if not selected:
-        md = f"**{kw} {day}**\n\n今天没有新入选条目。"
+    if not shown:
+        md = f"**{disp} {day}**\n\n今天没有可展示的新条目。"
     else:
         blocks = []
         hib_pub = [r for r in published if r.get("domain") == "B5"]
@@ -194,19 +202,21 @@ def _feishu_card(selected: list, stats: dict, day: str, news_items: list | None 
             blocks.append(f"**预印本（{len(other_pre)}，未经同行评审）**")
             blocks.extend(_feishu_item_block(i, r) for i, r in enumerate(other_pre, 1))
         md = "\n\n".join(blocks)
-        md = (f"**{disp} {day} · 共 {total} 条"
+        if remaining > 0:
+            link = f"[查看所有文章]({web})" if web else "请到网页版查看所有文章"
+            md += f"\n\n还有 {remaining} 篇未展示，{link}。"
+        md = (f"**{disp} {day} · 共 {total} 条 · 展示 {len(shown)} 条"
               f"（已发表 {len(published)} · 预印本 {len(preprints)}）**\n\n" + md)
     elements = [{"tag": "markdown", "content": md}]
-    base = _site_base()
-    if web_url if web_url is not None else base:
-        elements.append(_web_action(web_url if web_url is not None else f"{base}/b/latest.html"))
+    if web:
+        elements.append(_web_action(web, "查看所有文章" if remaining > 0 else "进入网页版"))
     elements.append({"tag": "note", "elements": [{"tag": "plain_text", "content": kw}]})
     return {
         "msg_type": "interactive",
         "card": {
             "header": {
                 "title": {"tag": "plain_text",
-                          "content": f"{disp} {day} · 共 {total} 条"
+                          "content": f"{disp} {day} · 共 {total} 条 · 展示 {len(shown)} 条"
                                      f"（已发表 {len(published)} · 预印本 {len(preprints)}）"},
                 "template": "blue",
             },
