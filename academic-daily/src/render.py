@@ -100,6 +100,16 @@ footer{margin-top:26px;font-size:12px;color:#94a3b8;line-height:1.9;border-top:1
 .fb.up{color:#047857;border-color:#a7f3d0;background:#ecfdf5}
 .fb.down{color:#b91c1c;border-color:#fecaca;background:#fef2f2}
 .fb:hover{text-decoration:none;filter:brightness(.97)}
+.fb{cursor:pointer;font-family:inherit}
+.fb.up.active{background:#047857;color:#fff;border-color:#047857}
+.fb.down.active{background:#b91c1c;color:#fff;border-color:#b91c1c}
+.fb-status{font-size:11px;color:#94a3b8}
+.fb-tray{position:fixed;right:14px;bottom:14px;z-index:80;background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;box-shadow:0 6px 20px rgba(15,23,42,.18);font-size:12.5px;max-width:260px}
+.fb-tray-head{margin-bottom:6px;color:#334155}
+.fb-tray-actions{display:flex;gap:6px;flex-wrap:wrap}
+.fb-tray-btn{border:1px solid #cbd5e1;background:#f8fafc;border-radius:8px;padding:4px 9px;font-size:12px;cursor:pointer;color:#334155}
+.fb-tray-btn.primary{background:#0f766e;color:#fff;border-color:#0f766e}
+.fb-tray-msg{margin-top:6px;color:#64748b;font-size:11.5px;line-height:1.4}
 """
 
 
@@ -126,28 +136,77 @@ def _news_importance(it: dict) -> float:
     return score
 
 
-def _feedback_url(r: dict, verdict: str, day: str = "") -> str:
-    repo = os.environ.get("GITHUB_REPOSITORY") or "zuoleijiang/news"
-    title = r.get("title") or ""
-    url = r.get("url") or (f"https://doi.org/{r['doi']}" if r.get("doi") else "")
-    issue_title = f"[feedback] {verdict} | {title[:80]}"
-    body = (f"反馈：{verdict}\n"
-            f"标题：{title}\n"
-            f"来源：{r.get('journal') or r.get('source') or ''}\n"
-            f"日期：{r.get('pub_date') or ''}\n"
-            f"链接：{url}\n"
-            f"反馈日期：{day}\n")
-    return (f"https://github.com/{repo}/issues/new?title={quote(issue_title)}"
-            f"&body={quote(body)}")
-
-
 def _feedback_html(r: dict, day: str = "") -> str:
-    up = _esc(_feedback_url(r, "适合", day))
-    down = _esc(_feedback_url(r, "不适合", day))
-    return (f'<div class="feedback"><span>这篇适合我：</span>'
-            f'<a class="fb up" href="{up}" target="_blank" rel="noopener">适合</a>'
-            f'<a class="fb down" href="{down}" target="_blank" rel="noopener">不适合</a>'
-            f'<span style="font-size:11px;color:#94a3b8">点击后通过 GitHub Issue 提交</span></div>')
+    key = r.get("doi") or r.get("url") or r.get("title") or ""
+    attrs = {
+        "fb-key": key,
+        "fb-title": r.get("title") or "",
+        "fb-source": r.get("journal") or r.get("source") or "",
+        "fb-url": r.get("url") or (f"https://doi.org/{r['doi']}" if r.get("doi") else ""),
+        "fb-date": r.get("pub_date") or day,
+    }
+    attr_html = " ".join(f'data-{k}="{_esc(v)}"' for k, v in attrs.items())
+    return (f'<div class="feedback" {attr_html}><span>这篇适合我：</span>'
+            f'<button type="button" class="fb up" data-fb-verdict="适合">适合</button>'
+            f'<button type="button" class="fb down" data-fb-verdict="不适合">不适合</button>'
+            f'<span class="fb-status" data-fb-status></span></div>')
+
+
+def _feedback_ui() -> str:
+    return """<div id="fb-tray" class="fb-tray" hidden>
+<div class="fb-tray-head"><b>反馈缓冲池</b> <span id="fb-count">0</span> 条</div>
+<div class="fb-tray-actions">
+<button type="button" id="fb-submit" class="fb-tray-btn primary">统一提交</button>
+<button type="button" id="fb-copy" class="fb-tray-btn">复制反馈</button>
+<button type="button" id="fb-clear" class="fb-tray-btn">清空</button>
+</div>
+<div id="fb-msg" class="fb-tray-msg"></div>
+</div>
+<script>(function(){
+  var LS='lilab_feedback_buffer_v1';
+  var store={}; try{store=JSON.parse(localStorage.getItem(LS)||'{}')||{};}catch(e){}
+  function save(){try{localStorage.setItem(LS,JSON.stringify(store));}catch(e){}}
+  function endpoint(){var m=document.querySelector('meta[name="feedback-endpoint"]');return (window.FEEDBACK_ENDPOINT||(m&&m.content)||'').trim();}
+  function msg(t){var el=document.getElementById('fb-msg');if(el)el.textContent=t||'';}
+  function render(){
+    var arr=Object.values(store);
+    var tray=document.getElementById('fb-tray'); if(!tray)return;
+    tray.hidden=arr.length===0;
+    var c=document.getElementById('fb-count'); if(c)c.textContent=arr.length;
+    document.querySelectorAll('button.fb').forEach(function(b){
+      var box=b.closest('.feedback'); var k=box&&box.dataset.fbKey; var v=b.dataset.fbVerdict;
+      b.classList.toggle('active', !!(store[k]&&store[k].verdict===v));
+    });
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('button.fb'); if(!b)return;
+    var box=b.closest('.feedback'); if(!box)return;
+    var k=box.dataset.fbKey||''; if(!k)return;
+    var v=b.dataset.fbVerdict||'';
+    if(store[k]&&store[k].verdict===v){delete store[k];}else{
+      store[k]={verdict:v,title:box.dataset.fbTitle||'',source:box.dataset.fbSource||'',url:box.dataset.fbUrl||'',date:box.dataset.fbDate||'',ts:new Date().toISOString()};
+    }
+    save(); render(); msg('已更新本地缓冲池，点击“统一提交”提交');
+  });
+  var sub=document.getElementById('fb-submit');
+  if(sub)sub.addEventListener('click',function(){
+    var items=Object.values(store); if(!items.length){msg('暂无反馈');return;}
+    var ep=endpoint(); if(!ep){msg('已保存本地缓冲池（'+items.length+' 条）；未配置统一接收端。可点击“复制反馈”导出。');return;}
+    msg('正在提交...');
+    fetch(ep,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:'Lilab/ZhangLab学术日报',items:items})})
+      .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);store={};save();render();msg('已提交 '+items.length+' 条反馈');})
+      .catch(function(e){msg('提交失败：'+e.message+'；反馈仍在本地缓冲池');});
+  });
+  var cp=document.getElementById('fb-copy');
+  if(cp)cp.addEventListener('click',function(){
+    var txt=JSON.stringify({page:'Lilab/ZhangLab学术日报',items:Object.values(store)},null,2);
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){msg('已复制 '+Object.keys(store).length+' 条反馈');});}
+    else{msg('浏览器不支持复制，请手动导出');}
+  });
+  var cl=document.getElementById('fb-clear');
+  if(cl)cl.addEventListener('click',function(){store={};save();render();msg('已清空本地缓冲池');});
+  render();
+})();</script>"""
 
 
 def _is_preprint(r: dict) -> bool:
@@ -196,8 +255,10 @@ def render(selected: list, stats: dict, *, day: str | None = None,
     domain_header = cfg.get("domain_header", "B4 应激翻译调控 · B1 翻译调控 · B3 冷冻电镜 · B2 线粒体翻译")
     back_href = cfg.get("back_href", "index.html")
     extra_header = cfg.get("extra_header", ' · <a href="weekly.html">科研周报 →</a> · <a href="mustread.html"><b>每周必读 · 文献 →</b></a>')
+    feedback_endpoint = cfg.get("feedback_endpoint") or os.environ.get("FEEDBACK_ENDPOINT", "")
     parts = [f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="feedback-endpoint" content="{_esc(feedback_endpoint)}">
 <title>{doc_title} {day}</title><style>{CSS}</style></head><body>
 <header><a class="hub-link" href="{back_href}">← 返回统一入口</a><h1>{heading} · {day}</h1>
 <div class="sub">{domain_header} · 每日 {len(selected)} 条（已发表 {len(published_all)} · 预印本 {len(preprints_all)}）{extra_header} · <a href="#classification">分类标准</a></div>
@@ -416,6 +477,8 @@ document.querySelectorAll('.dtb').forEach(function(b){b.addEventListener('click'
   });
 });});
 </script>""")
+
+    parts.append(_feedback_ui())
 
     ai_note = ("AI 要点：本次已生成。" if any(r.get("takeaway") for r in selected)
                else "AI 要点：未启用（未设置 AD_LLM_KEY）。")
