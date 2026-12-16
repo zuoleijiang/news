@@ -41,15 +41,24 @@ def topic_catalog(conn) -> list[dict]:
     except Exception:  # noqa: BLE001
         pass
     try:
-        for r in conn.execute(
-                "SELECT id, name, anchors, terms FROM auto_topics ORDER BY id").fetchall():
+        try:
+            rows_auto = conn.execute(
+                "SELECT id, name, anchors, terms, reason FROM auto_topics ORDER BY id").fetchall()
+        except Exception:  # noqa: BLE001
+            rows_auto = conn.execute(
+                "SELECT id, name, anchors, terms FROM auto_topics ORDER BY id").fetchall()
+        for r in rows_auto:
             try:
                 anchors = json.loads(r["anchors"] or "[]")
                 terms = json.loads(r["terms"] or "[]")
             except Exception:  # noqa: BLE001
                 anchors, terms = [], []
+            try:
+                reason = r["reason"] or ""
+            except Exception:  # noqa: BLE001
+                reason = ""
             out.append({"id": r["id"], "name": r["name"], "anchors": anchors,
-                        "terms": terms, "source": "自动发现"})
+                        "terms": terms, "reason": reason, "source": "自动发现"})
     except Exception:  # noqa: BLE001
         pass
     return out
@@ -130,6 +139,8 @@ def build_topics(conn, days: int = 2, limit: int = 10) -> list[dict]:
             "n_events": len(event_ids),
             "followed": tp.get("id") in followed_ids,
             "source": tp.get("source") or "配置",
+            "reason": tp.get("reason") or "",
+            "articles": sorted(matched, key=lambda x: x.get("published") or "", reverse=True),
         })
     out.sort(key=lambda x: x["heat"], reverse=True)
     return out[:limit]

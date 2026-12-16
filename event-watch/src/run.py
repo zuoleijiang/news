@@ -15,6 +15,7 @@ from .regions import build_regions
 from .localize import attach as attach_localizations
 from .official import build_official, build_source_health
 from .auto_topics import refresh_auto_topics
+from .topic_brief import attach_briefs
 
 
 def load_follows(conn) -> list[dict]:
@@ -103,6 +104,7 @@ def main(argv=None) -> int:
     topics = build_topics(conn)
     regions = build_regions(conn)
     attach_localizations(conn, topics, regions, max_new=20)
+    attach_briefs(conn, topics, max_new=6)
     official = build_official(conn)
     health = build_source_health(conn)
     path = write_all(events, community_rows, meta, sources, follows, topics, regions,

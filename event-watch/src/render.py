@@ -84,6 +84,20 @@ footer{margin-top:26px;font-size:12px;color:#94a3b8;border-top:1px solid #e2e8f0
 .region-card li:first-child{border-top:none}
 .region-card .rmeta{display:block;font-size:11.5px;color:#94a3b8;margin-top:2px}
 .region-card a{color:#1e293b}
+.map-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:12.5px;color:#475569;margin:6px 0}
+.map-tools label{display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+.map-layout{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:12px;align-items:start}
+.map-side{position:sticky;top:10px;max-height:430px;overflow:auto;border:1px solid #e2e8f0;border-radius:8px;padding:8px;background:#fff}
+.map-side .side-title{font-size:12px;color:#475569;font-weight:600;margin:4px 0 6px}
+.map-panel .ev{padding:8px 0;border-bottom:1px solid #f1f5f9}
+.map-panel a.ev-link{display:block;color:#1e293b;font-size:13px;line-height:1.4;padding:4px 0}
+.map-panel a.ev-link:hover{color:#0f766e}
+.region-btns{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.region-btn{border:1px solid #e2e8f0;background:#f8fafc;color:#334155;border-radius:12px;padding:3px 8px;font-size:12px;cursor:pointer}
+.region-btn.active{background:#0f766e;color:#fff;border-color:#0f766e}
+.hot-country{cursor:pointer}
+.hot-country:focus circle{stroke:#0f766e;stroke-width:2}
+@media (max-width:640px){.map-layout{grid-template-columns:1fr}.map-side{position:static;max-height:none}}
 """
 
 
@@ -120,26 +134,30 @@ def _map_svg(occ: list[str], media: list[str], base: str = "../world.svg") -> st
         lat, lon = v[2], v[3]
         return (lon + 180) / 360 * W, (90 - lat) / 180 * H
 
-    parts = [f'<svg class="map" viewBox="0 0 {W} {H}" width="100%" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px">',
+    parts = [f'<svg class="map" viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="事件发生地与媒体所在区域分布图" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px">',
              f'<image href="{base}" x="0" y="0" width="{W}" height="{H}" preserveAspectRatio="none"/>']
     for code, color, rr in [(c, "#f97316", 5) for c in occ] + [(c, "#2563eb", 3.5) for c in media]:
         p = xy(code)
         if not p:
             continue
-        parts.append(f'<circle cx="{p[0]:.1f}" cy="{p[1]:.1f}" r="{rr}" fill="{color}" opacity="0.85"/>')
-    # 简单连线：发生地 ↔ 媒体所在地
+        is_ev = code in occ
+        cls = "ev-marker" if is_ev else "media-marker"
+        layer = "ev" if is_ev else "media"
+        tip = ("事件发生地" if is_ev else "媒体所在区域") + "：" + _country_zh(code)
+        parts.append(f'<circle class="{cls}" data-layer="{layer}" cx="{p[0]:.1f}" cy="{p[1]:.1f}" r="{rr}" fill="{color}" opacity="0.85"><title>{esc(tip)}</title></circle>')
+    # 简单连线：发生地 ↔ 媒体所在区域
     occ_pts = [xy(c) for c in occ if xy(c)]
     for mc in media:
         mp = xy(mc)
         if not mp:
             continue
         for op in occ_pts:
-            parts.append(f'<line x1="{op[0]:.1f}" y1="{op[1]:.1f}" x2="{mp[0]:.1f}" y2="{mp[1]:.1f}" '
+            parts.append(f'<line class="media-line" data-layer="media" x1="{op[0]:.1f}" y1="{op[1]:.1f}" x2="{mp[0]:.1f}" y2="{mp[1]:.1f}" '
                          f'stroke="#2563eb" stroke-width="0.8" opacity="0.35"/>')
     for code in set(occ):
         p = xy(code)
         if p:
-            parts.append(f'<text x="{p[0] + 7:.1f}" y="{p[1] + 3:.1f}">{esc(_country_zh(code))}</text>')
+            parts.append(f'<text class="ev-label" data-layer="ev" x="{p[0] + 7:.1f}" y="{p[1] + 3:.1f}">{esc(_country_zh(code))}</text>')
     parts.append("</svg>")
     return "".join(parts)
 
@@ -504,8 +522,10 @@ def render_event(ev: dict, members: list[dict], sources: dict, followed_id: int 
             f'<div class="stats">发生地：{country_chips or "未识别"} {tag_html}</div></header>'
             f'<h2>媒体报道矩阵</h2>{matrix or "<div class=empty>无</div>"}'
             f'<h2>时间线（北京时间）</h2><ul class="tl">{"".join(tl)}</ul>'
-            f'<h2>地点</h2><div class="stats">橙点=事件发生地，蓝点=媒体所在区域（连线仅示意）</div>'
-            + _map_svg(occ, mcodes) + comm_html + net_html +
+            f'<h2>地点</h2><div class="stats">橙点=事件发生地，蓝点=媒体所在区域（连线仅示意；可用复选框显示/隐藏）</div>'
+            '<div class="map-tools"><label><input type="checkbox" checked data-layer-toggle="ev"> 显示事件发生地</label>'
+            '<label><input type="checkbox" checked data-layer-toggle="media"> 显示媒体所在区域</label></div>'
+            + _map_svg(occ, mcodes) + _map_toggle_script() + comm_html + net_html +
             f'<h2>全部报道</h2><ul class="reports">{"".join(reports)}</ul>'
             f'<footer>项目 A · 事件观察台（P0）· 自动聚类结果，可能有误；数据以原文为准。</footer>'
             + _action_ui_script() + '</body></html>')
@@ -527,16 +547,27 @@ def _tag_chips(ev):
     return "".join(f'<span class="chip">{esc(t)}</span>' for t in tags)
 
 
+def _map_toggle_script() -> str:
+    return ("<script>(function(){document.querySelectorAll('input[data-layer-toggle]').forEach(function(cb){"
+            "function sync(){var layer=cb.getAttribute('data-layer-toggle');"
+            "document.querySelectorAll('[data-layer=\"'+layer+'\"]').forEach(function(el){el.style.display=cb.checked?'':'none';});}"
+            "cb.addEventListener('change',sync);sync();});})();</script>")
+
+
 def _hot_map_svg(events: list[dict], base: str = "world.svg") -> str:
-    """首页全球热点地图：多源热点事件的发生地（按区域聚合）。"""
-    cnt = Counter()
+    """首页交互地图：事件发生地显示/隐藏、点击圆点或固定区域列表查看事件。"""
+    by_country = {}
     for ev in events:
         if (ev.get("n_sources") or 0) < 2:
             continue
         for c in (ev.get("countries") or "").split(","):
             c = c.strip()
-            if c in COUNTRIES:
-                cnt[c] += 1
+            if c not in COUNTRIES:
+                continue
+            by_country.setdefault(c, []).append({
+                "id": ev["id"], "title": ev.get("title") or "",
+                "n_sources": ev.get("n_sources", 0), "heat": round(float(ev.get("heat") or 0), 2),
+            })
     W, H = 660, 340
 
     def xy(code):
@@ -546,19 +577,58 @@ def _hot_map_svg(events: list[dict], base: str = "world.svg") -> str:
         lat, lon = v[2], v[3]
         return (lon + 180) / 360 * W, (90 - lat) / 180 * H
 
-    parts = [f'<svg class="map" viewBox="0 0 {W} {H}" width="100%" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px">',
+    parts = [f'<svg class="map" viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="全球热点事件发生地地图" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px">',
              f'<image href="{base}" x="0" y="0" width="{W}" height="{H}" preserveAspectRatio="none"/>']
-    maxc = max(cnt.values()) if cnt else 1
-    for code, n in cnt.most_common():
+    maxc = max((len(v) for v in by_country.values()), default=1)
+    for code, evs in sorted(by_country.items(), key=lambda kv: -len(kv[1])):
         p = xy(code)
         if not p:
             continue
+        n = len(evs)
         r = 3.5 + 7.0 * (n / maxc)
-        parts.append(f'<circle cx="{p[0]:.1f}" cy="{p[1]:.1f}" r="{r:.1f}" fill="#f97316" opacity="0.8">'
-                     f'<title>{esc(_country_zh(code))} · {n} 个热点</title></circle>')
-        parts.append(f'<text x="{p[0] + r + 2:.1f}" y="{p[1] + 3:.1f}">{esc(_country_zh(code))} {n}</text>')
+        zh = _country_zh(code)
+        parts.append(
+            f'<g class="hot-country" data-country="{esc(code)}" tabindex="0" role="button" '
+            f'aria-label="{esc(zh)}，{n} 个热点事件，点击查看事件列表">'
+            f'<circle class="hot-marker" data-layer="hot" cx="{p[0]:.1f}" cy="{p[1]:.1f}" r="{r:.1f}" fill="#f97316" opacity="0.8">'
+            f'<title>{esc(zh)} · {n} 个热点（点击查看事件）</title></circle>'
+            f'<text class="hot-label" data-layer="hot" x="{p[0] + r + 2:.1f}" y="{p[1] + 3:.1f}">{esc(zh)} {n}</text></g>')
     parts.append("</svg>")
-    return "".join(parts)
+    data = {code: {"name": _country_zh(code), "events": evs} for code, evs in by_country.items()}
+    payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    buttons = "".join(
+        f'<button type="button" class="region-btn" data-country="{esc(code)}">{esc(_country_zh(code))} {len(evs)}</button>'
+        for code, evs in sorted(by_country.items(), key=lambda kv: -len(kv[1])))
+    out = (
+        '<div class="map-tools">'
+        '<label><input type="checkbox" checked data-layer-toggle="hot"> 显示事件发生地</label>'
+        '<span>点击圆点或右侧区域列表查看事件（不刷新页面）</span></div>'
+        '<div class="map-layout"><div>' + "".join(parts) + '</div>'
+        '<aside class="map-side">'
+        '<div class="side-title">区域事件列表</div>'
+        f'<div class="region-btns">{buttons}</div>'
+        '<div id="map-event-panel" class="map-panel"><div class="stats">点击地图圆点或区域按钮查看事件列表。</div></div>'
+        '</aside></div>'
+        f'<script type="application/json" id="map-events-data">{payload}</script>'
+        '<script>(function(){var data={};try{data=JSON.parse(document.getElementById("map-events-data").textContent||"{}");}catch(e){}'
+        'var panel=document.getElementById("map-event-panel");'
+        'function show(code){var item=data[code];if(!panel||!item)return;'
+        'panel.innerHTML="";var h=document.createElement("div");h.className="side-title";'
+        'h.textContent=item.name+" · "+item.events.length+" 个事件";panel.appendChild(h);'
+        'if(!item.events.length){var e=document.createElement("div");e.className="stats";e.textContent="暂无事件";panel.appendChild(e);}'
+        'item.events.slice(0,20).forEach(function(ev){var a=document.createElement("a");a.className="ev-link";'
+        'a.href="events/"+ev.id+".html";a.textContent=ev.title;panel.appendChild(a);'
+        'var m=document.createElement("div");m.className="stats";m.textContent=ev.n_sources+" 个来源 · 热度 "+ev.heat;panel.appendChild(m);});'
+        'document.querySelectorAll(".region-btn").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-country")===code);});}'
+        'document.querySelectorAll(".hot-country").forEach(function(g){g.addEventListener("click",function(){show(g.getAttribute("data-country"));});'
+        'g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();show(g.getAttribute("data-country"));}});});'
+        'document.querySelectorAll(".region-btn").forEach(function(b){b.addEventListener("click",function(){show(b.getAttribute("data-country"));});});'
+        '})();</script>'
+        '<script>(function(){document.querySelectorAll("input[data-layer-toggle]").forEach(function(cb){'
+        'function sync(){var layer=cb.getAttribute("data-layer-toggle");document.querySelectorAll(\'[data-layer="\'+layer+\'"]\').forEach(function(el){el.style.display=cb.checked?"":"none";});}'
+        'cb.addEventListener("change",sync);sync();});})();</script>'
+    )
+    return out
 
 
 def render_index(events: list[dict], community: list[dict], meta: dict, follows: list | None = None,
@@ -593,46 +663,60 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
                 f'<div class="m">· <a href="events/{esc(e["id"])}.html">{esc(e["title"], 130)}</a></div>'
                 for e in tp_evs)
             parts.append(
-                f'<div class="ev"><div><span class="rank">◆</span><span class="t">{esc(tp.get("name"))}</span> '
+                f'<div class="ev"><div><span class="rank">◆</span>'
+                f'<a class="t" href="topics/{esc(tp.get("id"))}.html">{esc(tp.get("name"))}</a> '
                 f'<button class="follow-btn ghost" style="padding:2px 10px;font-size:12px" '
                 f'data-action="unfollow-topic" data-id="{esc(tp.get("id"))}">取消关注专题</button></div>'
-                f'<div class="m">{tp.get("n_events", 0)} 个事件 · {tp.get("n_articles", 0)} 篇文章</div>{links}</div>')
+                f'<div class="m">{tp.get("n_events", 0)} 个事件 · {tp.get("n_articles", 0)} 篇文章 · '
+                f'{esc(tp.get("source") or "配置")}</div>{links}</div>')
 
+    def topic_card(tp):
+        head_parts = []
+        for t in (tp.get("top") or [])[:3]:
+            zh_t = t.get("zh_title") or ""
+            zh_s = t.get("zh_summary") or ""
+            extra = ((f'<div class="tr">中文：{esc(zh_t)}</div>' if zh_t else "")
+                     + (f'<div class="rsum">{esc(zh_s)}</div>' if zh_s else ""))
+            head_parts.append(
+                f'<div class="m">· <a href="{esc(t.get("url"))}" target="_blank" rel="noopener">'
+                f'{esc(t.get("title"), 130)}</a>{extra}</div>')
+        heads = "".join(head_parts)
+        ctry = tp.get("countries") or ""
+        if tp.get("followed"):
+            follow_btn = (
+                f' <button class="follow-btn ghost" style="padding:2px 10px;font-size:12px" '
+                f'data-action="unfollow-topic" data-id="{esc(tp.get("id"))}">取消关注专题</button>')
+        else:
+            follow_btn = (
+                f' <button class="follow-btn" style="padding:2px 10px;font-size:12px" '
+                f'data-action="follow-topic" data-id="{esc(tp.get("id"))}">关注专题</button>')
+        remove_btn = ""
+        if tp.get("source") == "手动创建":
+            remove_btn = (
+                f' <button class="follow-btn ghost" style="padding:2px 10px;font-size:12px" '
+                f'data-action="topic-remove" data-id="{esc(tp.get("id"))}">停用专题</button>')
+        reason = (f'<div class="m">推荐理由：{esc(tp.get("reason"))}</div>' if tp.get("reason") else "")
+        return (
+            f'<div class="ev"><div><span class="rank">◆</span>'
+            f'<a class="t" href="topics/{esc(tp.get("id"))}.html">{esc(tp.get("name"))}</a> '
+            f'{follow_btn}{remove_btn}</div>'
+            f'<div class="m">{tp.get("n_articles", 0)} 篇 · {tp.get("n_sources", 0)} 出版方 · '
+            f'{tp.get("n_langs", 0)} 种语言 · {tp.get("n_events", 0)} 个事件 · '
+            f'{esc(tp.get("source") or "配置")} · 话题热度 {tp.get("heat", 0):.2f}'
+            + (f' · {esc(ctry)}' if ctry else "") + '</div>' + reason + heads + '</div>')
+
+    manual_topics = [t for t in topics if t.get("source") != "自动发现"]
+    auto_topics = [t for t in topics if t.get("source") == "自动发现"]
+    if manual_topics:
+        parts.append('<h2>专题热点（手动设置）</h2>')
+        parts.append('<div class="stats">配置专题与手动创建专题；点击专题名称进入专题页查看事件、内容和简要分析。</div>')
+        parts.extend(topic_card(tp) for tp in manual_topics)
+    if auto_topics:
+        parts.append('<h2>自动发现专题</h2>')
+        parts.append('<div class="stats">由近期高频实体自动生成，仅作候选；名称为 AI 辅助命名，不代表已确认事实。</div>')
+        parts.extend(topic_card(tp) for tp in auto_topics)
     if topics:
-        parts.append('<h2>专题热点（跨来源、跨语言聚合）</h2>')
-        for tp in topics:
-            head_parts = []
-            for t in (tp.get("top") or [])[:3]:
-                zh_t = t.get("zh_title") or ""
-                zh_s = t.get("zh_summary") or ""
-                extra = ((f'<div class="tr">中文：{esc(zh_t)}</div>' if zh_t else "")
-                         + (f'<div class="rsum">{esc(zh_s)}</div>' if zh_s else ""))
-                head_parts.append(
-                    f'<div class="m">· <a href="{esc(t.get("url"))}" target="_blank" rel="noopener">'
-                    f'{esc(t.get("title"), 130)}</a>{extra}</div>')
-            heads = "".join(head_parts)
-            ctry = tp.get("countries") or ""
-            if tp.get("followed"):
-                follow_btn = (
-                    f' <button class="follow-btn ghost" style="padding:2px 10px;font-size:12px" '
-                    f'data-action="unfollow-topic" data-id="{esc(tp.get("id"))}">取消关注专题</button>')
-            else:
-                follow_btn = (
-                    f' <button class="follow-btn" style="padding:2px 10px;font-size:12px" '
-                    f'data-action="follow-topic" data-id="{esc(tp.get("id"))}">关注专题</button>')
-            remove_btn = ""
-            if tp.get("source") == "手动创建":
-                remove_btn = (
-                    f' <button class="follow-btn ghost" style="padding:2px 10px;font-size:12px" '
-                    f'data-action="topic-remove" data-id="{esc(tp.get("id"))}">停用专题</button>')
-            parts.append(
-                f'<div class="ev"><div><span class="rank">◆</span><span class="t">{esc(tp.get("name"))}</span> '
-                f'{follow_btn}{remove_btn}</div>'
-                f'<div class="m">{tp.get("n_articles", 0)} 篇 · {tp.get("n_sources", 0)} 出版方 · '
-                f'{tp.get("n_langs", 0)} 种语言 · {tp.get("n_events", 0)} 个事件 · '
-                f'{esc(tp.get("source") or "配置")} · 话题热度 {tp.get("heat", 0):.2f}'
-                + (f' · {esc(ctry)}' if ctry else "") + '</div>' + heads + '</div>')
-        parts.append('<div class="stats">专题是关键词/实体聚合层，不替代事件级跨语种归并；点击标题看原文。</div>')
+        parts.append('<div class="stats">专题是关键词/实体聚合层，不替代事件级跨语种归并；点击专题名进入专题页，点击标题看原文。</div>')
         parts.append(
             '<details style="margin:12px 0"><summary>＋ 创建手动专题</summary>'
             '<div style="margin-top:8px">'
@@ -784,6 +868,79 @@ def _world_svg() -> str:
             f'<path d="{WORLD_MAP_PATHS}" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="0.4" fill-rule="evenodd"/></svg>')
 
 
+TOPICS_OUT = OUT / "topics"
+
+
+def render_topic(tp: dict, events: list[dict], sources: dict) -> str:
+    arts = tp.get("articles") or []
+    ev_by_id = {e["id"]: e for e in events}
+    evs = [ev_by_id[i] for i in (tp.get("event_ids") or []) if i in ev_by_id]
+    evs.sort(key=lambda e: e.get("heat", 0), reverse=True)
+    pcounts = Counter()
+    lcounts = Counter()
+    for a in arts:
+        src = sources.get(a.get("source_id"), {})
+        pub = src.get("publisher") or a.get("source_id") or "?"
+        pcounts[pub] += 1
+        lcounts[LANG_NAMES.get(a.get("lang"), a.get("lang") or "?")] += 1
+
+    top_parts = []
+    for t in (tp.get("top") or [])[:5]:
+        zh_t = t.get("zh_title") or ""
+        zh_s = t.get("zh_summary") or ""
+        extra = ((f'<div class="tr">中文：{esc(zh_t)}</div>' if zh_t else "")
+                 + (f'<div class="rsum">{esc(zh_s)}</div>' if zh_s else ""))
+        top_parts.append(
+            f'<li><a href="{esc(t.get("url"))}" target="_blank" rel="noopener">{esc(t.get("title"), 150)}</a>{extra}</li>')
+    top_html = f'<h2>当前头条</h2><ul class="reports">{"".join(top_parts)}</ul>' if top_parts else ""
+
+    ev_rows = []
+    for ev in evs[:12]:
+        ev_rows.append(
+            f'<a class="ev" href="../events/{esc(ev["id"])}.html">'
+            f'<div><span class="t">{esc(ev.get("title"), 150)}</span></div>'
+            f'<div class="m">{ev.get("n_articles", 0)} 篇报道 · {ev.get("n_sources", 0)} 个独立来源 · '
+            f'热度 {float(ev.get("heat") or 0):.2f}</div></a>')
+    ev_html = (f'<h2>相关事件（{len(evs)}）</h2>' + "".join(ev_rows)) if ev_rows else \
+        '<h2>相关事件</h2><div class="empty">当前没有可展示的事件。</div>'
+
+    art_rows = []
+    for a in arts[:40]:
+        src = sources.get(a.get("source_id"), {})
+        when = _fmt_local(a.get("published"))
+        art_rows.append(
+            f'<li><a href="{esc(a.get("url"))}" target="_blank" rel="noopener">{esc(a.get("title"), 160)}</a>'
+            f'<div class="meta">{esc(src.get("name", a.get("source_id")))} · '
+            f'{esc(LANG_NAMES.get(a.get("lang"), a.get("lang") or ""))} · {esc(when)} 北京时间</div></li>')
+    art_html = f'<h2>最新报道（{len(arts)} 篇）</h2><ul class="reports">{"".join(art_rows)}</ul>' if art_rows else \
+        '<h2>最新报道</h2><div class="empty">暂无报道。</div>'
+
+    brief = tp.get("brief") or ""
+    brief_html = (
+        '<h2>专题简要分析</h2><div class="stats">AI 基于当前标题样本生成，仅辅助理解，不构成事实确认。</div>'
+        f'<div style="font-size:14px;line-height:1.8;background:#f8fafc;padding:10px 12px;border-radius:8px">{esc(brief)}</div>'
+        if brief else '<h2>专题简要分析</h2><div class="empty">暂无 AI 简要分析。</div>')
+    reason = (f'<div class="stats">推荐理由：{esc(tp.get("reason"))}</div>' if tp.get("reason") else "")
+    meta = (f'{tp.get("n_articles", 0)} 篇报道 · {tp.get("n_sources", 0)} 个出版方 · '
+            f'{tp.get("n_langs", 0)} 种语言 · {tp.get("n_events", 0)} 个事件 · '
+            f'{esc(tp.get("source") or "配置")}')
+    countries = "".join(f'<span class="chip c">{esc(_country_zh(c))}</span>'
+                        for c in (tp.get("countries") or "").split(",") if c)
+    return (_head(f'{tp.get("name")} · 专题')
+            + f'<a class="back" href="../index.html">← 返回热点榜</a>'
+            + f'<header><h1>{esc(tp.get("name"))}</h1><div class="sub">{meta}</div>'
+              f'<div class="stats">话题热度 {float(tp.get("heat") or 0):.2f}</div>{reason}'
+              f'<div class="stats">{countries}</div></header>'
+            + brief_html + top_html + ev_html
+            + '<h2>出版方分布</h2><div>'
+            + "".join(f'<span class="chip">{esc(k)} {v}</span>' for k, v in pcounts.most_common(12))
+            + '</div><h2>语言分布</h2><div>'
+            + "".join(f'<span class="chip">{esc(k)} {v}</span>' for k, v in lcounts.most_common())
+            + '</div>' + art_html
+            + '<footer>项目 A · 事件观察台 · 专题为关键词/实体聚合层，点击事件/报道查看原文。</footer>'
+            + _action_ui_script() + '</body></html>')
+
+
 def write_all(events, community, meta, sources_by_id, follows=None, topics=None, regions=None,
               official=None, health=None) -> str:
     OUT.mkdir(parents=True, exist_ok=True)
@@ -845,6 +1002,10 @@ def write_all(events, community, meta, sources_by_id, follows=None, topics=None,
                              + (float(c.get("points") or 0) + 2.0 * float(c.get("comments") or 0)) / 100000.0, c))
         hits.sort(key=lambda x: x[0], reverse=True)
         comm_map[ev["id"]] = [c for _, c in hits[:6]]
+    TOPICS_OUT.mkdir(parents=True, exist_ok=True)
+    for tp in (topics or []):
+        (TOPICS_OUT / f"{tp['id']}.html").write_text(
+            render_topic(tp, events, sources_by_id), encoding="utf-8")
     for ev in events:
         members = ev["members"]
         (EVENTS_OUT / f"{ev['id']}.html").write_text(
@@ -982,8 +1143,10 @@ def render_follow(f: dict, articles: list, sources: dict) -> str:
             f'<h2>语言分布</h2><div>{lang_chips or "无"}</div>'
             f'<h2>媒体报道矩阵（跨语种）</h2>{matrix or "<div class=empty>无</div>"}'
             f'<h2>时间线（北京时间）</h2><ul class="tl">{"".join(tl)}</ul>'
-            f'<h2>地点</h2><div class="stats">橙点=发生地（由报道文本推断），蓝点=媒体所在区域 · 国界底图 Natural Earth 110m</div>'
-            + _map_svg(occ, mcodes) +
+            f'<h2>地点</h2><div class="stats">橙点=发生地（由报道文本推断），蓝点=媒体所在区域 · 国界底图 Natural Earth 110m；可用复选框显示/隐藏</div>'
+            '<div class="map-tools"><label><input type="checkbox" checked data-layer-toggle="ev"> 显示事件发生地</label>'
+            '<label><input type="checkbox" checked data-layer-toggle="media"> 显示媒体所在区域</label></div>'
+            + _map_svg(occ, mcodes) + _map_toggle_script() +
             f'<h2>全部报道</h2><ul class="reports">{"".join(reports)}</ul>'
             f'<footer>关注事件 · 跨语种聚合：关键词扩展召回 + LLM 边界判定；结果可能有误，以原文为准。</footer>'
             + _action_ui_script() + '</body></html>')

@@ -30,6 +30,7 @@ def publish_a() -> None:
         return
     (ROOT / "a" / "events").mkdir(parents=True, exist_ok=True)
     (ROOT / "a" / "follows").mkdir(parents=True, exist_ok=True)
+    (ROOT / "a" / "topics").mkdir(parents=True, exist_ok=True)
     world = a_out / "world.svg"
     if world.exists():
         shutil.copy2(world, ROOT / "a" / "world.svg")
@@ -42,6 +43,12 @@ def publish_a() -> None:
                 dst = ROOT / "a" / m
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(src, dst)
+    # 专题详情页（全部发布，链接到 topics/<id>.html）
+    for p in sorted((a_out / "topics").glob("*.html")):
+        dst = ROOT / "a" / "topics" / p.name
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_text(_footer_link(p.read_text(encoding="utf-8"), "../../archive.html"), encoding="utf-8")
+
     # 所有关注页（含已取消/历史页）都纳入发布，避免取消后旧按钮页残留
     for p in sorted((a_out / "follows").glob("*.html")):
         dst = ROOT / "a" / "follows" / p.name
@@ -54,6 +61,7 @@ def publish_a() -> None:
     arch_dir.mkdir(parents=True, exist_ok=True)
     arch = (idx.replace('href="events/', 'href="../events/')
                .replace('href="follows/', 'href="../follows/')
+               .replace('href="topics/', 'href="../topics/')
                .replace('href="world.svg"', 'href="../world.svg"'))
     (arch_dir / f"{day}.html").write_text(_footer_link(arch, "../../archive.html"), encoding="utf-8")
     print("A published + archive", day)

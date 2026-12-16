@@ -56,7 +56,7 @@ def refresh_auto_topics(conn, days: int = 2, limit: int = 4) -> list[dict]:
             break
         aid = "auto-" + "-".join(anchors)
         name = "自动发现：" + " × ".join(_label(a) for a in anchors)
-        out.append({"id": aid, "name": name, "anchors": anchors, "terms": [], "score": score})
+        out.append({"id": aid, "name": name, "anchors": anchors, "terms": [], "score": score, "reason": ""})
     if len(out) < limit:
         for a, n in counts.most_common():
             if len(out) >= limit or a in covered or n < 5:
@@ -64,15 +64,65 @@ def refresh_auto_topics(conn, days: int = 2, limit: int = 4) -> list[dict]:
             if any(a in x["anchors"] for x in out):
                 continue
             out.append({"id": "auto-" + a, "name": "自动发现：" + _label(a),
-                        "anchors": [a], "terms": [], "score": n})
+                        "anchors": [a], "terms": [], "score": n, "reason": ""})
+
+    # 让自动专题名更自然：LLM 只做命名/理由，失败时保留规则名
+    if out:
+        try:
+            from . import llm
+            if llm.available():
+                lines = []
+                for i, x in enumerate(out, 1):
+                    samples = []
+                    for r in rows:
+                        ans = entity_anchors((r["title"] or "") + " " + (r["summary"] or ""))
+                        if all(a in ans for a in x["anchors"]):
+                            if r["title"] and r["title"] not in samples:
+                                samples.append(r["title"])
+                            if len(samples) >= 3:
+                                break
+                    lines.append(f"[{i}] 实体：{'、'.join(_label(a) for a in x['anchors'])}\n"
+                                 "标题样本：" + " | ".join(samples))
+                prompt = ("下面是自动发现的新闻候选专题（由高频共同出现的实体生成）。"
+                          "请为每个候选给出更自然、简洁的中文专题名（不超过 14 字，不要使用 ×、+、/ 等机械拼接），"
+                          "并写一句不超过 40 字的关注理由（只基于标题样本，不要编造）。"
+                          "输出 JSON 数组：[{\"i\":1,\"name\":\"...\",\"reason\":\"...\"}]，只输出 JSON。\n\n"
+                          + "\n\n".join(lines))
+                arr = llm._parse_json(llm.chat(
+                    "你是新闻编辑，负责给新闻专题起自然、简短的中文名。只输出 JSON。",
+                    prompt, max_tokens=1500, temperature=0.2))
+                if isinstance(arr, list):
+                    for item in arr:
+                        if not isinstance(item, dict):
+                            continue
+                        try:
+                            i = int(item.get("i"))
+                        except Exception:  # noqa: BLE001
+                            continue
+                        if not 1 <= i <= len(out):
+                            continue
+                        nm = str(item.get("name") or "").strip()[:24]
+                        rsn = str(item.get("reason") or "").strip()[:80]
+                        if nm:
+                            out[i - 1]["name"] = nm
+                        if rsn:
+                            out[i - 1]["reason"] = rsn
+        except Exception as e:  # noqa: BLE001
+            from .common import log
+            log(f"auto topic naming failed: {e}")
+
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     try:
+        try:
+            conn.execute("ALTER TABLE auto_topics ADD COLUMN reason TEXT")
+        except Exception:  # noqa: BLE001
+            pass
         conn.execute("DELETE FROM auto_topics")
         for x in out:
             conn.execute(
-                "INSERT INTO auto_topics(id,name,anchors,terms,updated) VALUES(?,?,?,?,?)",
+                "INSERT INTO auto_topics(id,name,anchors,terms,reason,updated) VALUES(?,?,?,?,?,?)",
                 (x["id"], x["name"], json.dumps(x["anchors"], ensure_ascii=False),
-                 json.dumps(x.get("terms") or [], ensure_ascii=False), now))
+                 json.dumps(x.get("terms") or [], ensure_ascii=False), x.get("reason") or "", now))
         conn.commit()
     except Exception:  # noqa: BLE001
         pass

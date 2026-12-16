@@ -133,7 +133,10 @@ def db() -> sqlite3.Connection:
       id TEXT PRIMARY KEY, name TEXT, terms TEXT, active INTEGER DEFAULT 1, created TEXT
     );
     CREATE TABLE IF NOT EXISTS auto_topics(
-      id TEXT PRIMARY KEY, name TEXT, anchors TEXT, terms TEXT, updated TEXT
+      id TEXT PRIMARY KEY, name TEXT, anchors TEXT, terms TEXT, reason TEXT, updated TEXT
+    );
+    CREATE TABLE IF NOT EXISTS topic_briefs(
+      topic_id TEXT PRIMARY KEY, brief TEXT, model TEXT, ts TEXT
     );
     """)
     cols = {r[1] for r in conn.execute("PRAGMA table_info(events)")}
