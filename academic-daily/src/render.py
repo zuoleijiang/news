@@ -271,7 +271,7 @@ def render(selected: list, stats: dict, *, day: str | None = None,
     legend_html = cfg.get("legend_html") or default_legend
     doc_title = cfg.get("doc_title", "Lilab学术日报")
     heading = cfg.get("heading", "Lilab学术日报")
-    domain_header = cfg.get("domain_header", "B5 核糖体休眠（近30天） · B4 应激翻译调控 · B1 翻译调控 · B3 冷冻电镜 · B2 线粒体翻译")
+    domain_header = cfg.get("domain_header", "核糖体休眠（近30天） · 应激翻译调控 · 翻译调控 · 冷冻电镜 · 线粒体翻译")
     back_href = cfg.get("back_href", "index.html")
     extra_header = cfg.get("extra_header", ' · <a href="weekly.html">科研周报 →</a>')
     archive_href = cfg.get("archive_href", "archive/lilab/index.html")
@@ -287,14 +287,14 @@ def render(selected: list, stats: dict, *, day: str | None = None,
 </header>"""]
 
     DOMAINS = cfg.get("domains") or [
-        ("B5", "B5 · 核糖体休眠（30天）"),
-        ("B4", "B4 · 应激翻译调控（应激 × 翻译/核糖体）"),
-        ("B1", "B1 · 翻译调控（翻译因子 / 休眠新因子 / 结构）"),
-        ("B3", "B3 · 冷冻电镜技术（原位与算法优先）"),
-        ("B2", "B2 · 线粒体（核糖体 / 线粒体翻译 + 新奇方向）")]
+        ("B5", "核糖体休眠（30天）"),
+        ("B4", "应激翻译调控"),
+        ("B1", "翻译调控"),
+        ("B3", "冷冻电镜技术"),
+        ("B2", "线粒体翻译")]
     DOMAIN_SHORT = cfg.get("domain_short") or {
-        "B1": "B1 翻译调控", "B2": "B2 线粒体翻译", "B3": "B3 冷冻电镜",
-        "B4": "B4 应激翻译调控", "B5": "B5 核糖体休眠（30天）"}
+        "B1": "翻译调控", "B2": "线粒体翻译", "B3": "冷冻电镜",
+        "B4": "应激翻译调控", "B5": "核糖体休眠（30天）"}
     badge_map = {**BADGE, **(cfg.get("badge_map") or {})}
 
     def article_parts(items):

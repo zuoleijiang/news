@@ -31,6 +31,10 @@ def _stable_allowed() -> bool:
     return os.environ.get("AD_ALLOW_STABLE_PUSH", "").strip().lower() in ("1", "true", "yes")
 
 
+def _target_mode() -> str:
+    return (os.environ.get("AD_PUSH_TARGET") or "auto").strip().lower()
+
+
 def _gate_path():
     return ROOT / "data" / "push_gate.json"
 
@@ -310,7 +314,22 @@ def _send_ntfy(cfg: dict, selected: list, stats: dict) -> bool:
 
 
 def send_zhang(selected: list, stats: dict, day: str | None = None) -> bool:
-    """ZhangLab 学术日报独立稳定版推送（仅显式允许稳定推送时发送）。"""
+    """ZhangLab 学术日报：测试版走 test 通道；稳定版仅显式允许并在 08:30 窗口发送。"""
+    day = day or now_cn().strftime("%Y-%m-%d")
+    base = _site_base()
+    web_url = f"{base}/b/celegans.html" if base else ""
+    display = os.environ.get("AD_FEISHU_ZHANG_DISPLAY", "ZhangLab学术日报").strip()
+    if _target_mode() == "test":
+        webhook = (os.environ.get("AD_FEISHU_WEBHOOK_ZHANG_TEST")
+                   or os.environ.get("AD_FEISHU_WEBHOOK") or "").strip()
+        secret = (os.environ.get("AD_FEISHU_SECRET_ZHANG_TEST")
+                  or os.environ.get("AD_FEISHU_SECRET") or "").strip()
+        keyword = os.environ.get("AD_FEISHU_ZHANG_TEST_KEYWORD", FEISHU_KEYWORD).strip()
+        if not webhook:
+            log("zhang test feishu skipped: empty webhook")
+            return False
+        payload = _feishu_card(selected, stats, day, keyword=keyword, display_name=display, web_url=web_url)
+        return _post_feishu("zhang-test", webhook, secret, payload)
     if not _stable_allowed():
         log("zhang stable feishu skipped: stable push disabled until AD_ALLOW_STABLE_PUSH=1")
         return False
@@ -319,13 +338,9 @@ def send_zhang(selected: list, stats: dict, day: str | None = None) -> bool:
     if not webhook:
         log("zhang stable feishu skipped: empty webhook")
         return False
-    day = day or now_cn().strftime("%Y-%m-%d")
-    if not _daily_push_allowed("zhang_daily"):  # daily gate applies before any push
+    if not _daily_push_allowed("zhang_daily"):
         return False
     keyword = os.environ.get("AD_FEISHU_ZHANG_KEYWORD", "zhanglab学术日报").strip()
-    display = os.environ.get("AD_FEISHU_ZHANG_DISPLAY", "ZhangLab学术日报").strip()
-    base = _site_base()
-    web_url = f"{base}/b/celegans.html" if base else ""
     payload = _feishu_card(selected, stats, day, keyword=keyword, display_name=display, web_url=web_url)
     ok = _post_feishu("zhang-stable", webhook, secret, payload)
     if ok:
@@ -385,13 +400,14 @@ def send(selected: list, stats: dict, news_items: list | None = None) -> bool:
         return False
     channel = (cfg.get("channel") or ("feishu" if cfg.get("feishu_webhook") else "ntfy")).lower()
     if channel == "feishu":
-        if not _daily_push_allowed("lilab_daily"):
+        if _target_mode() != "test" and not _daily_push_allowed("lilab_daily"):
             return False
         push_selected = _filter_hib_for_push(selected)
         ok = _send_feishu(cfg, push_selected, stats, news_items)
         if ok:
             _mark_hib_pushed(push_selected)
-            _mark_daily_push("lilab_daily")
+            if _target_mode() != "test":
+                _mark_daily_push("lilab_daily")
         return ok
     return _send_ntfy(cfg, selected, stats)
 
