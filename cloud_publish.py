@@ -311,8 +311,8 @@ footer a{color:var(--muted)}
 <header><h1>统一入口</h1><div class="sub">事件观察台 · Lilab学术日报 / ZhangLab学术日报 · 科研周报</div></header>
 <main class="cards">
 <a class="card" href="../a/index.html"><h2>事件观察台</h2><p>全球热点 · 事件矩阵 · 地图 · 时间线 · 关注事件与专题</p></a>
-<a class="card" href="latest.html"><h2>Lilab学术日报（日报L）</h2><p>已发表论文 · 预印本 · 科研新闻 · 撤稿与科研诚信；科研新闻与 ZhangLab 共用</p></a>
-<a class="card" href="celegans.html"><h2>ZhangLab学术日报（日报Z）</h2><p>秀丽线虫 · 应激响应 · 翻译调控（C. elegans 重点）；科研新闻与 Lilab 共用</p></a>
+<a class="card" href="latest.html"><h2>Lilab学术日报</h2><p>已发表论文 · 预印本 · 科研新闻 · 撤稿与科研诚信；科研新闻与 ZhangLab 共用</p></a>
+<a class="card" href="celegans.html"><h2>ZhangLab学术日报</h2><p>秀丽线虫 · 应激响应 · 翻译调控（C. elegans 重点）；科研新闻与 Lilab 共用</p></a>
 <a class="card" href="weekly.html"><h2>科研周报 · 大事新闻</h2><p>全领域重要大事 · 各领域点击切换 · 每领域 5–10 条</p></a>
 </main>
 <footer><a href="../archive.html">历史归档索引 →</a> · 年 / 月 / 日归档</footer>

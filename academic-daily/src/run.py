@@ -108,7 +108,7 @@ def main(argv=None) -> int:
             continue
         seen_ids.add(id(r))
         deduped.append(r)
-    deduped.sort(key=lambda r: (("B4", "B1", "B2", "B3").index(r.get("domain")) if r.get("domain") in ("B4", "B1", "B2", "B3") else 9,
+    deduped.sort(key=lambda r: (("B4", "B1", "B3", "B2").index(r.get("domain")) if r.get("domain") in ("B4", "B1", "B2", "B3") else 9,
                                 -float(r.get("score") or 0)))
     stats["dropped_cross_domain_dup"] = len(selected) - len(deduped)
     selected = deduped
