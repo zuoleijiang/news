@@ -53,6 +53,7 @@ jobs:
           AD_FEISHU_WEBHOOK_ZHANG_STABLE: ${{ secrets.AD_FEISHU_WEBHOOK_ZHANG_STABLE }}
           AD_FEISHU_SECRET_ZHANG_STABLE: ${{ secrets.AD_FEISHU_SECRET_ZHANG_STABLE }}
           AD_PUSH_TARGET: test
+          FEEDBACK_ENDPOINT: ${{ secrets.FEEDBACK_ENDPOINT }}
         run: |
           cd event-watch
           python -m src.sync_issues
