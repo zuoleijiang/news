@@ -313,6 +313,10 @@ _GROUP_ORDER = {fid: (gi, fi) for gi, (_, _, ids) in enumerate(WEEKLY_GROUPS) fo
 _GROUP_NAMES = {gid: name for gid, name, _ in WEEKLY_GROUPS}
 
 
+DOMESTIC_SOURCES = {
+    "36氪", "机器之心", "量子位", "科学网", "中国新闻网",
+    "人民网时政", "人民网财经", "钛媒体",
+}
 DOMESTIC_CATS = [
     ("AI与数字", ["人工智能", "大模型", "机器人", "人形机器人", "具身智能", "芯片", "半导体", "量子", "算力", "计算机", "数据", "开源", "软件"]),
     ("空天与国防", ["航天", "火箭", "卫星", "空间站", "探月", "火星", "军工", "国防", "军事科技", "无人机", "低空经济", "航空", "飞机"]),
@@ -403,6 +407,8 @@ def main(argv=None) -> int:
         kws = [k.lower() for k in (f.get("keywords") or [])]
         scored = []
         for it in items:
+            if fid == "domestic" and (it.get("source") or "").strip() not in DOMESTIC_SOURCES:
+                continue
             text = (it["title"] + " " + (it.get("summary") or "")).lower()
             hits = sum(1 for k in kws if k in text)
             if hits == 0:
