@@ -178,15 +178,17 @@ def build_card(conn, day: str) -> dict:
     }
 
 
-def _feishu_targets(cfg: dict) -> list[tuple[str, str, str]]:
-    """返回本次要推送的飞书目标：test / stable（自动优先 stable）。"""
+def _feishu_targets(cfg: dict, allow_stable: bool = True) -> list[tuple[str, str, str]]:
+    """返回本次要推送的飞书目标；A 项目只允许测试版。"""
     target = (os.environ.get("AD_PUSH_TARGET") or "auto").strip().lower()
     test_webhook = (os.environ.get("AD_FEISHU_WEBHOOK") or cfg.get("feishu_webhook") or "").strip()
     test_secret = (os.environ.get("AD_FEISHU_SECRET") or cfg.get("feishu_secret") or "").strip()
     stable_webhook = os.environ.get("AD_FEISHU_WEBHOOK_STABLE", "").strip()
     stable_secret = os.environ.get("AD_FEISHU_SECRET_STABLE", "").strip()
     mapping = {"test": (test_webhook, test_secret), "stable": (stable_webhook, stable_secret)}
-    if target == "both":
+    if not allow_stable:
+        wanted = ["test"]
+    elif target == "both":
         wanted = ["test", "stable"]
     elif target in mapping:
         wanted = [target]
@@ -230,7 +232,7 @@ def send():
     cfg = load_yaml("push.yml") or {}
     if not (cfg.get("enabled") or os.environ.get("AD_PUSH_ENABLED") == "1"):
         return False
-    targets = _feishu_targets(cfg)
+    targets = _feishu_targets(cfg, allow_stable=False)
     if not targets:
         log("feishu push skipped: no configured target")
         return False

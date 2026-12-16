@@ -71,6 +71,24 @@ def build_messages(selected: list, stats: dict, day: str) -> list[str]:
     return msgs
 
 
+def _short_authors(authors: str, limit: int = 3) -> str:
+    import re
+    names = [x.strip() for x in re.split(r"[,;，；]", authors or "") if x.strip()]
+    if not names:
+        return ""
+    suffix = " 等" if len(names) > limit else ""
+    return "、".join(names[:limit]) + suffix
+
+
+def _one_sentence(text: str, limit: int = 120) -> str:
+    import re
+    s = re.sub(r"\s+", " ", (text or "").strip())
+    if not s:
+        return ""
+    m = re.match(r"(.+?[。！？!?.])(?:\s|$)", s)
+    return (m.group(1) if m else s)[:limit]
+
+
 def _feishu_card(selected: list, stats: dict, day: str, news_items: list | None = None) -> dict:
     news_items = news_items or []
     if not selected:
@@ -85,21 +103,15 @@ def _feishu_card(selected: list, stats: dict, day: str, news_items: list | None 
                     else (r.get("url") or ""))
             head = f"[{title}]({link})" if link else title
             block = f"**{i}. {head}**"
-            if r.get("takeaway"):
-                block += f"\n{r['takeaway']}"
-            pts = r.get("points") or []
-            if pts:
-                block += "\n" + "\n".join(f"· {p}" for p in pts[:3])
+            authors = _short_authors(r.get("authors") or "")
+            if authors:
+                block += f"\n作者：{authors}"
+            summary = _one_sentence(r.get("takeaway") or r.get("abstract") or "")
+            if summary:
+                block += f"\n摘要：{summary}"
             blocks.append(block)
         md = "\n\n".join(blocks)
         md = f"**{FEISHU_KEYWORD} {day} · {stats.get('selected', len(selected))} 条**\n\n" + md
-    if news_items:
-        nl = ["**科研新闻与动态**"]
-        for it in news_items[:3]:
-            t = it.get("title", "")
-            u = it.get("url", "")
-            nl.append(f"· {f'[{t}]({u})' if u else t}（{it.get('source', '')}）")
-        md += "\n\n" + "\n".join(nl)
     base = _site_base()
     if base:
         md += f"\n\n[查看网页版]({base}/b/latest.html)"
@@ -116,8 +128,8 @@ def _feishu_card(selected: list, stats: dict, day: str, news_items: list | None 
     }
 
 
-def _feishu_targets(cfg: dict) -> list[tuple[str, str, str]]:
-    """返回本次要推送的飞书目标：test / stable（自动优先 stable）。"""
+def _feishu_targets(cfg: dict, allow_stable: bool = True) -> list[tuple[str, str, str]]:
+    """返回本次要推送的飞书目标：test / stable（仅每日学术报告允许 stable）。"""
     target = (os.environ.get("AD_PUSH_TARGET") or "auto").strip().lower()
     test_webhook = (os.environ.get("AD_FEISHU_WEBHOOK") or cfg.get("feishu_webhook") or "").strip()
     test_secret = (os.environ.get("AD_FEISHU_SECRET") or cfg.get("feishu_secret") or "").strip()
@@ -127,7 +139,9 @@ def _feishu_targets(cfg: dict) -> list[tuple[str, str, str]]:
         "test": (test_webhook, test_secret),
         "stable": (stable_webhook, stable_secret),
     }
-    if target == "both":
+    if not allow_stable:
+        wanted = ["test"]
+    elif target == "both":
         wanted = ["test", "stable"]
     elif target in mapping:
         wanted = [target]
@@ -228,7 +242,7 @@ def send_weekly() -> bool:
     channel = (cfg.get("channel") or ("feishu" if cfg.get("feishu_webhook") else "ntfy")).lower()
     if channel != "feishu":
         return False
-    targets = _feishu_targets(cfg)
+    targets = _feishu_targets(cfg, allow_stable=False)
     if not targets:
         log("weekly feishu skipped: no configured target")
         return False
