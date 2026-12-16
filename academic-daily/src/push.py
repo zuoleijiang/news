@@ -112,9 +112,6 @@ def _feishu_card(selected: list, stats: dict, day: str, news_items: list | None 
             blocks.append(block)
         md = "\n\n".join(blocks)
         md = f"**{FEISHU_KEYWORD} {day} · {stats.get('selected', len(selected))} 条**\n\n" + md
-    base = _site_base()
-    if base:
-        md += f"\n\n[查看网页版]({base}/b/latest.html)"
     return {
         "msg_type": "interactive",
         "card": {
