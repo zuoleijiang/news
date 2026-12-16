@@ -89,9 +89,7 @@ footer{margin-top:24px;font-size:12px;color:#94a3b8;line-height:1.9;border-top:1
 padding:7px 12px;font-size:12.5px;box-shadow:0 4px 12px rgba(15,23,42,.25);opacity:0;pointer-events:none;
 transition:opacity .2s;text-decoration:none}
 .to-top.show{opacity:1;pointer-events:auto}
-.tr-btn{margin-left:6px;padding:2px 7px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;color:#0f766e;font-size:12px;cursor:pointer}
-.tr-btn:hover{border-color:#0f766e}
-.tr-box{margin:4px 0;padding:5px 8px;background:#f0fdfa;border-left:3px solid #0f766e;color:#134e4a;font-size:13px;line-height:1.5}
+.zh-title{margin:4px 0 0;padding:4px 8px;background:#f0fdfa;border-left:3px solid #0f766e;color:#134e4a;font-size:13px;line-height:1.5}
 
 .tabs{position:sticky;top:0;z-index:35;display:flex;flex-wrap:wrap;gap:8px;padding:9px 10px;background:#f1f5f9;border:2px solid #cbd5e1;border-radius:10px;margin:8px 0;box-shadow:0 2px 5px rgba(15,23,42,.06)}
 .tabs::before{content:"点击切换：";font-size:11.5px;color:#64748b;align-self:center;font-weight:600}
@@ -247,33 +245,44 @@ TR_SCRIPT = r"""
   function save(){try{localStorage.setItem(LS,JSON.stringify(cache));}catch(e){}}
   function bad(z){return !z || /INVALID SOURCE|QUOTA|MYMEMORY WARNING|NO QUERY SPECIFIED|LANGUAGE PAIR|'AUTO'/i.test(String(z));}
   Object.keys(cache).forEach(function(k){if(bad(cache[k])) delete cache[k];}); save();
-  function addBtn(el,text,key){
-    if(el.dataset.trDone)return; el.dataset.trDone='1';
-    var btn=document.createElement('button'); btn.type='button'; btn.className='tr-btn'; btn.textContent='点击翻译';
-    var box=document.createElement('div'); box.className='tr-box'; box.hidden=true;
-    function show(z){box.textContent='中文：'+z; box.hidden=false; btn.textContent='收起翻译';}
-    if(cache[key]) show(cache[key]);
-    btn.addEventListener('click',function(e){
-      e.preventDefault(); e.stopPropagation();
-      if(cache[key]){box.hidden=!box.hidden; btn.textContent=box.hidden?'点击翻译':'收起翻译'; return;}
-      btn.disabled=true; btn.textContent='翻译中...';
-      fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text.slice(0,400))+'&langpair=autodetect|zh-CN',{cache:'no-store'})
-        .then(function(r){return r.json();}).then(function(j){
-          var z=j&&j.responseData&&j.responseData.translatedText;
-          if(bad(z) || (j&&j.quotaFinished)) throw new Error('translation error');
-          cache[key]=z; save(); box.textContent='中文：'+z; box.hidden=false; btn.disabled=false; btn.textContent='收起翻译';
-        }).catch(function(){ btn.disabled=false; btn.textContent='翻译失败，重试'; });
-    });
-    el.insertAdjacentElement('afterend',btn); btn.insertAdjacentElement('afterend',box);
+  function addBox(a){
+    var next=a.nextElementSibling;
+    if(next && next.classList && next.classList.contains('zh-title')) return next;
+    var box=document.createElement('div'); box.className='zh-title'; box.textContent='';
+    a.insertAdjacentElement('afterend',box); return box;
   }
-  function process(){
-    document.querySelectorAll('.t a').forEach(function(el){
-      var text=(el.textContent||'').trim();
-      if(text.length<10 || !/[A-Za-z]{3,}/.test(text) || /[\u4e00-\u9fff]/.test(text)) return;
-      addBtn(el,text,'t:'+text);
+  function translateLink(a){
+    if(a.dataset.trState) return;
+    var text=(a.textContent||'').trim();
+    if(text.length<10 || !/[A-Za-z]{3,}/.test(text) || /[\u4e00-\u9fff]/.test(text)) return;
+    a.dataset.trState='fetching';
+    var box=addBox(a); var k='t:'+text;
+    if(cache[k]){box.textContent='中文：'+cache[k]; a.dataset.trState='done'; return;}
+    box.textContent='翻译中...';
+    fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text.slice(0,400))+'&langpair=autodetect|zh-CN',{cache:'no-store'})
+      .then(function(r){return r.json();}).then(function(j){
+        var z=j&&j.responseData&&j.responseData.translatedText;
+        if(bad(z) || (j&&j.quotaFinished)) throw new Error('translation error');
+        cache[k]=z; save(); box.textContent='中文：'+z; a.dataset.trState='done';
+      }).catch(function(){ box.textContent='翻译失败，切换栏目可重试'; delete a.dataset.trState; });
+  }
+  function translateActive(){
+    var panel=document.querySelector('.wpanel.active'); if(!panel) return;
+    var links=Array.prototype.slice.call(panel.querySelectorAll('.t a'));
+    var idx=0;
+    links.forEach(function(a){
+      if(a.dataset.trState) return;
+      setTimeout(function(){ translateLink(a); }, idx*280); idx++;
     });
   }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',process); else process();
+  function init(){
+    translateActive();
+    document.addEventListener('click', function(e){
+      var b=e.target.closest&&e.target.closest('.tabs .tab');
+      if(b) setTimeout(translateActive,100);
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();
 </script>
 """
