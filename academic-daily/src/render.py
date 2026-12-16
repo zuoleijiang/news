@@ -206,7 +206,11 @@ def _feedback_ui() -> str:
     var items=Object.values(store); if(!items.length){msg('暂无反馈');return;}
     var ep=endpoint(); if(!ep){msg('已保存本地缓冲池（'+items.length+' 条）；未配置统一接收端。可点击“复制反馈”导出。');return;}
     msg('正在提交...');
-    fetch(ep,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:'Lilab/ZhangLab学术日报',items:items})})
+    var isFeishu = ep.indexOf('feishu.cn')>=0 || ep.indexOf('open.feishu.cn')>=0;
+    var payload = isFeishu
+      ? {msg_type:'text', content:{text:'lilab学术日报 · 反馈缓冲池提交\n'+items.map(function(x){return (x.verdict||'')+' | '+(x.title||'')+' | '+(x.source||'')+' | '+(x.url||'');}).join('\n')}}
+      : {page:'Lilab/ZhangLab学术日报',items:items};
+    fetch(ep,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
       .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);store={};save();render();msg('已提交 '+items.length+' 条反馈');})
       .catch(function(e){msg('提交失败：'+e.message+'；反馈仍在本地缓冲池');});
   });
