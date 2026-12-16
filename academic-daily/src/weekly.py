@@ -255,7 +255,7 @@ TR_SCRIPT = r"""
       e.preventDefault(); e.stopPropagation();
       if(cache[key]){box.hidden=!box.hidden; btn.textContent=box.hidden?'点击翻译':'收起翻译'; return;}
       btn.disabled=true; btn.textContent='翻译中...';
-      fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text.slice(0,400))+'&langpair=auto|zh-CN',{cache:'no-store'})
+      fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text.slice(0,400))+'&langpair=autodetect|zh-CN',{cache:'no-store'})
         .then(function(r){return r.json();}).then(function(j){
           var z=j&&j.responseData&&j.responseData.translatedText;
           if(!z) throw new Error('empty translation');
