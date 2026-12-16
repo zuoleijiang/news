@@ -95,7 +95,7 @@ def render(selected: list, stats: dict, *, day: str | None = None,
     ]
     if details is not None:
         stat_html = " · ".join(
-            f'<button class="stat-link" data-bucket="{k}">{label} <b>{stats.get(k, 0)}</b></button>'
+            f'<a class="stat-link" href="stats.html#bucket-{k}">{label} <b>{stats.get(k, 0)}</b></a>'
             for k, label in stat_defs)
         stat_html += ' <span class="stat-hint">（点击数字查看文章列表）</span>'
     else:
@@ -177,52 +177,58 @@ def render(selected: list, stats: dict, *, day: str | None = None,
 生成时间 {datetime.now().strftime('%Y-%m-%d %H:%M')} · 参数 {_esc(params)}<br>
 {ai_note} 原位结构门槛：优于 {6.0:.0f} Å，或与翻译机器相关。<br>
 准入判据：提出新方法 / 达到新能力边界 / 给出可复用工具，三选一；算法类须有成型应用。
-</footer>""")
-
-    if details is not None:
-        reason_zh = {
-            "no_anchor": "无 B3 锚点", "no_priority_match": "未命中优先规则",
-            "novelty_formulation": "纳米制剂/剂型排除", "novelty_no_evidence": "缺实验/机制证据",
-            "review/editorial": "综述/社论", "no_application": "缺应用证据",
-        }
-        for k, label in stat_defs:
-            items = details.get(k) or []
-            lis = []
-            for it in items:
-                title = it.get("title") or ""
-                url = it.get("url") or ""
-                ttl = (f'<a href="{_esc(url)}" target="_blank" rel="noopener">{_esc(title, 180)}</a>'
-                       if url else _esc(title, 180))
-                rsn = reason_zh.get(it.get("reason"), it.get("reason") or "")
-                bits = [it.get("domain"), it.get("source"), it.get("pub_date"), rsn]
-                meta = " · ".join(str(b) for b in bits if b)
-                lis.append(f'<li>{ttl}<span class="bm">{_esc(meta)}</span></li>')
-            empty = '<div class="note">本类暂无条目。</div>' if not lis else ""
-            parts.append(f'<template id="bucket-{k}"><div class="bucket-head">{label} · {len(items)} 篇</div>'
-                         f'{empty}<ul class="bucket-list">{"".join(lis)}</ul></template>')
-        parts.append('<div id="stat-modal" class="stat-modal" hidden><div class="stat-box">'
-                     '<button class="stat-close" aria-label="关闭">×</button>'
-                     '<div id="stat-body"></div></div></div>')
-        parts.append("""<script>
-(function(){
-  var modal=document.getElementById('stat-modal'); if(!modal) return;
-  var body=document.getElementById('stat-body');
-  function close(){modal.hidden=true;document.body.style.overflow='';}
-  document.querySelectorAll('.stat-link').forEach(function(b){
-    b.addEventListener('click',function(){
-      var t=document.getElementById('bucket-'+b.dataset.bucket); if(!t) return;
-      body.innerHTML=''; body.appendChild(t.content.cloneNode(true));
-      modal.hidden=false; document.body.style.overflow='hidden';
-    });
-  });
-  modal.addEventListener('click',function(e){
-    if(e.target===modal||e.target.classList.contains('stat-close')) close();
-  });
-  document.addEventListener('keydown',function(e){if(e.key==='Escape') close();});
-})();
-</script>""")
-    parts.append('</body></html>')
+</footer></body></html>""")
     return "".join(parts)
+
+
+REASON_ZH = {
+    "no_anchor": "无 B3 锚点", "no_priority_match": "未命中优先规则",
+    "novelty_formulation": "纳米制剂/剂型排除", "novelty_no_evidence": "缺实验/机制证据",
+    "review/editorial": "综述/社论", "no_application": "缺应用证据",
+}
+
+
+def _bucket_html(key: str, label: str, items: list) -> str:
+    lis = []
+    for it in items:
+        title = it.get("title") or ""
+        url = it.get("url") or ""
+        ttl = (f'<a href="{_esc(url)}" target="_blank" rel="noopener">{_esc(title, 180)}</a>'
+               if url else _esc(title, 180))
+        rsn = REASON_ZH.get(it.get("reason"), it.get("reason") or "")
+        bits = [it.get("domain"), it.get("source"), it.get("pub_date"), rsn]
+        meta = " · ".join(str(b) for b in bits if b)
+        lis.append(f'<li>{ttl}<span class="bm">{_esc(meta)}</span></li>')
+    empty = '<div class="note">本类暂无条目。</div>' if not lis else ""
+    return (f'<section id="bucket-{key}"><div class="bucket-head">{label} · {len(items)} 篇</div>'
+            f'{empty}<ul class="bucket-list">{"".join(lis)}</ul></section>')
+
+
+def render_stats(details: dict, stats: dict, day: str | None = None) -> str:
+    day = day or datetime.now().strftime("%Y-%m-%d")
+    stat_defs = [
+        ("received", "抓取"), ("kept", "入库"), ("selected", "入选"),
+        ("dropped_no_anchor", "无锚点"), ("dropped_no_match", "未命中"),
+        ("dropped_admission", "未过准入"), ("dropped_insitu", "原位未达标"),
+    ]
+    nav = " · ".join(f'<a href="#bucket-{k}">{label}</a>' for k, label in stat_defs)
+    secs = "".join(_bucket_html(k, label, details.get(k) or []) for k, label in stat_defs)
+    return f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>学术日报统计明细 · {day}</title><style>{CSS}</style></head><body>
+<header><h1>学术日报统计明细 · {day}</h1>
+<div class="sub"><a href="latest.html">← 返回日报</a> · 点击分类可跳转到对应文章列表</div>
+<div class="stats">{nav}</div></header>
+{secs}
+<footer>统计明细页 · 生成时间 {datetime.now().strftime('%Y-%m-%d %H:%M')}</footer>
+</body></html>"""
+
+
+def write_stats(details: dict, stats: dict, day: str | None = None) -> str:
+    day = day or datetime.now().strftime("%Y-%m-%d")
+    path = OUT / "stats.html"
+    path.write_text(render_stats(details, stats, day), encoding="utf-8")
+    return str(path)
 
 
 def write_html(content: str, day: str | None = None) -> str:

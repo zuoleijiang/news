@@ -30,7 +30,7 @@ def main() -> None:
                     dst.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copy2(src, dst)
 
-    for name in ("weekly.html", "latest.html"):
+    for name in ("weekly.html", "latest.html", "stats.html"):
         src = b_out / name
         if src.exists():
             shutil.copy2(src, ROOT / "b" / name)

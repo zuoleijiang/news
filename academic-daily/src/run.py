@@ -10,7 +10,7 @@ from . import ai, push
 from .common import db, fingerprint, log
 from .fetch import TERMS_B1, TERMS_B2, TERMS_B3, fetch_arxiv, fetch_europepmc
 from .news import fetch_news
-from .render import render, write_html, write_json
+from .render import render, write_html, write_json, write_stats
 from .screen import _brief, persist, screen
 
 
@@ -126,6 +126,7 @@ def main(argv=None) -> int:
     params = f"days={args.days} top={args.top} sources={len(records)} ai={ai_ok} news={len(news_items)}"
     html_path = write_html(render(selected, stats, params=params, news_items=news_items,
                                   details=details))
+    write_stats(details, stats)
     json_path = write_json(selected, stats, news_items=news_items)
 
     conn = db()
