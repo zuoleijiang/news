@@ -345,7 +345,7 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
         parts.append('<div class="stats">专题是关键词聚合层，不替代事件级跨语种归并；点击标题看原文。</div>')
 
     if regions:
-        parts.append('<h2>区域头条合集（按区域主要媒体最新头条）</h2>')
+        parts.append('<h2 id="regions">区域头条合集（按区域主要媒体最新头条）</h2>')
         parts.append('<div class="stats">每个区域轮流取主要媒体的最新头条，让小语种/非热门地区稳定露出；不是热度排行。</div>')
         parts.append('<div class="region-grid">')
         for rg in regions:

@@ -16,6 +16,7 @@ import requests
 
 from .common import ROOT, db, load_yaml, log
 from .topics import build_topics
+from .regions import build_regions
 
 DOMAIN_LABELS = [("politics", "时政"), ("tech", "科技"), ("society", "社会")]
 
@@ -73,7 +74,7 @@ def build_card(conn, day: str) -> dict:
     follows = conn.execute(
         """SELECT f.id, f.title, f.analysis,
                   (SELECT COUNT(*) FROM followed_articles fa WHERE fa.follow_id = f.id) AS n
-           FROM followed_events f ORDER BY f.id""").fetchall()
+           FROM followed_events f WHERE f.active != 0 ORDER BY f.id""").fetchall()
     sections = []
     if follows:
         lines = ["**关注事件**"]
@@ -121,6 +122,23 @@ def build_card(conn, day: str) -> dict:
         lines = ["**时政 · 官方动态（单源）**"]
         for i, r in enumerate(official, 1):
             lines.append(f"{i}. {_md_link(r['title'], _event_url(conn, r['id']))}")
+        sections.append("\n".join(lines))
+
+    regions = build_regions(conn)
+    if regions:
+        by_id = {r.get("id"): r for r in regions}
+        order = ["mideast", "africa", "latam", "south_asia", "southeast_asia"]
+        chosen = [by_id[i] for i in order if i in by_id and by_id[i].get("items")]
+        if not chosen:
+            chosen = [r for r in regions if r.get("items")][:5]
+        lines = ["**区域头条（主要媒体）**"]
+        for rg in chosen:
+            it = rg["items"][0]
+            lines.append(f"• {rg['name']}：{_md_link(it.get('title', ''), it.get('url', ''))}"
+                         f"（{it.get('source_name', '')} · {it.get('lang', '')}）")
+        base = _site_base()
+        if base:
+            lines.append(f"[查看全部区域头条]({base}/a/#regions)")
         sections.append("\n".join(lines))
 
     for d, label in DOMAIN_LABELS:
