@@ -53,6 +53,7 @@ def sync() -> int:
             continue
         title = iss.get("title") or ""
         low = title.lower()
+        num = iss.get("number")
         if low.startswith("[follow]"):
             m = re.search(r"\b[0-9a-f]{16}\b", title + " " + (iss.get("body") or ""))
             num = iss.get("number")
