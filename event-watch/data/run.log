@@ -240,3 +240,5 @@
 [2026-12-16 07:34:03] feishu[test] push ok 200: {"StatusCode":0,"StatusMessage":"success","code":0,"data":{},"msg":"success"}
 [2026-12-16 08:27:07] media fetched: 1164 from 35 sources
 [2026-12-16 08:27:07] targeted fetch follow #3: 1206 items
+[2026-12-16 08:37:58] media fetched: 1162 from 35 sources
+[2026-12-16 08:37:58] targeted fetch follow #3: 1204 items
