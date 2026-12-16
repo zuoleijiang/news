@@ -264,7 +264,7 @@ def send_zhang(selected: list, stats: dict, day: str | None = None) -> bool:
         log("zhang stable feishu skipped: empty webhook")
         return False
     day = day or now_cn().strftime("%Y-%m-%d")
-    keyword = os.environ.get("AD_FEISHU_ZHANG_KEYWORD", "ZhangLab学术日报").strip()
+    keyword = os.environ.get("AD_FEISHU_ZHANG_KEYWORD", "zhanglab学术日报").strip()
     display = os.environ.get("AD_FEISHU_ZHANG_DISPLAY", "ZhangLab学术日报").strip()
     base = _site_base()
     web_url = f"{base}/b/celegans.html" if base else ""
