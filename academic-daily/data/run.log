@@ -493,3 +493,31 @@
 [2026-12-16 08:36:43] europepmc[W3]: 200 records (days=5)
 [2026-12-16 08:37:06] europepmc[W3]: 34 records (days=5)
 [2026-12-16 08:37:07] pubmed[W3]: 80 records
+[2026-12-16 08:39:36] run start days=5 top=8 ai=True
+[2026-12-16 08:39:40] europepmc[B3]: 65 records (days=5)
+[2026-12-16 08:39:46] europepmc[B3]: 28 records (days=5)
+[2026-12-16 08:39:46] pubmed[B3]: 80 records
+[2026-12-16 08:40:23] europepmc[B1]: 200 records (days=5)
+[2026-12-16 08:41:17] europepmc[B1]: 34 records (days=5)
+[2026-12-16 08:41:18] pubmed[B1]: 120 records
+[2026-12-16 08:41:20] europepmc[B2]: 34 records (days=5)
+[2026-12-16 08:42:06] europepmc[B2]: 2 records (days=5)
+[2026-12-16 08:42:07] pubmed[B2]: 68 records
+[2026-12-16 08:43:07] europepmc[B4]: 200 records (days=5)
+[2026-12-16 08:43:42] europepmc[B4]: 13 records (days=5)
+[2026-12-16 08:43:43] pubmed[B4]: 120 records
+[2026-12-16 08:43:43] arxiv: 150 records
+[2026-12-16 08:44:19] ai digest: 24/26
+[2026-12-16 08:45:20] news feed failed 量子位: HTTPSConnectionPool(host='www.qbitai.com', port=443): Max retries exceeded with url: /feed (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.qbitai.com', port=443) at 0x795568323d70>, 'Connection to www.qbitai.com timed out. (connect timeout=10)'))
+[2026-12-16 08:45:20] news fetched: 14 matched, returning 14
+[2026-12-16 08:45:20] run done {'received': 1054, 'kept': 126, 'selected': 26, 'dropped_no_anchor': 182, 'dropped_no_match': 319, 'dropped_admission': 82, 'dropped_insitu': 0, 'dropped_cross_domain_dup': 6} ai=24
+[2026-12-16 08:45:21] feishu[test] push ok
+[2026-12-16 08:47:15] celegans epmc W1 failed: GET failed https://www.ebi.ac.uk/europepmc/webservices/rest/search: HTTP 503
+[2026-12-16 08:47:24] europepmc[W1]: 12 records (days=5)
+[2026-12-16 08:47:25] pubmed[W1]: 80 records
+[2026-12-16 08:47:51] europepmc[W2]: 200 records (days=5)
+[2026-12-16 08:48:00] europepmc[W2]: 66 records (days=5)
+[2026-12-16 08:48:00] pubmed[W2]: 80 records
+[2026-12-16 08:49:01] europepmc[W3]: 200 records (days=5)
+[2026-12-16 08:49:17] europepmc[W3]: 34 records (days=5)
+[2026-12-16 08:49:18] pubmed[W3]: 80 records
