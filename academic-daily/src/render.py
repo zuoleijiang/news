@@ -341,9 +341,10 @@ def render(selected: list, stats: dict, *, day: str | None = None,
                      '不做 AI 分析，仅显示篇名、作者和杂志名。按 B1–B3 和已发表/预印本分开，不混入重点列表。</div>')
         for dom in ("B1", "B2", "B3"):
             dom_items = [x for x in supplement if x.get("domain") == dom]
-            if not dom_items:
-                continue
             parts.append(f'<h3>{domain_labels.get(dom, dom)}</h3>')
+            if not dom_items:
+                parts.append('<div class="note">本期无未展示条目</div>')
+                continue
             pub = [x for x in dom_items if not x.get("is_preprint")]
             pre = [x for x in dom_items if x.get("is_preprint")]
             if pub:
