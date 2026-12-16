@@ -1,12 +1,12 @@
 {
- "ts": "2026-12-16T16:08:10Z",
- "selected": 13,
- "cap": 13,
- "cache_hits": 13,
- "pending": 0,
- "api_calls": 0,
- "ok": 13,
+ "ts": "2026-12-16T16:50:55Z",
+ "selected": 12,
+ "cap": 12,
+ "cache_hits": 11,
+ "pending": 1,
+ "api_calls": 1,
+ "ok": 12,
  "batch_size": 25,
  "max_calls": 2,
- "cache_entries": 97
+ "cache_entries": 103
 }

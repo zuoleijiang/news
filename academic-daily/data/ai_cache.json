@@ -1065,5 +1065,71 @@
   "model": "deepseek-chat",
   "prompt_version": "academic-daily-v2-batch",
   "ts": "2026-12-16T15:11:35Z"
+ },
+ "227a5b09cb15db8fe531b8a831b59a1ae870b274e25ebbb75c2aae71228a0f2f": {
+  "takeaway": "综述提出靶向细胞间线粒体转移或为AD新兴治疗思路，但AD特异性体内证据仍稀少。",
+  "points": [
+   "IMT主要经隧道纳米管和含线粒体胞外囊泡，可向受损神经元供能或清除损伤细胞器",
+   "同一途径也可扩散受损线粒体和蛋白聚集体，AD微环境会破坏这些通路",
+   "多数直接机制证据来自非AD损伤、肿瘤或移植模型，应视为新兴假说"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T16:49:36Z"
+ },
+ "stable:b5d554896e4f1c7d03d4fade7d1891b977984847cc9fb147727d278e3b484b73": {
+  "takeaway": "综述提出靶向细胞间线粒体转移或为AD新兴治疗思路，但AD特异性体内证据仍稀少。",
+  "points": [
+   "IMT主要经隧道纳米管和含线粒体胞外囊泡，可向受损神经元供能或清除损伤细胞器",
+   "同一途径也可扩散受损线粒体和蛋白聚集体，AD微环境会破坏这些通路",
+   "多数直接机制证据来自非AD损伤、肿瘤或移植模型，应视为新兴假说"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T16:49:36Z"
+ },
+ "0a3ef9596d6654a59f5f4d48889daa28c8fab1769feab09e6365cc2ff1ea202a": {
+  "takeaway": "PUSIONP预处理BMSC上调Cx43，增强线粒体转移，改善6-OHDA帕金森大鼠模型损伤。",
+  "points": [
+   "PUSIONP缓释Fe2+激活JNK信号、上调Cx43，毒性低于一次性铁刺激",
+   "体外恢复6-OHDA损伤SH-SY5Y细胞线粒体膜电位和ATP，降低ROS",
+   "鼻内给药后BMSC到达脑相关区域，减轻神经退行和运动缺陷"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T16:49:36Z"
+ },
+ "stable:0b7ed40ac7bf2a32d2e456958fda6260dd3fb2d5eb800bf83ad9e8176a83a868": {
+  "takeaway": "PUSIONP预处理BMSC上调Cx43，增强线粒体转移，改善6-OHDA帕金森大鼠模型损伤。",
+  "points": [
+   "PUSIONP缓释Fe2+激活JNK信号、上调Cx43，毒性低于一次性铁刺激",
+   "体外恢复6-OHDA损伤SH-SY5Y细胞线粒体膜电位和ATP，降低ROS",
+   "鼻内给药后BMSC到达脑相关区域，减轻神经退行和运动缺陷"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T16:49:36Z"
+ },
+ "b0aa0ac5b7202e237cab2cf9027dbfb37bae174d57dfd3e1290d2faf8b1c5718": {
+  "takeaway": "细菌HpaBC与线虫体长、产卵及肠道定殖相关，或为宿主-微生物代谢互作机制。",
+  "points": [
+   "X. griffiniae编码HpaBC，对接显示其偏好4-羟基苯乙酸和酪氨酸",
+   "hpaBC表达与成虫体长及产卵行为呈负相关",
+   "hpaBC为感染期幼虫肠道定殖所必需，同源物广泛存在"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T16:50:54Z"
+ },
+ "stable:e913920e5756681c569f8edcd358c372080af2129cc6475c70e2c5736467124c": {
+  "takeaway": "细菌HpaBC与线虫体长、产卵及肠道定殖相关，或为宿主-微生物代谢互作机制。",
+  "points": [
+   "X. griffiniae编码HpaBC，对接显示其偏好4-羟基苯乙酸和酪氨酸",
+   "hpaBC表达与成虫体长及产卵行为呈负相关",
+   "hpaBC为感染期幼虫肠道定殖所必需，同源物广泛存在"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-16T16:50:54Z"
  }
 }
