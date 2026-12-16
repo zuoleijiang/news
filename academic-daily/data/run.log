@@ -1304,3 +1304,5 @@
 [2026-12-16 16:08:10] ai enrich: selected=13 cap=13 cache_hits=13 pending=0 batch=25 max_calls=2
 [2026-12-16 16:08:10] ai enrich done: ok=13 cache_hits=13 api_calls=0 pending=0 cache_entries=97
 [2026-12-16 16:08:10] feishu zhang_daily skipped: outside daily 08:30 window (00:08)
+[2026-12-16 16:13:47] weekly candidates: 397
+[2026-12-16 16:14:00] feishu[test] push ok
