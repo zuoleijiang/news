@@ -81,6 +81,21 @@ fields:
   - data analysis
   - bioinformatics tool
   - computational method
+  - protein
+  - gene
+  - genome
+  - genomic
+  - expression
+  - sequence
+  - single-cell
+  - molecular
+  - model
+  - prediction
+  - software
+  - tool
+  - data
+  - AI
+  - biology
 - id: neuro
   name: 神经科学
   quota: 8
