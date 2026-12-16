@@ -140,15 +140,16 @@ def _map_svg(occ: list[str], media: list[str], base: str = "../world.svg") -> st
 
     parts = [f'<svg class="map" viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="事件发生地与媒体所在区域分布图" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px">',
              f'<image href="{base}" x="0" y="0" width="{W}" height="{H}" preserveAspectRatio="none"/>']
-    for code, color, rr in [(c, "#f97316", 5) for c in occ] + [(c, "#2563eb", 3.5) for c in media]:
-        p = xy(code)
-        if not p:
-            continue
-        is_ev = code in occ
-        cls = "ev-marker" if is_ev else "media-marker"
-        layer = "ev" if is_ev else "media"
-        tip = ("事件发生地" if is_ev else "媒体所在区域") + "：" + _country_zh(code)
-        parts.append(f'<circle class="{cls}" data-layer="{layer}" cx="{p[0]:.1f}" cy="{p[1]:.1f}" r="{rr}" fill="{color}" opacity="0.85"><title>{esc(tip)}</title></circle>')
+    for codes, color, rr, cls, layer, label in (
+        (occ, "#f97316", 5, "ev-marker", "ev", "事件发生地"),
+        (media, "#2563eb", 3.5, "media-marker", "media", "媒体所在区域"),
+    ):
+        for code in codes:
+            p = xy(code)
+            if not p:
+                continue
+            tip = label + "：" + _country_zh(code)
+            parts.append(f'<circle class="{cls}" data-layer="{layer}" cx="{p[0]:.1f}" cy="{p[1]:.1f}" r="{rr}" fill="{color}" opacity="0.85"><title>{esc(tip)}</title></circle>')
     # 简单连线：发生地 ↔ 媒体所在区域
     occ_pts = [xy(c) for c in occ if xy(c)]
     for mc in media:
