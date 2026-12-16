@@ -359,3 +359,10 @@
 [2026-12-16 07:30:53] must-read pool: 107
 [2026-12-16 07:30:58] must-read: B1=2, B2=2, B3=2, cross=2
 [2026-12-16 07:31:49] feishu[test] push ok
+[2026-12-16 07:35:29] weekly candidates: 390
+[2026-12-16 07:35:43] europepmc[B1]: 100 records (days=7)
+[2026-12-16 07:37:06] must-read fetch B2 failed: GET failed https://www.ebi.ac.uk/europepmc/webservices/rest/search: HTTP 503
+[2026-12-16 07:37:28] must-read fetch B3 failed: GET failed https://www.ebi.ac.uk/europepmc/webservices/rest/search: HTTP 503
+[2026-12-16 07:37:28] must-read pool: 59
+[2026-12-16 07:37:31] must-read: B1=2, B2=0, B3=2, cross=2
+[2026-12-16 07:38:18] feishu[test] push ok
