@@ -59,3 +59,12 @@
 [2026-12-15 23:39:49] feed fail nyt_zh: GET failed https://cn.nytimes.com/rss/: HTTPSConnectionPool(host='cn.nytimes.com', port=443): Read timed out. (read timeout=25)
 [2026-12-15 23:39:49] media fetched: 2184 from 87 sources
 [2026-12-15 23:39:50] targeted fetch follow #3: 2223 items
+[2026-12-16 00:08:34] feed fail indianexpress: GET failed https://indianexpress.com/section/india/feed/: HTTP 403
+[2026-12-16 00:08:34] media fetched: 2116 from 87 sources
+[2026-12-16 00:08:34] community fetched: 100
+[2026-12-16 00:08:34] cluster input: 5470 articles
+[2026-12-16 00:08:35] noise dropped: 121, kept: 5323
+[2026-12-16 00:08:57] events built: 4844
+[2026-12-16 00:10:20] classify: {'total': 4844, 'cached': 3800, 'classified': 1044, 'todo': 1044}
+[2026-12-16 00:10:35] done: {'articles': 5769, 'events': 4844, 'sources': 87, 'community': 200}
+[2026-12-16 00:10:52] feishu push ok 200: {"StatusCode":0,"StatusMessage":"success","code":0,"data":{},"msg":"success"}
