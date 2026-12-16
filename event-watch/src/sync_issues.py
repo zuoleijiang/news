@@ -5,6 +5,8 @@
 """
 from __future__ import annotations
 
+import hashlib
+import json
 import re
 from datetime import datetime, timezone
 
@@ -12,6 +14,7 @@ import requests
 
 from . import follow
 from .common import ROOT, db, load_yaml, log
+from .topics import topic_catalog
 
 
 def _env() -> dict:
@@ -117,8 +120,7 @@ def sync() -> int:
                            f"（{ai_err[:80]}）；请稍后重试。")
         elif low.startswith("[follow-topic]"):
             m = re.search(r"\[follow-topic\]\s+([A-Za-z0-9_-]+)", title, re.I)
-            cfg = load_yaml("topics.yml") or {}
-            topics = cfg.get("topics") or []
+            topics = topic_catalog(conn)
             tid = m.group(1) if m else ""
             tp = next((t for t in topics if t.get("id") == tid), None)
             if not tp:
@@ -145,6 +147,35 @@ def sync() -> int:
                 conn.execute("UPDATE followed_topics SET active = 0, unfollowed_at = ? WHERE topic_id = ?", (now, tid))
                 conn.commit()
                 msg = f"已取消关注专题「{row['name']}」；历史内容保留。"
+        elif low.startswith("[topic-add]"):
+            name = re.sub(r"^\[topic-add\]\s*", "", title, flags=re.I).strip()
+            body = iss.get("body") or ""
+            m = re.search(r"terms\s*[:：]\s*(.+)", body, re.S | re.I)
+            raw_terms = m.group(1) if m else body
+            terms = [t.strip() for t in re.split(r"[,，\n;；]+", raw_terms) if t.strip()][:12]
+            if not name or not terms:
+                msg = "创建专题失败：请在标题提供专题名称，在正文提供关键词（逗号或换行分隔）。"
+            else:
+                tid = "custom-" + hashlib.sha1(name.encode("utf-8")).hexdigest()[:10]
+                now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                conn.execute(
+                    """INSERT INTO custom_topics(id,name,terms,active,created) VALUES(?,?,?,1,?)
+                       ON CONFLICT(id) DO UPDATE SET name=excluded.name, terms=excluded.terms, active=1""",
+                    (tid, name, json.dumps(terms, ensure_ascii=False), now))
+                conn.commit()
+                msg = f"已创建手动专题「{name}」（{len(terms)} 个关键词）。"
+        elif low.startswith("[topic-remove]"):
+            m = re.search(r"\[topic-remove\]\s+([A-Za-z0-9_-]+)", title, re.I)
+            tid = m.group(1) if m else ""
+            row = conn.execute("SELECT name FROM custom_topics WHERE id=? AND active != 0", (tid,)).fetchone()
+            now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            if row:
+                conn.execute("UPDATE custom_topics SET active=0 WHERE id=?", (tid,))
+                conn.execute("UPDATE followed_topics SET active=0, unfollowed_at=? WHERE topic_id=?", (now, tid))
+                conn.commit()
+                msg = f"已停用手动专题「{row['name']}」。"
+            else:
+                msg = "未找到该手动专题。"
         else:
             continue
         try:

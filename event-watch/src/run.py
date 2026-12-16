@@ -14,6 +14,7 @@ from .topics import build_topics
 from .regions import build_regions
 from .localize import attach as attach_localizations
 from .official import build_official, build_source_health
+from .auto_topics import refresh_auto_topics
 
 
 def load_follows(conn) -> list[dict]:
@@ -98,6 +99,7 @@ def main(argv=None) -> int:
     follows = load_follows(conn)
     meta = {"articles": conn.execute("SELECT COUNT(*) FROM articles").fetchone()[0],
             "events": n_events, "sources": len(sources), "community": len(community_rows)}
+    refresh_auto_topics(conn)
     topics = build_topics(conn)
     regions = build_regions(conn)
     attach_localizations(conn, topics, regions, max_new=20)

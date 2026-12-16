@@ -129,6 +129,12 @@ def db() -> sqlite3.Connection:
       source_id TEXT PRIMARY KEY, last_attempt TEXT, last_success TEXT,
       status TEXT, n_items INTEGER DEFAULT 0, error TEXT
     );
+    CREATE TABLE IF NOT EXISTS custom_topics(
+      id TEXT PRIMARY KEY, name TEXT, terms TEXT, active INTEGER DEFAULT 1, created TEXT
+    );
+    CREATE TABLE IF NOT EXISTS auto_topics(
+      id TEXT PRIMARY KEY, name TEXT, anchors TEXT, terms TEXT, updated TEXT
+    );
     """)
     cols = {r[1] for r in conn.execute("PRAGMA table_info(events)")}
     if "domain" not in cols:

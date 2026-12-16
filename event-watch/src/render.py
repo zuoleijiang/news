@@ -225,7 +225,7 @@ def _action_ui_script() -> str:
     return f"""<div id="gh-modal" class="gh-modal" hidden>
 <div class="gh-box"><h3>连接 GitHub（仅首次）</h3>
 <p class="stats" id="gh-msg"></p>
-<p class="stats">粘贴有本仓库 Issues 写权限的 GitHub Token（Fine-grained token 即可）。Token 只保存在本浏览器 localStorage，只发送到 api.github.com。</p>
+<p class="stats">粘贴有本仓库 Issues 写权限的 GitHub Token（Fine-grained token 即可）。Token 只保存在本浏览器 localStorage，只发送到 api.github.com。<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">创建 Token →</a></p>
 <input id="gh-token" type="password" autocomplete="off" placeholder="github_pat_... 或 ghp_...">
 <div class="gh-actions"><button class="follow-btn" id="gh-save">保存并继续</button>
 <button class="follow-btn ghost" id="gh-cancel">取消</button></div></div></div>
@@ -281,15 +281,30 @@ def _action_ui_script() -> str:
       return;
     }}
     var action = btn.dataset.action, id = btn.dataset.id;
+    var issueTitle, issueBody;
+    if (action === 'topic-add') {{
+      var nameEl = document.getElementById('new-topic-name');
+      var termsEl = document.getElementById('new-topic-terms');
+      var name = (nameEl && nameEl.value || '').trim();
+      var terms = (termsEl && termsEl.value || '').trim();
+      if (!name || !terms) {{ status('请填写专题名称和关键词', '#b45309'); return; }}
+      issueTitle = '[topic-add] ' + name;
+      issueBody = 'terms: ' + terms;
+    }} else {{
+      if (!id) {{ status('缺少目标 ID', '#b45309'); return; }}
+      issueTitle = '[' + action + '] ' + id;
+      issueBody = '页面一键操作：' + action + ' ' + id;
+    }}
     var baseline = '';
     try {{ baseline = await (await fetch(location.href, {{cache:'no-store'}})).text(); }} catch(e) {{}}
     btn.disabled = true;
-    status(action === 'follow' ? '正在提交关注…' : (action === 'unfollow' ? '正在提交取消关注…' : '正在提交事件更新…'));
+    status(action === 'follow' ? '正在提交关注…' : (action === 'unfollow' ? '正在提交取消关注…' :
+      (action === 'topic-add' ? '正在创建专题…' : (action === 'topic-remove' ? '正在停用专题…' : '正在提交事件更新…'))));
     try {{
       var res = await fetch('https://api.github.com/repos/' + REPO + '/issues', {{
         method: 'POST',
         headers: {{'Authorization': 'Bearer ' + tok, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json'}},
-        body: JSON.stringify({{title: '[' + action + '] ' + id, body: '页面一键操作：' + action + ' ' + id}})
+        body: JSON.stringify({{title: issueTitle, body: issueBody}})
       }});
       if (res.status === 401 || res.status === 403) throw new Error('Token 无效或权限不足（需要本仓库 Issues 写权限）');
       var data = await res.json();
@@ -605,13 +620,29 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
                 follow_btn = (
                     f' <button class="follow-btn" style="padding:2px 10px;font-size:12px" '
                     f'data-action="follow-topic" data-id="{esc(tp.get("id"))}">关注专题</button>')
+            remove_btn = ""
+            if tp.get("source") == "手动创建":
+                remove_btn = (
+                    f' <button class="follow-btn ghost" style="padding:2px 10px;font-size:12px" '
+                    f'data-action="topic-remove" data-id="{esc(tp.get("id"))}">停用专题</button>')
             parts.append(
                 f'<div class="ev"><div><span class="rank">◆</span><span class="t">{esc(tp.get("name"))}</span> '
-                f'{follow_btn}</div>'
+                f'{follow_btn}{remove_btn}</div>'
                 f'<div class="m">{tp.get("n_articles", 0)} 篇 · {tp.get("n_sources", 0)} 出版方 · '
-                f'{tp.get("n_langs", 0)} 种语言 · {tp.get("n_events", 0)} 个事件 · 话题热度 {tp.get("heat", 0):.2f}'
+                f'{tp.get("n_langs", 0)} 种语言 · {tp.get("n_events", 0)} 个事件 · '
+                f'{esc(tp.get("source") or "配置")} · 话题热度 {tp.get("heat", 0):.2f}'
                 + (f' · {esc(ctry)}' if ctry else "") + '</div>' + heads + '</div>')
-        parts.append('<div class="stats">专题是关键词聚合层，不替代事件级跨语种归并；点击标题看原文。</div>')
+        parts.append('<div class="stats">专题是关键词/实体聚合层，不替代事件级跨语种归并；点击标题看原文。</div>')
+        parts.append(
+            '<details style="margin:12px 0"><summary>＋ 创建手动专题</summary>'
+            '<div style="margin-top:8px">'
+            '<input id="new-topic-name" placeholder="专题名称（如：某地局势）" '
+            'style="width:100%;padding:7px;border:1px solid #cbd5e1;border-radius:6px;margin:4px 0">'
+            '<textarea id="new-topic-terms" rows="2" placeholder="关键词或别名，用逗号或换行分隔" '
+            'style="width:100%;padding:7px;border:1px solid #cbd5e1;border-radius:6px;margin:4px 0"></textarea>'
+            '<button class="follow-btn" data-action="topic-add">提交创建专题</button>'
+            '<span class="follow-note">通过云端创建；创建后可像其他专题一样关注/取消关注</span>'
+            '</div></details>')
 
     if official:
         parts.append('<h2 id="official">官方发布（中文官方来源）</h2>')

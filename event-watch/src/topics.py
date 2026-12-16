@@ -1,12 +1,14 @@
 """专题热点：按主题关键词把跨来源、跨语言的报道聚合起来（轻量话题层）。"""
 from __future__ import annotations
 
+import json
 import re
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 
 from .cluster import detect_countries
 from .common import load_yaml
+from .entities import entity_anchors
 
 
 def _hit(term: str, text: str) -> bool:
@@ -20,7 +22,40 @@ def _topic_url(a: dict) -> str:
     return a.get("url") or ""
 
 
-def build_topics(conn, days: int = 2, limit: int = 6) -> list[dict]:
+def topic_catalog(conn) -> list[dict]:
+    """配置专题 + 手动创建专题 + 自动发现专题。"""
+    cfg = load_yaml("topics.yml") or {}
+    out = []
+    for tp in cfg.get("topics") or []:
+        d = dict(tp)
+        d.setdefault("source", "配置")
+        out.append(d)
+    try:
+        for r in conn.execute(
+                "SELECT id, name, terms FROM custom_topics WHERE active != 0 ORDER BY id").fetchall():
+            try:
+                terms = json.loads(r["terms"] or "[]")
+            except Exception:  # noqa: BLE001
+                terms = []
+            out.append({"id": r["id"], "name": r["name"], "terms": terms, "source": "手动创建"})
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        for r in conn.execute(
+                "SELECT id, name, anchors, terms FROM auto_topics ORDER BY id").fetchall():
+            try:
+                anchors = json.loads(r["anchors"] or "[]")
+                terms = json.loads(r["terms"] or "[]")
+            except Exception:  # noqa: BLE001
+                anchors, terms = [], []
+            out.append({"id": r["id"], "name": r["name"], "anchors": anchors,
+                        "terms": terms, "source": "自动发现"})
+    except Exception:  # noqa: BLE001
+        pass
+    return out
+
+
+def build_topics(conn, days: int = 2, limit: int = 10) -> list[dict]:
     cfg = load_yaml("topics.yml") or {}
     src_cfg = load_yaml("sources.yml") or {}
     pub_map = {s["id"]: (s.get("publisher") or s["id"])
@@ -41,12 +76,16 @@ def build_topics(conn, days: int = 2, limit: int = 6) -> list[dict]:
     except Exception:  # noqa: BLE001
         pass
     out = []
-    for tp in cfg.get("topics") or []:
+    for tp in topic_catalog(conn):
         terms = tp.get("terms") or []
+        anchors = tp.get("anchors") or []
         matched = []
         for a in rows:
             text = ((a.get("title") or "") + " " + (a.get("summary") or "")).lower()
-            if any(_hit(t, text) for t in terms):
+            if anchors:
+                if all(x in entity_anchors(text) for x in anchors):
+                    matched.append(a)
+            elif any(_hit(t, text) for t in terms):
                 matched.append(a)
         if not matched:
             continue
@@ -90,6 +129,7 @@ def build_topics(conn, days: int = 2, limit: int = 6) -> list[dict]:
             "event_ids": sorted(event_ids),
             "n_events": len(event_ids),
             "followed": tp.get("id") in followed_ids,
+            "source": tp.get("source") or "配置",
         })
     out.sort(key=lambda x: x["heat"], reverse=True)
     return out[:limit]
