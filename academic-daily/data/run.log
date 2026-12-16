@@ -1136,3 +1136,34 @@
 [2026-12-16 13:54:14] europepmc[W3]: 34 records (days=5)
 [2026-12-16 13:54:15] pubmed[W3]: 80 records
 [2026-12-16 13:54:38] feishu[zhang-test] push ok
+[2026-12-16 14:09:36] run start days=5 top=8 ai=True
+[2026-12-16 14:10:25] europepmc[B3]: 190 records (days=5)
+[2026-12-16 14:11:19] europepmc B3 failed: GET failed https://www.ebi.ac.uk/europepmc/webservices/rest/search: HTTP 503
+[2026-12-16 14:11:21] pubmed[B3]: 117 records
+[2026-12-16 14:11:29] europepmc[B1]: 200 records (days=5)
+[2026-12-16 14:11:32] europepmc[B1]: 34 records (days=5)
+[2026-12-16 14:11:34] pubmed[B1]: 120 records
+[2026-12-16 14:11:50] europepmc[B2]: 36 records (days=5)
+[2026-12-16 14:12:15] europepmc[B2]: 2 records (days=5)
+[2026-12-16 14:12:16] pubmed[B2]: 68 records
+[2026-12-16 14:13:14] europepmc[B4]: 200 records (days=5)
+[2026-12-16 14:14:19] europepmc[B4]: 13 records (days=5)
+[2026-12-16 14:14:20] pubmed[B4]: 120 records
+[2026-12-16 14:15:26] europepmc[B5]: 299 records (days=30)
+[2026-12-16 14:16:30] europepmc[B5]: 15 records (days=30)
+[2026-12-16 14:16:31] pubmed[B5]: 88 records
+[2026-12-16 14:16:33] arxiv: 300 records
+[2026-12-16 14:17:36] ai digest: 35/35
+[2026-12-16 14:17:40] news fetched: 13 matched, returning 13
+[2026-12-16 14:17:40] run done {'received': 1742, 'kept': 136, 'selected': 35, 'dropped_no_anchor': 435, 'dropped_no_match': 647, 'dropped_admission': 54, 'dropped_insitu': 0, 'dropped_cross_domain_dup': 7} ai=35
+[2026-12-16 14:17:40] feishu lilab_daily skipped: outside daily 08:30 window (22:17)
+[2026-12-16 14:18:52] europepmc[W1]: 59 records (days=5)
+[2026-12-16 14:18:56] europepmc[W1]: 12 records (days=5)
+[2026-12-16 14:18:57] pubmed[W1]: 80 records
+[2026-12-16 14:19:10] europepmc[W2]: 200 records (days=5)
+[2026-12-16 14:19:20] europepmc[W2]: 66 records (days=5)
+[2026-12-16 14:19:21] pubmed[W2]: 80 records
+[2026-12-16 14:20:50] europepmc[W3]: 200 records (days=5)
+[2026-12-16 14:20:55] europepmc[W3]: 34 records (days=5)
+[2026-12-16 14:20:57] pubmed[W3]: 80 records
+[2026-12-16 14:20:57] feishu zhang_daily skipped: outside daily 08:30 window (22:20)
