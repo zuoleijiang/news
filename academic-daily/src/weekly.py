@@ -313,6 +313,67 @@ _GROUP_ORDER = {fid: (gi, fi) for gi, (_, _, ids) in enumerate(WEEKLY_GROUPS) fo
 _GROUP_NAMES = {gid: name for gid, name, _ in WEEKLY_GROUPS}
 
 
+DOMESTIC_CATS = [
+    ("AI与数字", ["人工智能", "大模型", "机器人", "人形机器人", "具身智能", "芯片", "半导体", "量子", "算力", "计算机", "数据", "开源", "软件"]),
+    ("空天与国防", ["航天", "火箭", "卫星", "空间站", "探月", "火星", "军工", "国防", "军事科技", "无人机", "低空经济", "航空", "飞机"]),
+    ("能源与制造", ["新能源", "电池", "核能", "核电", "核工业", "聚变", "制造", "装备", "汽车", "电动车", "储能", "电网", "光伏", "风电", "材料"]),
+    ("生物医药与农业", ["生物医药", "创新药", "医疗器械", "临床", "农业", "育种", "种业", "基因", "疫苗", "医院", "生态", "植物"]),
+    ("综合科技与政策", ["科技", "研发", "突破", "政策", "规划", "攻关", "产业链", "供应链", "国产", "高校", "科研", "成果", "China", "Chinese", "Beijing", "Shanghai", "Shenzhen"]),
+]
+
+
+def _domestic_cat(it):
+    text = ((it.get("title") or "") + " " + (it.get("summary") or "")).lower()
+    for name, kws in DOMESTIC_CATS:
+        if any(k.lower() in text for k in kws):
+            return name
+    return "其他"
+
+
+def _pick_domestic(cand, quota, used, used_titles):
+    """国内补充：按主题轮转并限制单一来源，保证信息面广度。"""
+    pools = {name: [] for name, _ in DOMESTIC_CATS}
+    for it in cand:
+        pools.setdefault(_domestic_cat(it), []).append(it)
+    chosen, src_counts, cat_counts = [], {}, {}
+    order = [n for n, _ in DOMESTIC_CATS] + ["其他"]
+    # 第一轮每主题最多 3 条、每来源最多 2 条，轮转取用
+    while len(chosen) < quota:
+        added = False
+        for cat in order:
+            if cat_counts.get(cat, 0) >= 3:
+                continue
+            for it in pools.get(cat, []):
+                if it["_key"] in used or _similar_any(it["title"], used_titles):
+                    continue
+                src = (it.get("source") or "").strip()
+                if src and src_counts.get(src, 0) >= 2:
+                    continue
+                used.add(it["_key"]); used_titles.append(it["title"])
+                chosen.append({"item": it, "summary_zh": "", "why": ""})
+                src_counts[src] = src_counts.get(src, 0) + 1
+                cat_counts[cat] = cat_counts.get(cat, 0) + 1
+                added = True
+                break
+            if len(chosen) >= quota:
+                break
+        if not added:
+            break
+    # 不足时放宽来源上限，但仍避免同一来源刷屏
+    for it in cand:
+        if len(chosen) >= quota:
+            break
+        if it["_key"] in used or _similar_any(it["title"], used_titles):
+            continue
+        src = (it.get("source") or "").strip()
+        if src and src_counts.get(src, 0) >= 4:
+            continue
+        used.add(it["_key"]); used_titles.append(it["title"])
+        chosen.append({"item": it, "summary_zh": "", "why": ""})
+        src_counts[src] = src_counts.get(src, 0) + 1
+    return chosen
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="科研周报：各领域 1–3 条本周大事件")
     ap.add_argument("--days", type=int, default=7)
@@ -348,11 +409,13 @@ def main(argv=None) -> int:
                 continue
             scored.append((hits, it["_dt"], it))
         scored.sort(key=lambda x: (x[0], x[1]), reverse=True)
-        field_pools[fid] = [x[2] for x in scored[:cand_n]]
+        pool_n = max(cand_n, 120) if fid == "domestic" else cand_n
+        field_pools[fid] = [x[2] for x in scored[:pool_n]]
 
     used, used_titles, results = set(), [], []
+    select_fields = sorted(fields, key=lambda f: 0 if f.get("id") == "domestic" else 1)
 
-    for f in fields:
+    for f in select_fields:
         fid = f.get("id") or f.get("name")
         cand, cand_titles = [], []
         for it in field_pools.get(fid, []):
@@ -365,6 +428,11 @@ def main(argv=None) -> int:
             if len(cand) >= cand_n:
                 break
 
+        if fid == "domestic" and args.no_llm:
+            chosen = _pick_domestic(cand, int(f.get("quota", 12)), used, used_titles)
+            results.append({"field": f, "chosen": chosen})
+            print(f"{f['name']}: {len(chosen)} 条")
+            continue
         chosen = []
         if cand and KEY and not args.no_llm:
             lines = "\n".join(f"[{i}] ({c.get('published_iso','')[:10]}) {c['title']} — {c['source']}"
@@ -425,6 +493,8 @@ def main(argv=None) -> int:
         results.append({"field": f, "chosen": chosen})
         print(f"{f['name']}: {len(chosen)} 条")
 
+    by_field = {r["field"].get("id"): r for r in results}
+    results = [by_field[f.get("id")] for f in fields if f.get("id") in by_field]
     end_dt = now_cn()
     start = (end_dt - timedelta(days=args.days)).strftime("%Y-%m-%d")
     end = end_dt.strftime("%Y-%m-%d")

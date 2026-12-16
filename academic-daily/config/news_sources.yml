@@ -51,6 +51,14 @@ feeds:
   url: https://www.qbitai.com/feed
 - name: 科学网
   url: https://news.sciencenet.cn/xml/news-0.aspx
+- name: 中国新闻网
+  url: https://www.chinanews.com.cn/rss/scroll-news.xml
+- name: 人民网时政
+  url: http://www.people.com.cn/rss/politics.xml
+- name: 人民网财经
+  url: http://www.people.com.cn/rss/finance.xml
+- name: 钛媒体
+  url: https://www.tmtpost.com/rss
 keywords:
 - cryo-em
 - cryo-et
