@@ -1,3 +1,7 @@
+concurrency:
+  group: news-cloud-pipeline
+  cancel-in-progress: false
+
 name: cloud-pipeline
 
 on:
