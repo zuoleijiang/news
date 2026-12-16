@@ -13,11 +13,13 @@ import re
 import time
 from datetime import datetime, timedelta, timezone
 from difflib import SequenceMatcher
+from html import escape
 
 import requests
 import yaml
 
 from .common import CONFIG, OUT, load_env_file, log
+from .fetch import TERMS_B1, TERMS_B2, TERMS_B3, fetch_europepmc
 from .news import _parse, _session, parse_dt
 
 load_env_file()
@@ -59,6 +61,19 @@ border-bottom:2px solid #e2e8f0;margin-bottom:4px}
 .w:before{content:"为什么重要 · ";color:#94a3b8}
 .meta{font-size:12px;color:#94a3b8;margin-top:5px}
 .empty{font-size:13.5px;color:#94a3b8;padding:12px 0 14px}
+section.mustread{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px 8px;margin:16px 0;border-top:4px solid #0f766e}
+.mr-head h2{font-size:18px;margin:0 0 4px;color:#0f172a}
+.mr-head .sub{font-size:13px}
+.mr-block{border-top:1px dashed var(--line);padding:10px 0 2px;margin-top:8px}
+.mr-block h3{font-size:15px;margin:0 0 4px;color:#0f172a}
+.mr-item{padding:10px 0;border-top:1px dashed #e2e8f0}
+.mr-item:first-of-type{border-top:none}
+.mr-item .t{font-weight:600;font-size:14.5px;line-height:1.5}
+.mr-item .t a{color:#0f172a}
+.mr-item .s{font-size:13.5px;color:#0f172a;background:#f0f9ff;border-left:3px solid #38bdf8;padding:5px 9px;margin:5px 0;border-radius:0 6px 6px 0}
+.mr-item .w{font-size:13px;color:#475569}
+.mr-item .meta{font-size:11.5px;margin-top:4px}
+.mr-badge{display:inline-block;font-size:11px;color:#fff;background:#0f766e;border-radius:9px;padding:1px 7px;margin-right:4px}
 a{color:#1d4ed8;text-decoration:none}
 footer{margin-top:24px;font-size:12px;color:#94a3b8;line-height:1.9;border-top:1px solid var(--line);padding-top:12px}
 @media(max-width:480px){h1{font-size:21px}.field-head h2{font-size:16.5px}}
@@ -173,6 +188,184 @@ def _similar_any(title: str, used_titles: list) -> bool:
     return any(_similar_titles(title, t) for t in used_titles)
 
 
+MR_KEYWORDS = {
+    "B1": ["ribosom", "translation initiation", "translation elongation", "translation termination",
+           "translation regulation", "trna", "eif2", "eif3", "eif4e", "eif4g", "4e-bp", "eef1",
+           "eef2", "gcn2", "uorf", "ires", "frameshift", "ribosome profiling", "ribo-seq",
+           "polysome", "ribosome rescue", "ribosome quality control", "hibernation", "dormancy"],
+    "B2": ["mitoribosome", "mitochondrial ribosome", "mitochondrial translation", "mt-mrna",
+           "mt-trna", "mtif2", "mtif3", "mteftu", "mtefg1", "mtrf1", "mtrfr", "c12orf65",
+           "mitochondrial codon", "mitochondrial transfer", "mitochondrial transplantation",
+           "mitochondrial donation", "mitochondrial replacement", "mtdna editing", "mitotalen",
+           "ddcbe", "mitochondrial medicine", "tunneling nanotubes", "mitocaption", "circulating mtdna"],
+    "B3": ["cryo-em", "cryo-et", "cryo-electron", "cryo electron", "single-particle", "single particle",
+           "subtomogram", "cryodrgn", "3dflex", "modelangelo", "microed", "cryo-fib", "lamella",
+           "ctf refinement", "3d refinement", "particle picking", "electron microscopy",
+           "electron tomography", "structural basis", "cryo-em structure", "cryo-et structure"],
+}
+MR_SECTIONS = [
+    ("B1", "B1 · 翻译调控必读", "结构/因子/机制/翻译调控", 2),
+    ("B2", "B2 · 线粒体翻译必读", "mitoribosome / 线粒体翻译机器 / 线粒体翻译新奇方向", 2),
+    ("B3", "B3 · 冷冻电镜技术必读", "原位 cryo-ET / AI 工具 / 方法学", 2),
+    ("cross", "交叉必读 · B1/B2/B3 任意两领域及以上", "三个关注领域的交叉论文", 2),
+]
+
+
+def _mr_key(rec: dict) -> str:
+    return (rec.get("doi") or re.sub(r"\W+", "", (rec.get("title") or "").lower())[:80]).lower()
+
+
+def fetch_must_read_pool(days: int) -> list[dict]:
+    pool = {}
+    for dom, terms in (("B1", TERMS_B1), ("B2", TERMS_B2), ("B3", TERMS_B3)):
+        try:
+            recs = fetch_europepmc(days=days, limit=80, terms=terms, domain=dom)
+        except Exception as e:  # noqa: BLE001
+            log(f"must-read fetch {dom} failed: {e}")
+            continue
+        for r in recs:
+            if r.get("is_preprint"):
+                continue
+            title = r.get("title") or ""
+            if re.match(r"^\s*(corrigendum|erratum|retraction|retracted|correction|editorial|comment|reply|letter|perspective|commentary)\b", title, re.I):
+                continue
+            if len(r.get("abstract") or "") < 80:
+                continue
+            key = _mr_key(r)
+            if not key:
+                continue
+            entry = pool.get(key)
+            if not entry:
+                entry = {"key": key, "rec": r, "domains": set(), "query_domains": set()}
+                pool[key] = entry
+            entry["query_domains"].add(dom)
+            text = (title + " " + (r.get("abstract") or "")).lower()
+            for d, kws in MR_KEYWORDS.items():
+                if any(k in text for k in kws):
+                    entry["domains"].add(d)
+    for e in pool.values():
+        e["domains"] |= e["query_domains"]
+    log(f"must-read pool: {len(pool)}")
+    return list(pool.values())
+
+
+def _mr_rank(pool: list[dict], dom: str, limit: int = 14) -> list[dict]:
+    if dom == "cross":
+        arr = [p for p in pool if len(p["domains"]) >= 2]
+    else:
+        arr = [p for p in pool if dom in p["domains"]]
+
+    def score(p):
+        r = p["rec"]
+        text = ((r.get("title") or "") + " " + (r.get("abstract") or "")).lower()
+        title = (r.get("title") or "").lower()
+        hits = title_hits = 0
+        for d in p["domains"]:
+            for k in MR_KEYWORDS[d]:
+                if k in text:
+                    hits += 1
+                    if k in title:
+                        title_hits += 1
+        return (title_hits, hits, r.get("pub_date") or "")
+
+    arr.sort(key=score, reverse=True)
+    return arr[:limit]
+
+
+def _mr_pick(label: str, desc: str, candidates: list[dict], quota: int,
+             no_llm: bool) -> list[dict]:
+    if not candidates:
+        return []
+    fallback = [{"entry": p, "summary_zh": "", "why": ""} for p in candidates[:quota]]
+    if no_llm or not KEY:
+        return fallback
+    lines = []
+    for i, p in enumerate(candidates, 1):
+        r = p["rec"]
+        abs_txt = re.sub(r"\s+", " ", r.get("abstract") or "")[:420]
+        lines.append(f"[{i}] {r.get('title')} — {r.get('journal', '')} ({r.get('pub_date', '')})\n摘要：{abs_txt}")
+    prompt = f"""栏目：{label}（{desc}）
+以下是本周 Europe PMC 候选论文，请选出最值得读的至多 {quota} 篇。
+要求：只选与栏目主题直接相关、有实质进展的论文；不相关不要选，宁缺毋滥。
+输出 JSON 数组，每条 {{"i": 序号, "summary_zh": "中文一句话结论（≤60字）", "why": "为什么必读（≤35字）"}}。只输出 JSON，不要复述候选。
+
+{chr(10).join(lines)}"""
+    try:
+        txt = _chat("你是科研编辑，负责从一周论文中挑选领域必读篇目。只输出 JSON。", prompt, 1400)
+        arr = _parse_json(txt)
+        out, seen = [], set()
+        if isinstance(arr, list):
+            for x in arr:
+                if len(out) >= quota or not isinstance(x, dict):
+                    continue
+                try:
+                    i = int(x.get("i"))
+                except Exception:  # noqa: BLE001
+                    continue
+                if not 1 <= i <= len(candidates):
+                    continue
+                p = candidates[i - 1]
+                if p["key"] in seen:
+                    continue
+                seen.add(p["key"])
+                out.append({"entry": p, "summary_zh": str(x.get("summary_zh") or "")[:140],
+                            "why": str(x.get("why") or "")[:90]})
+        if out:
+            return out
+    except Exception as e:  # noqa: BLE001
+        log(f"must-read pick failed {label}: {e}")
+    return fallback
+
+
+def build_must_read_sections(pool: list[dict], no_llm: bool) -> list[dict]:
+    used = set()
+    chosen = {}
+    labels = {s[0]: s for s in MR_SECTIONS}
+    # 先选交叉，避免交叉篇目在单一领域里重复
+    _, clabel, cdesc, cquota = labels["cross"]
+    cross = _mr_pick(clabel, cdesc, _mr_rank(pool, "cross"), cquota, no_llm)
+    chosen["cross"] = cross
+    used.update(x["entry"]["key"] for x in cross)
+    for dom in ("B1", "B2", "B3"):
+        _, label, desc, quota = labels[dom]
+        cands = [p for p in _mr_rank(pool, dom) if p["key"] not in used]
+        picked = _mr_pick(label, desc, cands, quota, no_llm)
+        chosen[dom] = picked
+        used.update(x["entry"]["key"] for x in picked)
+    return [
+        {"id": sid, "label": labels[sid][1], "desc": labels[sid][2], "items": chosen.get(sid) or []}
+        for sid in ("B1", "B2", "B3", "cross")
+    ]
+
+
+def render_must_read(sections: list[dict]) -> str:
+    parts = ['<section class="mustread" id="must-read"><div class="mr-head">'
+             '<h2>必读篇目 · 三个关注领域各自与交叉</h2>'
+             '<div class="sub">从本周 Europe PMC 期刊论文中筛选；B1=翻译调控，B2=线粒体翻译，B3=冷冻电镜；交叉=任意两领域及以上</div></div>']
+    for sec in sections:
+        parts.append(f'<div class="mr-block"><h3>{escape(sec["label"])}</h3>')
+        if not sec["items"]:
+            parts.append('<div class="empty">本周暂无匹配论文</div>')
+        for ch in sec["items"]:
+            p = ch["entry"]
+            r = p["rec"]
+            url = r.get("url") or (f"https://doi.org/{r['doi']}" if r.get("doi") else "")
+            title = f'<a href="{escape(url)}" target="_blank" rel="noopener">{escape(r.get("title") or "")}</a>' if url else escape(r.get("title") or "")
+            doms = " × ".join(d for d in ("B1", "B2", "B3") if d in p["domains"])
+            meta = " · ".join(x for x in [r.get("journal") or "", r.get("pub_date") or ""] if x)
+            doi = (f' · <a href="https://doi.org/{escape(r["doi"])}" target="_blank" rel="noopener">DOI</a>'
+                   if r.get("doi") else "")
+            parts.append(
+                f'<div class="mr-item"><div class="t"><span class="mr-badge">{escape(doms)}</span>'
+                f'{title}</div>'
+                + (f'<div class="s">{escape(ch["summary_zh"])}</div>' if ch.get("summary_zh") else "")
+                + (f'<div class="w">为什么必读：{escape(ch["why"])}</div>' if ch.get("why") else "")
+                + f'<div class="meta">{escape(meta)}{doi}</div></div>')
+        parts.append('</div>')
+    parts.append('</section>')
+    return "".join(parts)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="科研周报：各领域 1–3 条本周大事件")
     ap.add_argument("--days", type=int, default=7)
@@ -182,9 +375,19 @@ def main(argv=None) -> int:
 
     wcfg = yaml.safe_load(open(CONFIG / "weekly_fields.yml", encoding="utf-8")) or {}
     fields = wcfg.get("fields") or []
+    # 固定栏目「产业政策与学术生态」始终放最后
+    fields = sorted(fields, key=lambda f: 1 if (f.get("fixed_column") or f.get("id") == "industry") else 0)
     cand_n = int(wcfg.get("candidate_per_field", 15))
     items = fetch_all(args.days)
     items = uniq_by_key(items)
+
+    must_sections = []
+    try:
+        must_pool = fetch_must_read_pool(args.days)
+        must_sections = build_must_read_sections(must_pool, no_llm=args.no_llm)
+        log("must-read: " + ", ".join(f"{s['id']}={len(s['items'])}" for s in must_sections))
+    except Exception as e:  # noqa: BLE001
+        log(f"must-read failed: {e}")
 
     used, used_titles, results = set(), [], []
     for f in fields:
@@ -256,7 +459,9 @@ def main(argv=None) -> int:
              f'<header class="hero"><h1>科研周报</h1>'
              f'<div class="sub">{start} ~ {end} · 各主要领域本周大事件 · 每领域 1–3 条</div>'
              f'<div class="stats">共 {len(results)} 个栏目 · {sum(len(r["chosen"]) for r in results)} 条 · 不深入分析</div></header>']
-    parts.append('<div class="toc">' + "".join(
+    if must_sections:
+        parts.append(render_must_read(must_sections))
+    parts.append('<div class="toc">' + ('<a href="#must-read">必读篇目</a>' if must_sections else '') + "".join(
         f'<a href="#f-{r["field"].get("id", i)}">{r["field"]["name"]}</a>'
         for i, r in enumerate(results)) + '</div>')
     for i, r in enumerate(results):
