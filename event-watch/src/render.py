@@ -58,8 +58,17 @@ h3{font-size:13px;margin:14px 0 4px;color:#64748b;font-weight:600;letter-spacing
 .ai-li{font-size:14px;margin:5px 0;line-height:1.6}
 .ai-li ul{margin:4px 0}
 .follow-btn{display:inline-block;padding:7px 16px;border-radius:18px;background:#0f766e;color:#fff;
-            font-size:14px;font-weight:600;text-decoration:none;margin:6px 0 2px}
+            font-size:14px;font-weight:600;text-decoration:none;margin:6px 0 2px;border:none;cursor:pointer;font-family:inherit}
+.follow-btn[disabled]{opacity:.55;cursor:wait}
+.follow-btn.ghost{background:#64748b}
 .follow-note{font-size:12px;color:#94a3b8;margin-left:8px}
+.follow-fallback{font-size:12px;color:#94a3b8;margin-left:8px}
+.gh-modal{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:120;display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;overflow:auto}
+.gh-modal[hidden]{display:none}
+.gh-box{background:#fff;border-radius:12px;max-width:440px;width:100%;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.gh-box h3{margin:0 0 8px;font-size:16px;color:#0f172a}
+.gh-box input{width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font:13px/1.4 monospace;margin:8px 0}
+.gh-box .gh-actions{display:flex;gap:8px;margin-top:8px}
 details{margin:10px 0}
 summary{cursor:pointer;color:#64748b;font-size:14px;padding:4px 0}
 footer{margin-top:26px;font-size:12px;color:#94a3b8;border-top:1px solid #e2e8f0;padding-top:12px;line-height:1.9}
@@ -188,7 +197,132 @@ def _github_refresh_url(fid: int) -> str:
     return f"https://github.com/{user}/{repo}/issues/new?title={t}&body={body}"
 
 
-def render_event(ev: dict, members: list[dict], sources: dict) -> str:
+def _gh_owner_repo():
+    env = {}
+    p = ROOT.parent / "github.env"
+    try:
+        if p.exists():
+            for line in p.read_text(encoding="utf-8-sig").splitlines():
+                if "=" in line and not line.strip().startswith("#"):
+                    k, v = line.split("=", 1)
+                    env[k.strip()] = v.strip()
+    except Exception:  # noqa: BLE001
+        pass
+    return env.get("GITHUB_USER", ""), env.get("GITHUB_REPO", "")
+
+
+def _action_ui_script() -> str:
+    user, repo = _gh_owner_repo()
+    repo_full = f"{user}/{repo}" if user and repo else ""
+    return f"""<div id="gh-modal" class="gh-modal" hidden>
+<div class="gh-box"><h3>连接 GitHub（仅首次）</h3>
+<p class="stats" id="gh-msg"></p>
+<p class="stats">粘贴有本仓库 Issues 写权限的 GitHub Token（Fine-grained token 即可）。Token 只保存在本浏览器 localStorage，只发送到 api.github.com。</p>
+<input id="gh-token" type="password" autocomplete="off" placeholder="github_pat_... 或 ghp_...">
+<div class="gh-actions"><button class="follow-btn" id="gh-save">保存并继续</button>
+<button class="follow-btn ghost" id="gh-cancel">取消</button></div></div></div>
+<script>
+(function(){{
+  var REPO = {json.dumps(repo_full)};
+  var KEY = 'eventwatch_gh_token';
+  var pending = null;
+  var modal = document.getElementById('gh-modal');
+  var msg = document.getElementById('gh-msg');
+  var input = document.getElementById('gh-token');
+  function sleep(ms){{ return new Promise(function(r){{ setTimeout(r, ms); }}); }}
+  function getToken() {{ try {{ return localStorage.getItem(KEY) || ''; }} catch(e) {{ return ''; }} }}
+  function setToken(t) {{ try {{ localStorage.setItem(KEY, t); }} catch(e) {{}} }}
+  function status(text, color) {{
+    var el = document.getElementById('action-status');
+    if (!el) return;
+    el.textContent = text || '';
+    el.style.color = color || '#0f766e';
+  }}
+  function showModal(text, btn) {{
+    pending = btn; msg.textContent = text; input.value = '';
+    if (modal) modal.hidden = false;
+    if (input) input.focus();
+  }}
+  async function fetchComments(num, tok) {{
+    try {{
+      var r = await fetch('https://api.github.com/repos/' + REPO + '/issues/' + num + '/comments',
+        {{headers: {{'Authorization': 'Bearer ' + tok, 'Accept': 'application/vnd.github+json'}}}});
+      if (r.ok) {{ var a = await r.json(); if (a.length) return a[a.length - 1].body || ''; }}
+    }} catch(e) {{}}
+    return '';
+  }}
+  async function waitIssue(num, tok) {{
+    for (var i = 0; i < 60; i++) {{
+      await sleep(5000);
+      try {{
+        var r = await fetch('https://api.github.com/repos/' + REPO + '/issues/' + num,
+          {{headers: {{'Authorization': 'Bearer ' + tok, 'Accept': 'application/vnd.github+json'}}}});
+        if (!r.ok) continue;
+        var iss = await r.json();
+        if (iss.state === 'closed') return (await fetchComments(num, tok)) || '云端已处理';
+      }} catch(e) {{}}
+      if (i % 4 === 0) status('云端处理中…（约 ' + ((i + 1) * 5) + ' 秒）');
+    }}
+    throw new Error('云端处理超时，请稍后刷新页面');
+  }}
+  async function runAction(btn) {{
+    if (!REPO) {{ status('未配置 GitHub 仓库', '#b45309'); return; }}
+    var tok = getToken();
+    if (!tok) {{
+      showModal('首次使用需连接 GitHub：粘贴 Token 后会自动继续本次操作。', btn);
+      return;
+    }}
+    var action = btn.dataset.action, id = btn.dataset.id;
+    var baseline = '';
+    try {{ baseline = await (await fetch(location.href, {{cache:'no-store'}})).text(); }} catch(e) {{}}
+    btn.disabled = true;
+    status(action === 'follow' ? '正在提交关注…' : (action === 'unfollow' ? '正在提交取消关注…' : '正在提交事件更新…'));
+    try {{
+      var res = await fetch('https://api.github.com/repos/' + REPO + '/issues', {{
+        method: 'POST',
+        headers: {{'Authorization': 'Bearer ' + tok, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json'}},
+        body: JSON.stringify({{title: '[' + action + '] ' + id, body: '页面一键操作：' + action + ' ' + id}})
+      }});
+      if (res.status === 401 || res.status === 403) throw new Error('Token 无效或权限不足（需要本仓库 Issues 写权限）');
+      var data = await res.json();
+      if (!res.ok) throw new Error(data.message || ('HTTP ' + res.status));
+      status('已提交（issue #' + data.number + '），云端处理中…');
+      var doneMsg = await waitIssue(data.number, tok);
+      status(doneMsg + '；等待页面发布…');
+      if (!baseline) {{ await sleep(45000); location.reload(); return; }}
+      for (var i = 0; i < 36; i++) {{
+        await sleep(5000);
+        try {{
+          var rr = await fetch(location.href.split('#')[0] + '?t=' + Date.now(), {{cache:'no-store'}});
+          if (rr.ok && (await rr.text()) !== baseline) {{ location.reload(); return; }}
+        }} catch(e) {{}}
+      }}
+      status('云端已处理，页面尚未同步，请稍后手动刷新', '#b45309');
+    }} catch(e) {{
+      if (String(e.message || '').indexOf('Token') >= 0) {{ try {{ localStorage.removeItem(KEY); }} catch(x) {{}} }}
+      status('操作失败：' + (e.message || e), '#b45309');
+    }} finally {{
+      if (document.body.contains(btn)) btn.disabled = false;
+    }}
+  }}
+  document.querySelectorAll('[data-action]').forEach(function(b){{
+    b.addEventListener('click', function(ev){{ ev.preventDefault(); runAction(b); }});
+  }});
+  var save = document.getElementById('gh-save');
+  if (save) save.addEventListener('click', function(){{
+    var t = (input.value || '').trim();
+    if (!t) {{ msg.textContent = '请粘贴 GitHub Token'; return; }}
+    setToken(t); modal.hidden = true;
+    var btn = pending; pending = null;
+    if (btn) runAction(btn);
+  }});
+  var cancel = document.getElementById('gh-cancel');
+  if (cancel) cancel.addEventListener('click', function(){{ modal.hidden = true; pending = null; }});
+}})();
+</script>"""
+
+
+def render_event(ev: dict, members: list[dict], sources: dict, followed_id: int | None = None) -> str:
     occ = [c for c in (ev["countries"] or "").split(",") if c]
     media_codes = Counter(m["country"] for m in members if m["country"])
     mtypes = sorted({m["mtype"] for m in members})
@@ -241,15 +375,20 @@ def render_event(ev: dict, members: list[dict], sources: dict) -> str:
         tags = []
     tag_html = "".join(f'<span class="chip">{esc(t)}</span>' for t in tags)
     follow_url = _github_issue_url(ev["id"], ev["title"])
-    follow_html = (
-        (f'<a class="follow-btn" href="{esc(follow_url)}" target="_blank" rel="noopener">★ 关注此事件</a>'
-         f'<span class="follow-note">点击后在 GitHub 新建一条 issue，下次自动任务会同步为关注事件</span>')
-        if follow_url else
-        f'<div class="stats">关注此事件：<code>python -m src.follow add {esc(ev["id"])}</code></div>'
-    )
+    if followed_id:
+        follow_html = (
+            f'<a class="follow-btn" href="follows/{followed_id}.html">已关注 · 查看关注页</a> '
+            f'<button class="follow-btn ghost" data-action="unfollow" data-id="{followed_id}">取消关注</button>'
+            f'<span class="follow-note">一键取消；历史内容保留</span>')
+    else:
+        follow_html = (
+            f'<button class="follow-btn" data-action="follow" data-id="{esc(ev["id"])}">★ 关注此事件</button>'
+            + (f' <a class="follow-fallback" href="{esc(follow_url)}" target="_blank" rel="noopener">'
+               f'无法直连？GitHub 提交</a>' if follow_url else ""))
     return (_head(ev["title"]) +
             f'<a class="back" href="../index.html">← 返回热点榜</a>'
-            f'<div class="stats">{follow_html} ｜ 本地命令：<code>python -m src.follow add {esc(ev["id"])}</code></div>'
+            f'<div class="stats">{follow_html}</div>'
+            f'<div id="action-status" class="stats" style="color:#0f766e"></div>'
             f'<header><h1>{esc(ev["title"])}</h1>'
             f'<div class="sub">{ev["n_articles"]} 篇报道 · {ev["n_sources"]} 个独立来源 · 转载 {ev.get("n_reposts", 0)} 篇 · 热度 {ev["heat"]:.2f} · {esc(dom)}</div>'
             f'<div class="stats">发生地：{country_chips or "未识别"} {tag_html}</div></header>'
@@ -258,7 +397,8 @@ def render_event(ev: dict, members: list[dict], sources: dict) -> str:
             f'<h2>地点</h2><div class="stats">橙点=事件发生地，蓝点=媒体所在地（连线仅示意）</div>'
             + _map_svg(occ, mcodes) +
             f'<h2>全部报道</h2><ul class="reports">{"".join(reports)}</ul>'
-            f'<footer>项目 A · 事件观察台（P0）· 自动聚类结果，可能有误；数据以原文为准。</footer></body></html>')
+            f'<footer>项目 A · 事件观察台（P0）· 自动聚类结果，可能有误；数据以原文为准。</footer>'
+            + _action_ui_script() + '</body></html>')
 
 
 DOMAIN_LABELS = [("politics", "时政"), ("tech", "科技"), ("society", "社会")]
@@ -452,10 +592,16 @@ def write_all(events, community, meta, sources_by_id, follows=None, topics=None,
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "world.svg").write_text(_world_svg(), encoding="utf-8")
     (OUT / "index.html").write_text(render_index(events, community, meta, follows, topics, regions), encoding="utf-8")
+    from .common import db
+    try:
+        fmap = {r["seed_event_id"]: r["id"] for r in db().execute(
+            "SELECT id, seed_event_id FROM followed_events WHERE active != 0").fetchall()}
+    except Exception:  # noqa: BLE001
+        fmap = {}
     for ev in events:
         members = ev["members"]
         (EVENTS_OUT / f"{ev['id']}.html").write_text(
-            render_event(ev, members, sources_by_id), encoding="utf-8")
+            render_event(ev, members, sources_by_id, followed_id=fmap.get(ev["id"])), encoding="utf-8")
     return str(OUT / "index.html")
 
 
@@ -560,14 +706,17 @@ def render_follow(f: dict, articles: list, sources: dict) -> str:
     unfollow = _github_unfollow_url(f["id"]) if active else ""
     refresh = _github_refresh_url(f["id"]) if active else ""
     refresh_html = (
-        f'<a class="follow-btn" href="{esc(refresh)}" target="_blank" rel="noopener">事件更新</a>'
-        f'<span class="follow-note">重新召回 + AI 分析；点击后在 GitHub 提交 issue，下次自动任务生效</span>'
+        f'<button class="follow-btn" data-action="refresh" data-id="{f["id"]}">事件更新</button>'
+        f'<span class="follow-note">一键抓取最新报道并重新分析；完成后页面自动刷新</span>'
+        + (f' <a class="follow-fallback" href="{esc(refresh)}" target="_blank" rel="noopener">无法直连？GitHub 提交</a>'
+           if refresh else "")
         if refresh else ""
     )
     unfollow_html = (
-        f'<a class="follow-btn" style="background:#64748b" href="{esc(unfollow)}" target="_blank" '
-        f'rel="noopener">取消关注</a>'
-        f'<span class="follow-note">保留历史内容，不再新增；点击后在 GitHub 提交 issue，下次自动任务生效</span>'
+        f'<button class="follow-btn ghost" data-action="unfollow" data-id="{f["id"]}">取消关注</button>'
+        f'<span class="follow-note">一键取消；保留历史内容，不再新增</span>'
+        + (f' <a class="follow-fallback" href="{esc(unfollow)}" target="_blank" rel="noopener">无法直连？GitHub 提交</a>'
+           if unfollow else "")
         if unfollow else ""
     )
     status_html = "" if active else (
@@ -576,8 +725,8 @@ def render_follow(f: dict, articles: list, sources: dict) -> str:
     )
     return (_head(f["title"]) +
             f'<a class="back" href="../index.html">← 返回热点榜</a>'
-            f'<div class="stats">{refresh_html} {unfollow_html} ｜ 刷新：<code>python -m src.follow refresh {f["id"]}</code> ｜ '
-            f'分析：<code>python -m src.analyze {f["id"]}</code></div>'
+            f'<div class="stats">{refresh_html} {unfollow_html}</div>'
+            f'<div id="action-status" class="stats" style="color:#0f766e"></div>'
             + status_html +
             f'<header><h1>{esc(f["title"])}</h1>'
             f'<div class="sub">{len(articles)} 篇报道 · {src_count} 个独立来源 · {len(lang_counts)} 种语言</div>'
@@ -590,7 +739,8 @@ def render_follow(f: dict, articles: list, sources: dict) -> str:
             f'<h2>地点</h2><div class="stats">橙点=发生地（由报道文本推断），蓝点=媒体所在地 · 国界底图 Natural Earth 110m</div>'
             + _map_svg(occ, mcodes) +
             f'<h2>全部报道</h2><ul class="reports">{"".join(reports)}</ul>'
-            f'<footer>关注事件 · 跨语种聚合：关键词扩展召回 + LLM 边界判定；结果可能有误，以原文为准。</footer></body></html>')
+            f'<footer>关注事件 · 跨语种聚合：关键词扩展召回 + LLM 边界判定；结果可能有误，以原文为准。</footer>'
+            + _action_ui_script() + '</body></html>')
 
 
 def write_follow(f: dict, articles: list, sources: dict) -> str:

@@ -42,6 +42,11 @@ def publish_a() -> None:
                 dst = ROOT / "a" / m
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(src, dst)
+    # 所有关注页（含已取消/历史页）都纳入发布，避免取消后旧按钮页残留
+    for p in sorted((a_out / "follows").glob("*.html")):
+        dst = ROOT / "a" / "follows" / p.name
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(p, dst)
 
     # A 每日归档：a/archive/YYYY-MM-DD.html（修正相对路径）
     day = _today()
