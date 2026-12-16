@@ -164,7 +164,7 @@ def render(selected: list, stats: dict, *, day: str | None = None,
     heading = cfg.get("heading", "Lilab学术日报")
     domain_header = cfg.get("domain_header", "B1 翻译调控 · B2 线粒体翻译 · B3 冷冻电镜 · B4 应激翻译调控")
     back_href = cfg.get("back_href", "index.html")
-    extra_header = cfg.get("extra_header", ' · <a href="weekly.html">科研周报 →</a>')
+    extra_header = cfg.get("extra_header", ' · <a href="weekly.html">科研周报 →</a> · <a href="mustread.html"><b>每周必读 · 文献 →</b></a>')
     parts = [f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{doc_title} {day}</title><style>{CSS}</style></head><body>
