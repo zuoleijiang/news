@@ -60,6 +60,8 @@ footer{margin-top:26px;font-size:12px;color:#94a3b8;line-height:1.9;border-top:1
 .news-item .nt{font-weight:600;font-size:14.5px;margin:2px 0 3px}
 .news-item .nt a{color:#1e293b}
 .news-item .nx{font-size:13px;color:#64748b}
+.hub-link{display:inline-block;margin-bottom:8px;padding:5px 10px;border:1px solid #cbd5e1;border-radius:14px;font-size:12.5px;color:#334155;background:#fff;text-decoration:none}
+.hub-link:hover{border-color:#0f766e;color:#0f766e}
 .stat-link{border:none;background:none;padding:0;margin:0;font:inherit;color:#64748b;cursor:pointer;border-bottom:1px dotted #94a3b8}
 .stat-link b{color:#334155;font-weight:600}
 .stat-link:hover{color:#0f766e;border-color:#0f766e}
@@ -104,7 +106,7 @@ def render(selected: list, stats: dict, *, day: str | None = None,
     parts = [f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>学术日报 {day}</title><style>{CSS}</style></head><body>
-<header><h1>学术日报 · {day}</h1>
+<header><a class="hub-link" href="index.html">← 返回统一入口</a><h1>学术日报 · {day}</h1>
 <div class="sub">B1 翻译调控 · B2 线粒体翻译 · B3 冷冻电镜 · 每日 {stats.get('selected', 0)} 条 · <a href="weekly.html">科研周报 →</a></div>
 <div class="stats">{stat_html}</div>
 </header>"""]
@@ -216,7 +218,7 @@ def render_stats(details: dict, stats: dict, day: str | None = None) -> str:
     return f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>学术日报统计明细 · {day}</title><style>{CSS}</style></head><body>
-<header><h1>学术日报统计明细 · {day}</h1>
+<header><a class="hub-link" href="index.html">← 返回统一入口</a><h1>学术日报统计明细 · {day}</h1>
 <div class="sub"><a href="latest.html">← 返回日报</a> · 点击分类可跳转到对应文章列表</div>
 <div class="stats">{nav}</div></header>
 {secs}

@@ -32,24 +32,23 @@ HTML_HEAD = """<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>科研周报</title><style>
 :root{--ink:#1e293b;--muted:#64748b;--line:#e2e8f0;--accent:#0f766e}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:var(--toc-h,72px)}
 body{margin:0 auto;padding:0 16px 70px;font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",sans-serif;
 color:var(--ink);background:#f8fafc;max-width:840px;-webkit-text-size-adjust:100%}
-header.hero{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 20px 16px;margin:20px 0 8px;scroll-margin-top:76px}
+header.hero{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 20px 16px;margin:20px 0 8px;scroll-margin-top:var(--toc-h,76px)}
 h1{font-size:24px;line-height:1.3;margin:0 0 6px;letter-spacing:.3px}
 .sub{color:var(--muted);font-size:13.5px}
 .stats{font-size:12.5px;color:#94a3b8;margin-top:8px}
-.toc{position:-webkit-sticky;position:sticky;top:0;z-index:30;display:flex;flex-wrap:nowrap;gap:6px;
-margin:8px -4px 14px;padding:8px 4px;background:rgba(248,250,252,.97);border-bottom:1px solid var(--line);
-overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
-.toc::-webkit-scrollbar{height:4px}
-.toc::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:4px}
-.toc a{flex:0 0 auto;font-size:12.5px;color:#475569;background:#fff;border:1px solid var(--line);border-radius:14px;
-padding:4px 11px;text-decoration:none;white-space:nowrap}
+.hub-link{display:inline-block;margin-bottom:8px;padding:5px 10px;border:1px solid #cbd5e1;border-radius:14px;font-size:12.5px;color:#334155;background:#fff;text-decoration:none}
+.hub-link:hover{border-color:var(--accent);color:var(--accent)}
+.toc{position:-webkit-sticky;position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;gap:5px;
+margin:8px -4px 12px;padding:7px 4px;background:rgba(248,250,252,.97);border-bottom:1px solid var(--line)}
+.toc a{flex:0 0 auto;font-size:12px;color:#475569;background:#fff;border:1px solid var(--line);border-radius:14px;
+padding:3px 9px;text-decoration:none;white-space:nowrap}
 .toc a:hover{border-color:var(--accent);color:var(--accent)}
 .toc a.active{background:var(--accent);color:#fff;border-color:var(--accent)}
 .toc a.toplink{background:#0f766e;color:#fff;border-color:#0f766e;font-weight:600}
-section.field, section.mustread{scroll-margin-top:72px}
+section.field, section.mustread{scroll-margin-top:var(--toc-h,72px)}
 section.field{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 18px 8px;margin:16px 0;
 border-top:4px solid var(--accent)}
 section.field.fixed{border-top-color:#c2410c}
@@ -88,7 +87,7 @@ footer{margin-top:24px;font-size:12px;color:#94a3b8;line-height:1.9;border-top:1
 padding:7px 12px;font-size:12.5px;box-shadow:0 4px 12px rgba(15,23,42,.25);opacity:0;pointer-events:none;
 transition:opacity .2s;text-decoration:none}
 .to-top.show{opacity:1;pointer-events:auto}
-@media(max-width:480px){h1{font-size:21px}.field-head h2{font-size:16.5px}.toc{margin-left:-8px;margin-right:-8px;padding-left:8px;padding-right:8px}}
+@media(max-width:480px){h1{font-size:21px}.field-head h2{font-size:16.5px}.toc{margin-left:-8px;margin-right:-8px;padding-left:8px;padding-right:8px}.toc a{font-size:11.5px;padding:3px 8px}}
 </style></head><body>"""
 
 
@@ -468,7 +467,7 @@ def main(argv=None) -> int:
     start = (datetime.now(timezone.utc) - timedelta(days=args.days)).strftime("%Y-%m-%d")
     end = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     parts = [HTML_HEAD,
-             f'<header class="hero" id="top"><h1>科研周报</h1>'
+             f'<header class="hero" id="top"><a class="hub-link" href="index.html">← 返回统一入口</a><h1>科研周报</h1>'
              f'<div class="sub">{start} ~ {end} · 各主要领域本周大事件 · 每领域 1–3 条</div>'
              f'<div class="stats">共 {len(results)} 个栏目 · {sum(len(r["chosen"]) for r in results)} 条 · 不深入分析</div></header>']
     parts.append('<nav class="toc" aria-label="周报分类导航">'
@@ -505,16 +504,22 @@ def main(argv=None) -> int:
 (function(){
   var links = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]:not(.toplink)'));
   var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  var nav = document.querySelector('.toc');
   var top = document.getElementById('to-top');
+  function setNavHeight(){
+    var h = (nav ? nav.offsetHeight : 64) + 8;
+    document.documentElement.style.setProperty('--toc-h', h + 'px');
+  }
   function update(){
-    var y = window.scrollY + 110, cur = secs[0] || null;
+    var offset = (nav ? nav.offsetHeight : 64) + 28;
+    var y = window.scrollY + offset, cur = secs[0] || null;
     secs.forEach(function(s){ if(s.getBoundingClientRect().top + window.scrollY <= y) cur = s; });
     links.forEach(function(a){ a.classList.toggle('active', !!(cur && a.getAttribute('href') === '#' + cur.id)); });
     if (top) top.classList.toggle('show', window.scrollY > 420);
   }
   window.addEventListener('scroll', update, {passive:true});
-  window.addEventListener('resize', update);
-  update();
+  window.addEventListener('resize', function(){ setNavHeight(); update(); });
+  setNavHeight(); update();
 })();
 </script></body></html>""")
     out = OUT / "weekly.html"

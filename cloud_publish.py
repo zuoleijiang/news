@@ -76,10 +76,12 @@ def publish_b_daily() -> None:
     arch_dir.mkdir(parents=True, exist_ok=True)
     if stats_src.exists():
         arch_stats = (stats_raw.replace('href="latest.html"', f'href="{day}.html"')
-                         .replace('href="stats.html', f'href="stats-{day}.html'))
+                         .replace('href="stats.html', f'href="stats-{day}.html"')
+                         .replace('href="index.html"', 'href="../../index.html"'))
         (arch_dir / f"stats-{day}.html").write_text(_footer_link(arch_stats, "../../../archive.html"), encoding="utf-8")
     arch_daily = (raw.replace('href="stats.html#', f'href="stats-{day}.html#')
-                     .replace('href="weekly.html"', 'href="../../weekly.html"'))
+                     .replace('href="weekly.html"', 'href="../../weekly.html"')
+                     .replace('href="index.html"', 'href="../../index.html"'))
     (arch_dir / f"{day}.html").write_text(_footer_link(arch_daily, "../../../archive.html"), encoding="utf-8")
     print("B daily published + archive", day)
 
@@ -95,7 +97,8 @@ def publish_weekly() -> None:
     day = _today()
     arch_dir = ROOT / "b" / "archive" / "weekly"
     arch_dir.mkdir(parents=True, exist_ok=True)
-    (arch_dir / f"weekly-{day}.html").write_text(_footer_link(raw, "../../../archive.html"), encoding="utf-8")
+    arch_weekly = raw.replace('href="index.html"', 'href="../../index.html"')
+    (arch_dir / f"weekly-{day}.html").write_text(_footer_link(arch_weekly, "../../../archive.html"), encoding="utf-8")
     print("B weekly published + archive", day)
 
 
