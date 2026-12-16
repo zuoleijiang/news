@@ -146,13 +146,15 @@ def render(selected: list, stats: dict, *, day: str | None = None,
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>学术日报 {day}</title><style>{CSS}</style></head><body>
 <header><a class="hub-link" href="index.html">← 返回统一入口</a><h1>学术日报 · {day}</h1>
-<div class="sub">B1 翻译调控 · B2 线粒体翻译 · B3 冷冻电镜 · 每日 {len(selected)} 条（已发表 {len(published_all)} · 预印本 {len(preprints_all)}） · <a href="weekly.html">科研周报 →</a></div>
+<div class="sub">B1 翻译调控 · B2 线粒体翻译 · B3 冷冻电镜 · 每日 {len(selected)} 条（已发表 {len(published_all)} · 预印本 {len(preprints_all)}） · <a href="weekly.html">科研周报 →</a> · <a href="#classification">分类标准</a></div>
 <div class="stats">{stat_html}</div>
-<details class="legend"><summary>分栏与标签说明</summary>
-<b>分栏：</b>已发表论文 = 期刊正式发表论文；预印本 = arXiv / Europe PMC 预印本（<b>未经同行评审</b>，引用需谨慎）；科研新闻 = 行业新闻与动态；撤稿与科研诚信 = 撤稿、更正、学术诚信相关条目。<br>
-<b>领域：</b>B1 = 翻译调控；B2 = 线粒体翻译；B3 = 冷冻电镜技术与方法。<br>
-<b>标签：</b>原位 = 原位结构；AI/算法；方法；硬件；翻译调控/线粒体翻译 = 命中机制规则；<br>
-<b>Tier：</b>期刊/来源层级（A1 最高，A1–A4/S1；preprint = 预印本来源）。标签只表示筛选属性，不表示论文质量结论。
+<details class="legend" id="classification"><summary>分类标准与标签说明</summary>
+<b>分栏：</b>已发表论文 = 期刊正式发表的研究型论文；预印本 = arXiv / Europe PMC 预印本（<b>未经同行评审</b>，引用需谨慎）；科研新闻 = 行业新闻与动态；撤稿与科研诚信 = 撤稿、更正、学术诚信相关条目。<br>
+<b>领域：</b>B1 = 翻译调控（核糖体/翻译机器、翻译起始延伸终止、翻译调控、休眠）；B2 = 线粒体翻译（mitoribosome、mt-tRNA、mt-mRNA、线粒体翻译及新奇方向）；B3 = 冷冻电镜（原位结构、计算方法、方法学、硬件）。<br>
+<b>期刊/来源层级 Tier：</b>A1 综合顶刊（Cell/Nature/Science，基础权重 1.00）；A2 领域顶刊（0.80）；A3 强领域期刊（如 NSMB、PNAS、Science Advances、EMBO J、Plant Cell 等，0.60）；A4 专业/开放获取期刊（0.45）；S1 结构/方法/专类期刊（0.50）；preprint = 预印本来源（0.40）；unknown = 期刊名未在当前 journals.csv 中收录（0.35，仍可入选但排序靠后）。<br>
+<b>B3 优先级：</b>P0 原位（1.00）&gt; P0 AI/算法（0.95）&gt; P1 方法（0.70）&gt; P2 硬件（0.20，需能力突破证据）。<br>
+<b>标签：</b>原位 = 原位结构；AI/算法 = 计算/算法工具；方法 = 方法学；硬件 = 仪器硬件；翻译相关 = 命中翻译机器规则；物种标签（植物/原核/人源/其他真核）仅用于不漏检和展示。标签只表示筛选属性，不表示论文质量结论。<br>
+<b>排除与排序：</b>新闻、社论、评论、综述、通讯、撤稿/更正等非研究型条目不作为学术论文；排序综合来源权重、领域相关性、新颖度和技术价值。预印本单独成栏，并在强相关时保留展示名额。
 </details>
 </header>"""]
 
