@@ -18,7 +18,7 @@ Nature Genetics,A2,0.80,none,exclude,
 Nature Medicine,A2,0.80,none,exclude,
 Nature Immunology,A2,0.80,none,exclude,
 Nature Neuroscience,A2,0.80,none,exclude,
-Nature Microbiology,A2,0.80,none,exclude,
+Nature Microbiology,A2,0.80,all,secondary,微生物/原核翻译补充
 Nature Cancer,A2,0.80,none,exclude,
 Nature Human Behaviour,A2,0.80,none,exclude,
 Immunity,A2,0.80,none,exclude,
@@ -72,3 +72,17 @@ BBA-Bioenergetics,S1,0.50,B2,secondary,补充
 Nature Reviews Molecular Cell Biology,S1,0.50,all,review,仅作背景不占主配额
 Current Opinion in Structural Biology,S1,0.50,B1;B3,review,仅作背景不占主配额
 Annual Review of Biophysics,S1,0.50,B3,review,仅作背景不占主配额
+Plant Cell,A3,0.60,B1,primary,植物翻译补充
+Nature Plants,A3,0.60,B1,secondary,植物翻译补充
+Molecular Plant,A3,0.60,B1,primary,植物翻译补充
+Plant Physiology,A4,0.45,B1,primary,植物翻译补充
+The Plant Journal,A4,0.45,B1,secondary,植物翻译补充
+New Phytologist,A4,0.45,B1,secondary,植物翻译补充
+Plant Biotechnology Journal,A4,0.45,B1,secondary,植物翻译补充
+Journal of Experimental Botany,A4,0.45,B1,secondary,植物翻译补充
+mBio,A4,0.45,B1,secondary,微生物/原核翻译补充
+Molecular Microbiology,A4,0.45,B1,secondary,微生物/原核翻译补充
+Journal of Bacteriology,A4,0.45,B1,secondary,细菌翻译补充
+PLoS Pathogens,A4,0.45,B1,secondary,真核病原体翻译补充
+Fungal Genetics and Biology,A4,0.45,B1,secondary,真菌翻译补充
+Molecular and Biochemical Parasitology,S1,0.50,B1,secondary,寄生虫翻译补充

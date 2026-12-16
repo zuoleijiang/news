@@ -7,6 +7,26 @@ from .common import db, fingerprint, jaccard, load_journals, load_yaml, norm_nam
 
 PRIORITY_BASE = {"P0_in_situ": 1.00, "P0_ai_tools": 0.95, "P1_methods": 0.70, "P2_hardware": 0.20}
 
+# B1 物种来源：只用于不漏检和展示，不替代“翻译/核糖体强相关”的准入门槛
+B1_SPECIES_PATTERNS = [
+    ("植物", re.compile(r"\b(?:plant|plants|arabidopsis|chloroplast|plastid|rice|oryza|maize|zea|wheat|triticum|tomato|solanum|tobacco|nicotiana|soybean|gossypium|marchantia|physcomitrella)\b", re.I)),
+    ("原核", re.compile(r"\b(?:bacteri[a-z]*|archae[a-z]*|prokaryot[a-z]*|e\.?\s*coli|escherichia|bacillus|streptomyces|pseudomonas|mycobacterium|salmonella|staphylococcus|cyanobacteri[a-z]*)\b", re.I)),
+    ("人源", re.compile(r"\b(?:human|humans|homo sapiens|hela|hek293|hepg2|jurkat|human cell|patient-derived)\b", re.I)),
+    ("其他真核", re.compile(r"\b(?:yeast|saccharomyces|schizosaccharomyces|fungal|fungus|drosophila|zebrafish|danio rerio|caenorhabditis|c\.?\s*elegans|trypanosoma|trypanosome|leishmania|plasmodium|toxoplasma|chlamydomonas|dictyostelium)\b", re.I)),
+]
+
+
+def _species_tags(rec: dict) -> list[str]:
+    text = (rec.get("title") or "") + " " + (rec.get("abstract") or "")
+    tags = []
+    for label, pat in B1_SPECIES_PATTERNS:
+        if pat.search(text):
+            tags.append(label)
+    if "植物" in tags and "其他真核" in tags:
+        # 植物属于真核生物；在多样性选择中优先保留“植物”标签
+        tags.remove("其他真核")
+    return tags
+
 CAPABILITY_WORDS = ("high-resolution", "higher resolution", "throughput", "sensitivity",
                     "faster", "angstrom", "å", "sub-nanometer", "routine")
 
@@ -242,7 +262,7 @@ def classify_b1(rec: dict, rules: dict) -> dict:
         n_hits = len(ext)
         priority = "B1-extended"
     return {"ok": True, "priority": priority, "matched": matched, "signals": [],
-            "n_hits": n_hits, "structural": structural}
+            "n_hits": n_hits, "structural": structural, "species": _species_tags(rec)}
 
 
 def load_b2_rules() -> dict:
@@ -417,6 +437,23 @@ def _screen_simple(records: list, domain: str, top_n: int) -> tuple[list, dict]:
             authors[akey] = authors.get(akey, 0) + 1
         if len(picked) >= top_n:
             break
+    # B1 物种不漏检：若高分候选已存在，保留植物/原核/其他真核各至少一条（不降低翻译相关准入）
+    if domain == "B1":
+        for tag in ("植物", "原核", "其他真核"):
+            if any(tag in (r.get("species") or []) for r in picked):
+                continue
+            cand = next((r for r in kept if tag in (r.get("species") or []) and r not in picked), None)
+            if not cand:
+                continue
+            replace_idx = None
+            for idx in range(len(picked) - 1, -1, -1):
+                if "人源" not in (picked[idx].get("species") or []):
+                    replace_idx = idx
+                    break
+            if replace_idx is None and picked:
+                replace_idx = len(picked) - 1
+            if replace_idx is not None:
+                picked[replace_idx] = cand
     stats["kept"] = len(kept)
     stats["selected"] = len(picked)
     detail["kept"] = [_brief(r, domain, r.get("priority", "")) for r in kept]

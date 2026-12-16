@@ -191,9 +191,11 @@ def render(selected: list, stats: dict, *, day: str | None = None,
                 body = f'<div class="abs">{_esc(r.get("abstract"), 340)}</div>'
             pre_badge = ('<span class="badge" style="background:#475569">预印本</span> '
                          if _is_preprint(r) else "")
+            species_chips = "".join(f'<span class="chip">{_esc(s)}</span>'
+                                    for s in (r.get("species") or []))
             out.append(f"""<article>
 <div class="meta">{pre_badge}<span class="badge" style="background:{color}">{label}</span>
-<span class="tier" style="background:{tcolor}">{_esc(tier)}</span>
+<span class="tier" style="background:{tcolor}">{_esc(tier)}</span>{species_chips}
 <span>{_esc(r.get('journal') or r.get('source'))}</span><span>{_esc(r.get('pub_date'))}</span>
 <span>score {r.get('score', 0):.2f}</span></div>
 <div class="t">{i}. {_esc(r.get('title'))}</div>

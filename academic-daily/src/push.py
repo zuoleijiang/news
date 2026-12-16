@@ -89,35 +89,56 @@ def _one_sentence(text: str, limit: int = 120) -> str:
     return (m.group(1) if m else s)[:limit]
 
 
+def _is_preprint_item(r: dict) -> bool:
+    if r.get("is_preprint"):
+        return True
+    if (r.get("source") or "").lower() == "arxiv":
+        return True
+    return "preprint" in (r.get("pub_type") or "").lower()
+
+
+def _feishu_item_block(i: int, r: dict) -> str:
+    title = r.get("title", "")
+    if r.get("resolution"):
+        title += f" [{r['resolution']:.1f} Å]"
+    link = (f"https://doi.org/{r['doi']}" if r.get("doi")
+            else (r.get("url") or ""))
+    head = f"[{title}]({link})" if link else title
+    block = f"**{i}. {head}**"
+    authors = _short_authors(r.get("authors") or "")
+    if authors:
+        block += f"\n作者：{authors}"
+    summary = _one_sentence(r.get("takeaway") or r.get("abstract") or "")
+    if summary:
+        block += f"\n摘要：{summary}"
+    return block
+
+
 def _feishu_card(selected: list, stats: dict, day: str, news_items: list | None = None) -> dict:
     news_items = news_items or []
+    published = [r for r in selected if not _is_preprint_item(r)]
+    preprints = [r for r in selected if _is_preprint_item(r)]
+    total = len(selected)
     if not selected:
         md = f"**{FEISHU_KEYWORD} {day}**\n\n今天没有新入选条目。"
     else:
         blocks = []
-        for i, r in enumerate(selected, 1):
-            title = r.get("title", "")
-            if r.get("resolution"):
-                title += f" [{r['resolution']:.1f} Å]"
-            link = (f"https://doi.org/{r['doi']}" if r.get("doi")
-                    else (r.get("url") or ""))
-            head = f"[{title}]({link})" if link else title
-            block = f"**{i}. {head}**"
-            authors = _short_authors(r.get("authors") or "")
-            if authors:
-                block += f"\n作者：{authors}"
-            summary = _one_sentence(r.get("takeaway") or r.get("abstract") or "")
-            if summary:
-                block += f"\n摘要：{summary}"
-            blocks.append(block)
+        if published:
+            blocks.append(f"**已发表论文（{len(published)}）**")
+            blocks.extend(_feishu_item_block(i, r) for i, r in enumerate(published, 1))
+        if preprints:
+            blocks.append(f"**预印本（{len(preprints)}，未经同行评审）**")
+            blocks.extend(_feishu_item_block(i, r) for i, r in enumerate(preprints, 1))
         md = "\n\n".join(blocks)
-        md = f"**{FEISHU_KEYWORD} {day} · {stats.get('selected', len(selected))} 条**\n\n" + md
+        md = (f"**{FEISHU_KEYWORD} {day} · 共 {total} 条"
+              f"（已发表 {len(published)} · 预印本 {len(preprints)}）**\n\n" + md)
     return {
         "msg_type": "interactive",
         "card": {
             "header": {
                 "title": {"tag": "plain_text",
-                          "content": f"{FEISHU_KEYWORD} {day} · {stats.get('selected', len(selected))} 条"},
+                          "content": f"{FEISHU_KEYWORD} {day} · 共 {total} 条"
+                                     f"（已发表 {len(published)} · 预印本 {len(preprints)}）"},
                 "template": "blue",
             },
             "elements": [{"tag": "markdown", "content": md}],
