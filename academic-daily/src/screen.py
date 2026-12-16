@@ -372,11 +372,13 @@ def classify_b2(rec: dict, rules: dict) -> dict:
 def _brief(rec: dict, domain: str = "", reason: str = "") -> dict:
     return {
         "title": rec.get("title") or "",
+        "authors": rec.get("authors") or "",
         "source": rec.get("journal") or rec.get("source") or "",
         "pub_date": rec.get("pub_date") or "",
         "url": rec.get("url") or "",
         "doi": rec.get("doi") or "",
         "domain": rec.get("domain") or domain,
+        "is_preprint": bool(rec.get("is_preprint")),
         "reason": reason,
     }
 

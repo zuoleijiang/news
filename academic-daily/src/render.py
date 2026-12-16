@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import html
 import json
+import re
 from datetime import datetime
 
 from .common import OUT, now_cn
@@ -87,6 +88,10 @@ footer{margin-top:26px;font-size:12px;color:#94a3b8;line-height:1.9;border-top:1
 .legend{font-size:12.5px;color:#64748b;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;margin:8px 0}
 .legend summary{cursor:pointer;color:#475569}
 .preprint-note{color:#64748b;font-size:12.5px;margin:8px 0;padding:6px 9px;background:#f8fafc;border-left:3px solid #64748b;border-radius:0 6px 6px 0}
+.supp-list{list-style:none;padding:0;margin:0}
+.supp-item{padding:10px 0;border-bottom:1px dashed #e2e8f0}
+.supp-title{font-size:14px;line-height:1.5} .supp-title a{color:#1e293b}
+.supp-meta{font-size:12px;color:#64748b;margin-top:3px}
 """
 
 
@@ -248,6 +253,18 @@ def render(selected: list, stats: dict, *, day: str | None = None,
         ("news", "科研新闻", len(ranked_regular)),
         ("integrity", "撤稿/科研诚信", len(ranked_integrity)),
     ]
+
+    # 粗筛补漏：通过初筛和分数门槛、但未进入重点展示的文章；不做 AI 分析
+    selected_titles = {re.sub(r"\W+", "", (r.get("title") or "").lower())[:120] for r in selected}
+    supplement, seen_supp = [], set()
+    for item in ((details or {}).get("kept") or []):
+        key = re.sub(r"\W+", "", (item.get("title") or "").lower())[:120]
+        if not key or key in selected_titles or key in seen_supp:
+            continue
+        seen_supp.add(key)
+        supplement.append(item)
+    if supplement:
+        tab_defs.append(("supplement", "粗筛补漏", len(supplement)))
     parts.append('<div class="tabs" role="tablist" aria-label="日报分栏">' + "".join(
         f'<button type="button" class="tab{" active" if k == "published" else ""}" '
         f'data-tab="{k}" role="tab" aria-selected="{"true" if k == "published" else "false"}">'
@@ -301,6 +318,33 @@ def render(selected: list, stats: dict, *, day: str | None = None,
     else:
         parts.append('<div class="note">今日无撤稿或科研诚信相关新闻。</div>')
     parts.append('</section>')
+
+    if supplement:
+        def supp_items(items):
+            out = []
+            for it in items:
+                title = it.get("title") or ""
+                url = it.get("url") or ""
+                title_html = (f'<a href="{_esc(url)}" target="_blank" rel="noopener">{_esc(title)}</a>'
+                              if url else _esc(title))
+                authors = it.get("authors") or "—"
+                journal = it.get("source") or "—"
+                out.append(
+                    f'<li class="supp-item"><div class="supp-title">{title_html}</div>'
+                    f'<div class="supp-meta">作者：{_esc(authors)} · 杂志：{_esc(journal)}</div></li>')
+            return "".join(out)
+
+        sup_pub = [x for x in supplement if not x.get("is_preprint")]
+        sup_pre = [x for x in supplement if x.get("is_preprint")]
+        parts.append('<section class="panel" id="panel-supplement" role="tabpanel">')
+        parts.append('<h2>粗筛补漏</h2>')
+        parts.append('<div class="note">以下为通过初筛和分数门槛、但未进入本期重点展示的文章；'
+                     '不做 AI 分析，仅显示篇名、作者和杂志名。与上方重点展示文章分开，不混入重点列表。</div>')
+        if sup_pub:
+            parts.append(f'<h3>已发表（{len(sup_pub)}）</h3><ul class="supp-list">{supp_items(sup_pub)}</ul>')
+        if sup_pre:
+            parts.append(f'<h3>预印本（{len(sup_pre)}）</h3><ul class="supp-list">{supp_items(sup_pre)}</ul>')
+        parts.append('</section>')
 
     parts.append("""<script>
 document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){
