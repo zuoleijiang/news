@@ -6,7 +6,7 @@ from src.run import load_follows, load_for_render
 from src.render import write_all
 from src.topics import build_topics
 from src.regions import build_regions
-from src.localize import attach as attach_localizations
+from src.localize import attach as attach_localizations, attach_all_titles
 from src.official import build_official, build_source_health
 from src.topic_brief import attach_briefs
 
@@ -25,6 +25,10 @@ def main() -> None:
     topics = build_topics(conn)
     regions = build_regions(conn)
     attach_localizations(conn, topics, regions, max_new=0)
+    try:
+        attach_all_titles(conn, events, extra=follows, max_new=800)
+    except Exception as e:  # noqa: BLE001
+        print("attach_all_titles failed:", e)
     attach_briefs(conn, topics, max_new=0)
     print(write_all(events, community, meta, sources, follows, topics, regions,
                     official=build_official(conn), health=build_source_health(conn)))
