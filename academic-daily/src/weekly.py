@@ -238,7 +238,12 @@ def fetch_must_read_pool(days: int) -> list[dict]:
             if r.get("is_preprint"):
                 continue
             title = r.get("title") or ""
-            if re.match(r"^\s*(corrigendum|erratum|retraction|retracted|correction|editorial|comment|reply|letter|perspective|commentary)\b", title, re.I):
+            if re.match(r"^\s*(corrigendum|erratum|retraction|retracted|correction|editorial|comment|reply|letter|perspective|commentary|news|news and views|book review)\b", title, re.I):
+                continue
+            ptype = (r.get("pub_type") or "").lower()
+            if any(x in ptype for x in ("news", "editorial", "comment", "letter", "review",
+                                         "perspective", "correspondence", "correction",
+                                         "erratum", "retract", "book")):
                 continue
             if len(r.get("abstract") or "") < 80:
                 continue
@@ -352,7 +357,8 @@ def build_must_read_sections(pool: list[dict], no_llm: bool) -> list[dict]:
 def render_must_read(sections: list[dict]) -> str:
     parts = ['<section class="mustread" id="must-read"><div class="mr-head">'
              '<h2>必读篇目 · 三个关注领域各自与交叉</h2>'
-             '<div class="sub">从本周 Europe PMC 期刊论文中筛选；B1=翻译调控，B2=线粒体翻译，B3=冷冻电镜；交叉=任意两领域及以上</div></div>']
+             '<div class="sub">从本周 Europe PMC 研究型期刊论文中筛选（不含新闻/社论/评论/综述/撤稿更正）；'
+             'B1=翻译调控，B2=线粒体翻译，B3=冷冻电镜；交叉=任意两领域及以上。新闻与行业动态见下方各领域大事件。</div></div>']
     for sec in sections:
         parts.append(f'<div class="mr-block"><h3>{escape(sec["label"])}</h3>')
         if not sec["items"]:
