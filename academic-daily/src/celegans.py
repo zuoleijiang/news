@@ -33,8 +33,12 @@ def _screen(records, domain, top_n=8):
             continue
         text = ((rec.get("title") or "") + " " + (rec.get("abstract") or ""))
         low = text.lower()
-        is_worm = bool(WORM_RE.search(text))
-        if domain == "W1" and not is_worm:
+        title = rec.get("title") or ""
+        is_worm_title = bool(WORM_RE.search(title))
+        worm_hits = len(WORM_RE.findall(text))
+        # 三个栏目均要求秀丽线虫强相关：标题出现，或摘要中多次出现线虫
+        is_worm_strong = is_worm_title or worm_hits >= 2
+        if not is_worm_strong:
             continue
         if domain == "W2" and not STRESS_RE.search(text):
             continue
@@ -53,9 +57,9 @@ def _screen(records, domain, top_n=8):
         if domain == "W1":
             hits = len(WORM_RE.findall(text)) + 1
         elif domain == "W2":
-            hits = len(STRESS_RE.findall(text)) + (4 if is_worm else 0) + 1
+            hits = len(STRESS_RE.findall(text)) + 1
         else:
-            hits = len(TRANS_RE.findall(text)) + (4 if is_worm else 0) + 1
+            hits = len(TRANS_RE.findall(text)) + 1
         score = min(2.0, 0.55 + 0.12 * hits) * sw
         rec.update({"domain": domain, "tier": tier, "score": score,
                     "priority": domain + "-core", "matched": {domain: []}})
@@ -136,7 +140,7 @@ def main():
         "back_href": "index.html",
         "legend_html": """<details class="legend" id="classification"><summary>分类标准与标签说明</summary>
 <b>本独立日报主题：</b>W1 = 秀丽线虫（Caenorhabditis elegans，重点）；W2 = 应激响应（热激、氧化应激、ER 应激、UPR、ISR、渗透/饥饿/缺氧等）；W3 = 翻译调控（核糖体、翻译起始/延伸/终止、tRNA、翻译质控等）。<br>
-<b>重点：</b>秀丽线虫相关研究在三个栏目中均优先展示；非线虫的应激或翻译研究仅在相关且候选不足时补充。<br>
+<b>重点：</b>三个栏目均要求与秀丽线虫强相关（标题出现线虫，或摘要中多次出现线虫）；W2 为线虫应激响应，W3 为线虫翻译调控；不满足线虫强相关的非线虫研究不入选。<br>
 <b>分栏：</b>已发表论文 = 期刊正式发表论文；预印本 = Europe PMC / arXiv 预印本（未经同行评审）；科研新闻与撤稿/科研诚信沿用同一架构。<br>
 <b>来源：</b>显示实际杂志/来源名称；仅对顶级期刊标注“顶刊”，不展示内部评级；板块/粗筛补漏不做 AI 分析，粗筛补漏仅列篇名、作者和杂志名。
 </details>""",

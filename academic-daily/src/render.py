@@ -18,6 +18,7 @@ BADGE = {
     "B1-extended": ("翻译·外延", "#64748b"),
     "B2-core": ("线粒体翻译", "#7c3aed"),
     "B2-novelty": ("线粒体·新奇", "#be185d"),
+    "B4-core": ("应激翻译调控", "#0e7490"),
 }
 TIER_COLOR = {"A1": "#b91c1c", "A2": "#c2410c", "A3": "#a16207", "A4": "#4d7c0f",
               "S1": "#0f766e", "preprint": "#475569", "unknown": "#94a3b8"}
@@ -152,7 +153,7 @@ def render(selected: list, stats: dict, *, day: str | None = None,
             f'{label} <b>{stats.get(k, 0)}</b>' for k, label in stat_defs)
     default_legend = """<details class="legend" id="classification"><summary>分类标准与标签说明</summary>
 <b>分栏：</b>已发表论文 = 期刊正式发表的研究型论文；预印本 = arXiv / Europe PMC 预印本（<b>未经同行评审</b>，引用需谨慎）；科研新闻 = 行业新闻与动态；撤稿与科研诚信 = 撤稿、更正、学术诚信相关条目。<br>
-<b>领域：</b>B1 = 翻译调控（核糖体/翻译机器、翻译起始延伸终止、翻译调控、休眠）；B2 = 线粒体翻译（mitoribosome、mt-tRNA、mt-mRNA、线粒体翻译及新奇方向）；B3 = 冷冻电镜（原位结构、计算方法、方法学、硬件）。<br>
+<b>领域：</b>B1 = 翻译调控（核糖体/翻译机器、翻译起始延伸终止、翻译调控、休眠）；B2 = 线粒体翻译（mitoribosome、mt-tRNA、mt-mRNA、线粒体翻译及新奇方向）；B3 = 冷冻电镜（原位结构、计算方法、方法学、硬件）；B4 = 应激翻译调控（热激/氧化应激/ER 应激/UPR/ISR/应激颗粒等与翻译、核糖体交叉）。<br>
 <b>来源与顶刊：</b>论文展示实际杂志/来源名称，不显示内部评级；仅对配置中的顶级期刊标注“顶刊”，用于重点提示，不代表论文质量结论。预印本单独标记，来源名照常显示。<br>
 <b>B3 优先级：</b>P0 原位（1.00）&gt; P0 AI/算法（0.95）&gt; P1 方法（0.70）&gt; P2 硬件（0.20，需能力突破证据）。<br>
 <b>标签：</b>原位 = 原位结构；AI/算法 = 计算/算法工具；方法 = 方法学；硬件 = 仪器硬件；翻译相关 = 命中翻译机器规则；物种标签（植物/原核/人源/其他真核）仅用于不漏检和展示。标签只表示筛选属性，不表示论文质量结论。<br>
@@ -161,7 +162,7 @@ def render(selected: list, stats: dict, *, day: str | None = None,
     legend_html = cfg.get("legend_html") or default_legend
     doc_title = cfg.get("doc_title", "学术日报")
     heading = cfg.get("heading", "学术日报")
-    domain_header = cfg.get("domain_header", "B1 翻译调控 · B2 线粒体翻译 · B3 冷冻电镜")
+    domain_header = cfg.get("domain_header", "B1 翻译调控 · B2 线粒体翻译 · B3 冷冻电镜 · B4 应激翻译调控")
     back_href = cfg.get("back_href", "index.html")
     extra_header = cfg.get("extra_header", ' · <a href="weekly.html">科研周报 →</a>')
     parts = [f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
@@ -176,9 +177,11 @@ def render(selected: list, stats: dict, *, day: str | None = None,
     DOMAINS = cfg.get("domains") or [
         ("B1", "B1 · 翻译调控（翻译因子 / 休眠新因子 / 结构）"),
         ("B2", "B2 · 线粒体（核糖体 / 线粒体翻译 + 新奇方向）"),
-        ("B3", "B3 · 冷冻电镜技术（原位与算法优先）")]
+        ("B3", "B3 · 冷冻电镜技术（原位与算法优先）"),
+        ("B4", "B4 · 应激翻译调控（应激 × 翻译/核糖体）")]
     DOMAIN_SHORT = cfg.get("domain_short") or {
-        "B1": "B1 翻译调控", "B2": "B2 线粒体翻译", "B3": "B3 冷冻电镜"}
+        "B1": "B1 翻译调控", "B2": "B2 线粒体翻译", "B3": "B3 冷冻电镜",
+        "B4": "B4 应激翻译调控"}
     badge_map = {**BADGE, **(cfg.get("badge_map") or {})}
 
     def article_parts(items):

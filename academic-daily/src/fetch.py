@@ -45,6 +45,16 @@ TERMS_B3 = (
 )
 
 
+TERMS_B4 = (
+    '(("stress response" OR stress OR "heat shock" OR "oxidative stress" OR "ER stress" OR '
+    '"unfolded protein response" OR "integrated stress response" OR "osmotic stress" OR starvation OR '
+    'hypoxia OR proteostasis OR "stress granule" OR "DNA damage" OR UPR OR eIF2 OR GCN2 OR PERK OR IRE1 OR ATF4) '
+    'AND (translation OR ribosome OR ribosomal OR tRNA OR polysome OR "translation initiation" OR '
+    '"translation elongation" OR "translation termination" OR "translation regulation" OR "ribosome profiling" OR '
+    '"ribosome quality control" OR "translation factor"))'
+)
+
+
 def _epmc_record(it: dict) -> dict | None:
     title = (it.get("title") or "").strip()
     if not title:

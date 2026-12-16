@@ -8,7 +8,7 @@ from datetime import datetime
 
 from . import ai, push
 from .common import db, fingerprint, log
-from .fetch import (TERMS_B1, TERMS_B2, TERMS_B3, fetch_arxiv,
+from .fetch import (TERMS_B1, TERMS_B2, TERMS_B3, TERMS_B4, fetch_arxiv,
                    fetch_europepmc, fetch_pubmed)
 from .news import fetch_news
 from .render import render, write_html, write_json, write_stats
@@ -33,7 +33,8 @@ def main(argv=None) -> int:
     records = []
     for domain, terms, lim in (("B3", TERMS_B3, args.limit),
                                ("B1", TERMS_B1, 180),
-                               ("B2", TERMS_B2, 180)):
+                               ("B2", TERMS_B2, 180),
+                               ("B4", TERMS_B4, 160)):
         try:
             records += fetch_europepmc(days=args.days, limit=lim, terms=terms, domain=domain)
             records += fetch_europepmc(days=args.days, limit=min(lim, 120), terms=terms,
@@ -58,7 +59,7 @@ def main(argv=None) -> int:
     details = {k: [] for k in ("received", "kept", "selected", "dropped_no_anchor",
                                "dropped_no_match", "dropped_admission", "dropped_insitu")}
     per_stats = {}
-    for domain in ("B1", "B2", "B3"):
+    for domain in ("B1", "B2", "B3", "B4"):
         drows = [r for r in records if r.get("domain") == domain]
         if not drows:
             continue
@@ -78,7 +79,7 @@ def main(argv=None) -> int:
     def _domain_rank(rec):
         title = (rec.get("title") or "").lower()
         mito = any(k in title for k in ("mitochondri", "mitoribosom", "mt-", "mtdna", "mt-rna", "mtrna"))
-        order = ("B2", "B1", "B3") if mito else ("B1", "B2", "B3")
+        order = ("B2", "B4", "B1", "B3") if mito else ("B4", "B1", "B2", "B3")
         d = rec.get("domain") or "B3"
         return order.index(d) if d in order else 9
 
@@ -107,7 +108,7 @@ def main(argv=None) -> int:
             continue
         seen_ids.add(id(r))
         deduped.append(r)
-    deduped.sort(key=lambda r: (("B1", "B2", "B3").index(r.get("domain")) if r.get("domain") in ("B1", "B2", "B3") else 9,
+    deduped.sort(key=lambda r: (("B4", "B1", "B2", "B3").index(r.get("domain")) if r.get("domain") in ("B4", "B1", "B2", "B3") else 9,
                                 -float(r.get("score") or 0)))
     stats["dropped_cross_domain_dup"] = len(selected) - len(deduped)
     selected = deduped

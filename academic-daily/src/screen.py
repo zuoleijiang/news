@@ -331,6 +331,23 @@ def _adjust_b1_score(rec: dict, score: float) -> float:
     return score
 
 
+def classify_b4(rec: dict) -> dict:
+    text = ((rec.get("title") or "") + " " + (rec.get("abstract") or "")).lower()
+    stress = [t for t in ("stress", "heat shock", "oxidative stress", "er stress", "unfolded protein response",
+                          "integrated stress response", "osmotic stress", "starvation", "hypoxia",
+                          "proteostasis", "stress granule", "dna damage", "upr", "eif2", "gcn2",
+                          "perk", "ire1", "atf4") if t in text]
+    trans = [t for t in ("translation", "ribosome", "ribosomal", "trna", "polysome",
+                         "translation initiation", "translation elongation", "translation termination",
+                         "translation regulation", "ribosome profiling", "ribosome quality control",
+                         "translation factor") if t in text]
+    if not stress or not trans:
+        return {"ok": False, "reason": "no_priority_match"}
+    return {"ok": True, "priority": "B4-core",
+            "matched": {"stress": stress, "translation": trans},
+            "signals": [], "n_hits": len(stress) + len(trans)}
+
+
 def load_b2_rules() -> dict:
     cfg = load_yaml("domains.yml")
     b2 = next(d for d in cfg["domains"] if d["id"] == "B2")
@@ -458,7 +475,8 @@ def _screen_simple(records: list, domain: str, top_n: int) -> tuple[list, dict]:
         if bad:
             stats["dropped_excluded"] += 1
             continue
-        v = (classify_b1 if domain == "B1" else classify_b2)(rec, rules)
+        v = (classify_b1 if domain == "B1" else classify_b2 if domain == "B2"
+             else classify_b4)(rec, rules) if domain in ("B1", "B2") else classify_b4(rec)
         if not v["ok"]:
             if v["reason"].startswith("excluded"):
                 stats["dropped_excluded"] += 1
