@@ -97,6 +97,7 @@ jobs:
         run: |
           cd academic-daily
           python -m src.run --days 5 --top 8 --ai --push
+          python -m src.celegans
           cd ..
           python cloud_publish.py
       - name: Commit
