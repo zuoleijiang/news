@@ -176,38 +176,66 @@ def build_card(conn, day: str) -> dict:
     }
 
 
-def send():
-    cfg = load_yaml("push.yml") or {}
-    if not (cfg.get("enabled") or os.environ.get("AD_PUSH_ENABLED") == "1"):
-        return False
-    webhook = (os.environ.get("AD_FEISHU_WEBHOOK") or cfg.get("feishu_webhook") or "").strip()
-    if not webhook:
-        log("feishu push skipped: empty webhook")
-        return False
-    conn = db()
-    day = now_cn().strftime("%Y-%m-%d")
-    payload = build_card(conn, day)
-    secret = (os.environ.get("AD_FEISHU_SECRET") or cfg.get("feishu_secret") or "").strip()
+def _feishu_targets(cfg: dict) -> list[tuple[str, str, str]]:
+    """返回本次要推送的飞书目标：test / stable（自动优先 stable）。"""
+    target = (os.environ.get("AD_PUSH_TARGET") or "auto").strip().lower()
+    test_webhook = (os.environ.get("AD_FEISHU_WEBHOOK") or cfg.get("feishu_webhook") or "").strip()
+    test_secret = (os.environ.get("AD_FEISHU_SECRET") or cfg.get("feishu_secret") or "").strip()
+    stable_webhook = os.environ.get("AD_FEISHU_WEBHOOK_STABLE", "").strip()
+    stable_secret = os.environ.get("AD_FEISHU_SECRET_STABLE", "").strip()
+    mapping = {"test": (test_webhook, test_secret), "stable": (stable_webhook, stable_secret)}
+    if target == "both":
+        wanted = ["test", "stable"]
+    elif target in mapping:
+        wanted = [target]
+    else:
+        wanted = ["stable"] if stable_webhook else ["test"]
+    out = []
+    for name in wanted:
+        webhook, secret = mapping[name]
+        if not webhook:
+            log(f"feishu {name} skipped: empty webhook")
+            continue
+        out.append((name, webhook, secret))
+    return out
+
+
+def _post_feishu(name: str, webhook: str, secret: str, payload: dict) -> bool:
+    body = dict(payload)
     if secret:
         ts = str(int(time.time()))
         string_to_sign = f"{ts}\n{secret}"
         sign = base64.b64encode(
             hmac.new(string_to_sign.encode("utf-8"), digestmod=hashlib.sha256).digest()
         ).decode("utf-8")
-        payload["timestamp"] = ts
-        payload["sign"] = sign
+        body["timestamp"] = ts
+        body["sign"] = sign
     try:
-        r = requests.post(webhook, json=payload, timeout=30)
+        r = requests.post(webhook, json=body, timeout=30)
         data = r.json() if "json" in r.headers.get("content-type", "") else {}
         code = data.get("code", data.get("StatusCode", 0))
         ok = r.status_code < 300 and code in (0, None)
-        log(f"feishu push {'ok' if ok else 'fail'} {r.status_code}: {r.text[:160]}")
-        print("feishu push:", "ok" if ok else "fail")
+        log(f"feishu[{name}] push {'ok' if ok else 'fail'} {r.status_code}: {r.text[:160]}")
+        print(f"feishu[{name}] push:", "ok" if ok else "fail")
         return ok
     except Exception as e:  # noqa: BLE001
-        log(f"feishu push error: {e}")
-        print("feishu push error:", e)
+        log(f"feishu[{name}] push error: {e}")
+        print(f"feishu[{name}] push error:", e)
         return False
+
+
+def send():
+    cfg = load_yaml("push.yml") or {}
+    if not (cfg.get("enabled") or os.environ.get("AD_PUSH_ENABLED") == "1"):
+        return False
+    targets = _feishu_targets(cfg)
+    if not targets:
+        log("feishu push skipped: no configured target")
+        return False
+    conn = db()
+    day = now_cn().strftime("%Y-%m-%d")
+    payload = build_card(conn, day)
+    return all([_post_feishu(name, webhook, secret, payload) for name, webhook, secret in targets])
 
 
 if __name__ == "__main__":

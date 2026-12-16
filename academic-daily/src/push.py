@@ -115,34 +115,65 @@ def _feishu_card(selected: list, stats: dict, day: str, news_items: list | None 
     }
 
 
-def _send_feishu(cfg: dict, selected: list, stats: dict, news_items: list | None = None) -> bool:
-    webhook = (os.environ.get("AD_FEISHU_WEBHOOK") or cfg.get("feishu_webhook") or "").strip()
-    if not webhook:
-        log("feishu push skipped: empty webhook")
-        return False
-    day = _show_date()
-    payload = _feishu_card(selected, stats, day, news_items)
-    secret = (os.environ.get("AD_FEISHU_SECRET") or cfg.get("feishu_secret") or "").strip()
+def _feishu_targets(cfg: dict) -> list[tuple[str, str, str]]:
+    """返回本次要推送的飞书目标：test / stable（自动优先 stable）。"""
+    target = (os.environ.get("AD_PUSH_TARGET") or "auto").strip().lower()
+    test_webhook = (os.environ.get("AD_FEISHU_WEBHOOK") or cfg.get("feishu_webhook") or "").strip()
+    test_secret = (os.environ.get("AD_FEISHU_SECRET") or cfg.get("feishu_secret") or "").strip()
+    stable_webhook = os.environ.get("AD_FEISHU_WEBHOOK_STABLE", "").strip()
+    stable_secret = os.environ.get("AD_FEISHU_SECRET_STABLE", "").strip()
+    mapping = {
+        "test": (test_webhook, test_secret),
+        "stable": (stable_webhook, stable_secret),
+    }
+    if target == "both":
+        wanted = ["test", "stable"]
+    elif target in mapping:
+        wanted = [target]
+    else:
+        # 配置了稳定机器人 webhook 后自动切换 stable；未配置时继续使用当前测试机器人
+        wanted = ["stable"] if stable_webhook else ["test"]
+    out = []
+    for name in wanted:
+        webhook, secret = mapping[name]
+        if not webhook:
+            log(f"feishu {name} skipped: empty webhook")
+            continue
+        out.append((name, webhook, secret))
+    return out
+
+
+def _post_feishu(name: str, webhook: str, secret: str, payload: dict) -> bool:
+    body = dict(payload)
     if secret:
         ts = str(int(time.time()))
         string_to_sign = f"{ts}\n{secret}"
         sign = base64.b64encode(
             hmac.new(string_to_sign.encode("utf-8"), digestmod=hashlib.sha256).digest()
         ).decode("utf-8")
-        payload["timestamp"] = ts
-        payload["sign"] = sign
+        body["timestamp"] = ts
+        body["sign"] = sign
     try:
-        r = requests.post(webhook, json=payload, timeout=30)
+        r = requests.post(webhook, json=body, timeout=30)
         data = r.json() if "json" in r.headers.get("content-type", "") else {}
         code = data.get("code", data.get("StatusCode", 0))
         if r.status_code < 300 and code in (0, None):
-            log("feishu push ok")
+            log(f"feishu[{name}] push ok")
             return True
-        log(f"feishu push fail {r.status_code}: {r.text[:200]}")
+        log(f"feishu[{name}] push fail {r.status_code}: {r.text[:200]}")
         return False
     except Exception as e:  # noqa: BLE001
-        log(f"feishu push error: {e}")
+        log(f"feishu[{name}] push error: {e}")
         return False
+
+
+def _send_feishu(cfg: dict, selected: list, stats: dict, news_items: list | None = None) -> bool:
+    targets = _feishu_targets(cfg)
+    if not targets:
+        return False
+    day = _show_date()
+    payload = _feishu_card(selected, stats, day, news_items)
+    return all([_post_feishu(name, webhook, secret, payload) for name, webhook, secret in targets])
 
 
 def _send_ntfy(cfg: dict, selected: list, stats: dict) -> bool:
@@ -196,9 +227,9 @@ def send_weekly() -> bool:
     channel = (cfg.get("channel") or ("feishu" if cfg.get("feishu_webhook") else "ntfy")).lower()
     if channel != "feishu":
         return False
-    webhook = (os.environ.get("AD_FEISHU_WEBHOOK") or cfg.get("feishu_webhook") or "").strip()
-    if not webhook:
-        log("weekly feishu skipped: empty webhook")
+    targets = _feishu_targets(cfg)
+    if not targets:
+        log("weekly feishu skipped: no configured target")
         return False
     base = _site_base()
     day = now_cn().strftime("%Y-%m-%d")
@@ -215,22 +246,4 @@ def send_weekly() -> bool:
             "elements": [{"tag": "markdown", "content": body}],
         },
     }
-    secret = (os.environ.get("AD_FEISHU_SECRET") or cfg.get("feishu_secret") or "").strip()
-    if secret:
-        ts = str(int(time.time()))
-        string_to_sign = f"{ts}\n{secret}"
-        sign = base64.b64encode(
-            hmac.new(string_to_sign.encode("utf-8"), digestmod=hashlib.sha256).digest()
-        ).decode("utf-8")
-        payload["timestamp"] = ts
-        payload["sign"] = sign
-    try:
-        r = requests.post(webhook, json=payload, timeout=30)
-        data = r.json() if "json" in r.headers.get("content-type", "") else {}
-        code = data.get("code", data.get("StatusCode", 0))
-        ok = r.status_code < 300 and code in (0, None)
-        log(f"weekly feishu push {'ok' if ok else 'fail'}: {r.status_code}")
-        return ok
-    except Exception as e:  # noqa: BLE001
-        log(f"weekly feishu push error: {e}")
-        return False
+    return all([_post_feishu(name, webhook, secret, payload) for name, webhook, secret in targets])
