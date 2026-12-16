@@ -34,6 +34,7 @@ h2{font-size:15px;margin:30px 0 4px;color:#334155;letter-spacing:.5px}
 article{padding:18px 0;border-bottom:1px solid #f1f5f9}
 .t{font-size:17px;font-weight:600;line-height:1.45;margin:6px 0 8px;letter-spacing:.2px}
 .meta{font-size:12.5px;color:#64748b;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.src{font-weight:600;color:#334155}
 .badge{display:inline-block;padding:1px 7px;border-radius:4px;color:#fff;font-size:11.5px;font-weight:600}
 .tier{display:inline-block;padding:1px 6px;border-radius:3px;color:#fff;font-size:11px;font-weight:600}
 .takeaway{font-size:15px;color:#0f172a;background:#f0f9ff;border-left:3px solid #38bdf8;
@@ -151,7 +152,7 @@ def render(selected: list, stats: dict, *, day: str | None = None,
 <details class="legend" id="classification"><summary>分类标准与标签说明</summary>
 <b>分栏：</b>已发表论文 = 期刊正式发表的研究型论文；预印本 = arXiv / Europe PMC 预印本（<b>未经同行评审</b>，引用需谨慎）；科研新闻 = 行业新闻与动态；撤稿与科研诚信 = 撤稿、更正、学术诚信相关条目。<br>
 <b>领域：</b>B1 = 翻译调控（核糖体/翻译机器、翻译起始延伸终止、翻译调控、休眠）；B2 = 线粒体翻译（mitoribosome、mt-tRNA、mt-mRNA、线粒体翻译及新奇方向）；B3 = 冷冻电镜（原位结构、计算方法、方法学、硬件）。<br>
-<b>期刊/来源层级 Tier：</b>A1 综合顶刊（Cell/Nature/Science，基础权重 1.00）；A2 领域顶刊（0.80）；A3 强领域期刊（如 NSMB、PNAS、Science Advances、EMBO J、Plant Cell 等，0.60）；A4 专业/开放获取期刊（0.45）；S1 结构/方法/专类期刊（0.50）；preprint = 预印本来源（0.40）；unknown = 期刊名未在当前 journals.csv 中收录（0.35，仍可入选但排序靠后）。<br>
+<b>来源与顶刊：</b>论文展示实际杂志/来源名称，不显示内部评级；仅对配置中的顶级期刊标注“顶刊”，用于重点提示，不代表论文质量结论。预印本单独标记，来源名照常显示。<br>
 <b>B3 优先级：</b>P0 原位（1.00）&gt; P0 AI/算法（0.95）&gt; P1 方法（0.70）&gt; P2 硬件（0.20，需能力突破证据）。<br>
 <b>标签：</b>原位 = 原位结构；AI/算法 = 计算/算法工具；方法 = 方法学；硬件 = 仪器硬件；翻译相关 = 命中翻译机器规则；物种标签（植物/原核/人源/其他真核）仅用于不漏检和展示。标签只表示筛选属性，不表示论文质量结论。<br>
 <b>排除与排序：</b>新闻、社论、评论、综述、通讯、撤稿/更正等非研究型条目不作为学术论文；排序综合来源权重、领域相关性、新颖度和技术价值。预印本单独成栏，并在强相关时保留展示名额。
@@ -168,7 +169,8 @@ def render(selected: list, stats: dict, *, day: str | None = None,
         for i, r in enumerate(items, 1):
             label, color = BADGE.get(r.get("priority", ""), ("—", "#94a3b8"))
             tier = str(r.get("tier", "unknown"))
-            tcolor = TIER_COLOR.get(tier, "#94a3b8")
+            top_badge = ('<span class="badge" style="background:#b91c1c">顶刊</span> '
+                         if tier in ("A1", "A2") else "")
             matched = r.get("matched") or {}
             prio = r.get("priority")
             if prio in matched:
@@ -196,9 +198,8 @@ def render(selected: list, stats: dict, *, day: str | None = None,
             species_chips = "".join(f'<span class="chip">{_esc(s)}</span>'
                                     for s in (r.get("species") or []))
             out.append(f"""<article>
-<div class="meta">{pre_badge}<span class="badge" style="background:{color}">{label}</span>
-<span class="tier" style="background:{tcolor}">{_esc(tier)}</span>{species_chips}
-<span>{_esc(r.get('journal') or r.get('source'))}</span><span>{_esc(r.get('pub_date'))}</span>
+<div class="meta">{pre_badge}{top_badge}<span class="badge" style="background:{color}">{label}</span>{species_chips}
+<span class="src">来源：{_esc(r.get('journal') or r.get('source'))}</span><span>{_esc(r.get('pub_date'))}</span>
 <span>score {r.get('score', 0):.2f}</span></div>
 <div class="t">{i}. {_esc(r.get('title'))}</div>
 {body}
