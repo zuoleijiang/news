@@ -89,6 +89,10 @@ footer{margin-top:24px;font-size:12px;color:#94a3b8;line-height:1.9;border-top:1
 padding:7px 12px;font-size:12.5px;box-shadow:0 4px 12px rgba(15,23,42,.25);opacity:0;pointer-events:none;
 transition:opacity .2s;text-decoration:none}
 .to-top.show{opacity:1;pointer-events:auto}
+.tr-btn{margin-left:6px;padding:2px 7px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;color:#0f766e;font-size:12px;cursor:pointer}
+.tr-btn:hover{border-color:#0f766e}
+.tr-box{margin:4px 0;padding:5px 8px;background:#f0fdfa;border-left:3px solid #0f766e;color:#134e4a;font-size:13px;line-height:1.5}
+
 .tabs{position:sticky;top:0;z-index:35;display:flex;flex-wrap:wrap;gap:8px;padding:9px 10px;background:#f1f5f9;border:2px solid #cbd5e1;border-radius:10px;margin:8px 0;box-shadow:0 2px 5px rgba(15,23,42,.06)}
 .tabs::before{content:"点击切换：";font-size:11.5px;color:#64748b;align-self:center;font-weight:600}
 .tab{border:2px solid #cbd5e1;background:#fff;border-radius:16px;padding:7px 14px;font-size:13.5px;font-weight:650;color:#334155;cursor:pointer;box-shadow:0 1px 2px rgba(15,23,42,.05)}
@@ -234,6 +238,44 @@ GLOBAL_IMPORTANT_RE = re.compile(
     r"breakthrough|major|launch|approval|recall|ban|emergency|acquisition|merger|"
     r"first|record|discovery|clinical trial|policy|safety|funding|重大|突破|首次|"
     r"批准|召回事|禁令|紧急|收购|合并|临床|安全|融资", re.I)
+
+TR_SCRIPT = r"""
+<script>
+(function(){
+  var LS='weekly_tr_cache_v1';
+  var cache={}; try{cache=JSON.parse(localStorage.getItem(LS)||'{}')||{};}catch(e){}
+  function save(){try{localStorage.setItem(LS,JSON.stringify(cache));}catch(e){}}
+  function addBtn(el,text,key){
+    if(el.dataset.trDone)return; el.dataset.trDone='1';
+    var btn=document.createElement('button'); btn.type='button'; btn.className='tr-btn'; btn.textContent='点击翻译';
+    var box=document.createElement('div'); box.className='tr-box'; box.hidden=true;
+    function show(z){box.textContent='中文：'+z; box.hidden=false; btn.textContent='收起翻译';}
+    if(cache[key]) show(cache[key]);
+    btn.addEventListener('click',function(e){
+      e.preventDefault(); e.stopPropagation();
+      if(cache[key]){box.hidden=!box.hidden; btn.textContent=box.hidden?'点击翻译':'收起翻译'; return;}
+      btn.disabled=true; btn.textContent='翻译中...';
+      fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text.slice(0,400))+'&langpair=auto|zh-CN',{cache:'no-store'})
+        .then(function(r){return r.json();}).then(function(j){
+          var z=j&&j.responseData&&j.responseData.translatedText;
+          if(!z) throw new Error('empty translation');
+          cache[key]=z; save(); box.textContent='中文：'+z; box.hidden=false; btn.disabled=false; btn.textContent='收起翻译';
+        }).catch(function(){ btn.disabled=false; btn.textContent='翻译失败，重试'; });
+    });
+    el.insertAdjacentElement('afterend',btn); btn.insertAdjacentElement('afterend',box);
+  }
+  function process(){
+    document.querySelectorAll('.t a').forEach(function(el){
+      var text=(el.textContent||'').trim();
+      if(text.length<10 || !/[A-Za-z]{3,}/.test(text) || /[\u4e00-\u9fff]/.test(text)) return;
+      addBtn(el,text,'t:'+text);
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',process); else process();
+})();
+</script>
+"""
+
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="科研周报：各领域 1–3 条本周大事件")
@@ -475,7 +517,9 @@ def main(argv=None) -> int:
   var top = document.getElementById('to-top');
   window.addEventListener('scroll', function(){ if (top) top.classList.toggle('show', window.scrollY > 420); }, {passive:true});
 })();
-</script></body></html>""")
+</script>""")
+    parts.append(TR_SCRIPT)
+    parts.append("</body></html>")
     out = OUT / "weekly.html"
     out.write_text("".join(parts), encoding="utf-8")
     print("HTML:", out)
