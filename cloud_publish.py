@@ -301,7 +301,8 @@ footer a{color:var(--muted)}
 <main class="cards">
 <a class="card" href="../a/index.html"><h2>事件观察台</h2><p>全球热点 · 事件矩阵 · 地图 · 时间线 · 关注事件与专题</p></a>
 <a class="card" href="latest.html"><h2>学术日报</h2><p>已发表论文 · 预印本 · 科研新闻 · 撤稿与科研诚信</p></a>
-<a class="card" href="weekly.html"><h2>科研周报</h2><p>每周领域大事件 · 必读篇目</p></a>
+<a class="card" href="weekly.html"><h2>科研周报 · 大事新闻</h2><p>全领域重要大事 · 各领域点击切换 · 每领域 5–10 条</p></a>
+<a class="card" href="mustread.html"><h2>每周必读 · 文献</h2><p>每周研究型论文精选 · 强调文献阅读，非新闻属性</p></a>
 </main>
 <footer><a href="../archive.html">历史归档索引 →</a> · 年 / 月 / 日归档</footer>
 </body></html>"""

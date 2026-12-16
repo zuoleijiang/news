@@ -96,6 +96,10 @@ transition:opacity .2s;text-decoration:none}
 .panel{display:none} .panel.active{display:block}
 .mustread-link{margin:20px 0 4px;font-size:14px}
 .mustread-link a{color:var(--accent);font-weight:600}
+.mustread-banner-wrap{margin:12px 0 4px}
+.mustread-banner{display:inline-block;padding:9px 16px;border-radius:8px;background:var(--accent);color:#fff;
+font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 2px 6px rgba(15,118,110,.22)}
+.mustread-banner:hover{background:#0b5f59;color:#fff}
 @media(max-width:480px){h1{font-size:21px}.field-head h2{font-size:16.5px}.toc{margin-left:-8px;margin-right:-8px;padding-left:8px;padding-right:8px}.toc a{font-size:11.5px;padding:3px 8px}}
 </style></head><body>"""
 
@@ -442,10 +446,19 @@ def main(argv=None) -> int:
         field_pools[fid] = [x[2] for x in scored[:cand_n]]
 
     used, used_titles, results = set(), [], []
+
     for f in fields:
         fid = f.get("id") or f.get("name")
-        cand = [it for it in field_pools.get(fid, [])
-                if it["_key"] not in used and not _similar_any(it["title"], used_titles)][:cand_n]
+        cand, cand_titles = [], []
+        for it in field_pools.get(fid, []):
+            if it["_key"] in used or _similar_any(it["title"], used_titles):
+                continue
+            if _similar_any(it["title"], cand_titles):
+                continue
+            cand_titles.append(it["title"])
+            cand.append(it)
+            if len(cand) >= cand_n:
+                break
 
         chosen = []
         if cand and KEY and not args.no_llm:
@@ -507,6 +520,80 @@ def main(argv=None) -> int:
         results.append({"field": f, "chosen": chosen})
         print(f"{f['name']}: {len(chosen)} 条")
 
+    # 全领域重要大事：不区分学科，按关注度/影响力选 5–10 条
+    all_field = {"id": "all", "name": "全领域重要大事", "quota": 10}
+    all_cand, all_sources, all_titles = [], set(), []
+    for it in sorted(items, key=lambda x: x.get("_dt") or "", reverse=True):
+        if it["_key"] in used or _similar_any(it["title"], used_titles):
+            continue
+        src = (it.get("source") or "").strip()
+        if src and src.lower() in all_sources:
+            continue
+        if _similar_any(it["title"], all_titles):
+            continue
+        all_cand.append(it)
+        all_titles.append(it["title"])
+        if src:
+            all_sources.add(src.lower())
+        if len(all_cand) >= 50:
+            break
+    all_chosen = []
+    if all_cand and KEY and not args.no_llm:
+        lines = "\n".join(f"[{i}] {c['title']} — {c['source']}"
+                          for i, c in enumerate(all_cand, 1))
+        prompt = f"""领域：全领域重要大事（不区分科目）
+本周全领域候选新闻如下：
+{lines}
+
+请从候选里选出本周最受关注的 5–10 条重要大事，不区分学科；优先看实际进展、影响力和关注度，避免重复。
+每条给：
+- i：序号
+- summary_zh：一句话中文结论（≤50 字）
+- why：为什么重要（≤30 字）
+输出 JSON 数组：[{{"i": 1, "summary_zh": "...", "why": "..."}}]。只输出 JSON。"""
+        try:
+            arr = _parse_json(_chat(
+                "你是科技与公共事务编辑，负责从一周全领域新闻里选出最重要的大事。只输出 JSON。",
+                prompt, 3000))
+            if isinstance(arr, list):
+                for x in arr:
+                    if not isinstance(x, dict):
+                        continue
+                    try:
+                        i = int(x.get("i"))
+                    except Exception:  # noqa: BLE001
+                        continue
+                    if not (1 <= i <= len(all_cand)):
+                        continue
+                    c = all_cand[i - 1]
+                    if c["_key"] in used or _similar_any(c["title"], used_titles):
+                        continue
+                    used.add(c["_key"])
+                    used_titles.append(c["title"])
+                    all_chosen.append({"item": c, "summary_zh": str(x.get("summary_zh") or "")[:120],
+                                       "why": str(x.get("why") or "")[:80]})
+                    if len(all_chosen) >= 10:
+                        break
+        except Exception as e:  # noqa: BLE001
+            log(f"weekly llm failed all: {e}")
+    if not all_chosen:
+        for c in all_cand[:8]:
+            if c["_key"] in used or _similar_any(c["title"], used_titles):
+                continue
+            used.add(c["_key"])
+            used_titles.append(c["title"])
+            all_chosen.append({"item": c, "summary_zh": "", "why": ""})
+    if len(all_chosen) < min(5, len(all_cand)):
+        for c in all_cand:
+            if len(all_chosen) >= min(5, len(all_cand)):
+                break
+            if c["_key"] in used or _similar_any(c["title"], used_titles):
+                continue
+            used.add(c["_key"])
+            used_titles.append(c["title"])
+            all_chosen.append({"item": c, "summary_zh": "", "why": ""})
+    results.insert(0, {"field": all_field, "chosen": all_chosen})
+    print(f"{all_field['name']}: {len(all_chosen)} 条")
     end_dt = now_cn()
     start = (end_dt - timedelta(days=args.days)).strftime("%Y-%m-%d")
     end = end_dt.strftime("%Y-%m-%d")
@@ -514,6 +601,7 @@ def main(argv=None) -> int:
              f'<header class="hero" id="top"><a class="hub-link" href="index.html">← 返回统一入口</a><h1>科研周报 · 本周大事新闻</h1>'
              f'<div class="sub">{start} ~ {end} · 各主要领域本周大事新闻 · 每领域 5–10 条</div>'
              f'<div class="stats">共 {len(results)} 个栏目 · {sum(len(r["chosen"]) for r in results)} 条 · 点击领域标签切换，不在同一页平铺</div></header>']
+    parts.append('<p class="mustread-banner-wrap"><a class="mustread-banner" href="mustread.html">★ 每周必读 · 文献 →</a></p>')
     parts.append('<div class="tabs" role="tablist" aria-label="周报领域切换">' + "".join(
         f'<button type="button" class="tab{" active" if i == 0 else ""}" data-wtab="{r["field"].get("id", f"f{i}")}" '
         f'role="tab" aria-selected="{"true" if i == 0 else "false"}">{escape(r["field"]["name"])} {len(r["chosen"])}</button>'

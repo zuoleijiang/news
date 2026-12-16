@@ -334,16 +334,22 @@ def render(selected: list, stats: dict, *, day: str | None = None,
                     f'<div class="supp-meta">作者：{_esc(authors)} · 杂志：{_esc(journal)}</div></li>')
             return "".join(out)
 
-        sup_pub = [x for x in supplement if not x.get("is_preprint")]
-        sup_pre = [x for x in supplement if x.get("is_preprint")]
+        domain_labels = {"B1": "B1 翻译调控", "B2": "B2 线粒体翻译", "B3": "B3 冷冻电镜"}
         parts.append('<section class="panel" id="panel-supplement" role="tabpanel">')
         parts.append('<h2>粗筛补漏</h2>')
         parts.append('<div class="note">以下为通过初筛和分数门槛、但未进入本期重点展示的文章；'
-                     '不做 AI 分析，仅显示篇名、作者和杂志名。与上方重点展示文章分开，不混入重点列表。</div>')
-        if sup_pub:
-            parts.append(f'<h3>已发表（{len(sup_pub)}）</h3><ul class="supp-list">{supp_items(sup_pub)}</ul>')
-        if sup_pre:
-            parts.append(f'<h3>预印本（{len(sup_pre)}）</h3><ul class="supp-list">{supp_items(sup_pre)}</ul>')
+                     '不做 AI 分析，仅显示篇名、作者和杂志名。按 B1–B3 和已发表/预印本分开，不混入重点列表。</div>')
+        for dom in ("B1", "B2", "B3"):
+            dom_items = [x for x in supplement if x.get("domain") == dom]
+            if not dom_items:
+                continue
+            parts.append(f'<h3>{domain_labels.get(dom, dom)}</h3>')
+            pub = [x for x in dom_items if not x.get("is_preprint")]
+            pre = [x for x in dom_items if x.get("is_preprint")]
+            if pub:
+                parts.append(f'<h4>已发表（{len(pub)}）</h4><ul class="supp-list">{supp_items(pub)}</ul>')
+            if pre:
+                parts.append(f'<h4>预印本（{len(pre)}）</h4><ul class="supp-list">{supp_items(pre)}</ul>')
         parts.append('</section>')
 
     parts.append("""<script>

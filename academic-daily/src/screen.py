@@ -282,6 +282,41 @@ def classify_b1(rec: dict, rules: dict) -> dict:
             "n_hits": n_hits, "structural": structural, "species": _species_tags(rec)}
 
 
+B1_STRUCT_RE = re.compile(r"structure|structural|cryo[-\s]?em|cryo[-\s]?et|crystal|atomic|conformation|architecture", re.I)
+B1_MECH_RE = re.compile(r"mechanism|mechanistic|pathway|kinetic|proofreading|translocation|frameshift|reinitiation|quality control|ribosome rescue|decoding|recognition|accommodation|assembly", re.I)
+B1_NEW_RE = re.compile(
+    r"\b(?:novel|new|previously unknown|unidentified|orphan)\b(?:[\w-]+\s+){0,5}"
+    r"(?:factor|protein|regulator|subunit|component|ribosome|rna|trna|mrna|site|state|intermediate|pathway)\b|"
+    r"\b(?:discover|identif|uncover|characteriz)\w*\b(?:[\w-]+\s+){0,5}"
+    r"(?:novel|new|previously unknown|unidentified|factor|regulator|subunit|component)\b", re.I)
+
+
+def _b1_rank_flags(rec: dict) -> dict:
+    text = (rec.get("title") or "") + " " + (rec.get("abstract") or "")
+    has_ribo = bool(re.search(r"ribosom|translation", text, re.I))
+    direct = bool(has_ribo and B1_STRUCT_RE.search(text))
+    res = best_resolution(text)
+    high_res = res is not None and res <= 2.5  # 极高分辨率：<= 2.5 Å
+    new_factor = bool(B1_NEW_RE.search(text))
+    mech = bool(B1_MECH_RE.search(text))
+    strong = bool(high_res or new_factor or mech)
+    return {"direct_struct": direct, "high_res": high_res, "new_factor": new_factor,
+            "mechanism": mech, "struct_limited": bool(direct and not strong)}
+
+
+def _adjust_b1_score(rec: dict, score: float) -> float:
+    flags = _b1_rank_flags(rec)
+    rec["b1_rank_flags"] = flags
+    if flags["direct_struct"]:
+        # 与核糖体结构直接相关：优先；但若只是有限结构增量则降权
+        score *= 1.12
+        score *= 1.10 if (flags["high_res"] or flags["new_factor"] or flags["mechanism"]) else 0.78
+    elif flags["high_res"] or flags["new_factor"] or flags["mechanism"]:
+        # 机制创新/机制明确/新因子/极高分辨率是翻译调控的重点
+        score *= 1.08
+    return score
+
+
 def load_b2_rules() -> dict:
     cfg = load_yaml("domains.yml")
     b2 = next(d for d in cfg["domains"] if d["id"] == "B2")
@@ -437,6 +472,8 @@ def _screen_simple(records: list, domain: str, top_n: int) -> tuple[list, dict]:
         if v["priority"] in ("B1-hibernation", "B2-novelty"):
             rel *= 1.25
         score = rel * sw * novelty(rec["title"], recent) * 1.2
+        if domain == "B1":
+            score = _adjust_b1_score(rec, score)
         rec.update(v)
         rec["tier"] = tier
         rec["domain"] = domain

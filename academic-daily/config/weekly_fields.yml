@@ -10,13 +10,7 @@ fields:
     quota: 10
     keywords: [cell, cells, cellular, protein, proteins, enzyme, organelle, metabolism, metabolic,
                phase separation, transcription, translation, ribosome, homeostasis, proteostasis,
-               autophagy, molecular biology, cell biology, organelle, signaling]
-  - id: struct
-    name: 结构生物学与生物物理
-    quota: 8
-    keywords: [cryo-em, cryo-et, cryo-electron, crystal structure, structural biology, protein structure,
-               structure of, alphafold, electron microscopy, nmr, structural basis, binding site,
-               allostery, molecular structure, biophysics, subtomogram, structural, cryo, microscopy, protein folding, protein design, receptor, membrane protein, molecular complex, structure]
+               autophagy, molecular biology, cell biology, organelle, signaling, structural, structure, cryo-em, cryo-et, cryo-electron, crystal structure, structural biology, protein structure, structure of, alphafold, electron microscopy, nmr, structural basis, binding site, allostery, molecular structure, biophysics, subtomogram, cryo, microscopy, protein folding, protein design, receptor, membrane protein, molecular complex]
   - id: neuro
     name: 神经科学
     quota: 8
