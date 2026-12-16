@@ -784,3 +784,9 @@
 [2026-12-16 11:01:18] europepmc[W3]: 34 records (days=5)
 [2026-12-16 11:01:20] pubmed[W3]: 80 records
 [2026-12-16 11:01:40] zhang stable feishu skipped: stable push disabled until AD_ALLOW_STABLE_PUSH=1
+[2026-12-16 11:06:52] weekly candidates: 394
+[2026-12-16 11:06:55] europepmc[hibernation]: 6 records (days=7)
+[2026-12-16 11:07:42] europepmc[stress_translation]: 100 records (days=7)
+[2026-12-16 11:07:42] must-read pool: 28
+[2026-12-16 11:07:44] must-read: hibernation=1, stress_translation=4
+[2026-12-16 11:08:39] feishu[test] push ok
