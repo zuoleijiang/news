@@ -161,11 +161,10 @@ def _feedback_html(r: dict, day: str = "") -> str:
 
 def _feedback_ui() -> str:
     return """<div id="fb-tray" class="fb-tray" hidden>
-<div class="fb-tray-head"><b>反馈缓冲池</b> <span id="fb-count">0</span> 条</div>
+<div class="fb-tray-head"><b>反馈已开启自动提交</b> · 当前选择 <span id="fb-count">0</span> 条</div>
 <div class="fb-tray-actions">
-<button type="button" id="fb-submit" class="fb-tray-btn primary">统一提交</button>
 <button type="button" id="fb-copy" class="fb-tray-btn">复制反馈</button>
-<button type="button" id="fb-clear" class="fb-tray-btn">清空</button>
+<button type="button" id="fb-clear" class="fb-tray-btn">清空本地记录</button>
 </div>
 <div id="fb-msg" class="fb-tray-msg"></div>
 </div>
@@ -191,28 +190,31 @@ def _feedback_ui() -> str:
       if(s)s.textContent=store[k]?('已选：'+store[k].verdict+'（可调整）'):'';
     });
   }
+  function sendOne(item, action){
+    var ep=endpoint();
+    if(!ep){msg('已记录；未配置线上接收端');return;}
+    var isFeishu = ep.indexOf('feishu.cn')>=0 || ep.indexOf('open.feishu.cn')>=0;
+    var payload = isFeishu
+      ? {msg_type:'text', content:{text:'lilab学术日报 · 用户反馈\n'+action+' | '+item.verdict+' | '+item.title+' | '+item.source+' | '+item.url+' | '+item.date}}
+      : {page:'Lilab/ZhangLab学术日报', action:action, items:[item]};
+    msg('正在提交线上反馈...');
+    fetch(ep,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+      .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);msg('已提交线上反馈：'+item.verdict);})
+      .catch(function(e){msg('线上提交失败：'+e.message+'（本地保留，可再次点击重试）');});
+  }
   document.addEventListener('click',function(e){
     var b=e.target.closest&&e.target.closest('button.fb'); if(!b)return;
     var box=b.closest('.feedback'); if(!box)return;
     var k=box.dataset.fbKey||''; if(!k)return;
     var v=b.dataset.fbVerdict||'';
-    if(store[k]&&store[k].verdict===v){delete store[k];}else{
-      store[k]={verdict:v,title:box.dataset.fbTitle||'',source:box.dataset.fbSource||'',url:box.dataset.fbUrl||'',date:box.dataset.fbDate||'',ts:new Date().toISOString()};
+    var base={title:box.dataset.fbTitle||'',source:box.dataset.fbSource||'',url:box.dataset.fbUrl||'',date:box.dataset.fbDate||'',ts:new Date().toISOString()};
+    var action='选择';
+    if(store[k]&&store[k].verdict===v){
+      delete store[k]; action='取消'; sendOne(Object.assign({verdict:'取消'},base),action);
+    } else {
+      store[k]=Object.assign({verdict:v},base); action='选择'; sendOne(Object.assign({verdict:v},base),action);
     }
-    save(); render(); msg('已更新本地缓冲池，点击“统一提交”提交');
-  });
-  var sub=document.getElementById('fb-submit');
-  if(sub)sub.addEventListener('click',function(){
-    var items=Object.values(store); if(!items.length){msg('暂无反馈');return;}
-    var ep=endpoint(); if(!ep){msg('已保存本地缓冲池（'+items.length+' 条）；未配置统一接收端。可点击“复制反馈”导出。');return;}
-    msg('正在提交...');
-    var isFeishu = ep.indexOf('feishu.cn')>=0 || ep.indexOf('open.feishu.cn')>=0;
-    var payload = isFeishu
-      ? {msg_type:'text', content:{text:'lilab学术日报 · 反馈缓冲池提交\n'+items.map(function(x){return (x.verdict||'')+' | '+(x.title||'')+' | '+(x.source||'')+' | '+(x.url||'');}).join('\n')}}
-      : {page:'Lilab/ZhangLab学术日报',items:items};
-    fetch(ep,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
-      .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);store={};save();render();msg('已提交 '+items.length+' 条反馈');})
-      .catch(function(e){msg('提交失败：'+e.message+'；反馈仍在本地缓冲池');});
+    save(); render();
   });
   var cp=document.getElementById('fb-copy');
   if(cp)cp.addEventListener('click',function(){
