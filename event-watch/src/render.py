@@ -556,7 +556,7 @@ def render_event(ev: dict, members: list[dict], sources: dict, followed_id: int 
                      '<div class="stats">仅展示与事件标题匹配的 HN 帖子；样本有限，不代表全球舆论。</div>'
                      f'<ul class="reports">{"".join(c_items)}</ul>')
     return (_head(ev["title"]) +
-            f'<a class="back" href="../index.html">← 返回热点榜</a>'
+            f'<a class="back" href="../index.html">← 返回热点榜</a> · <a class="back" href="../../index.html">← 返回总入口</a>'
             f'<div class="stats">{follow_html}</div>'
             f'<div id="action-status" class="stats" style="color:#0f766e"></div>'
             '<nav class="topnav event-nav" aria-label="事件页面导航">'
@@ -691,6 +691,7 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
              f'<div class="stats">文章 {meta.get("articles", 0)} · 事件 {meta.get("events", 0)} · 来源 {meta.get("sources", 0)} · 社区 {meta.get("community", 0)}</div></header>'
              '<div id="action-status" class="stats" style="color:#0f766e"></div>',
              '<nav class="topnav" aria-label="页面分区导航">'
+             '<a href="../index.html">← 返回总入口</a>'
              '<a href="#top-hot">热点速览</a><a href="#map">地图</a><a href="#follows">关注</a>'
              '<a href="#topics">专题</a><a href="#auto-topics">自动发现</a><a href="#official">官方发布</a>'
              '<a href="#regions">区域头条</a><a href="#hot-tabs">领域/社区</a><a href="#health">来源健康</a>'
@@ -1006,7 +1007,7 @@ def render_topic(tp: dict, events: list[dict], sources: dict) -> str:
     countries = "".join(f'<span class="chip c">{esc(_country_zh(c))}</span>'
                         for c in (tp.get("countries") or "").split(",") if c)
     return (_head(f'{tp.get("name")} · 专题')
-            + f'<a class="back" href="../index.html">← 返回热点榜</a>'
+            + f'<a class="back" href="../index.html">← 返回热点榜</a> · <a class="back" href="../../index.html">← 返回总入口</a>'
             + f'<header><h1>{esc(tp.get("name"))}</h1><div class="sub">{meta}</div>'
               f'<div class="stats">话题热度 {float(tp.get("heat") or 0):.2f}</div>{reason}'
               f'<div class="stats">{countries}</div></header>'
@@ -1210,7 +1211,7 @@ def render_follow(f: dict, articles: list, sources: dict) -> str:
         f'{" · " + esc((f.get("unfollowed_at") or "")[:16].replace("T", " ")) if f.get("unfollowed_at") else ""}</div>'
     )
     return (_head(f["title"]) +
-            f'<a class="back" href="../index.html">← 返回热点榜</a>'
+            f'<a class="back" href="../index.html">← 返回热点榜</a> · <a class="back" href="../../index.html">← 返回总入口</a>'
             f'<div class="stats">{refresh_html} {unfollow_html}</div>'
             f'<div id="action-status" class="stats" style="color:#0f766e"></div>'
             + status_html +
