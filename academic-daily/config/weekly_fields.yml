@@ -16,7 +16,7 @@ fields:
     quota: 8
     keywords: [cryo-em, cryo-et, cryo-electron, crystal structure, structural biology, protein structure,
                structure of, alphafold, electron microscopy, nmr, structural basis, binding site,
-               allostery, molecular structure, biophysics, subtomogram]
+               allostery, molecular structure, biophysics, subtomogram, structural, cryo, microscopy, protein folding, protein design, receptor, membrane protein, molecular complex, structure]
   - id: neuro
     name: 神经科学
     quota: 8
@@ -46,7 +46,7 @@ fields:
     name: 公共健康与流行病学
     quota: 5
     keywords: [public health, epidemiology, epidemiolog, outbreak, epidemic, pandemic, health policy,
-               disease burden, screening, measles, overdose, mortality]
+               disease burden, screening, measles, overdose, mortality, health, disease, WHO, CDC, vaccination, outbreak response]
   - id: compbio
     name: 计算生物学与 AI 方法
     quota: 8

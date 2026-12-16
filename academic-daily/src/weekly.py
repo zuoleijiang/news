@@ -455,7 +455,7 @@ def main(argv=None) -> int:
 本周候选新闻如下：
 {lines}
 
-请从候选里选出本周该领域最值得关注的至多 {f.get('quota', 2)} 条（有不合适就少选，不凑数）。
+请从候选里选出本周该领域最值得关注的 5–{f.get('quota', 2)} 条（候选不足时按实际数量；候选充足时尽量不少于 5 条，不凑数）。
 注意：候选是用关键词初筛的，可能混入不属于该领域的条目（如把免疫学论文放进结构生物学）；不属于该领域的不要选，若都不属于就返回空数组 []。
 判据：有实际进展或影响、不是点击量；避免与已选重复。
 每条给：
@@ -488,6 +488,17 @@ def main(argv=None) -> int:
                 log(f"weekly llm failed {f.get('id')}: {e}")
         if not chosen:
             for c in cand[: int(f.get("quota", 2))]:
+                if c["_key"] in used or _similar_any(c["title"], used_titles):
+                    continue
+                used.add(c["_key"])
+                used_titles.append(c["title"])
+                chosen.append({"item": c, "summary_zh": "", "why": ""})
+        # 候选充足时补足到 5 条，避免模型过度保守导致栏目过少
+        min_take = min(5, int(f.get("quota", 2)), len(cand))
+        if len(chosen) < min_take:
+            for c in cand:
+                if len(chosen) >= min_take:
+                    break
                 if c["_key"] in used or _similar_any(c["title"], used_titles):
                     continue
                 used.add(c["_key"])
