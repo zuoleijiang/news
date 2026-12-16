@@ -51,6 +51,36 @@ fields:
   - receptor
   - membrane protein
   - molecular complex
+- id: compbio
+  name: 计算生物学与生物信息
+  quota: 8
+  keywords:
+  - bioinformatics
+  - computational biology
+  - genomics
+  - single-cell
+  - protein structure prediction
+  - molecular simulation
+  - systems biology
+  - sequence analysis
+  - phylogenetics
+  - biological network
+  - database
+  - algorithm
+  - structural bioinformatics
+  - genome-wide
+  - proteomics
+  - transcriptomics
+  - multi-omics
+  - omics
+  - virtual cell
+  - drug discovery
+  - AI for science
+  - machine learning
+  - deep learning
+  - data analysis
+  - bioinformatics tool
+  - computational method
 - id: neuro
   name: 神经科学
   quota: 8
@@ -166,36 +196,6 @@ fields:
   - CDC
   - vaccination
   - outbreak response
-- id: compbio
-  name: 计算生物学与生物信息
-  quota: 8
-  keywords:
-  - bioinformatics
-  - computational biology
-  - genomics
-  - single-cell
-  - protein structure prediction
-  - molecular simulation
-  - systems biology
-  - sequence analysis
-  - phylogenetics
-  - biological network
-  - database
-  - algorithm
-  - structural bioinformatics
-  - genome-wide
-  - proteomics
-  - transcriptomics
-  - multi-omics
-  - omics
-  - virtual cell
-  - drug discovery
-  - AI for science
-  - machine learning
-  - deep learning
-  - data analysis
-  - bioinformatics tool
-  - computational method
 - id: chemmat
   name: 化学、化工与材料
   quota: 8
