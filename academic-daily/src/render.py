@@ -146,7 +146,7 @@ def render(selected: list, stats: dict, *, day: str | None = None,
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>学术日报 {day}</title><style>{CSS}</style></head><body>
 <header><a class="hub-link" href="index.html">← 返回统一入口</a><h1>学术日报 · {day}</h1>
-<div class="sub">B1 翻译调控 · B2 线粒体翻译 · B3 冷冻电镜 · 每日 {len(selected)} 条（已发表 {len(published_all)} · 预印本 {len(preprints_all)}） · <a href="weekly.html">科研周报 →</a></div>
+<div class="sub">B1 翻译调控 · B2 线粒体翻译 · B3 冷冻电镜 · 每日 {len(selected)} 条（已发表 {len(published_all)} · 预印本 {len(preprints_all)}） · <a href="weekly.html">科研周报 →</a> · <a href="news.html">科研新闻检索 →</a></div>
 <div class="stats">{stat_html}</div>
 <details class="legend"><summary>分栏与标签说明</summary>
 <b>分栏：</b>已发表论文 = 期刊正式发表论文；预印本 = arXiv / Europe PMC 预印本（<b>未经同行评审</b>，引用需谨慎）；科研新闻 = 行业新闻与动态；撤稿与科研诚信 = 撤稿、更正、学术诚信相关条目。<br>
