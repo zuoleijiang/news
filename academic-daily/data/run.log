@@ -889,3 +889,34 @@
 [2026-12-16 11:38:17] europepmc[W3]: 34 records (days=5)
 [2026-12-16 11:38:18] pubmed[W3]: 80 records
 [2026-12-16 11:38:39] feishu zhang_daily skipped: outside daily 08:30 window (19:38)
+[2026-12-16 11:40:13] run start days=5 top=8 ai=True
+[2026-12-16 11:40:33] europepmc[B3]: 162 records (days=5)
+[2026-12-16 11:40:41] europepmc[B3]: 51 records (days=5)
+[2026-12-16 11:40:42] pubmed[B3]: 117 records
+[2026-12-16 11:40:50] europepmc[B1]: 200 records (days=5)
+[2026-12-16 11:40:57] europepmc[B1]: 34 records (days=5)
+[2026-12-16 11:40:58] pubmed[B1]: 120 records
+[2026-12-16 11:41:17] europepmc[B2]: 34 records (days=5)
+[2026-12-16 11:41:25] europepmc[B2]: 2 records (days=5)
+[2026-12-16 11:41:25] pubmed[B2]: 68 records
+[2026-12-16 11:41:57] europepmc[B4]: 200 records (days=5)
+[2026-12-16 11:42:20] europepmc[B4]: 13 records (days=5)
+[2026-12-16 11:42:21] pubmed[B4]: 120 records
+[2026-12-16 11:43:32] europepmc[B5]: 286 records (days=30)
+[2026-12-16 11:43:54] europepmc[B5]: 15 records (days=30)
+[2026-12-16 11:43:56] pubmed[B5]: 88 records
+[2026-12-16 11:45:01] arxiv: 300 records
+[2026-12-16 11:45:48] ai digest: 24/35
+[2026-12-16 11:45:51] news fetched: 14 matched, returning 14
+[2026-12-16 11:45:51] run done {'received': 1750, 'kept': 138, 'selected': 35, 'dropped_no_anchor': 438, 'dropped_no_match': 631, 'dropped_admission': 72, 'dropped_insitu': 0, 'dropped_cross_domain_dup': 7} ai=24
+[2026-12-16 11:45:51] feishu lilab_daily skipped: outside daily 08:30 window (19:45)
+[2026-12-16 11:46:14] europepmc[W1]: 44 records (days=5)
+[2026-12-16 11:46:23] europepmc[W1]: 12 records (days=5)
+[2026-12-16 11:46:24] pubmed[W1]: 80 records
+[2026-12-16 11:47:02] europepmc[W2]: 200 records (days=5)
+[2026-12-16 11:47:10] europepmc[W2]: 66 records (days=5)
+[2026-12-16 11:47:10] pubmed[W2]: 80 records
+[2026-12-16 11:47:27] europepmc[W3]: 200 records (days=5)
+[2026-12-16 11:47:28] europepmc[W3]: 34 records (days=5)
+[2026-12-16 11:47:29] pubmed[W3]: 80 records
+[2026-12-16 11:47:49] feishu zhang_daily skipped: outside daily 08:30 window (19:47)
