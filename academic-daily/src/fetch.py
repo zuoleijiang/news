@@ -125,15 +125,14 @@ PUBMED_ESEARCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi"
 PUBMED_EFETCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
 
 
-def _pubmed_date(art) -> str:
-    j = art.find(".//Journal/JournalIssue/PubDate")
-    if j is None:
+def _pubmed_date_element(el) -> str:
+    if el is None:
         return ""
-    y = (j.findtext("Year") or "").strip()
+    y = (el.findtext("Year") or "").strip()
     if not y:
         return ""
-    m = (j.findtext("Month") or "").strip()
-    d = (j.findtext("Day") or "").strip()
+    m = (el.findtext("Month") or "").strip()
+    d = (el.findtext("Day") or "").strip()
     months = {x: i for i, x in enumerate(
         ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
     mm = months.get(m[:3].lower(), None)
@@ -144,6 +143,21 @@ def _pubmed_date(art) -> str:
             mm = 1
     dd = int(d) if d.isdigit() else 1
     return f"{y}-{mm:02d}-{dd:02d}"
+
+
+def _pubmed_date(art) -> str:
+    # Prefer online publication date (ArticleDate / History epublish) over future issue date.
+    for el in art.findall("./MedlineCitation/Article/ArticleDate"):
+        val = _pubmed_date_element(el)
+        if val:
+            return val
+    for el in art.findall("./PubmedData/History/PubMedPubDate"):
+        status = (el.get("PubStatus") or "").lower()
+        if status in ("epublish", "electronic", "pubmed"):
+            val = _pubmed_date_element(el)
+            if val:
+                return val
+    return _pubmed_date_element(art.find(".//Journal/JournalIssue/PubDate"))
 
 
 def fetch_pubmed(days: int = 5, limit: int = 100, terms: str | None = None,
