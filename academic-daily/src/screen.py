@@ -478,6 +478,8 @@ def _screen_simple(records: list, domain: str, top_n: int) -> tuple[list, dict]:
     journals = load_journals()
     adm = (load_yaml("scoring.yml") or {}).get("admission") or {}
     min_score = float(adm.get("min_score", 0.30))
+    if domain == "B5":
+        min_score = 0.0  # 核糖体休眠栏全量展示已发表相关文章
     conn = db()
     recent_rows = conn.execute(
         "SELECT title FROM items WHERE first_seen < datetime('now','-1 day')").fetchall()
@@ -486,9 +488,7 @@ def _screen_simple(records: list, domain: str, top_n: int) -> tuple[list, dict]:
         "SELECT id FROM items WHERE selected=1 AND date(first_seen) < date('now') "
         "AND first_seen >= datetime('now','-7 day')")}
     if domain == "B5":
-        conn.execute("CREATE TABLE IF NOT EXISTS b5_seen(key TEXT PRIMARY KEY, seen TEXT)")
-        sent = {r[0] for r in conn.execute(
-            "SELECT key FROM b5_seen WHERE seen >= datetime('now','-35 day')")}
+        sent = set()
     rules = load_b1_rules() if domain == "B1" else load_b2_rules()
     stats = {"received": len(records), "dropped_excluded": 0, "dropped_no_match": 0,
              "dropped_admission": 0, "dropped_source": 0, "dropped_low_score": 0,
@@ -553,7 +553,7 @@ def _screen_simple(records: list, domain: str, top_n: int) -> tuple[list, dict]:
     picked, authors = [], {}
     for rec in kept:
         akey = (rec["authors"].split(",")[0].strip().lower() if rec["authors"] else "")
-        if akey and authors.get(akey, 0) >= 2:
+        if domain != "B5" and akey and authors.get(akey, 0) >= 2:
             continue
         picked.append(rec)
         if akey:
@@ -578,11 +578,6 @@ def _screen_simple(records: list, domain: str, top_n: int) -> tuple[list, dict]:
             if replace_idx is not None:
                 picked[replace_idx] = cand
         picked = _ensure_preprint_slots(picked, kept)
-        if domain == "B5":
-            for r in picked:
-                conn.execute("INSERT OR REPLACE INTO b5_seen(key,seen) VALUES(?,datetime('now'))",
-                             (fingerprint(r.get("title") or ""),))
-            conn.commit()
     stats["kept"] = len(kept)
     stats["selected"] = len(picked)
     detail["kept"] = [_brief(r, domain, r.get("priority", "")) for r in kept]

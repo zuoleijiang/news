@@ -35,17 +35,19 @@ def main(argv=None) -> int:
                                ("B1", TERMS_B1, 180),
                                ("B2", TERMS_B2, 180),
                                ("B4", TERMS_B4, 160),
-                               ("B5", TERMS_B5, 200)):
+                               ("B5", TERMS_B5, 600)):
         days = 30 if domain == "B5" else args.days
+        pre_lim = 300 if domain == "B5" else min(lim, 120)
+        pub_lim = 300 if domain == "B5" else 120
         try:
             records += fetch_europepmc(days=days, limit=lim, terms=terms, domain=domain)
-            records += fetch_europepmc(days=days, limit=min(lim, 120), terms=terms,
+            records += fetch_europepmc(days=days, limit=pre_lim, terms=terms,
                                        domain=domain, preprints_only=True)
         except Exception as e:  # noqa: BLE001
             log(f"europepmc {domain} failed: {e}")
             print(f"Europe PMC {domain} 失败:", e, file=sys.stderr)
         try:
-            records += fetch_pubmed(days=days, limit=120, terms=terms, domain=domain)
+            records += fetch_pubmed(days=days, limit=pub_lim, terms=terms, domain=domain)
         except Exception as e:  # noqa: BLE001
             log(f"pubmed {domain} failed: {e}")
             print(f"PubMed {domain} 失败:", e, file=sys.stderr)
@@ -65,7 +67,7 @@ def main(argv=None) -> int:
         drows = [r for r in records if r.get("domain") == domain]
         if not drows:
             continue
-        sel, st = screen(drows, domain=domain, top_n=args.top)
+        sel, st = screen(drows, domain=domain, top_n=1000 if domain == "B5" else args.top)
         selected += sel
         for k in details:
             details[k].extend((st.get("_detail") or {}).get(k) or [])

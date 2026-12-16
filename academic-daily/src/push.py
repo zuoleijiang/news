@@ -16,7 +16,7 @@ import hmac
 import json
 import os
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 
 import requests
 
@@ -333,6 +333,51 @@ def send_zhang(selected: list, stats: dict, day: str | None = None) -> bool:
     return ok
 
 
+def _hib_path():
+    return ROOT / "data" / "hib_pushed.json"
+
+
+def _hib_key(r: dict) -> str:
+    return (r.get("doi") or r.get("url") or (r.get("title") or "").lower()[:120]).strip().lower()
+
+
+def _read_hib() -> dict:
+    try:
+        return json.loads(_hib_path().read_text(encoding="utf-8")) or {}
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def _filter_hib_for_push(selected: list) -> list:
+    gate = _read_hib()
+    now = now_cn()
+    cutoff = (now - timedelta(days=30)).strftime("%Y-%m-%d")
+    out = []
+    for r in selected:
+        if r.get("domain") == "B5":
+            k = _hib_key(r)
+            if gate.get(k, "") >= cutoff:
+                continue
+        out.append(r)
+    return out
+
+
+def _mark_hib_pushed(selected: list) -> None:
+    gate = _read_hib()
+    today = now_cn().strftime("%Y-%m-%d")
+    changed = False
+    for r in selected:
+        if r.get("domain") == "B5":
+            gate[_hib_key(r)] = today
+            changed = True
+    if changed:
+        try:
+            _hib_path().parent.mkdir(parents=True, exist_ok=True)
+            _hib_path().write_text(json.dumps(gate, ensure_ascii=False, indent=1), encoding="utf-8")
+        except Exception as e:  # noqa: BLE001
+            log(f"hib push gate write failed: {e}")
+
+
 def send(selected: list, stats: dict, news_items: list | None = None) -> bool:
     cfg = load_yaml("push.yml") or {}
     enabled = cfg.get("enabled") or os.environ.get("AD_PUSH_ENABLED") == "1"
@@ -342,8 +387,10 @@ def send(selected: list, stats: dict, news_items: list | None = None) -> bool:
     if channel == "feishu":
         if not _daily_push_allowed("lilab_daily"):
             return False
-        ok = _send_feishu(cfg, selected, stats, news_items)
+        push_selected = _filter_hib_for_push(selected)
+        ok = _send_feishu(cfg, push_selected, stats, news_items)
         if ok:
+            _mark_hib_pushed(push_selected)
             _mark_daily_push("lilab_daily")
         return ok
     return _send_ntfy(cfg, selected, stats)

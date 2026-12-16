@@ -59,8 +59,10 @@ TERMS_B4 = (
 
 
 TERMS_B5 = (
-    '(ribosome AND (hibernation OR dormancy OR dormant OR "hibernation factor" OR '
-    '"dormancy factor" OR RaiA OR YfiA OR HPF OR RMF OR Stm1 OR Balon OR SerZ))'
+    '(("ribosome hibernation" OR "ribosome dormancy" OR "hibernating ribosome" OR '
+    '"dormant ribosome" OR "100S ribosome" OR "hibernation factor" OR "dormancy factor" OR '
+    '"ribosome hibernation factor" OR RaiA OR YfiA OR HPF OR RMF OR Stm1 OR Balon OR SerZ) OR '
+    '(ribosome AND (hibernation OR dormancy OR dormant OR hibernating)))'
 )
 
 
