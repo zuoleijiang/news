@@ -47,6 +47,10 @@ jobs:
           AD_LLM_BASE: https://api.deepseek.com/v1
           AD_LLM_MODEL: deepseek-chat
           AD_FEISHU_WEBHOOK: ${{ secrets.AD_FEISHU_WEBHOOK }}
+          AD_FEISHU_SECRET: ${{ secrets.AD_FEISHU_SECRET }}
+          AD_FEISHU_WEBHOOK_STABLE: ${{ secrets.AD_FEISHU_WEBHOOK_STABLE }}
+          AD_FEISHU_SECRET_STABLE: ${{ secrets.AD_FEISHU_SECRET_STABLE }}
+          AD_PUSH_TARGET: auto
         run: |
           cd event-watch
           python -m src.sync_issues
@@ -86,6 +90,10 @@ jobs:
           AD_LLM_BASE: https://api.deepseek.com/v1
           AD_LLM_MODEL: deepseek-chat
           AD_FEISHU_WEBHOOK: ${{ secrets.AD_FEISHU_WEBHOOK }}
+          AD_FEISHU_SECRET: ${{ secrets.AD_FEISHU_SECRET }}
+          AD_FEISHU_WEBHOOK_STABLE: ${{ secrets.AD_FEISHU_WEBHOOK_STABLE }}
+          AD_FEISHU_SECRET_STABLE: ${{ secrets.AD_FEISHU_SECRET_STABLE }}
+          AD_PUSH_TARGET: auto
         run: |
           cd academic-daily
           python -m src.run --days 5 --top 8 --ai --push
@@ -124,6 +132,10 @@ jobs:
           AD_LLM_BASE: https://api.deepseek.com/v1
           AD_LLM_MODEL: deepseek-chat
           AD_FEISHU_WEBHOOK: ${{ secrets.AD_FEISHU_WEBHOOK }}
+          AD_FEISHU_SECRET: ${{ secrets.AD_FEISHU_SECRET }}
+          AD_FEISHU_WEBHOOK_STABLE: ${{ secrets.AD_FEISHU_WEBHOOK_STABLE }}
+          AD_FEISHU_SECRET_STABLE: ${{ secrets.AD_FEISHU_SECRET_STABLE }}
+          AD_PUSH_TARGET: auto
         run: |
           cd event-watch
           python -m src.sync_issues
@@ -166,6 +178,10 @@ jobs:
           AD_LLM_BASE: https://api.deepseek.com/v1
           AD_LLM_MODEL: deepseek-chat
           AD_FEISHU_WEBHOOK: ${{ secrets.AD_FEISHU_WEBHOOK }}
+          AD_FEISHU_SECRET: ${{ secrets.AD_FEISHU_SECRET }}
+          AD_FEISHU_WEBHOOK_STABLE: ${{ secrets.AD_FEISHU_WEBHOOK_STABLE }}
+          AD_FEISHU_SECRET_STABLE: ${{ secrets.AD_FEISHU_SECRET_STABLE }}
+          AD_PUSH_TARGET: auto
         run: |
           cd academic-daily
           python -m src.weekly --days 7
