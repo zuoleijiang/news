@@ -93,3 +93,12 @@
 [2026-12-16 01:25:54] must-read pool: 131
 [2026-12-16 01:25:59] must-read: B1=2, B2=2, B3=2, cross=2
 [2026-12-16 01:26:27] weekly feishu push ok: 200
+[2026-12-16 01:36:47] run start days=5 top=8 ai=True
+[2026-12-16 01:37:09] europepmc[B3]: 57 records (days=5)
+[2026-12-16 01:38:07] europepmc[B1]: 200 records (days=5)
+[2026-12-16 01:38:26] europepmc[B2]: 34 records (days=5)
+[2026-12-16 01:38:27] arxiv: 150 records
+[2026-12-16 01:38:40] ai digest: 9/9
+[2026-12-16 01:38:43] news fetched: 1 matched, returning 1
+[2026-12-16 01:38:43] run done {'received': 421, 'kept': 43, 'selected': 9, 'dropped_no_anchor': 114, 'dropped_no_match': 188, 'dropped_admission': 45, 'dropped_insitu': 0, 'dropped_cross_domain_dup': 4} ai=9
+[2026-12-16 01:38:44] feishu push ok
