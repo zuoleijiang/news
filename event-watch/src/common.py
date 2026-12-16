@@ -110,6 +110,14 @@ def db() -> sqlite3.Connection:
       follow_id INTEGER, article_id TEXT, confidence REAL, source TEXT, added TEXT,
       PRIMARY KEY (follow_id, article_id)
     );
+    CREATE TABLE IF NOT EXISTS followed_topics(
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      topic_id TEXT UNIQUE,
+      name TEXT,
+      active INTEGER DEFAULT 1,
+      created TEXT,
+      unfollowed_at TEXT
+    );
     CREATE TABLE IF NOT EXISTS domain_cache(
       key TEXT PRIMARY KEY, domain TEXT, tags TEXT, ts TEXT
     );

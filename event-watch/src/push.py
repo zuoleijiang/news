@@ -159,6 +159,9 @@ def build_card(conn, day: str) -> dict:
         sections.append("\n".join(lines))
 
     md = "\n\n".join(sections) if sections else "今日暂无事件。"
+    base = _site_base()
+    if base:
+        md += f"\n\n[打开事件观察台 · 网页版]({base}/a/)"
     return {
         "msg_type": "interactive",
         "card": {

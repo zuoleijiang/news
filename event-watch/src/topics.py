@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import re
-from collections import Counter
+from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 
 from .cluster import detect_countries
@@ -29,6 +29,17 @@ def build_topics(conn, days: int = 2, limit: int = 6) -> list[dict]:
     rows = [dict(r) for r in conn.execute(
         "SELECT * FROM articles WHERE published >= ?", (since,)).fetchall()]
     now = datetime.now(timezone.utc)
+    try:
+        followed_ids = {r["topic_id"] for r in conn.execute(
+            "SELECT topic_id FROM followed_topics WHERE active != 0").fetchall()}
+    except Exception:  # noqa: BLE001
+        followed_ids = set()
+    ea_map = defaultdict(set)
+    try:
+        for r in conn.execute("SELECT article_id, event_id FROM event_articles").fetchall():
+            ea_map[r["article_id"]].add(r["event_id"])
+    except Exception:  # noqa: BLE001
+        pass
     out = []
     for tp in cfg.get("topics") or []:
         terms = tp.get("terms") or []
@@ -42,7 +53,9 @@ def build_topics(conn, days: int = 2, limit: int = 6) -> list[dict]:
         pubs = {}
         langs = Counter()
         cset = Counter()
+        event_ids = set()
         for a in matched:
+            event_ids.update(ea_map.get(a.get("id"), set()))
             pub = pub_map.get(a.get("source_id"), a.get("source_id"))
             pubs[pub] = max(pubs.get(pub, 0.0), float(a.get("weight") or 0))
             langs[a.get("lang") or "?"] += 1
@@ -72,6 +85,9 @@ def build_topics(conn, days: int = 2, limit: int = 6) -> list[dict]:
             "n_sources": len(pubs), "n_langs": len(langs), "heat": round(heat, 2),
             "countries": ",".join(c for c, _ in cset.most_common(4)),
             "top": tops,
+            "event_ids": sorted(event_ids),
+            "n_events": len(event_ids),
+            "followed": tp.get("id") in followed_ids,
         })
     out.sort(key=lambda x: x["heat"], reverse=True)
     return out[:limit]

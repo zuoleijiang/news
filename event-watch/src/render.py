@@ -7,7 +7,8 @@ from collections import Counter, defaultdict
 from datetime import datetime
 
 from .cluster import COUNTRIES, classify_domain, detect_countries
-from .common import OUT, EVENTS_OUT, ROOT, parse_dt, to_local
+from .common import OUT, EVENTS_OUT, ROOT, parse_dt, to_local, jaccard, tokens
+from .entities import entity_anchors
 from .worldmap import WORLD_MAP_PATHS
 
 CSS = """
@@ -322,7 +323,8 @@ def _action_ui_script() -> str:
 </script>"""
 
 
-def render_event(ev: dict, members: list[dict], sources: dict, followed_id: int | None = None) -> str:
+def render_event(ev: dict, members: list[dict], sources: dict, followed_id: int | None = None,
+                 related: list | None = None) -> str:
     occ = [c for c in (ev["countries"] or "").split(",") if c]
     media_codes = Counter(m["country"] for m in members if m["country"])
     mtypes = sorted({m["mtype"] for m in members})
@@ -385,6 +387,30 @@ def render_event(ev: dict, members: list[dict], sources: dict, followed_id: int 
             f'<button class="follow-btn" data-action="follow" data-id="{esc(ev["id"])}">★ 关注此事件</button>'
             + (f' <a class="follow-fallback" href="{esc(follow_url)}" target="_blank" rel="noopener">'
                f'无法直连？GitHub 提交</a>' if follow_url else ""))
+    net_html = ""
+    if related:
+        net_items = []
+        for rel in related:
+            rel_id = rel.get("id")
+            if not rel_id:
+                continue
+            fid = rel.get("followed_id")
+            if fid:
+                action = f'<a class="follow-fallback" href="../follows/{fid}.html">已关注</a>'
+            else:
+                action = (f'<button class="follow-btn" style="padding:2px 10px;font-size:12px" '
+                          f'data-action="follow" data-id="{esc(rel_id)}">关注此线</button>')
+            shared = "、".join(rel.get("shared") or [])
+            meta = f'{rel.get("n_sources", 0)} 家 · {esc((rel.get("first_ts") or "")[:16].replace("T", " "))}'
+            if shared:
+                meta += f' · 共同实体 {esc(shared)}'
+            net_items.append(
+                f'<li><a href="events/{esc(rel_id)}.html">{esc(rel.get("title"), 130)}</a>'
+                f' {action}<div class="meta">{meta}</div></li>')
+        if net_items:
+            net_html = ('<h2>相关事件网络（可单独追踪事件线）</h2>'
+                        '<div class="stats">按共同实体或标题相似度关联；点击事件查看其时间线，或点“关注此线”单独追踪。</div>'
+                        f'<ul class="reports">{"".join(net_items)}</ul>')
     return (_head(ev["title"]) +
             f'<a class="back" href="../index.html">← 返回热点榜</a>'
             f'<div class="stats">{follow_html}</div>'
@@ -395,7 +421,7 @@ def render_event(ev: dict, members: list[dict], sources: dict, followed_id: int 
             f'<h2>媒体报道矩阵</h2>{matrix or "<div class=empty>无</div>"}'
             f'<h2>时间线</h2><ul class="tl">{"".join(tl)}</ul>'
             f'<h2>地点</h2><div class="stats">橙点=事件发生地，蓝点=媒体所在地（连线仅示意）</div>'
-            + _map_svg(occ, mcodes) +
+            + _map_svg(occ, mcodes) + net_html +
             f'<h2>全部报道</h2><ul class="reports">{"".join(reports)}</ul>'
             f'<footer>项目 A · 事件观察台（P0）· 自动聚类结果，可能有误；数据以原文为准。</footer>'
             + _action_ui_script() + '</body></html>')
@@ -458,7 +484,8 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
     regions = regions or []
     parts = [_head("事件观察台"),
              f'<header><h1>事件观察台</h1><div class="sub">全球时政 · 科技 · 社会 —— 生成于 {datetime.now().strftime("%Y-%m-%d %H:%M")}</div>'
-             f'<div class="stats">文章 {meta.get("articles", 0)} · 事件 {meta.get("events", 0)} · 来源 {meta.get("sources", 0)} · 社区 {meta.get("community", 0)}</div></header>',
+             f'<div class="stats">文章 {meta.get("articles", 0)} · 事件 {meta.get("events", 0)} · 来源 {meta.get("sources", 0)} · 社区 {meta.get("community", 0)}</div></header>'
+             '<div id="action-status" class="stats" style="color:#0f766e"></div>',
              '<h2>全球热点地图</h2><div class="stats">圆点=多源热点事件的发生地（按国家聚合，越大事件越多）· 国界底图：Natural Earth 110m 离线矢量</div>',
              _hot_map_svg(events),
              '<h2>关注事件（手动 · 跨语种聚合）</h2>']
@@ -470,6 +497,21 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
                      f'<div class="m">{fo.get("n_articles", 0)} 篇 · {fo.get("n_langs", 0)} 种语言 · '
                      f'{fo.get("n_sources", 0)} 个来源 · 刷新 {esc(fo.get("last_refresh", ""))}</div></a>')
 
+    followed_topics = [t for t in topics if t.get("followed")]
+    if followed_topics:
+        parts.append('<h2>关注专题（事件集）</h2>')
+        ev_by_id = {e["id"]: e for e in events}
+        for tp in followed_topics:
+            tp_evs = [ev_by_id[i] for i in (tp.get("event_ids") or []) if i in ev_by_id][:6]
+            links = "".join(
+                f'<div class="m">· <a href="events/{esc(e["id"])}.html">{esc(e["title"], 130)}</a></div>'
+                for e in tp_evs)
+            parts.append(
+                f'<div class="ev"><div><span class="rank">◆</span><span class="t">{esc(tp.get("name"))}</span> '
+                f'<button class="follow-btn ghost" style="padding:2px 10px;font-size:12px" '
+                f'data-action="unfollow-topic" data-id="{esc(tp.get("id"))}">取消关注专题</button></div>'
+                f'<div class="m">{tp.get("n_events", 0)} 个事件 · {tp.get("n_articles", 0)} 篇文章</div>{links}</div>')
+
     if topics:
         parts.append('<h2>专题热点（跨来源、跨语言聚合）</h2>')
         for tp in topics:
@@ -477,10 +519,19 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
                 f'<div class="m">· <a href="{esc(t.get("url"))}" target="_blank" rel="noopener">'
                 f'{esc(t.get("title"), 130)}</a></div>' for t in (tp.get("top") or [])[:3])
             ctry = tp.get("countries") or ""
+            if tp.get("followed"):
+                follow_btn = (
+                    f' <button class="follow-btn ghost" style="padding:2px 10px;font-size:12px" '
+                    f'data-action="unfollow-topic" data-id="{esc(tp.get("id"))}">取消关注专题</button>')
+            else:
+                follow_btn = (
+                    f' <button class="follow-btn" style="padding:2px 10px;font-size:12px" '
+                    f'data-action="follow-topic" data-id="{esc(tp.get("id"))}">关注专题</button>')
             parts.append(
-                f'<div class="ev"><div><span class="rank">◆</span><span class="t">{esc(tp.get("name"))}</span></div>'
+                f'<div class="ev"><div><span class="rank">◆</span><span class="t">{esc(tp.get("name"))}</span> '
+                f'{follow_btn}</div>'
                 f'<div class="m">{tp.get("n_articles", 0)} 篇 · {tp.get("n_sources", 0)} 出版方 · '
-                f'{tp.get("n_langs", 0)} 种语言 · 话题热度 {tp.get("heat", 0):.2f}'
+                f'{tp.get("n_langs", 0)} 种语言 · {tp.get("n_events", 0)} 个事件 · 话题热度 {tp.get("heat", 0):.2f}'
                 + (f' · {esc(ctry)}' if ctry else "") + '</div>' + heads + '</div>')
         parts.append('<div class="stats">专题是关键词聚合层，不替代事件级跨语种归并；点击标题看原文。</div>')
 
@@ -577,7 +628,8 @@ var pane=document.getElementById('pane-'+bar.dataset.d);
 pane.querySelectorAll('.multi-item').forEach(function(a){var ts=a.dataset.tags||'';
 a.style.display=(!t||ts.split(',').indexOf(t)>=0)?'':'none';});});});});
 </script>""")
-    parts.append('<footer>项目 A · 事件观察台：广度=出版方去重×权重×48h衰减；讨论=社区帖 points+评论（独立于媒体，不进事实层）。领域由关键词分类。</footer></body></html>')
+    parts.append('<footer>项目 A · 事件观察台：广度=出版方去重×权重×48h衰减；讨论=社区帖 points+评论（独立于媒体，不进事实层）。领域由关键词分类。</footer>'
+                 + _action_ui_script() + '</body></html>')
     return "".join(parts)
 
 
@@ -598,10 +650,35 @@ def write_all(events, community, meta, sources_by_id, follows=None, topics=None,
             "SELECT id, seed_event_id FROM followed_events WHERE active != 0").fetchall()}
     except Exception:  # noqa: BLE001
         fmap = {}
+    anchor_cache = {e["id"]: entity_anchors(e.get("title") or "") for e in events}
+    token_cache = {e["id"]: tokens(e.get("title") or "") for e in events}
+    related_map = {}
+    for ev in events:
+        base_a, base_t = anchor_cache[ev["id"]], token_cache[ev["id"]]
+        scored = []
+        for o in events:
+            if o["id"] == ev["id"]:
+                continue
+            shared = base_a & anchor_cache[o["id"]]
+            sim = jaccard(base_t, token_cache[o["id"]])
+            if not shared and sim < 0.40:
+                continue
+            score = len(shared) * 2.0 + sim
+            if score < 0.55:
+                continue
+            scored.append((score, o, shared))
+        scored.sort(key=lambda x: x[0], reverse=True)
+        related_map[ev["id"]] = [
+            {"id": o["id"], "title": o.get("title") or "", "n_sources": o.get("n_sources", 0),
+             "first_ts": o.get("first_ts") or "", "followed_id": fmap.get(o["id"]),
+             "shared": sorted(shared)}
+            for _, o, shared in scored[:6]
+        ]
     for ev in events:
         members = ev["members"]
         (EVENTS_OUT / f"{ev['id']}.html").write_text(
-            render_event(ev, members, sources_by_id, followed_id=fmap.get(ev["id"])), encoding="utf-8")
+            render_event(ev, members, sources_by_id, followed_id=fmap.get(ev["id"]),
+                         related=related_map.get(ev["id"], [])), encoding="utf-8")
     return str(OUT / "index.html")
 
 

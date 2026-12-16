@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 import requests
 
 from . import follow
-from .common import ROOT, db, log
+from .common import ROOT, db, load_yaml, log
 
 
 def _env() -> dict:
@@ -109,6 +109,36 @@ def sync() -> int:
                 except Exception as e:  # noqa: BLE001
                     log(f"refresh issue #{num} analyze failed: {e}")
                 msg = f"事件 #{row['id']} 更新完成：新增 {added} 篇报道，已重新生成 AI 分析。"
+        elif low.startswith("[follow-topic]"):
+            m = re.search(r"\[follow-topic\]\s+([A-Za-z0-9_-]+)", title, re.I)
+            cfg = load_yaml("topics.yml") or {}
+            topics = cfg.get("topics") or []
+            tid = m.group(1) if m else ""
+            tp = next((t for t in topics if t.get("id") == tid), None)
+            if not tp:
+                msg = "未找到对应专题，可能专题已下线。"
+            else:
+                now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                row = conn.execute("SELECT id, active FROM followed_topics WHERE topic_id = ?", (tid,)).fetchone()
+                if row:
+                    conn.execute("UPDATE followed_topics SET active = 1 WHERE topic_id = ?", (tid,))
+                    msg = f"已重新关注专题「{tp.get('name')}」。"
+                else:
+                    conn.execute("INSERT INTO followed_topics(topic_id, name, active, created) VALUES (?,?,1,?)",
+                                 (tid, tp.get("name") or tid, now))
+                    msg = f"已关注专题「{tp.get('name')}」，其下事件集将纳入关注。"
+                conn.commit()
+        elif low.startswith("[unfollow-topic]"):
+            m = re.search(r"\[unfollow-topic\]\s+([A-Za-z0-9_-]+)", title, re.I)
+            tid = m.group(1) if m else ""
+            row = conn.execute("SELECT id, name FROM followed_topics WHERE topic_id = ?", (tid,)).fetchone()
+            if not row:
+                msg = "未找到对应的关注专题。"
+            else:
+                now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                conn.execute("UPDATE followed_topics SET active = 0, unfollowed_at = ? WHERE topic_id = ?", (now, tid))
+                conn.commit()
+                msg = f"已取消关注专题「{row['name']}」；历史内容保留。"
         else:
             continue
         try:
