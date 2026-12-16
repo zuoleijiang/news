@@ -330,3 +330,10 @@
 [2026-12-16 06:59:41] news fetched: 14 matched, returning 14
 [2026-12-16 06:59:41] run done {'received': 761, 'kept': 80, 'selected': 22, 'dropped_no_anchor': 182, 'dropped_no_match': 194, 'dropped_admission': 82, 'dropped_insitu': 0, 'dropped_cross_domain_dup': 2} ai=22
 [2026-12-16 06:59:42] feishu[test] push ok
+[2026-12-16 07:02:26] weekly candidates: 380
+[2026-12-16 07:02:55] europepmc[B1]: 100 records (days=7)
+[2026-12-16 07:03:33] europepmc[B2]: 50 records (days=7)
+[2026-12-16 07:03:39] europepmc[B3]: 97 records (days=7)
+[2026-12-16 07:03:39] must-read pool: 107
+[2026-12-16 07:03:43] must-read: B1=2, B2=2, B3=2, cross=2
+[2026-12-16 07:04:29] feishu[test] push ok
