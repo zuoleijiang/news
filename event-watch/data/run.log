@@ -244,3 +244,12 @@
 [2026-12-16 08:37:58] targeted fetch follow #3: 1204 items
 [2026-12-16 10:22:38] media fetched: 1166 from 35 sources
 [2026-12-16 10:22:38] targeted fetch follow #3: 1208 items
+[2026-12-16 14:49:06] feed fail indianexpress: GET failed https://indianexpress.com/section/india/feed/: HTTP 403
+[2026-12-16 14:49:06] media fetched: 2354 from 91 sources
+[2026-12-16 14:49:07] community fetched: 125
+[2026-12-16 14:49:07] cluster input: 8212 articles
+[2026-12-16 14:49:07] noise dropped: 185, kept: 7948
+[2026-12-16 14:49:38] events built: 7089
+[2026-12-16 14:51:03] classify: {'total': 7088, 'cached': 5720, 'classified': 1368, 'todo': 1368}
+[2026-12-16 14:51:10] done: {'articles': 9266, 'events': 7089, 'sources': 91, 'community': 200}
+[2026-12-16 14:51:20] feishu[test] push ok 200: {"StatusCode":0,"StatusMessage":"success","code":0,"data":{},"msg":"success"}
