@@ -348,7 +348,7 @@ def render(selected: list, stats: dict, *, day: str | None = None,
                     body = ''
                 if abstract:
                     body += (f'<div class="abs abs-hidden">{_esc(abstract)}</div>'
-                             '<button type="button" class="abs-toggle" data-collapsed="点击展开摘要（abstract）" data-expanded="收起摘要">点击展开摘要（abstract）</button>')
+                             '<button type="button" class="abs-toggle" data-collapsed="点击展开摘要" data-expanded="收起摘要">点击展开摘要</button>')
                 elif not body:
                     body = '<div class="abs">暂无摘要</div>'
             pre_badge = ('<span class="badge" style="background:#475569">预印本</span> '
