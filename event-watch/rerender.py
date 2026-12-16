@@ -26,7 +26,7 @@ def main() -> None:
     regions = build_regions(conn)
     attach_localizations(conn, topics, regions, max_new=0)
     try:
-        attach_all_titles(conn, events, extra=follows, max_new=800)
+        attach_all_titles(conn, events, extra=follows, max_new=0)
     except Exception as e:  # noqa: BLE001
         print("attach_all_titles failed:", e)
     attach_briefs(conn, topics, max_new=0)

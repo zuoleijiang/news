@@ -99,7 +99,7 @@ def main(argv=None) -> int:
     sources = {s["id"]: s for s in (load_yaml("sources.yml") or {}).get("sources", [])}
     follows = load_follows(conn)
     try:
-        attach_all_titles(conn, events, extra=follows, max_new=800)
+        attach_all_titles(conn, events, extra=follows, max_new=0)
     except Exception as e:  # noqa: BLE001
         log(f"attach_all_titles failed: {e}")
     meta = {"articles": conn.execute("SELECT COUNT(*) FROM articles").fetchone()[0],
@@ -107,8 +107,8 @@ def main(argv=None) -> int:
     refresh_auto_topics(conn)
     topics = build_topics(conn)
     regions = build_regions(conn)
-    attach_localizations(conn, topics, regions, max_new=20)
-    attach_briefs(conn, topics, max_new=10)
+    attach_localizations(conn, topics, regions, max_new=0)
+    attach_briefs(conn, topics, max_new=0)
     official = build_official(conn)
     health = build_source_health(conn)
     path = write_all(events, community_rows, meta, sources, follows, topics, regions,

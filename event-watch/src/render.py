@@ -120,6 +120,8 @@ h2[id],header[id]{scroll-margin-top:58px}
 .pager{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:12.5px;color:#64748b}
 .pager button{border:1px solid #e2e8f0;background:#fff;border-radius:10px;padding:3px 10px;font-size:12.5px;cursor:pointer;color:#0f766e}
 .pager button[disabled]{opacity:.4;cursor:default}
+.tr-btn{margin-left:6px;padding:2px 7px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;color:#0f766e;font-size:12px;cursor:pointer}
+.tr-btn:hover{border-color:#0f766e}.tr-box{margin:4px 0;padding:5px 8px;background:#f0fdfa;border-left:3px solid #0f766e;color:#134e4a;font-size:13px;line-height:1.5}
 @media (max-width:640px){.map-layout{grid-template-columns:1fr}.map-side{position:static;max-height:none}}
 """
 
@@ -140,10 +142,50 @@ def _fmt_local(s):
     return to_local(dt) if dt else (s or "")[:16].replace("T", " ")
 
 
+_TR_SCRIPT = r"""
+<script>
+(function(){
+  var LS='news_tr_cache_v1';
+  var cache={}; try{cache=JSON.parse(localStorage.getItem(LS)||'{}')||{};}catch(e){}
+  function save(){try{localStorage.setItem(LS,JSON.stringify(cache));}catch(e){}}
+  function addBtn(el,text,key){
+    if(el.dataset.trDone)return; el.dataset.trDone='1';
+    var btn=document.createElement('button'); btn.type='button'; btn.className='tr-btn'; btn.textContent='点击翻译';
+    var box=document.createElement('div'); box.className='tr-box'; box.hidden=true;
+    function show(z){box.textContent='中文：'+z; box.hidden=false; btn.textContent='收起翻译';}
+    if(cache[key]){show(cache[key]);}
+    btn.addEventListener('click',function(e){
+      e.preventDefault(); e.stopPropagation();
+      if(cache[key]){box.hidden=!box.hidden; btn.textContent=box.hidden?'点击翻译':'收起翻译'; return;}
+      btn.disabled=true; btn.textContent='翻译中...';
+      fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text.slice(0,400))+'&langpair=auto|zh-CN',{cache:'no-store'})
+        .then(function(r){return r.json();}).then(function(j){
+          var z=j&&j.responseData&&j.responseData.translatedText;
+          if(!z) throw new Error('empty translation');
+          cache[key]=z; save(); box.textContent='中文：'+z; box.hidden=false; btn.disabled=false; btn.textContent='收起翻译';
+        }).catch(function(){ btn.disabled=false; btn.textContent='翻译失败，重试'; });
+    });
+    el.insertAdjacentElement('afterend',btn); btn.insertAdjacentElement('afterend',box);
+  }
+  function process(){
+    var nodes=document.querySelectorAll('a[target="_blank"][rel="noopener"], li > a, #overview h1');
+    nodes.forEach(function(el){
+      if(el.closest('.tr-btn,.tr-box,.back,.follow-btn,.follow-fallback')) return;
+      var text=(el.textContent||'').trim();
+      if(text.length<10 || !/[A-Za-z]{3,}/.test(text) || /[\u4e00-\u9fff]/.test(text)) return;
+      addBtn(el,text,'t:'+text);
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',process); else process();
+})();
+</script>
+"""
+
+
 def _head(title: str) -> str:
     return (f'<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width,initial-scale=1">'
-            f'<title>{esc(title)}</title><style>{CSS}</style></head><body>')
+            f'<title>{esc(title)}</title><style>{CSS}</style>{_TR_SCRIPT}</head><body>')
 
 
 def _country_zh(code: str) -> str:

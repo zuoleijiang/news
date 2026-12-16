@@ -238,9 +238,11 @@ GLOBAL_IMPORTANT_RE = re.compile(
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="科研周报：各领域 1–3 条本周大事件")
     ap.add_argument("--days", type=int, default=7)
-    ap.add_argument("--no-llm", action="store_true")
+    ap.add_argument("--llm", action="store_true", help="手动启用 LLM 选文/摘要（默认纯规则，不调用 API）")
+    ap.add_argument("--no-llm", action="store_true", help="兼容参数：同时强制关闭 LLM")
     ap.add_argument("--no-push", action="store_true")
     args = ap.parse_args(argv)
+    args.no_llm = bool(args.no_llm or not args.llm)
 
     wcfg = yaml.safe_load(open(CONFIG / "weekly_fields.yml", encoding="utf-8")) or {}
     fields = wcfg.get("fields") or []
