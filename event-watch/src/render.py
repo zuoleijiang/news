@@ -750,7 +750,7 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
              '<div id="action-status" class="stats" style="color:#0f766e"></div>',
              '<div class="nav-row"><span class="nav-label">跨项目入口</span><nav class="topnav" aria-label="跨项目入口">'
              '<a href="../index.html">← 返回总入口</a>'
-             '<a href="../b/latest.html">学术日报</a><a href="../b/weekly.html">科研周报</a>'
+             '<a href="../b/latest.html">Lilab学术日报</a><a href="../b/celegans.html">ZhangLab学术日报</a><a href="../b/weekly.html">科研周报</a>'
              '<a href="../b/index.html">统一入口</a><a href="../archive.html">历史归档</a></nav></div>'
              '<div class="nav-row"><span class="nav-label">本站栏目</span><div class="sec-tabs" id="home-tabs"></div></div>']
     # 首屏速览：先给最重要的多源热点，详细分领域榜单在后面

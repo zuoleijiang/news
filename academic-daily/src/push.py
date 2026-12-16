@@ -23,6 +23,7 @@ from .common import ROOT, load_yaml, log, now_cn
 
 LIMIT = 3800
 FEISHU_KEYWORD = "lilab学术日报"
+DISPLAY_NAME = "Lilab学术日报"
 
 
 def _site_base() -> str:
@@ -56,7 +57,7 @@ def _item_block(i: int, r: dict) -> str:
 
 
 def build_messages(selected: list, stats: dict, day: str) -> list[str]:
-    head = f"学术日报 {day} · 共 {stats.get('selected', len(selected))} 条"
+    head = f"{DISPLAY_NAME} {day} · 共 {stats.get('selected', len(selected))} 条"
     blocks = [head] + [_item_block(i, r) for i, r in enumerate(selected, 1)]
     msgs, cur = [], ""
     for b in blocks:
@@ -136,18 +137,19 @@ def _feishu_card(selected: list, stats: dict, day: str, news_items: list | None 
             blocks.append(f"**预印本（{len(preprints)}，未经同行评审）**")
             blocks.extend(_feishu_item_block(i, r) for i, r in enumerate(preprints, 1))
         md = "\n\n".join(blocks)
-        md = (f"**{FEISHU_KEYWORD} {day} · 共 {total} 条"
+        md = (f"**{DISPLAY_NAME} {day} · 共 {total} 条"
               f"（已发表 {len(published)} · 预印本 {len(preprints)}）**\n\n" + md)
     elements = [{"tag": "markdown", "content": md}]
     base = _site_base()
     if base:
         elements.append(_web_action(f"{base}/b/latest.html"))
+    elements.append({"tag": "note", "elements": [{"tag": "plain_text", "content": "lilab学术日报"}]})
     return {
         "msg_type": "interactive",
         "card": {
             "header": {
                 "title": {"tag": "plain_text",
-                          "content": f"{FEISHU_KEYWORD} {day} · 共 {total} 条"
+                          "content": f"{DISPLAY_NAME} {day} · 共 {total} 条"
                                      f"（已发表 {len(published)} · 预印本 {len(preprints)}）"},
                 "template": "blue",
             },
@@ -277,17 +279,18 @@ def send_weekly() -> bool:
     base = _site_base()
     day = now_cn().strftime("%Y-%m-%d")
     if base:
-        body = f"{FEISHU_KEYWORD} · 科研周报已更新（学术日报 · 科研周报）。\n\n[打开本周科研周报]({base}/b/weekly.html)"
+        body = f"{DISPLAY_NAME} · 科研周报已更新（Lilab学术日报 / ZhangLab学术日报）。\n\n[打开本周科研周报]({base}/b/weekly.html)"
     else:
-        body = f"{FEISHU_KEYWORD} · 科研周报已更新（学术日报 · 科研周报）。公网链接未配置。"
+        body = f"{DISPLAY_NAME} · 科研周报已更新（Lilab学术日报 / ZhangLab学术日报）。公网链接未配置。"
     elements = [{"tag": "markdown", "content": body}]
     if base:
         elements.append(_web_action(f"{base}/b/weekly.html"))
+    elements.append({"tag": "note", "elements": [{"tag": "plain_text", "content": "lilab学术日报"}]})
     payload = {
         "msg_type": "interactive",
         "card": {
             "header": {"title": {"tag": "plain_text",
-                                 "content": f"{FEISHU_KEYWORD} · 科研周报 · 学术日报 {day}"},
+                                 "content": f"{DISPLAY_NAME} · 科研周报 {day}"},
                        "template": "purple"},
             "elements": elements,
         },

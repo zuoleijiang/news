@@ -192,6 +192,7 @@ def build_archive_index() -> None:
 <a class="card" href="a/archive/index.html"><h2>事件观察台</h2><div class="cm">每日热点 / 关注事件 / AI 分析<br>{len(a_days)} 天归档</div></a>
 <a class="card" href="b/archive/daily/index.html"><h2>学术日报</h2><div class="cm">每日论文与统计明细<br>{len(b_days)} 天归档</div></a>
 <a class="card" href="b/archive/weekly/index.html"><h2>科研周报</h2><div class="cm">每周大事件与必读篇目<br>{len(weekly)} 期归档</div></a>
+<a class="card" href="b/archive/daily/index.html"><h2>Lilab学术日报</h2><div class="cm">每日论文与统计明细<br>{len(b_days)} 天归档</div></a>
 </div>"""
     main_body = f"""<header><h1>历史归档</h1>
 <div class="sub">按项目分栏：事件观察台 / 学术日报 / 科研周报；每个项目独立按 年 → 月 → 日 浏览。</div>
@@ -291,7 +292,7 @@ def _weekly_period(path: Path) -> str:
 def build_b_hub() -> None:
     """统一入口：只保留三个主要项目入口，历史归档作为底部小入口。"""
     html = """<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>统一入口 · 事件观察台 / 学术日报 / 科研周报</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>统一入口 · 事件观察台 / Lilab学术日报 / ZhangLab学术日报 / 科研周报</title>
 <style>
 :root{--ink:#1e293b;--muted:#64748b;--line:#e2e8f0;--accent:#0f766e}
 *{box-sizing:border-box}
@@ -307,11 +308,11 @@ h1{font-size:24px;margin:0 0 6px}
 footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:22px}
 footer a{color:var(--muted)}
 </style></head><body>
-<header><h1>统一入口</h1><div class="sub">事件观察台 · 学术日报 · 科研周报</div></header>
+<header><h1>统一入口</h1><div class="sub">事件观察台 · Lilab学术日报 / ZhangLab学术日报 · 科研周报</div></header>
 <main class="cards">
 <a class="card" href="../a/index.html"><h2>事件观察台</h2><p>全球热点 · 事件矩阵 · 地图 · 时间线 · 关注事件与专题</p></a>
-<a class="card" href="latest.html"><h2>学术日报</h2><p>已发表论文 · 预印本 · 科研新闻 · 撤稿与科研诚信</p></a>
-<a class="card" href="celegans.html"><h2>秀丽线虫日报</h2><p>秀丽线虫 · 应激响应 · 翻译调控（C. elegans 重点）</p></a>
+<a class="card" href="latest.html"><h2>Lilab学术日报（日报L）</h2><p>已发表论文 · 预印本 · 科研新闻 · 撤稿与科研诚信；科研新闻与 ZhangLab 共用</p></a>
+<a class="card" href="celegans.html"><h2>ZhangLab学术日报（日报Z）</h2><p>秀丽线虫 · 应激响应 · 翻译调控（C. elegans 重点）；科研新闻与 Lilab 共用</p></a>
 <a class="card" href="weekly.html"><h2>科研周报 · 大事新闻</h2><p>全领域重要大事 · 各领域点击切换 · 每领域 5–10 条</p></a>
 <a class="card" href="mustread.html"><h2>每周必读 · 文献</h2><p>每周研究型论文精选 · 强调文献阅读，非新闻属性</p></a>
 </main>
@@ -366,7 +367,7 @@ def build_b_news() -> None:
             f'<div class="ns">{badge}{source} · {date}</div>'
             f'<div class="nt">{link}</div><div class="nx">{summary}</div></div>')
     body = f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>科研新闻检索 · 学术日报</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>科研新闻检索 · Lilab / ZhangLab 共用</title>
 <style>
 :root{{--ink:#1e293b;--muted:#64748b;--line:#e2e8f0;--accent:#0f766e}}
 *{{box-sizing:border-box}}
@@ -386,7 +387,7 @@ button.f.active{{background:var(--accent);color:#fff;border-color:var(--accent)}
 .empty{{color:var(--muted);font-size:14px;padding:20px}}
 </style></head><body>
 <header><h1>科研新闻检索</h1>
-<div class="sub">汇总学术日报中的科研新闻（Nature / Science / Retraction Watch 等）；可按关键词筛选，撤稿与科研诚信单独标记。</div>
+<div class="sub">汇总 Lilab学术日报与 ZhangLab学术日报共用的科研新闻（Nature / Science / Retraction Watch 等）；可按关键词筛选，撤稿与科研诚信单独标记。</div>
 <div class="nav"><a href="index.html">← 学术日报统一入口</a><a href="latest.html">最新日报</a><a href="../archive.html">历史归档</a></div></header>
 <div class="tools"><input id="q" placeholder="搜索标题、来源、摘要…">
 <button class="f active" data-kind="all">全部</button>

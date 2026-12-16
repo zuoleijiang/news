@@ -160,8 +160,8 @@ def render(selected: list, stats: dict, *, day: str | None = None,
 <b>排除与排序：</b>新闻、社论、评论、综述、通讯、撤稿/更正等非研究型条目不作为学术论文；排序综合来源权重、领域相关性、新颖度和技术价值。预印本单独成栏，并在强相关时保留展示名额。
 </details>"""
     legend_html = cfg.get("legend_html") or default_legend
-    doc_title = cfg.get("doc_title", "学术日报")
-    heading = cfg.get("heading", "学术日报")
+    doc_title = cfg.get("doc_title", "Lilab学术日报")
+    heading = cfg.get("heading", "Lilab学术日报")
     domain_header = cfg.get("domain_header", "B1 翻译调控 · B2 线粒体翻译 · B3 冷冻电镜 · B4 应激翻译调控")
     back_href = cfg.get("back_href", "index.html")
     extra_header = cfg.get("extra_header", ' · <a href="weekly.html">科研周报 →</a>')
@@ -429,8 +429,8 @@ def render_stats(details: dict, stats: dict, day: str | None = None) -> str:
     secs = "".join(_bucket_html(k, label, details.get(k) or []) for k, label in stat_defs)
     return f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>学术日报统计明细 · {day}</title><style>{CSS}</style></head><body>
-<header><a class="hub-link" href="index.html">← 返回统一入口</a><h1>学术日报统计明细 · {day}</h1>
+<title>Lilab学术日报统计明细 · {day}</title><style>{CSS}</style></head><body>
+<header><a class="hub-link" href="index.html">← 返回统一入口</a><h1>Lilab学术日报统计明细 · {day}</h1>
 <div class="sub"><a href="latest.html">← 返回日报</a> · 点击分类可跳转到对应文章列表</div>
 <div class="stats">{nav}</div></header>
 {secs}

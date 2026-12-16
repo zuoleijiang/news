@@ -7,8 +7,9 @@ import sys
 from datetime import datetime
 
 from . import ai
-from .common import OUT, load_journals, log
+from .common import OUT, load_journals, log, now_cn
 from .fetch import TERMS_B1, fetch_europepmc, fetch_pubmed
+from .news import fetch_news
 from .render import render
 from .screen import _brief, _nonresearch_reason, source_weight
 
@@ -127,8 +128,8 @@ def main():
         log(f"celegans ai failed: {e}")
 
     cfg = {
-        "doc_title": "秀丽线虫 · 应激响应 · 翻译调控日报",
-        "heading": "秀丽线虫 · 应激响应 · 翻译调控",
+        "doc_title": "ZhangLab学术日报",
+        "heading": "ZhangLab学术日报",
         "domain_header": "W1 秀丽线虫（重点） · W2 应激响应 · W3 翻译调控",
         "domains": [("W1", "W1 · 秀丽线虫（重点）"),
                     ("W2", "W2 · 应激响应"), ("W3", "W3 · 翻译调控")],
@@ -145,7 +146,21 @@ def main():
 <b>来源：</b>显示实际杂志/来源名称；仅对顶级期刊标注“顶刊”，不展示内部评级；板块/粗筛补漏不做 AI 分析，粗筛补漏仅列篇名、作者和杂志名。
 </details>""",
     }
-    body = render(selected, stats_all, news_items=[], details=details, config=cfg)
+    # 与 Lilab学术日报共用同一期学术新闻/撤稿科研诚信部分
+    news_items = []
+    day = now_cn().strftime("%Y-%m-%d")
+    try:
+        import json
+        payload = json.loads((OUT / f"{day}.json").read_text(encoding="utf-8"))
+        news_items = payload.get("news") or []
+    except Exception:  # noqa: BLE001
+        news_items = []
+    if not news_items:
+        try:
+            news_items = fetch_news()
+        except Exception as e:  # noqa: BLE001
+            log(f"celegans news failed: {e}")
+    body = render(selected, stats_all, news_items=news_items, details=details, config=cfg)
     OUT.mkdir(parents=True, exist_ok=True)
     out = OUT / "celegans.html"
     out.write_text(body, encoding="utf-8")
