@@ -128,8 +128,9 @@ def _is_preprint(r: dict) -> bool:
 
 def render(selected: list, stats: dict, *, day: str | None = None,
            params: str = "", news_items: list | None = None,
-           details: dict | None = None) -> str:
+           details: dict | None = None, config: dict | None = None) -> str:
     day = day or now_cn().strftime("%Y-%m-%d")
+    cfg = config or {}
     news_items = news_items or []
     published_all = [r for r in selected if not _is_preprint(r)]
     preprints_all = [r for r in selected if _is_preprint(r)]
@@ -140,39 +141,50 @@ def render(selected: list, stats: dict, *, day: str | None = None,
         ("dropped_no_anchor", "无锚点"), ("dropped_no_match", "未命中"),
         ("dropped_admission", "未过准入"), ("dropped_insitu", "原位未达标"),
     ]
-    if details is not None:
+    if details is not None and not cfg.get("plain_stats"):
+        stats_href = cfg.get("stats_href", "stats.html")
         stat_html = " · ".join(
-            f'<a class="stat-link" href="stats.html#bucket-{k}">{label} <b>{stats.get(k, 0)}</b></a>'
+            f'<a class="stat-link" href="{stats_href}#bucket-{k}">{label} <b>{stats.get(k, 0)}</b></a>'
             for k, label in stat_defs)
         stat_html += ' <span class="stat-hint">（点击数字查看文章列表）</span>'
     else:
         stat_html = " · ".join(
             f'{label} <b>{stats.get(k, 0)}</b>' for k, label in stat_defs)
-    parts = [f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>学术日报 {day}</title><style>{CSS}</style></head><body>
-<header><a class="hub-link" href="index.html">← 返回统一入口</a><h1>学术日报 · {day}</h1>
-<div class="sub">B1 翻译调控 · B2 线粒体翻译 · B3 冷冻电镜 · 每日 {len(selected)} 条（已发表 {len(published_all)} · 预印本 {len(preprints_all)}） · <a href="weekly.html">科研周报 →</a> · <a href="#classification">分类标准</a></div>
-<div class="stats">{stat_html}</div>
-<details class="legend" id="classification"><summary>分类标准与标签说明</summary>
+    default_legend = """<details class="legend" id="classification"><summary>分类标准与标签说明</summary>
 <b>分栏：</b>已发表论文 = 期刊正式发表的研究型论文；预印本 = arXiv / Europe PMC 预印本（<b>未经同行评审</b>，引用需谨慎）；科研新闻 = 行业新闻与动态；撤稿与科研诚信 = 撤稿、更正、学术诚信相关条目。<br>
 <b>领域：</b>B1 = 翻译调控（核糖体/翻译机器、翻译起始延伸终止、翻译调控、休眠）；B2 = 线粒体翻译（mitoribosome、mt-tRNA、mt-mRNA、线粒体翻译及新奇方向）；B3 = 冷冻电镜（原位结构、计算方法、方法学、硬件）。<br>
 <b>来源与顶刊：</b>论文展示实际杂志/来源名称，不显示内部评级；仅对配置中的顶级期刊标注“顶刊”，用于重点提示，不代表论文质量结论。预印本单独标记，来源名照常显示。<br>
 <b>B3 优先级：</b>P0 原位（1.00）&gt; P0 AI/算法（0.95）&gt; P1 方法（0.70）&gt; P2 硬件（0.20，需能力突破证据）。<br>
 <b>标签：</b>原位 = 原位结构；AI/算法 = 计算/算法工具；方法 = 方法学；硬件 = 仪器硬件；翻译相关 = 命中翻译机器规则；物种标签（植物/原核/人源/其他真核）仅用于不漏检和展示。标签只表示筛选属性，不表示论文质量结论。<br>
 <b>排除与排序：</b>新闻、社论、评论、综述、通讯、撤稿/更正等非研究型条目不作为学术论文；排序综合来源权重、领域相关性、新颖度和技术价值。预印本单独成栏，并在强相关时保留展示名额。
-</details>
+</details>"""
+    legend_html = cfg.get("legend_html") or default_legend
+    doc_title = cfg.get("doc_title", "学术日报")
+    heading = cfg.get("heading", "学术日报")
+    domain_header = cfg.get("domain_header", "B1 翻译调控 · B2 线粒体翻译 · B3 冷冻电镜")
+    back_href = cfg.get("back_href", "index.html")
+    extra_header = cfg.get("extra_header", ' · <a href="weekly.html">科研周报 →</a>')
+    parts = [f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{doc_title} {day}</title><style>{CSS}</style></head><body>
+<header><a class="hub-link" href="{back_href}">← 返回统一入口</a><h1>{heading} · {day}</h1>
+<div class="sub">{domain_header} · 每日 {len(selected)} 条（已发表 {len(published_all)} · 预印本 {len(preprints_all)}）{extra_header} · <a href="#classification">分类标准</a></div>
+<div class="stats">{stat_html}</div>
+{legend_html}
 </header>"""]
 
-    DOMAINS = [("B1", "B1 · 翻译调控（翻译因子 / 休眠新因子 / 结构）"),
-               ("B2", "B2 · 线粒体（核糖体 / 线粒体翻译 + 新奇方向）"),
-               ("B3", "B3 · 冷冻电镜技术（原位与算法优先）")]
-    DOMAIN_SHORT = {"B1": "B1 翻译调控", "B2": "B2 线粒体翻译", "B3": "B3 冷冻电镜"}
+    DOMAINS = cfg.get("domains") or [
+        ("B1", "B1 · 翻译调控（翻译因子 / 休眠新因子 / 结构）"),
+        ("B2", "B2 · 线粒体（核糖体 / 线粒体翻译 + 新奇方向）"),
+        ("B3", "B3 · 冷冻电镜技术（原位与算法优先）")]
+    DOMAIN_SHORT = cfg.get("domain_short") or {
+        "B1": "B1 翻译调控", "B2": "B2 线粒体翻译", "B3": "B3 冷冻电镜"}
+    badge_map = {**BADGE, **(cfg.get("badge_map") or {})}
 
     def article_parts(items):
         out = []
         for i, r in enumerate(items, 1):
-            label, color = BADGE.get(r.get("priority", ""), ("—", "#94a3b8"))
+            label, color = badge_map.get(r.get("priority", ""), ("—", "#94a3b8"))
             tier = str(r.get("tier", "unknown"))
             top_badge = ('<span class="badge" style="background:#b91c1c">顶刊</span> '
                          if tier in ("A1", "A2") else "")
@@ -220,7 +232,7 @@ def render(selected: list, stats: dict, *, day: str | None = None,
                 for di, (dkey, _) in enumerate(DOMAINS)) + '</div>'
         ]
         for di, (dkey, dlabel) in enumerate(DOMAINS):
-            items = [r for r in items_all if (r.get("domain") or "B3") == dkey]
+            items = [r for r in items_all if (r.get("domain") or DOMAINS[0][0]) == dkey]
             out.append(f'<div class="dpane{" active" if di == 0 else ""}" data-group="{group}" data-d="{dkey}">')
             out.append(f'<h2>{dlabel}</h2>')
             if items:
@@ -334,12 +346,12 @@ def render(selected: list, stats: dict, *, day: str | None = None,
                     f'<div class="supp-meta">作者：{_esc(authors)} · 杂志：{_esc(journal)}</div></li>')
             return "".join(out)
 
-        domain_labels = {"B1": "B1 翻译调控", "B2": "B2 线粒体翻译", "B3": "B3 冷冻电镜"}
+        domain_labels = DOMAIN_SHORT
         parts.append('<section class="panel" id="panel-supplement" role="tabpanel">')
         parts.append('<h2>粗筛补漏</h2>')
         parts.append('<div class="note">以下为通过初筛和分数门槛、但未进入本期重点展示的文章；'
-                     '不做 AI 分析，仅显示篇名、作者和杂志名。按 B1–B3 和已发表/预印本分开，不混入重点列表。</div>')
-        for dom in ("B1", "B2", "B3"):
+                     '不做 AI 分析，仅显示篇名、作者和杂志名。按栏目和已发表/预印本分开，不混入重点列表。</div>')
+        for dom in [dkey for dkey, _ in DOMAINS]:
             dom_items = [x for x in supplement if x.get("domain") == dom]
             parts.append(f'<h3>{domain_labels.get(dom, dom)}</h3>')
             if not dom_items:

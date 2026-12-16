@@ -96,6 +96,16 @@ def publish_b_daily() -> None:
     print("B daily published + archive", day)
 
 
+def publish_b_celegans() -> None:
+    src = ROOT / "academic-daily" / "data" / "out" / "celegans.html"
+    if not src.exists():
+        return
+    (ROOT / "b").mkdir(parents=True, exist_ok=True)
+    raw = src.read_text(encoding="utf-8")
+    (ROOT / "b" / "celegans.html").write_text(_footer_link(raw, "../archive.html"), encoding="utf-8")
+    print("B celegans published")
+
+
 def publish_weekly() -> None:
     b_out = ROOT / "academic-daily" / "data" / "out"
     src = b_out / "weekly.html"
@@ -301,6 +311,7 @@ footer a{color:var(--muted)}
 <main class="cards">
 <a class="card" href="../a/index.html"><h2>事件观察台</h2><p>全球热点 · 事件矩阵 · 地图 · 时间线 · 关注事件与专题</p></a>
 <a class="card" href="latest.html"><h2>学术日报</h2><p>已发表论文 · 预印本 · 科研新闻 · 撤稿与科研诚信</p></a>
+<a class="card" href="celegans.html"><h2>秀丽线虫日报</h2><p>秀丽线虫 · 应激响应 · 翻译调控（C. elegans 重点）</p></a>
 <a class="card" href="weekly.html"><h2>科研周报 · 大事新闻</h2><p>全领域重要大事 · 各领域点击切换 · 每领域 5–10 条</p></a>
 <a class="card" href="mustread.html"><h2>每周必读 · 文献</h2><p>每周研究型论文精选 · 强调文献阅读，非新闻属性</p></a>
 </main>
@@ -399,6 +410,7 @@ apply();}})();
 def main() -> None:
     publish_a()
     publish_b_daily()
+    publish_b_celegans()
     publish_weekly()
     build_archive_index()
     build_b_hub()
