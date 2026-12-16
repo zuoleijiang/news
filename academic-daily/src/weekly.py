@@ -243,6 +243,8 @@ def main(argv=None) -> int:
     ap.add_argument("--no-push", action="store_true")
     args = ap.parse_args(argv)
     args.no_llm = bool(args.no_llm or not args.llm)
+    if os.environ.get("AD_WEEKLY_ALLOW_LLM", "0") != "1":
+        args.no_llm = True
 
     wcfg = yaml.safe_load(open(CONFIG / "weekly_fields.yml", encoding="utf-8")) or {}
     fields = wcfg.get("fields") or []
