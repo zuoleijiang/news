@@ -22,7 +22,7 @@ def main(argv=None) -> int:
     ap.add_argument("--limit", type=int, default=300, help="Europe PMC 最多抓取条数")
     ap.add_argument("--no-arxiv", action="store_true", help="跳过 arXiv")
     ap.add_argument("--ai", action="store_true", help="生成 AI 要点（需 AD_LLM_KEY）")
-    ap.add_argument("--max-ai", type=int, default=24, help="单次最多生成要点的条数")
+    ap.add_argument("--max-ai", type=int, default=50, help="单次最多生成要点的条数")
     ap.add_argument("--push", action="store_true", help="推送到手机（config/push.yml）")
     ap.add_argument("--no-news", action="store_true", help="跳过科研新闻栏目")
     args = ap.parse_args(argv)

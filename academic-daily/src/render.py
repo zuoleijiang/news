@@ -42,6 +42,9 @@ article{padding:18px 0;border-bottom:1px solid #f1f5f9}
 .src{font-weight:600;color:#334155}
 .authors{font-size:12.5px;color:#475569;margin:2px 0;line-height:1.5}
 .affil{font-size:12px;color:#64748b;margin:2px 0 4px;line-height:1.45}
+.abs.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.abs.clamp.expanded{display:block;-webkit-line-clamp:unset;overflow:visible}
+.abs-toggle{display:inline-block;margin:4px 0 6px;padding:3px 9px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;color:#0f766e;font-size:12px;cursor:pointer}
 .badge{display:inline-block;padding:1px 7px;border-radius:4px;color:#fff;font-size:11.5px;font-weight:600}
 .tier{display:inline-block;padding:1px 6px;border-radius:3px;color:#fff;font-size:11px;font-weight:600}
 .takeaway{font-size:15px;color:#0f172a;background:#f0f9ff;border-left:3px solid #38bdf8;
@@ -271,6 +274,7 @@ def render(selected: list, stats: dict, *, day: str | None = None,
     legend_html = cfg.get("legend_html") or default_legend
     doc_title = cfg.get("doc_title", "Lilab学术日报")
     heading = cfg.get("heading", "Lilab学术日报")
+    show_full_abstract = bool(cfg.get("show_full_abstract"))
     domain_header = cfg.get("domain_header", "核糖体休眠（近30天） · 应激翻译调控 · 翻译调控 · 冷冻电镜 · 线粒体翻译")
     back_href = cfg.get("back_href", "index.html")
     extra_header = cfg.get("extra_header", ' · <a href="weekly.html">科研周报 →</a>')
@@ -319,7 +323,14 @@ def render(selected: list, stats: dict, *, day: str | None = None,
             links = [f'<a href="{_esc(r.get("url"))}" target="_blank" rel="noopener">原文</a>']
             if r.get("doi"):
                 links.append(f'<a href="https://doi.org/{_esc(r["doi"])}" target="_blank" rel="noopener">DOI</a>')
-            if r.get("takeaway"):
+            if show_full_abstract:
+                abstract = r.get("abstract") or ""
+                if abstract:
+                    body = (f'<div class="abs clamp">{_esc(abstract)}</div>'
+                            '<button type="button" class="abs-toggle">展开全文</button>')
+                else:
+                    body = '<div class="abs">暂无摘要</div>'
+            elif r.get("takeaway"):
                 body = f'<div class="takeaway">{_esc(r["takeaway"])}</div>'
                 pts = r.get("points") or []
                 if pts:
@@ -499,6 +510,11 @@ document.querySelectorAll('.dtb').forEach(function(b){b.addEventListener('click'
   document.querySelectorAll('.dpane[data-group="'+group+'"]').forEach(function(x){
     x.classList.toggle('active',x.dataset.d===b.dataset.d);
   });
+});});
+document.querySelectorAll('.abs-toggle').forEach(function(b){b.addEventListener('click',function(){
+  var box=b.previousElementSibling; if(!box)return;
+  var open=box.classList.toggle('expanded');
+  b.textContent=open?'收起摘要':'展开全文';
 });});
 </script>""")
 
