@@ -58,6 +58,12 @@ TERMS_B4 = (
 )
 
 
+TERMS_B5 = (
+    '(ribosome AND (hibernation OR dormancy OR dormant OR "hibernation factor" OR '
+    '"dormancy factor" OR RaiA OR YfiA OR HPF OR RMF OR Stm1 OR Balon OR SerZ))'
+)
+
+
 def _epmc_record(it: dict) -> dict | None:
     title = (it.get("title") or "").strip()
     if not title:

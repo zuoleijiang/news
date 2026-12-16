@@ -355,6 +355,21 @@ def classify_b4(rec: dict) -> dict:
             "signals": [], "n_hits": len(stress) + len(trans)}
 
 
+B5_HIB_TERMS = ("hibernation", "dormancy", "dormant", "raia", "yfia", "hpf", "rmf",
+                "stm1", "balon", "serz", "hibernation factor", "dormancy factor")
+
+
+def classify_b5(rec: dict) -> dict:
+    text = ((rec.get("title") or "") + " " + (rec.get("abstract") or "")).lower()
+    if not re.search(r"ribosom|ribosomal", text):
+        return {"ok": False, "reason": "no_priority_match"}
+    hits = [t for t in B5_HIB_TERMS if t in text]
+    if not hits:
+        return {"ok": False, "reason": "no_priority_match"}
+    return {"ok": True, "priority": "B5-core", "matched": {"hibernation": hits},
+            "signals": [], "n_hits": len(hits)}
+
+
 def load_b2_rules() -> dict:
     cfg = load_yaml("domains.yml")
     b2 = next(d for d in cfg["domains"] if d["id"] == "B2")
@@ -482,8 +497,14 @@ def _screen_simple(records: list, domain: str, top_n: int) -> tuple[list, dict]:
         if bad:
             stats["dropped_excluded"] += 1
             continue
-        v = (classify_b1 if domain == "B1" else classify_b2 if domain == "B2"
-             else classify_b4)(rec, rules) if domain in ("B1", "B2") else classify_b4(rec)
+        if domain == "B1":
+            v = classify_b1(rec, rules)
+        elif domain == "B2":
+            v = classify_b2(rec, rules)
+        elif domain == "B5":
+            v = classify_b5(rec)
+        else:
+            v = classify_b4(rec)
         if not v["ok"]:
             if v["reason"].startswith("excluded"):
                 stats["dropped_excluded"] += 1
