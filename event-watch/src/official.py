@@ -105,7 +105,7 @@ def build_official(conn, days: int = 2, limit: int = 10) -> list[dict]:
         s = src_cfg.get(sid, {})
         title = r["title"] or ""
         source_name = s.get("name") or sid
-        if sid == "google_news_cn":
+        if sid.startswith("google_news_cn"):
             title, source_name = _split_google_title(title, source_name)
         key = re.sub(r"\W+", "", title.lower())[:90]
         url_key = (r["url"] or "").strip().lower()
@@ -120,7 +120,7 @@ def build_official(conn, days: int = 2, limit: int = 10) -> list[dict]:
         candidates.append({
             "id": r["id"], "source_id": sid, "source_name": source_name,
             "title": title, "url": r["url"] or "", "published": r["published"] or "",
-            "lang": r["lang"] or "", "aggregate": sid == "google_news_cn",
+            "lang": r["lang"] or "", "aggregate": sid.startswith("google_news_cn"),
             "section": sec,
         })
 

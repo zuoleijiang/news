@@ -1,5 +1,9 @@
 sources:
   - google_news_cn
+  - google_news_cn_gov
+  - google_news_cn_people
+  - google_news_cn_cctv
+  - google_news_cn_chinadaily
   - chinanews
   - chinanews_china
   - chinanews_world

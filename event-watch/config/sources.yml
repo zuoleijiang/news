@@ -1024,6 +1024,54 @@ sources:
     publisher: google_news_cn
     weight: 0.75
 
+  - id: google_news_cn_gov
+    name: 中国政府网（Google News 聚合）
+    url: "https://news.google.com/rss/search?q=site%3Agov.cn&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans"
+    lang: zh
+    country: CN
+    city: Beijing
+    lat: 39.90
+    lon: 116.40
+    mtype: 聚合
+    publisher: google_news_cn_gov
+    weight: 0.75
+
+  - id: google_news_cn_people
+    name: 人民网（Google News 聚合）
+    url: "https://news.google.com/rss/search?q=site%3Apeople.com.cn&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans"
+    lang: zh
+    country: CN
+    city: Beijing
+    lat: 39.90
+    lon: 116.40
+    mtype: 聚合
+    publisher: google_news_cn_people
+    weight: 0.75
+
+  - id: google_news_cn_cctv
+    name: 央视网（Google News 聚合）
+    url: "https://news.google.com/rss/search?q=site%3Acctv.com&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans"
+    lang: zh
+    country: CN
+    city: Beijing
+    lat: 39.90
+    lon: 116.40
+    mtype: 聚合
+    publisher: google_news_cn_cctv
+    weight: 0.75
+
+  - id: google_news_cn_chinadaily
+    name: 中国日报网（Google News 聚合）
+    url: "https://news.google.com/rss/search?q=site%3Achinadaily.com.cn&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans"
+    lang: zh
+    country: CN
+    city: Beijing
+    lat: 39.90
+    lon: 116.40
+    mtype: 聚合
+    publisher: google_news_cn_chinadaily
+    weight: 0.75
+
 # 社区（与媒体分开统计）
 community:
   - id: hn
