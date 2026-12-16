@@ -484,6 +484,10 @@ def _screen_simple(records: list, domain: str, top_n: int) -> tuple[list, dict]:
     sent = {r[0] for r in conn.execute(
         "SELECT id FROM items WHERE selected=1 AND date(first_seen) < date('now') "
         "AND first_seen >= datetime('now','-7 day')")}
+    if domain == "B5":
+        conn.execute("CREATE TABLE IF NOT EXISTS b5_seen(key TEXT PRIMARY KEY, seen TEXT)")
+        sent = {r[0] for r in conn.execute(
+            "SELECT key FROM b5_seen WHERE seen >= datetime('now','-35 day')")}
     rules = load_b1_rules() if domain == "B1" else load_b2_rules()
     stats = {"received": len(records), "dropped_excluded": 0, "dropped_no_match": 0,
              "dropped_admission": 0, "dropped_source": 0, "dropped_low_score": 0,
@@ -573,6 +577,11 @@ def _screen_simple(records: list, domain: str, top_n: int) -> tuple[list, dict]:
             if replace_idx is not None:
                 picked[replace_idx] = cand
         picked = _ensure_preprint_slots(picked, kept)
+        if domain == "B5":
+            for r in picked:
+                conn.execute("INSERT OR REPLACE INTO b5_seen(key,seen) VALUES(?,datetime('now'))",
+                             (fingerprint(r.get("title") or ""),))
+            conn.commit()
     stats["kept"] = len(kept)
     stats["selected"] = len(picked)
     detail["kept"] = [_brief(r, domain, r.get("priority", "")) for r in kept]

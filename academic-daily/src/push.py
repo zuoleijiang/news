@@ -173,12 +173,22 @@ def _feishu_card(selected: list, stats: dict, day: str, news_items: list | None 
         md = f"**{kw} {day}**\n\n今天没有新入选条目。"
     else:
         blocks = []
-        if published:
-            blocks.append(f"**已发表论文（{len(published)}）**")
-            blocks.extend(_feishu_item_block(i, r) for i, r in enumerate(published, 1))
-        if preprints:
-            blocks.append(f"**预印本（{len(preprints)}，未经同行评审）**")
-            blocks.extend(_feishu_item_block(i, r) for i, r in enumerate(preprints, 1))
+        hib_pub = [r for r in published if r.get("domain") == "B5"]
+        hib_pre = [r for r in preprints if r.get("domain") == "B5"]
+        other_pub = [r for r in published if r.get("domain") != "B5"]
+        other_pre = [r for r in preprints if r.get("domain") != "B5"]
+        if hib_pub:
+            blocks.append(f"**核糖体休眠 · 已发表（{len(hib_pub)}）**")
+            blocks.extend(_feishu_item_block(i, r) for i, r in enumerate(hib_pub, 1))
+        if hib_pre:
+            blocks.append(f"**核糖体休眠 · 预印本（{len(hib_pre)}，未经同行评审）**")
+            blocks.extend(_feishu_item_block(i, r) for i, r in enumerate(hib_pre, 1))
+        if other_pub:
+            blocks.append(f"**已发表论文（{len(other_pub)}）**")
+            blocks.extend(_feishu_item_block(i, r) for i, r in enumerate(other_pub, 1))
+        if other_pre:
+            blocks.append(f"**预印本（{len(other_pre)}，未经同行评审）**")
+            blocks.extend(_feishu_item_block(i, r) for i, r in enumerate(other_pre, 1))
         md = "\n\n".join(blocks)
         md = (f"**{disp} {day} · 共 {total} 条"
               f"（已发表 {len(published)} · 预印本 {len(preprints)}）**\n\n" + md)

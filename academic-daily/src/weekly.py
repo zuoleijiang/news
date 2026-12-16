@@ -19,7 +19,7 @@ import requests
 import yaml
 
 from .common import CONFIG, OUT, load_env_file, log, now_cn
-from .fetch import TERMS_B1, TERMS_B2, TERMS_B3, fetch_europepmc
+from .fetch import TERMS_B1, TERMS_B2, TERMS_B3, TERMS_B4, TERMS_B5, fetch_europepmc
 from .news import _parse, _session, parse_dt
 
 load_env_file()
@@ -242,27 +242,30 @@ GLOBAL_IMPORTANT_RE = re.compile(
     r"批准|召回事|禁令|紧急|收购|合并|临床|安全|融资", re.I)
 
 MR_KEYWORDS = {
-    "B1": ["ribosom", "translation initiation", "translation elongation", "translation termination",
-           "translation regulation", "trna", "eif2", "eif3", "eif4e", "eif4g", "4e-bp", "eef1",
-           "eef2", "gcn2", "uorf", "ires", "frameshift", "ribosome profiling", "ribo-seq",
-           "polysome", "ribosome rescue", "ribosome quality control", "hibernation", "dormancy",
-           "chloroplast", "plastid", "plant", "bacterial", "archaeal", "prokaryot", "trypanosom", "plasmodium"],
-    "B2": ["mitoribosome", "mitochondrial ribosome", "mitochondrial translation", "mt-mrna",
-           "mt-trna", "mtif2", "mtif3", "mteftu", "mtefg1", "mtrf1", "mtrfr", "c12orf65",
-           "mitochondrial codon", "mitochondrial transfer", "mitochondrial transplantation",
-           "mitochondrial donation", "mitochondrial replacement", "mtdna editing", "mitotalen",
-           "ddcbe", "mitochondrial medicine", "tunneling nanotubes", "mitocaption", "circulating mtdna"],
-    "B3": ["cryo-em", "cryo-et", "cryo-electron", "cryo electron", "single-particle", "single particle",
-           "subtomogram", "cryodrgn", "3dflex", "modelangelo", "microed", "cryo-fib", "lamella",
-           "ctf refinement", "3d refinement", "particle picking", "electron microscopy",
-           "electron tomography", "structural basis", "cryo-em structure", "cryo-et structure"],
+    "hibernation": ["ribosome hibernation", "ribosome dormancy", "hibernation factor",
+                    "dormancy factor", "hibernation", "dormancy", "dormant", "raia",
+                    "yfia", "hpf", "rmf", "stm1", "balon", "serz"],
+    "stress_translation": ["stress", "heat shock", "oxidative stress", "er stress", "upr",
+                           "unfolded protein response", "integrated stress response", "starvation",
+                           "hypoxia", "proteostasis", "stress granule", "eif2", "gcn2", "perk",
+                           "ire1", "atf4", "translation", "ribosome", "ribosomal", "trna", "polysome"],
 }
 MR_SECTIONS = [
-    ("B1", "B1 · 翻译调控必读", "结构/因子/机制/翻译调控", 2),
-    ("B2", "B2 · 线粒体翻译必读", "mitoribosome / 线粒体翻译机器 / 线粒体翻译新奇方向", 2),
-    ("B3", "B3 · 冷冻电镜技术必读", "原位 cryo-ET / AI 工具 / 方法学", 2),
-    ("cross", "交叉必读 · B1/B2/B3 任意两领域及以上", "三个关注领域的交叉论文", 2),
+    ("hibernation", "核糖体休眠必读", "ribosome hibernation / dormancy factors", 4),
+    ("stress_translation", "翻译应激调控必读（新机制/新结构）", "应激 × 翻译；仅收录有新机制或新结构证据的研究", 4),
 ]
+MR_STRUCT_RE = re.compile(r"structure|structural|cryo[-\s]?em|cryo[-\s]?et|crystal|atomic|high[- ]resolution|conformation", re.I)
+MR_MECH_RE = re.compile(r"mechanism|mechanistic|pathway|kinetic|proofreading|translocation|frameshift|reinitiation|quality control|rescue|decoding|recognition|accommodation|assembly", re.I)
+MR_NEW_RE = re.compile(r"\b(?:novel|new|unexpected|unprecedented|previously unknown|first|rewire|redefine|discover|identif|uncover|reveal|resolve|elucidat)\w*\b", re.I)
+
+
+def _mr_mechanism_or_structure(rec: dict) -> bool:
+    text = ((rec.get("title") or "") + " " + (rec.get("abstract") or ""))
+    new = bool(MR_NEW_RE.search(text))
+    mech = bool(MR_MECH_RE.search(text))
+    struct = bool(MR_STRUCT_RE.search(text))
+    high = bool(re.search(r"high[- ]resolution|atomic[- ]resolution|near-atomic|≤\s*2\.5|<=?\s*2\.5", text, re.I))
+    return bool((mech and new) or (struct and (new or high)))
 
 
 def _mr_key(rec: dict) -> str:
@@ -271,9 +274,9 @@ def _mr_key(rec: dict) -> str:
 
 def fetch_must_read_pool(days: int) -> list[dict]:
     pool = {}
-    for dom, terms in (("B1", TERMS_B1), ("B2", TERMS_B2), ("B3", TERMS_B3)):
+    for dom, terms in (("hibernation", TERMS_B5), ("stress_translation", TERMS_B4)):
         try:
-            recs = fetch_europepmc(days=days, limit=80, terms=terms, domain=dom)
+            recs = fetch_europepmc(days=days, limit=100, terms=terms, domain=dom)
         except Exception as e:  # noqa: BLE001
             log(f"must-read fetch {dom} failed: {e}")
             continue
@@ -290,6 +293,8 @@ def fetch_must_read_pool(days: int) -> list[dict]:
                 continue
             if len(r.get("abstract") or "") < 80:
                 continue
+            if dom == "stress_translation" and not _mr_mechanism_or_structure(r):
+                continue
             key = _mr_key(r)
             if not key:
                 continue
@@ -299,9 +304,8 @@ def fetch_must_read_pool(days: int) -> list[dict]:
                 pool[key] = entry
             entry["query_domains"].add(dom)
             text = (title + " " + (r.get("abstract") or "")).lower()
-            for d, kws in MR_KEYWORDS.items():
-                if any(k in text for k in kws):
-                    entry["domains"].add(d)
+            if any(k in text for k in MR_KEYWORDS[dom]):
+                entry["domains"].add(dom)
     for e in pool.values():
         e["domains"] |= e["query_domains"]
     log(f"must-read pool: {len(pool)}")
@@ -309,22 +313,20 @@ def fetch_must_read_pool(days: int) -> list[dict]:
 
 
 def _mr_rank(pool: list[dict], dom: str, limit: int = 14) -> list[dict]:
-    if dom == "cross":
-        arr = [p for p in pool if len(p["domains"]) >= 2]
-    else:
-        arr = [p for p in pool if dom in p["domains"]]
+    arr = [p for p in pool if dom in p["domains"]]
+    if dom == "stress_translation":
+        arr = [p for p in arr if _mr_mechanism_or_structure(p["rec"])]
 
     def score(p):
         r = p["rec"]
         text = ((r.get("title") or "") + " " + (r.get("abstract") or "")).lower()
         title = (r.get("title") or "").lower()
         hits = title_hits = 0
-        for d in p["domains"]:
-            for k in MR_KEYWORDS[d]:
-                if k in text:
-                    hits += 1
-                    if k in title:
-                        title_hits += 1
+        for k in MR_KEYWORDS[dom]:
+            if k in text:
+                hits += 1
+                if k in title:
+                    title_hits += 1
         return (title_hits, hits, r.get("pub_date") or "")
 
     arr.sort(key=score, reverse=True)
@@ -345,7 +347,7 @@ def _mr_pick(label: str, desc: str, candidates: list[dict], quota: int,
         lines.append(f"[{i}] {r.get('title')} — {r.get('journal', '')} ({r.get('pub_date', '')})\n摘要：{abs_txt}")
     prompt = f"""栏目：{label}（{desc}）
 以下是本周 Europe PMC 候选论文，请选出最值得读的至多 {quota} 篇。
-要求：只选与栏目主题直接相关、有实质进展的论文；不相关不要选，宁缺毋滥。
+要求：只选与栏目主题直接相关、有实质进展的论文；stress_translation 只选有新机制或新结构证据的文章；不相关不要选，宁缺毋滥。
 输出 JSON 数组，每条 {{"i": 序号, "summary_zh": "中文一句话结论（≤60字）", "why": "为什么必读（≤35字）"}}。只输出 JSON，不要复述候选。
 
 {chr(10).join(lines)}"""
@@ -379,29 +381,22 @@ def _mr_pick(label: str, desc: str, candidates: list[dict], quota: int,
 def build_must_read_sections(pool: list[dict], no_llm: bool) -> list[dict]:
     used = set()
     chosen = {}
-    labels = {s[0]: s for s in MR_SECTIONS}
-    # 先选交叉，避免交叉篇目在单一领域里重复
-    _, clabel, cdesc, cquota = labels["cross"]
-    cross = _mr_pick(clabel, cdesc, _mr_rank(pool, "cross"), cquota, no_llm)
-    chosen["cross"] = cross
-    used.update(x["entry"]["key"] for x in cross)
-    for dom in ("B1", "B2", "B3"):
-        _, label, desc, quota = labels[dom]
-        cands = [p for p in _mr_rank(pool, dom) if p["key"] not in used]
+    for sid, label, desc, quota in MR_SECTIONS:
+        cands = [p for p in _mr_rank(pool, sid) if p["key"] not in used]
         picked = _mr_pick(label, desc, cands, quota, no_llm)
-        chosen[dom] = picked
+        chosen[sid] = picked
         used.update(x["entry"]["key"] for x in picked)
     return [
-        {"id": sid, "label": labels[sid][1], "desc": labels[sid][2], "items": chosen.get(sid) or []}
-        for sid in ("B1", "B2", "B3", "cross")
+        {"id": sid, "label": label, "desc": desc, "items": chosen.get(sid) or []}
+        for sid, label, desc, quota in MR_SECTIONS
     ]
 
 
 def render_must_read(sections: list[dict]) -> str:
     parts = ['<section class="mustread" id="must-read"><div class="mr-head">'
              '<h2>每周必读 · 文献</h2>'
-             '<div class="sub">仅收录本周 Europe PMC 研究型期刊论文（不含新闻/社论/评论/综述/撤稿更正）；'
-             '强调文献阅读，非新闻属性。新闻与行业动态见每周大事新闻。</div></div>']
+             '<div class="sub">只关注核糖体休眠与翻译应激调控；翻译应激调控仅收录有新机制或新结构证据的研究型期刊论文；'
+             '不含新闻/社论/评论/综述/撤稿更正。</div></div>']
     for sec in sections:
         parts.append(f'<div class="mr-block"><h3>{escape(sec["label"])}</h3>')
         if not sec["items"]:
@@ -411,7 +406,8 @@ def render_must_read(sections: list[dict]) -> str:
             r = p["rec"]
             url = r.get("url") or (f"https://doi.org/{r['doi']}" if r.get("doi") else "")
             title = f'<a href="{escape(url)}" target="_blank" rel="noopener">{escape(r.get("title") or "")}</a>' if url else escape(r.get("title") or "")
-            doms = " × ".join(d for d in ("B1", "B2", "B3") if d in p["domains"])
+            lab = {"hibernation": "核糖体休眠", "stress_translation": "翻译应激调控"}
+            doms = " × ".join(lab.get(d, d) for d in sorted(p["domains"]))
             meta = " · ".join(x for x in [r.get("journal") or "", r.get("pub_date") or ""] if x)
             doi = (f' · <a href="https://doi.org/{escape(r["doi"])}" target="_blank" rel="noopener">DOI</a>'
                    if r.get("doi") else "")
