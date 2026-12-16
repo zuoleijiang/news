@@ -81,7 +81,7 @@ def main(argv=None) -> int:
     def _domain_rank(rec):
         title = (rec.get("title") or "").lower()
         mito = any(k in title for k in ("mitochondri", "mitoribosom", "mt-", "mtdna", "mt-rna", "mtrna"))
-        order = ("B2", "B5", "B4", "B1", "B3") if mito else ("B4", "B5", "B1", "B2", "B3")
+        order = ("B2", "B5", "B4", "B1", "B3") if mito else ("B5", "B4", "B1", "B2", "B3")
         d = rec.get("domain") or "B3"
         return order.index(d) if d in order else 9
 
@@ -110,7 +110,7 @@ def main(argv=None) -> int:
             continue
         seen_ids.add(id(r))
         deduped.append(r)
-    deduped.sort(key=lambda r: (("B4", "B1", "B5", "B3", "B2").index(r.get("domain")) if r.get("domain") in ("B4", "B1", "B5", "B3", "B2") else 9,
+    deduped.sort(key=lambda r: (("B5", "B4", "B1", "B3", "B2").index(r.get("domain")) if r.get("domain") in ("B5", "B4", "B1", "B3", "B2") else 9,
                                 -float(r.get("score") or 0)))
     stats["dropped_cross_domain_dup"] = len(selected) - len(deduped)
     selected = deduped

@@ -627,7 +627,6 @@ def main(argv=None) -> int:
              f'<header class="hero" id="top"><a class="hub-link" href="index.html">← 返回统一入口</a><h1>科研周报 · 本周大事新闻</h1>'
              f'<div class="sub">{start} ~ {end} · 各主要领域本周大事新闻 · 每领域 5–10 条</div>'
              f'<div class="stats">共 {len(results)} 个栏目 · {sum(len(r["chosen"]) for r in results)} 条 · 点击领域标签切换，不在同一页平铺</div></header>']
-    parts.append('<p class="mustread-banner-wrap"><a class="mustread-banner" href="mustread.html">★ 每周必读 · 文献 →</a></p>')
     parts.append('<div class="tabs" role="tablist" aria-label="周报领域切换">' + "".join(
         f'<button type="button" class="tab{" active" if i == 0 else ""}" data-wtab="{r["field"].get("id", f"f{i}")}" '
         f'role="tab" aria-selected="{"true" if i == 0 else "false"}">{escape(r["field"]["name"])} {len(r["chosen"])}</button>'
@@ -651,7 +650,6 @@ def main(argv=None) -> int:
                          + f'<div class="meta">{_clean(it.get("source"), 40)} · {it.get("published_iso", "")[:10]}</div>'
                          '</div>')
         parts.append('</section>')
-    parts.append('<p class="mustread-link"><a href="mustread.html">每周必读 · 文献篇 →</a></p>')
     parts.append(f'<footer>科研周报（项目 B 扩展）· 生成时间 {now_cn().strftime("%Y-%m-%d %H:%M")}（北京时间） · '
                  f'候选 {len(items)} 条 · 各领域 5–10 条（候选不足时按实际显示）；每周必读见文献专页</footer>')
     parts.append('<a class="to-top" id="to-top" href="#top" aria-label="返回顶部">↑ 顶部</a>')
