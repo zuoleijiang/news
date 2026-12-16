@@ -13,6 +13,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import hmac
+import json
 import os
 import time
 from datetime import datetime
@@ -28,6 +29,40 @@ DISPLAY_NAME = "Lilab学术日报"
 
 def _stable_allowed() -> bool:
     return os.environ.get("AD_ALLOW_STABLE_PUSH", "").strip().lower() in ("1", "true", "yes")
+
+
+def _gate_path():
+    return ROOT / "data" / "push_gate.json"
+
+
+def _read_gate() -> dict:
+    try:
+        return json.loads(_gate_path().read_text(encoding="utf-8")) or {}
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def _daily_push_allowed(kind: str, now=None) -> bool:
+    now = now or now_cn()
+    if not (now.hour == 8 and 30 <= now.minute < 60):
+        log(f"feishu {kind} skipped: outside daily 08:30 window ({now.strftime('%H:%M')})")
+        return False
+    gate = _read_gate()
+    if gate.get(kind) == now.strftime("%Y-%m-%d"):
+        log(f"feishu {kind} skipped: already pushed today")
+        return False
+    return True
+
+
+def _mark_daily_push(kind: str, now=None) -> None:
+    now = now or now_cn()
+    gate = _read_gate()
+    gate[kind] = now.strftime("%Y-%m-%d")
+    try:
+        _gate_path().parent.mkdir(parents=True, exist_ok=True)
+        _gate_path().write_text(json.dumps(gate, ensure_ascii=False, indent=1), encoding="utf-8")
+    except Exception as e:  # noqa: BLE001
+        log(f"push gate write failed: {e}")
 
 
 def _site_base() -> str:
@@ -275,12 +310,17 @@ def send_zhang(selected: list, stats: dict, day: str | None = None) -> bool:
         log("zhang stable feishu skipped: empty webhook")
         return False
     day = day or now_cn().strftime("%Y-%m-%d")
+    if not _daily_push_allowed("zhang_daily"):  # daily gate applies before any push
+        return False
     keyword = os.environ.get("AD_FEISHU_ZHANG_KEYWORD", "zhanglab学术日报").strip()
     display = os.environ.get("AD_FEISHU_ZHANG_DISPLAY", "ZhangLab学术日报").strip()
     base = _site_base()
     web_url = f"{base}/b/celegans.html" if base else ""
     payload = _feishu_card(selected, stats, day, keyword=keyword, display_name=display, web_url=web_url)
-    return _post_feishu("zhang-stable", webhook, secret, payload)
+    ok = _post_feishu("zhang-stable", webhook, secret, payload)
+    if ok:
+        _mark_daily_push("zhang_daily")
+    return ok
 
 
 def send(selected: list, stats: dict, news_items: list | None = None) -> bool:
@@ -290,7 +330,12 @@ def send(selected: list, stats: dict, news_items: list | None = None) -> bool:
         return False
     channel = (cfg.get("channel") or ("feishu" if cfg.get("feishu_webhook") else "ntfy")).lower()
     if channel == "feishu":
-        return _send_feishu(cfg, selected, stats, news_items)
+        if not _daily_push_allowed("lilab_daily"):
+            return False
+        ok = _send_feishu(cfg, selected, stats, news_items)
+        if ok:
+            _mark_daily_push("lilab_daily")
+        return ok
     return _send_ntfy(cfg, selected, stats)
 
 
