@@ -1348,3 +1348,5 @@
 [2026-12-16 16:50:55] feishu zhang_daily skipped: outside daily 08:30 window (00:50)
 [2026-12-16 17:16:30] weekly candidates: 400
 [2026-12-16 17:16:40] feishu[test] push ok
+[2026-12-16 17:29:23] weekly candidates: 399
+[2026-12-16 17:29:28] feishu[test] push ok
