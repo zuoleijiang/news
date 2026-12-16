@@ -327,10 +327,16 @@ def render(selected: list, stats: dict, *, day: str | None = None,
                 links.append(f'<a href="https://doi.org/{_esc(r["doi"])}" target="_blank" rel="noopener">DOI</a>')
             abstract = r.get("abstract") or ""
             if show_full_abstract:
+                body = ''
+                if r.get("takeaway"):
+                    body = f'<div class="takeaway">{_esc(r["takeaway"])}</div>'
+                    pts = r.get("points") or []
+                    if pts:
+                        body += '<ul class="points">' + "".join(f"<li>{_esc(p)}</li>" for p in pts) + "</ul>"
                 if abstract:
-                    body = (f'<div class="abs clamp">{_esc(abstract)}</div>'
-                            '<button type="button" class="abs-toggle" data-collapsed="展开全文" data-expanded="收起摘要">展开全文</button>')
-                else:
+                    body += (f'<div class="abs clamp">{_esc(abstract)}</div>'
+                             '<button type="button" class="abs-toggle" data-collapsed="展开全文" data-expanded="收起摘要">展开全文</button>')
+                elif not body:
                     body = '<div class="abs">暂无摘要</div>'
             else:
                 if r.get("takeaway"):

@@ -136,6 +136,10 @@ def main():
     selected = picked
     stats_all["selected"] = len(selected)
     details["selected"] = [_brief(r, r.get("domain") or "", r.get("priority") or "") for r in selected]
+    try:
+        ai.enrich(selected, limit=50)
+    except Exception as e:  # noqa: BLE001
+        log(f"celegans ai failed: {e}")
     cfg = {
         "doc_title": "ZhangLab学术日报",
         "heading": "ZhangLab学术日报",
