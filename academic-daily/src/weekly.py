@@ -98,6 +98,14 @@ transition:opacity .2s;text-decoration:none}
 .tab.active{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 3px 8px rgba(15,118,110,.28)}
 .panel{display:none} .panel.active{display:block}
 font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 2px 6px rgba(15,118,110,.22)}
+
+.mobile-tabs{display:none}
+@media(max-width:640px){
+  .tabs{display:none}
+  .mobile-tabs{display:block;position:sticky;top:0;z-index:35;width:100%;margin:8px 0;padding:8px 10px;font-size:14px;font-weight:600;color:#0f172a;background:#f1f5f9;border:2px solid #cbd5e1;border-radius:10px;box-shadow:0 2px 5px rgba(15,23,42,.06);transition:transform .18s ease}
+  .mobile-tabs.hidden{transform:translateY(-110%)}
+}
+
 @media(max-width:480px){h1{font-size:21px}.field-head h2{font-size:16.5px}.toc{margin-left:-8px;margin-right:-8px;padding-left:8px;padding-right:8px}.toc a{font-size:11.5px;padding:3px 8px}}
 </style></head><body>"""
 
@@ -408,6 +416,9 @@ def main(argv=None) -> int:
         f'<button type="button" class="tab{" active" if i == 0 else ""}" data-wtab="{r["field"].get("id", f"f{i}")}" '
         f'role="tab" aria-selected="{"true" if i == 0 else "false"}">{escape(r["field"]["name"])} {len(r["chosen"])}</button>'
         for i, r in enumerate(results)) + '</div>')
+    parts.append('<select class="mobile-tabs" id="mobile-tabs" aria-label="选择周报栏目">' + "".join(
+        f'<option value="{r["field"].get("id", f"f{i}")}">{escape(r["field"]["name"])}（{len(r["chosen"])}）</option>'
+        for i, r in enumerate(results)) + '</select>')
     for i, r in enumerate(results):
         f = r["field"]
         fid = f.get("id", f"f{i}")
@@ -442,6 +453,10 @@ def main(argv=None) -> int:
   });});
   var top = document.getElementById('to-top');
   window.addEventListener('scroll', function(){ if (top) top.classList.toggle('show', window.scrollY > 420); }, {passive:true});
+  var msel = document.getElementById('mobile-tabs');
+  if (msel) { msel.addEventListener('change', function(){ var t = document.querySelector('.tabs .tab[data-wtab="' + msel.value + '"]'); if (t) t.click(); }); }
+  var mbar = document.querySelector('.mobile-tabs'); var lastY = window.scrollY || 0;
+  window.addEventListener('scroll', function(){ if (!mbar) return; var y = window.scrollY || 0; if (y > 120 && y > lastY + 4) mbar.classList.add('hidden'); else if (y < lastY - 4 || y < 80) mbar.classList.remove('hidden'); lastY = y; }, {passive:true});
 })();
 </script>""")
     parts.append(TR_SCRIPT)
