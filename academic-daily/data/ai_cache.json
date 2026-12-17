@@ -1505,5 +1505,27 @@
   "model": "deepseek-chat",
   "prompt_version": "academic-daily-v2-batch",
   "ts": "2026-12-17T00:41:21Z"
+ },
+ "d86add24f15eea451800fbae4ed382ad4bb78ae3391dac145abed6908be8c4f4": {
+  "takeaway": "提出用大语言模型将自然语言标准解析为概念格，并通过类比推理实现安全关键领域间的知识迁移。",
+  "points": [
+   "用LLM将自然语言文本解析为编码概念细化关系的结构化概念格",
+   "基于嵌入语义相似度建立节点对应，再用兼顾语义与结构的新评分寻找匹配子区域",
+   "算法强制细化一致性，并允许用户调节语义与结构权重以提升可解释性"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T02:04:21Z"
+ },
+ "stable:7ef7c533d62645ddd6114b7079d0dcb4ba6310260cedcd018e9e972d99857dfc": {
+  "takeaway": "提出用大语言模型将自然语言标准解析为概念格，并通过类比推理实现安全关键领域间的知识迁移。",
+  "points": [
+   "用LLM将自然语言文本解析为编码概念细化关系的结构化概念格",
+   "基于嵌入语义相似度建立节点对应，再用兼顾语义与结构的新评分寻找匹配子区域",
+   "算法强制细化一致性，并允许用户调节语义与结构权重以提升可解释性"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T02:04:21Z"
  }
 }
