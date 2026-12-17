@@ -4,7 +4,8 @@ from __future__ import annotations
 import re
 from datetime import datetime, timedelta, timezone
 
-from .common import load_yaml
+from .common import jaccard, load_yaml, tokens
+from .entities import entity_anchors
 from .headline_policy import (
     count_keywords, has_feature_keywords, is_soft, military_item_allowed, policy,
 )
@@ -24,8 +25,10 @@ def _pick_category(title: str, summary: str) -> str:
     scores = {cat: count_keywords(title, "", kws.get(cat) or []) for cat, _ in CATEGORIES}
     if max(scores.values(), default=0) <= 0:
         return ""
-    if scores.get("military", 0) > 0 and not military_item_allowed(title, summary):
-        scores["military"] = 0
+    if scores.get("military", 0) > 0:
+        core = p.get("military_core_keywords") or []
+        if count_keywords(title, "", core) <= 0 or not military_item_allowed(title, summary):
+            scores["military"] = 0
     if max(scores.values(), default=0) <= 0:
         return ""
     return max(_TIE_ORDER, key=lambda c: (scores.get(c, 0), -_TIE_ORDER.index(c)))
@@ -71,12 +74,23 @@ def build_domain_headlines(conn, days: int = 2, limit: int = 8) -> dict[str, lis
         })
     for cat in out:
         out[cat].sort(key=lambda x: (round(x["_heat"], 2), x["weight"], x["published"]), reverse=True)
-        picked, per_source = [], {}
+        picked, per_source, stories = [], {}, []
         for it in out[cat]:
             sid = it.get("source_id") or ""
             if per_source.get(sid, 0) >= 2:
                 continue
+            text = (it.get("title") or "") + " " + (it.get("summary") or "")
+            anchors = entity_anchors(text)
+            toks = tokens(it.get("title") or "")
+            duplicate = False
+            for old_anchors, old_toks in stories:
+                if len(anchors & old_anchors) >= 2 or jaccard(toks, old_toks) >= 0.35:
+                    duplicate = True
+                    break
+            if duplicate:
+                continue
             picked.append(it)
+            stories.append((anchors, toks))
             per_source[sid] = per_source.get(sid, 0) + 1
             if len(picked) >= limit:
                 break

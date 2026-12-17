@@ -125,6 +125,14 @@ soft_keywords:
   - anime
   - manga
   - award show
+  - exhibition
+  - exhibit
+  - gallery
+  - retrospective
+  - artist
+  - artists
+  - painting
+  - sculpture
   - nollywood
   - bollywood
   - hollywood
@@ -1080,3 +1088,59 @@ domain_keywords:
     - 정상회담
     - دبلوماسية
     - قمة
+
+military_core_keywords:
+  - military
+  - defense
+  - defence
+  - army
+  - navy
+  - air force
+  - missile
+  - weapon
+  - weapons
+  - troops
+  - deployment
+  - exercise
+  - wargame
+  - drone
+  - drones
+  - submarine
+  - warship
+  - fighter jet
+  - aircraft carrier
+  - artillery
+  - airstrike
+  - nato
+  - pentagon
+  - procurement
+  - military budget
+  - 军事
+  - 国防
+  - 军队
+  - 海军
+  - 空军
+  - 陆军
+  - 火箭军
+  - 演习
+  - 演训
+  - 军演
+  - 导弹
+  - 战机
+  - 舰艇
+  - 航母
+  - 潜艇
+  - 武器装备
+  - 部队
+  - 战区
+  - 战备
+  - 空袭
+  - 军费
+  - 国防预算
+  - 军事行动
+  - 联合军演
+  - 维和
+  - 军工
+  - 武器采购
+  - 兵员
+  - 动员
