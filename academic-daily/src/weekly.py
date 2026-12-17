@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures as cf
+import hashlib
 import json
 import os
 import re
@@ -18,7 +19,7 @@ from html import escape
 import requests
 import yaml
 
-from .common import CONFIG, OUT, load_env_file, log, now_cn
+from .common import CONFIG, OUT, ROOT, load_env_file, log, now_cn
 from .fetch import TERMS_B1, TERMS_B2, TERMS_B3, fetch_europepmc
 from .news import _parse, _session, parse_dt
 
@@ -302,6 +303,85 @@ TR_SCRIPT = r"""
 """
 
 
+TR_CACHE_PATH = ROOT / "data" / "weekly_title_cache.json"
+_TR_CACHE = {}
+_TR_FAILS = 0
+_TR_DISABLED = False
+
+
+def _tr_load():
+    global _TR_CACHE
+    try:
+        d = json.loads(TR_CACHE_PATH.read_text(encoding="utf-8"))
+        _TR_CACHE = d if isinstance(d, dict) else {}
+    except Exception:  # noqa: BLE001
+        _TR_CACHE = {}
+
+
+def _tr_save():
+    try:
+        TR_CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
+        tmp = TR_CACHE_PATH.with_suffix(".tmp")
+        tmp.write_text(json.dumps(_TR_CACHE, ensure_ascii=False, indent=1), encoding="utf-8")
+        tmp.replace(TR_CACHE_PATH)
+    except Exception as e:  # noqa: BLE001
+        log(f"weekly translation cache save failed: {e}")
+
+
+def _tr_bad(z):
+    return (not z) or bool(re.search(r"INVALID SOURCE|QUOTA|MYMEMORY WARNING|NO QUERY SPECIFIED|LANGUAGE PAIR|'AUTO'", str(z), re.I))
+
+
+def _tr_title(text: str, allow: bool = True):
+    """服务端预翻译，缓存到仓库；失败不缓存。"""
+    global _TR_FAILS, _TR_DISABLED
+    text = (text or "").strip()
+    if not text or len(text) < 8 or re.search(r"[\u4e00-\u9fff]", text):
+        return ""
+    key = hashlib.sha1(text.encode("utf-8")).hexdigest()
+    if key in _TR_CACHE:
+        return _TR_CACHE[key]
+    if not allow or _TR_DISABLED:
+        return ""
+    try:
+        r = requests.get("https://api.mymemory.translated.net/get",
+                         params={"q": text[:450], "langpair": "autodetect|zh-CN"},
+                         timeout=15)
+        j = r.json()
+        z = j.get("responseData", {}).get("translatedText") if isinstance(j, dict) else ""
+        if _tr_bad(z) or (isinstance(j, dict) and j.get("quotaFinished")):
+            raise RuntimeError("translation error/quota")
+        _TR_CACHE[key] = z
+        _TR_FAILS = 0
+        return z
+    except Exception as e:  # noqa: BLE001
+        _TR_FAILS += 1
+        log(f"weekly title translation failed: {str(e)[:120]}")
+        if _TR_FAILS >= 5:
+            _TR_DISABLED = True
+            log("weekly title translation circuit open")
+        time.sleep(0.4)
+        return ""
+
+
+def _translate_results(results):
+    _tr_load()
+    changed = False
+    before = len(_TR_CACHE)
+    for r in results:
+        for ch in r.get("chosen") or []:
+            it = ch.get("item") or {}
+            zh = _tr_title(it.get("title") or "")
+            if zh:
+                it["title_zh"] = zh
+                if len(_TR_CACHE) > before:
+                    changed = True
+                    before = len(_TR_CACHE)
+    if changed:
+        _tr_save()
+    log(f"weekly translations: cache_entries={len(_TR_CACHE)}")
+
+
 WEEKLY_GROUPS = [
     ("life", "生命与医学", ["molcell", "compbio", "neuro", "immunomicro", "genome", "oncology", "clinical", "publichealth"]),
     ("physical", "物质与工程", ["chemmat", "physastro", "earthclimate", "agrieco", "mech", "ee", "aero", "civil", "nuclear"]),
@@ -501,6 +581,7 @@ def main(argv=None) -> int:
 
     by_field = {r["field"].get("id"): r for r in results}
     results = [by_field[f.get("id")] for f in fields if f.get("id") in by_field]
+    _translate_results(results)
     end_dt = now_cn()
     start = (end_dt - timedelta(days=args.days)).strftime("%Y-%m-%d")
     end = end_dt.strftime("%Y-%m-%d")
@@ -539,8 +620,10 @@ def main(argv=None) -> int:
             it = ch["item"]
             title = (f'<a href="{it.get("url")}" target="_blank" rel="noopener">{_clean(it["title"], 200)}</a>'
                      if it.get("url") else _clean(it["title"]))
+            zh_title = it.get("title_zh") or ""
             parts.append('<div class="item">'
                          f'<div class="t"><span class="num">{j:02d}</span>{title}</div>'
+                         + (f'<div class="zh-title">中文：{_clean(zh_title, 260)}</div>' if zh_title else "")
                          + (f'<div class="s">{_clean(ch["summary_zh"], 160)}</div>' if ch["summary_zh"] else "")
                          + (f'<div class="w">{_clean(ch["why"], 100)}</div>' if ch["why"] else "")
                          + f'<div class="meta">{_clean(it.get("source"), 40)} · {it.get("published_iso", "")[:10]}</div>'
@@ -574,7 +657,6 @@ def main(argv=None) -> int:
   window.addEventListener('scroll', function(){ if (!mbar) return; var y = window.scrollY || 0; if (y > 120 && y > lastY + 4) mbar.classList.add('hidden'); else if (y < lastY - 4 || y < 80) mbar.classList.remove('hidden'); lastY = y; }, {passive:true});
 })();
 </script>""")
-    parts.append(TR_SCRIPT)
     parts.append("</body></html>")
     out = OUT / "weekly.html"
     out.write_text("".join(parts), encoding="utf-8")
