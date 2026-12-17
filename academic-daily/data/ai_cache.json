@@ -1131,5 +1131,379 @@
   "model": "deepseek-chat",
   "prompt_version": "academic-daily-v2-batch",
   "ts": "2026-12-16T16:50:54Z"
+ },
+ "3a652858f7c8d43a900e58bde97bf43c5d4ee676b3703f980dfa644262d262b8": {
+  "takeaway": "核糖体休眠因子在生长中表达并受营养限制调控，其缺失可提升异源蛋白与代谢物产量。",
+  "points": [
+   "RHF在生长期即表达，水平依赖生长速率与营养质量",
+   "Δrmf具适应优势，ΔraiA效应依条件而异，调控角色不同",
+   "缺失raiA或rmf提高翻译能力，蛋白产量至多2倍、代谢物62%"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T00:38:52Z"
+ },
+ "stable:699e8919e2bc44888b95dc0fd67dc96ee81f7f350a60e2218a43959080629c25": {
+  "takeaway": "核糖体休眠因子在生长中表达并受营养限制调控，其缺失可提升异源蛋白与代谢物产量。",
+  "points": [
+   "RHF在生长期即表达，水平依赖生长速率与营养质量",
+   "Δrmf具适应优势，ΔraiA效应依条件而异，调控角色不同",
+   "缺失raiA或rmf提高翻译能力，蛋白产量至多2倍、代谢物62%"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T00:38:52Z"
+ },
+ "8caf44aa8e46c4dc84827dcdc1dc01fbf1a6650396b7dcbd3b6da07c23ed74c8": {
+  "takeaway": "HSFA1诱导lncRNA YAN，经WDR5a促进H3K4me3富集，提升翻译效率增强耐热性。",
+  "points": [
+   "热诱导lncRNA多依赖HSFA1激活，启动子含热激元件",
+   "HSFA1直接结合YAN启动子HSE并诱导其转录",
+   "YAN结合WDR5a，促进翻译相关位点H3K4me3富集"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T00:38:52Z"
+ },
+ "stable:6ad8dc213619248b5bc7005ee9d7a3153632695c6f1f6bce0be059dff7c07678": {
+  "takeaway": "HSFA1诱导lncRNA YAN，经WDR5a促进H3K4me3富集，提升翻译效率增强耐热性。",
+  "points": [
+   "热诱导lncRNA多依赖HSFA1激活，启动子含热激元件",
+   "HSFA1直接结合YAN启动子HSE并诱导其转录",
+   "YAN结合WDR5a，促进翻译相关位点H3K4me3富集"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T00:38:52Z"
+ },
+ "c158ab2e9e0b70ab294a453440ec301ae20ddcf60e5b4168e5a9681146b0c375": {
+  "takeaway": "自噬可选择性降解受损翻译机器以维持翻译保真度，作者称之为translahagy。",
+  "points": [
+   "自噬缺陷脑与细胞中，核糖体蛋白和RNA结合因子富集于潜在货物",
+   "自噬受损增加翻译错误，氧化应激下尤为明显",
+   "神经退行性疾病脑内PABPC1与自噬受损、氧化应激标志共积累"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T00:38:52Z"
+ },
+ "stable:a952d3532e66d9849dad6b6c477974675bdb8d915dd0778c9be03b983643a8b3": {
+  "takeaway": "自噬可选择性降解受损翻译机器以维持翻译保真度，作者称之为translahagy。",
+  "points": [
+   "自噬缺陷脑与细胞中，核糖体蛋白和RNA结合因子富集于潜在货物",
+   "自噬受损增加翻译错误，氧化应激下尤为明显",
+   "神经退行性疾病脑内PABPC1与自噬受损、氧化应激标志共积累"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T00:38:52Z"
+ },
+ "a85fef071ff80074c54fb5d441cdbfe369820a679a5c86ac9b5769780baf71c5": {
+  "takeaway": "环状多聚核糖体的拓扑闭合与核糖体拥挤协同稳定结构并加快动力学。",
+  "points": [
+   "环状闭合使构象趋于准平面，与拥挤协同抑制结构涨落",
+   "闭合使Rg去相关时间较线性体系缩短约40倍",
+   "高密度下环更各向同性，标度指数趋近二维自避行走值"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T00:38:52Z"
+ },
+ "stable:d13c3f808074c4f92b8183e3a9480d87617b9f8ac4dc65b31964cf8d7b63d7d8": {
+  "takeaway": "环状多聚核糖体的拓扑闭合与核糖体拥挤协同稳定结构并加快动力学。",
+  "points": [
+   "环状闭合使构象趋于准平面，与拥挤协同抑制结构涨落",
+   "闭合使Rg去相关时间较线性体系缩短约40倍",
+   "高密度下环更各向同性，标度指数趋近二维自避行走值"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T00:38:52Z"
+ },
+ "973da3249a38afcc441c89f54a206e24b67fa7d534eb8b332e156f6e22f1c068": {
+  "takeaway": "AEOL-10150在小鼠心脏移植中减轻缺血再灌注损伤，延长移植物存活。",
+  "points": [
+   "25 mg/kg/天显著延长移植物存活（56 vs 14.5天）",
+   "降低氧化应激、保护线粒体功能、抑制caspase-3/7凋亡",
+   "效应依赖Nrf2，Nrf2敲除小鼠中消失"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T00:38:52Z"
+ },
+ "stable:63076aa322ff742133bf38e8478bdf19102f61d454bceb82fb6bdb8e33c983d8": {
+  "takeaway": "AEOL-10150在小鼠心脏移植中减轻缺血再灌注损伤，延长移植物存活。",
+  "points": [
+   "25 mg/kg/天显著延长移植物存活（56 vs 14.5天）",
+   "降低氧化应激、保护线粒体功能、抑制caspase-3/7凋亡",
+   "效应依赖Nrf2，Nrf2敲除小鼠中消失"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T00:38:52Z"
+ },
+ "3cf8356a5642e610ad694d81a5d62f16545a85a99488e93dd5ffc142fdb45995": {
+  "takeaway": "eEF1BδL可与eEF1B复合物及eEF1A相互作用，并降低整体蛋白合成。",
+  "points": [
+   "外源与内源eEF1BδL均与eEF1B各亚基共沉淀",
+   "BRET显示其与eEF1A1、eEF1A2在活细胞中相互作用",
+   "表达eEF1BδL降低HEK293整体蛋白合成，或为翻译负调控因子"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T00:38:52Z"
+ },
+ "stable:ff0d562b589c38d4e79e4b7183826e1ed98b1d1ead84b3e3c4ff16753a969720": {
+  "takeaway": "eEF1BδL可与eEF1B复合物及eEF1A相互作用，并降低整体蛋白合成。",
+  "points": [
+   "外源与内源eEF1BδL均与eEF1B各亚基共沉淀",
+   "BRET显示其与eEF1A1、eEF1A2在活细胞中相互作用",
+   "表达eEF1BδL降低HEK293整体蛋白合成，或为翻译负调控因子"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T00:38:52Z"
+ },
+ "df6e9b1a46da54e6b8d10914fd5b25b227942973aacad67cdfd4bd03018ac2e6": {
+  "takeaway": "4EGI-1与i4EG-BiP优先结合eIF4E同一区域，构象利于4E-BP1而不利于eIF4G。",
+  "points": [
+   "结合自由能计算、定点突变与荧光结合实验整合分析",
+   "两化合物优先结合eIF4E同一区域，解释共同活性",
+   "配体结合构象兼容4E-BP1结合，不利于eIF4G结合"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T00:38:52Z"
+ },
+ "stable:2965dbbaa611d837233ed09e68caa444fd745f726f989cfb91a25d61c88b8c8d": {
+  "takeaway": "4EGI-1与i4EG-BiP优先结合eIF4E同一区域，构象利于4E-BP1而不利于eIF4G。",
+  "points": [
+   "结合自由能计算、定点突变与荧光结合实验整合分析",
+   "两化合物优先结合eIF4E同一区域，解释共同活性",
+   "配体结合构象兼容4E-BP1结合，不利于eIF4G结合"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T00:38:52Z"
+ },
+ "679cd9f4bd7904ebd2a12fb264c9f40488c75c0e6c0e88a7e685a329313e6f27": {
+  "takeaway": "TrUPF2依赖的NMD通路维持纤维素诱导的翻译稳态与纤维素酶生物合成。",
+  "points": [
+   "敲除TrUPF2显著降低分泌纤维素酶产量与整体翻译效率",
+   "ΔTrupf2中XYR1与CBH1转录本翻译明显下降",
+   "NMD敏感转录本积累，过表达Trsrp2异构体抑制酶产量"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T00:38:52Z"
+ },
+ "stable:adca5baba74a4b843a471d93f2bb46b4c28fd24e4cfd39ba8638caea05fd2233": {
+  "takeaway": "TrUPF2依赖的NMD通路维持纤维素诱导的翻译稳态与纤维素酶生物合成。",
+  "points": [
+   "敲除TrUPF2显著降低分泌纤维素酶产量与整体翻译效率",
+   "ΔTrupf2中XYR1与CBH1转录本翻译明显下降",
+   "NMD敏感转录本积累，过表达Trsrp2异构体抑制酶产量"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T00:38:52Z"
+ },
+ "a9857ec2cd0a8653116253f1077c742efa444261f3ca0ea0b3a323cfce3fdd99": {
+  "takeaway": "tms5中tRNA不足触发核糖体相关质量控制，选择性损害OsCPK29翻译致雄性不育。",
+  "points": [
+   "OsHsp70转录上调致核糖体停滞，激活RQC并降低成熟tRNA",
+   "tRNA下降优先损害低频密码子富集转录本，如OsCPK29",
+   "OsCPK29减少破坏生长素稳态，致单核花粉败育"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T00:38:52Z"
+ },
+ "stable:a8a28218180525d7676f6e62e798417535b261930e049cd002ce98afee5d43b3": {
+  "takeaway": "tms5中tRNA不足触发核糖体相关质量控制，选择性损害OsCPK29翻译致雄性不育。",
+  "points": [
+   "OsHsp70转录上调致核糖体停滞，激活RQC并降低成熟tRNA",
+   "tRNA下降优先损害低频密码子富集转录本，如OsCPK29",
+   "OsCPK29减少破坏生长素稳态，致单核花粉败育"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T00:38:52Z"
+ },
+ "ee32dfa6554205e43f44a3c7c19a7b83db2e8a2fd4e83fdf49860e793f6bbb9d": {
+  "takeaway": "大肠杆菌基因组中终止密码子TAA受更强选择，高表达基因与操纵子中偏好更高。",
+  "points": [
+   "TAA的RSCU为1.941，TGA近期望，TAG强烈回避",
+   "高表达基因偏好TAA，或因其终止效率高、通读少",
+   "操纵子层面TAA使用与表达强度及邻近基因组织相关"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T00:38:52Z"
+ },
+ "stable:d3a3e2b2bab174482565faca4bdc4abfe0dcc2b624eef31d565780fc6b3dcc8e": {
+  "takeaway": "大肠杆菌基因组中终止密码子TAA受更强选择，高表达基因与操纵子中偏好更高。",
+  "points": [
+   "TAA的RSCU为1.941，TGA近期望，TAG强烈回避",
+   "高表达基因偏好TAA，或因其终止效率高、通读少",
+   "操纵子层面TAA使用与表达强度及邻近基因组织相关"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T00:38:52Z"
+ },
+ "618527c5517cb3bfbbde26551fd792ce58e294785710d85a453e5abe7e219c67": {
+  "takeaway": "C2C12肌管中核糖体生物合成响应合成代谢刺激，但rDNA启动子甲基化未随之改变。",
+  "points": [
+   "合成代谢条件诱导肌管肥大并增加核糖体生物合成",
+   "rDNA启动子与增强子甲基化状态在两种条件下无主要变化",
+   "DNA甲基转移酶mRNA水平与rDNA表达显著相关"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T00:38:52Z"
+ },
+ "stable:c399eb2e6b92d18fad3d18db8ca4afe315af15172d7f0d44fe737d8e45651172": {
+  "takeaway": "C2C12肌管中核糖体生物合成响应合成代谢刺激，但rDNA启动子甲基化未随之改变。",
+  "points": [
+   "合成代谢条件诱导肌管肥大并增加核糖体生物合成",
+   "rDNA启动子与增强子甲基化状态在两种条件下无主要变化",
+   "DNA甲基转移酶mRNA水平与rDNA表达显著相关"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T00:38:52Z"
+ },
+ "597e601b07aa9f0e4d3e261f672a12f00fa73d10dfa6bbefe77ada00bee31d86": {
+  "takeaway": "青春期前5-FU暴露致小鼠减数分裂短暂受损，但长期生育力基本保留。",
+  "points": [
+   "P14/P21见精母细胞丢失、减数分裂停滞与凋亡增加",
+   "伴rRNA加工紊乱与核糖体蛋白下调，提示核糖体生物合成受损",
+   "P35减数分裂恢复，P60睾丸发育、精子质量与后代数正常"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T00:38:52Z"
+ },
+ "stable:92eb5d681cb3e473754f12485ad8c6b9880f22780ac1a0f447ceee5ff60121a9": {
+  "takeaway": "青春期前5-FU暴露致小鼠减数分裂短暂受损，但长期生育力基本保留。",
+  "points": [
+   "P14/P21见精母细胞丢失、减数分裂停滞与凋亡增加",
+   "伴rRNA加工紊乱与核糖体蛋白下调，提示核糖体生物合成受损",
+   "P35减数分裂恢复，P60睾丸发育、精子质量与后代数正常"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T00:38:52Z"
+ },
+ "9de0d478f41d9625e2e607770485858124826da53580b6c4817edee55ae79bc9": {
+  "takeaway": "ExDR-KG结合知识图谱推理与LLM，实现高精度且可解释的药物重定位。",
+  "points": [
+   "构建含50,561节点、4,545,138边的异构知识图谱",
+   "六层关系图Transformer编码，证据路径检索与LoRA微调生成解释",
+   "测试集AUROC 0.915，AUPRC 0.645，Hit@10 0.730"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T00:38:52Z"
+ },
+ "stable:ba300f4dfc747487c0b59533a45fde5ea94b010a210381293562b1a7da25e024": {
+  "takeaway": "ExDR-KG结合知识图谱推理与LLM，实现高精度且可解释的药物重定位。",
+  "points": [
+   "构建含50,561节点、4,545,138边的异构知识图谱",
+   "六层关系图Transformer编码，证据路径检索与LoRA微调生成解释",
+   "测试集AUROC 0.915，AUPRC 0.645，Hit@10 0.730"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T00:38:52Z"
+ },
+ "830df37a5244336d9c81c39bfc9c7de5c07c944f9981a69ed0fad496601d3e06": {
+  "takeaway": "五阶段混合流程从EEG报告中自动提取癫痫发作与发作间期连续谱模式。",
+  "points": [
+   "规则筛选结合LLM推理，应用于三机构156,582份报告",
+   "发作识别平均准确率0.94，LPD/GPD/GRDA-LRDA约0.96-0.97",
+   "频率与患病率提取与专家一致，均值0.94与0.93"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T00:38:52Z"
+ },
+ "stable:51d19062a9a6dfeb93672048f5c08e5c38399a7024e5354c0603f3909f435619": {
+  "takeaway": "五阶段混合流程从EEG报告中自动提取癫痫发作与发作间期连续谱模式。",
+  "points": [
+   "规则筛选结合LLM推理，应用于三机构156,582份报告",
+   "发作识别平均准确率0.94，LPD/GPD/GRDA-LRDA约0.96-0.97",
+   "频率与患病率提取与专家一致，均值0.94与0.93"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T00:38:52Z"
+ },
+ "78b2f66cf9784c4cc7fdaac1d8504cee1e39a173c11910f6a581bf2d47bfdd45": {
+  "takeaway": "线粒体移植减轻磷化铝所致大鼠肺损伤、氧化应激与线粒体功能障碍。",
+  "points": [
+   "磷化铝致组织病理异常、脂质过氧化升高、SDH与MMP下降",
+   "移植健康线粒体改善肺结构，减少水肿、充血与肺泡破坏",
+   "恢复SDH活性与MMP，降低ROS并改善脂质过氧化"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T00:38:52Z"
+ },
+ "stable:765127fc5cd15638f0014e780c923ae20eb3a8ead0d06995d17eb195766d9b79": {
+  "takeaway": "线粒体移植减轻磷化铝所致大鼠肺损伤、氧化应激与线粒体功能障碍。",
+  "points": [
+   "磷化铝致组织病理异常、脂质过氧化升高、SDH与MMP下降",
+   "移植健康线粒体改善肺结构，减少水肿、充血与肺泡破坏",
+   "恢复SDH活性与MMP，降低ROS并改善脂质过氧化"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T00:38:52Z"
+ },
+ "3c5dd8c6be7c7b7d5b0030c2f4c7ec019b1fd3735c12c7015b15b8a3e1ccef25": {
+  "takeaway": "Panx1经mPTP-BAX促mtDNA释放激活cGAS-STING，驱动肾小管细胞衰老。",
+  "points": [
+   "Panx1促mtDNA胞质释放，激活cGAS-STING通路",
+   "mPTP开放是BAX转位线粒体的前提，二者协同促mtDNA外流",
+   "抑制Panx1或STING减轻小鼠肾小管衰老、纤维化及AKI向CKD进展"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T00:38:52Z"
+ },
+ "stable:2f403ee9eac86f2ad1d65c1b6f4ab17ce5955b00c161822f98becc030c9c91d1": {
+  "takeaway": "Panx1经mPTP-BAX促mtDNA释放激活cGAS-STING，驱动肾小管细胞衰老。",
+  "points": [
+   "Panx1促mtDNA胞质释放，激活cGAS-STING通路",
+   "mPTP开放是BAX转位线粒体的前提，二者协同促mtDNA外流",
+   "抑制Panx1或STING减轻小鼠肾小管衰老、纤维化及AKI向CKD进展"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T00:38:52Z"
+ },
+ "8638dc7e56036197cfce54fe47fc1a5d506f72b5d25e5f9808a829b734b8f188": {
+  "takeaway": "肉桂酸乙酯对松材线虫具剂量依赖性杀线活性，并伴随氧化损伤与代谢紊乱。",
+  "points": [
+   "12h和24h LC50分别为183.16和133.05 μg/mL",
+   "200 μg/mL处理28天使病情严重度较对照降低55%",
+   "引起ROS爆发、脂质过氧化、肠道渗漏和细胞死亡"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T00:41:21Z"
+ },
+ "stable:1443b0f7ed422ba56b886cf46a632a024b612c831a9dccdae193e0f98cb45e64": {
+  "takeaway": "肉桂酸乙酯对松材线虫具剂量依赖性杀线活性，并伴随氧化损伤与代谢紊乱。",
+  "points": [
+   "12h和24h LC50分别为183.16和133.05 μg/mL",
+   "200 μg/mL处理28天使病情严重度较对照降低55%",
+   "引起ROS爆发、脂质过氧化、肠道渗漏和细胞死亡"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T00:41:21Z"
  }
 }
