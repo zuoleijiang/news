@@ -110,6 +110,7 @@ jobs:
           cd academic-daily
           python -m src.run --days 5 --top 8 --ai --push
           python -m src.celegans
+          python -m src.weekly_pool
           cd ..
           python cloud_publish.py
       - name: Commit
