@@ -334,3 +334,13 @@
 [2026-12-17 02:00:31] classify: {'total': 7592, 'cached': 6545, 'classified': 0, 'rule_kept': 1047, 'todo': 1047}
 [2026-12-17 02:00:44] done: {'articles': 10861, 'events': 7593, 'sources': 91, 'community': 200}
 [2026-12-17 02:00:44] event-watch Feishu push disabled: project A is independent
+[2026-12-17 02:11:55] feed fail asahi_ja: GET failed https://www.asahi.com/rss/asahi/newsheadlines.rdf: HTTP 403
+[2026-12-17 02:11:55] feed fail nhk_ja: GET failed https://www3.nhk.or.jp/rss/news/cat0.xml: HTTP 403
+[2026-12-17 02:11:58] media fetched: 3259 from 109 sources
+[2026-12-17 02:11:59] community fetched: 125
+[2026-12-17 02:11:59] cluster input: 9736 articles
+[2026-12-17 02:11:59] noise dropped: 227, kept: 9398
+[2026-12-17 02:12:37] events built: 8305
+[2026-12-17 02:12:38] classify: {'total': 8304, 'cached': 6428, 'classified': 0, 'rule_kept': 1876, 'todo': 1876}
+[2026-12-17 02:12:49] done: {'articles': 11826, 'events': 8305, 'sources': 109, 'community': 200}
+[2026-12-17 02:12:49] event-watch Feishu push disabled: project A is independent
