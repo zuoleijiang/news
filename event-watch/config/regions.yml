@@ -3,7 +3,7 @@ regions:
     name: 中东与北非
     sources: [aljazeera, aljazeera_ar, haaretz, jpost, almonitor, mee, bbcpersian, rt_ar, hurriyet, bbc_turkce]
   - id: africa
-    name: 非洲
+    name: 撒哈拉以南非洲
     sources: [africanews, rfi_afrique, punchng, allafrica]
   - id: latam
     name: 拉丁美洲

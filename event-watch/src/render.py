@@ -1081,8 +1081,11 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
                 "n_sources": rg.get("n_sources", 0), "n_langs": rg.get("n_langs", 0),
                 "official": False,
             })
-    global_groups.sort(key=lambda g: max((x.get("published") or "" for x in g["items"]), default=""),
-                       reverse=True)
+    official_groups = [g for g in global_groups if g.get("official")]
+    other_groups = [g for g in global_groups if not g.get("official")]
+    other_groups.sort(key=lambda g: max((x.get("published") or "" for x in g["items"]), default=""),
+                      reverse=True)
+    global_groups = official_groups + other_groups
 
     right = ['<section class="home-col panel">', '<h2 id="global-headlines">全球头条</h2>',
              '<div class="stats">按区域划分；每条标注媒体来源，外文标题附中文翻译。</div>']
