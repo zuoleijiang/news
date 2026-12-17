@@ -59,8 +59,8 @@ def _daily_push_allowed(kind: str, now=None) -> bool:
                 now = now_cn()
         except Exception as e:  # noqa: BLE001
             log(f"daily window wait failed: {e}")
-    if not (now.hour == 8 and 30 <= now.minute < 60):
-        log(f"feishu {kind} skipped: outside daily 08:30 window ({now.strftime('%H:%M')})")
+    if now.hour < 8 or (now.hour == 8 and now.minute < 30):
+        log(f"feishu {kind} skipped: before daily 08:30 window ({now.strftime('%H:%M')})")
         return False
     gate = _read_gate()
     if gate.get(kind) == now.strftime("%Y-%m-%d"):
