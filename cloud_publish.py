@@ -6,7 +6,7 @@ from __future__ import annotations
 import json
 import re
 import shutil
-from datetime import datetime
+from datetime import datetime, timedelta
 from html import escape
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -122,7 +122,9 @@ def publish_weekly() -> None:
     raw = src.read_text(encoding="utf-8")
     (ROOT / "b").mkdir(parents=True, exist_ok=True)
     (ROOT / "b" / "weekly.html").write_text(_footer_link(raw, "archive/weekly/index.html"), encoding="utf-8")
-    day = _today()
+    today_cn = datetime.now(CN).date()
+    week_end = today_cn - timedelta(days=today_cn.weekday()) - timedelta(days=1)
+    day = week_end.strftime("%Y-%m-%d")
     arch_dir = ROOT / "b" / "archive" / "weekly"
     arch_dir.mkdir(parents=True, exist_ok=True)
     arch_weekly = raw.replace('href="index.html"', 'href="../../index.html"')

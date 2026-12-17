@@ -13,6 +13,7 @@ import os
 import re
 import time
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 from difflib import SequenceMatcher
 from html import escape
 
@@ -156,11 +157,11 @@ def _clean(s, n=260):
     return re.sub(r"\s+", " ", s).strip()[:n]
 
 
-def fetch_all(days: int) -> list[dict]:
+def fetch_all(days: int, since_dt=None, until_dt=None) -> list[dict]:
     cfg = yaml.safe_load(open(CONFIG / "news_sources.yml", encoding="utf-8")) or {}
     feeds = cfg.get("feeds") or []
     proxy = cfg.get("proxy")
-    since = datetime.now(timezone.utc) - timedelta(days=days)
+    since = since_dt or (datetime.now(timezone.utc) - timedelta(days=days))
 
     def one(feed):
         try:
@@ -175,6 +176,8 @@ def fetch_all(days: int) -> list[dict]:
         for it in items:
             dt = parse_dt(it.get("published"))
             if dt and dt < since:
+                continue
+            if until_dt and dt and dt > until_dt:
                 continue
             it["source"] = feed.get("name", "")
             it["_dt"] = dt or datetime.now(timezone.utc)
@@ -469,6 +472,17 @@ def main(argv=None) -> int:
     if os.environ.get("AD_WEEKLY_ALLOW_LLM", "0") != "1":
         args.no_llm = True
 
+    # 固定周周期：上一个完整自然周（周一 00:00 至周日 23:59，北京时间）
+    cn_tz = ZoneInfo("Asia/Shanghai")
+    today_cn = now_cn().date()
+    monday_this = today_cn - timedelta(days=today_cn.weekday())
+    week_start = monday_this - timedelta(days=7)
+    week_end = monday_this - timedelta(days=1)
+    since_dt = datetime.combine(week_start, datetime.min.time(), tzinfo=cn_tz).astimezone(timezone.utc)
+    until_dt = datetime.combine(week_end, datetime.max.time(), tzinfo=cn_tz).astimezone(timezone.utc)
+    start = week_start.strftime("%Y-%m-%d")
+    end = week_end.strftime("%Y-%m-%d")
+
     wcfg = yaml.safe_load(open(CONFIG / "weekly_fields.yml", encoding="utf-8")) or {}
     fields = wcfg.get("fields") or []
     # 按分级领域顺序排列；国内新闻补充固定放最后
@@ -477,7 +491,7 @@ def main(argv=None) -> int:
         if _f.get("id") == "domestic":
             _f["name"] = "国内新闻补充"
     cand_n = int(wcfg.get("candidate_per_field", 15))
-    items = fetch_all(args.days)
+    items = fetch_all(args.days, since_dt=since_dt, until_dt=until_dt)
     items = uniq_by_key(items)
 
     # 先为每个领域独立构建候选池，避免前面的宽泛领域把后续专业领域的候选吃完
@@ -582,9 +596,7 @@ def main(argv=None) -> int:
     by_field = {r["field"].get("id"): r for r in results}
     results = [by_field[f.get("id")] for f in fields if f.get("id") in by_field]
     _translate_results(results)
-    end_dt = now_cn()
-    start = (end_dt - timedelta(days=args.days)).strftime("%Y-%m-%d")
-    end = end_dt.strftime("%Y-%m-%d")
+
     parts = [HTML_HEAD,
              f'<header class="hero" id="top"><a class="hub-link" href="index.html">← 返回统一入口</a><h1>科研周报 · 本周大事新闻</h1>'
              f'<div class="sub">{start} ~ {end} · 各主要领域本周大事新闻 · 每领域 5–10 条</div>'
