@@ -173,6 +173,13 @@ body.page-medium{max-width:980px}
 .gtr{font-size:11.5px;color:#475569;margin-top:3px;line-height:1.45}
 .gtr-pending{color:#94a3b8}
 .gtr-fail{cursor:pointer;color:#b45309}
+.page-jumps{position:fixed;right:14px;bottom:18px;z-index:200;display:flex;flex-direction:column;gap:6px}
+.page-jump{border:1px solid #cbd5e1;border-radius:999px;background:rgba(255,255,255,.94);color:#0f766e;
+           padding:7px 10px;font-family:inherit;font-size:12px;font-weight:600;line-height:1.2;
+           box-shadow:0 2px 8px rgba(15,23,42,.14);cursor:pointer}
+.page-jump:hover{border-color:#0f766e;background:#f0fdfa}
+.page-jump[disabled]{opacity:.35;cursor:default}
+@media (max-width:640px){.page-jumps{right:10px;bottom:12px}.page-jump{padding:6px 8px;font-size:11px}}
 .global-group details.region-more{margin:2px 0 0}
 .global-group details.region-more summary{font-size:11px}
 .region-more{margin:8px 0 0}
@@ -258,9 +265,25 @@ _TR_SCRIPT = r"""
 
 def _head(title: str, body_class: str = "") -> str:
     cls = f' class="{esc(body_class)}"' if body_class else ""
+    jumps = (
+        '<div class="page-jumps" aria-label="页面跳转">'
+        '<button type="button" class="page-jump" data-jump="top">↑ 顶部</button>'
+        '<button type="button" class="page-jump" data-jump="bottom">↓ 底部</button>'
+        '</div>'
+        '<script>(function(){'
+        'var topBtn=document.querySelector(".page-jump[data-jump=top]");'
+        'var bottomBtn=document.querySelector(".page-jump[data-jump=bottom]");'
+        'function maxY(){return Math.max(0,document.documentElement.scrollHeight-window.innerHeight);}'
+        'function sync(){if(topBtn)topBtn.disabled=window.scrollY<8;'
+        'if(bottomBtn)bottomBtn.disabled=window.scrollY>=maxY()-8;}'
+        'if(topBtn)topBtn.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"});});'
+        'if(bottomBtn)bottomBtn.addEventListener("click",function(){window.scrollTo({top:maxY(),behavior:"smooth"});});'
+        'window.addEventListener("scroll",sync,{passive:true});window.addEventListener("resize",sync);sync();'
+        '})();</script>'
+    )
     return (f'<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width,initial-scale=1">'
-            f'<title>{esc(title)}</title><style>{CSS}</style>{_TR_SCRIPT}</head><body{cls}>')
+            f'<title>{esc(title)}</title><style>{CSS}</style>{_TR_SCRIPT}</head><body{cls}>{jumps}')
 
 
 def _country_zh(code: str) -> str:
