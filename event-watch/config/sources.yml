@@ -1072,6 +1072,224 @@ sources:
     publisher: google_news_cn_chinadaily
     weight: 0.75
 
+  # ---------------- 全球头条补充：公认重量级国家级/区域媒体 ----------------
+  - id: reuters_gn
+    name: Reuters（Google News 聚合）
+    url: "https://news.google.com/rss/search?q=site%3Areuters.com&hl=en-US&gl=US&ceid=US%3Aen"
+    lang: en
+    country: GB
+    city: London
+    lat: 51.51
+    lon: -0.13
+    mtype: 通讯社
+    publisher: reuters
+    weight: 0.95
+
+  - id: ap_gn
+    name: AP（Google News 聚合）
+    url: "https://news.google.com/rss/search?q=site%3Aapnews.com&hl=en-US&gl=US&ceid=US%3Aen"
+    lang: en
+    country: US
+    city: New York
+    lat: 40.71
+    lon: -74.01
+    mtype: 通讯社
+    publisher: ap
+    weight: 0.95
+
+  - id: afp_gn
+    name: AFP（Google News 聚合）
+    url: "https://news.google.com/rss/search?q=site%3Aafp.com&hl=en-US&gl=US&ceid=US%3Aen"
+    lang: en
+    country: FR
+    city: Paris
+    lat: 48.86
+    lon: 2.35
+    mtype: 通讯社
+    publisher: afp
+    weight: 0.92
+
+  - id: bloomberg_gn
+    name: Bloomberg（Google News 聚合）
+    url: "https://news.google.com/rss/search?q=site%3Abloomberg.com&hl=en-US&gl=US&ceid=US%3Aen"
+    lang: en
+    country: US
+    city: New York
+    lat: 40.71
+    lon: -74.01
+    mtype: 财经媒体
+    publisher: bloomberg
+    weight: 0.90
+
+  - id: wapo_gn
+    name: The Washington Post（Google News 聚合）
+    url: "https://news.google.com/rss/search?q=site%3Awashingtonpost.com&hl=en-US&gl=US&ceid=US%3Aen"
+    lang: en
+    country: US
+    city: Washington DC
+    lat: 38.90
+    lon: -77.04
+    mtype: 报纸
+    publisher: washingtonpost
+    weight: 0.88
+
+  - id: guardian_gn
+    name: The Guardian（Google News 聚合）
+    url: "https://news.google.com/rss/search?q=site%3Atheguardian.com&hl=en-GB&gl=GB&ceid=GB%3Aen"
+    lang: en
+    country: GB
+    city: London
+    lat: 51.51
+    lon: -0.13
+    mtype: 报纸
+    publisher: guardian
+    weight: 0.88
+
+  - id: lemonde_gn
+    name: Le Monde（Google News 聚合）
+    url: "https://news.google.com/rss/search?q=site%3Alemonde.fr&hl=fr&gl=FR&ceid=FR%3Afr"
+    lang: fr
+    country: FR
+    city: Paris
+    lat: 48.86
+    lon: 2.35
+    mtype: 报纸
+    publisher: lemonde
+    weight: 0.85
+
+  - id: news24_gn
+    name: News24（Google News 聚合）
+    url: "https://news.google.com/rss/search?q=site%3Anews24.com&hl=en-ZA&gl=ZA&ceid=ZA%3Aen"
+    lang: en
+    country: ZA
+    city: Cape Town
+    lat: -33.92
+    lon: 18.42
+    mtype: 网络媒体
+    publisher: news24
+    weight: 0.75
+
+  - id: dawn_gn
+    name: Dawn（Google News 聚合）
+    url: "https://news.google.com/rss/search?q=site%3Adawn.com&hl=en-PK&gl=PK&ceid=PK%3Aen"
+    lang: en
+    country: PK
+    city: Karachi
+    lat: 24.86
+    lon: 67.01
+    mtype: 报纸
+    publisher: dawn
+    weight: 0.75
+
+  - id: straits_gn
+    name: The Straits Times（Google News 聚合）
+    url: "https://news.google.com/rss/search?q=site%3Astraitstimes.com&hl=en-SG&gl=SG&ceid=SG%3Aen"
+    lang: en
+    country: SG
+    city: Singapore
+    lat: 1.35
+    lon: 103.82
+    mtype: 报纸
+    publisher: straitstimes
+    weight: 0.80
+
+  - id: jakarta_gn
+    name: The Jakarta Post（Google News 聚合）
+    url: "https://news.google.com/rss/search?q=site%3Athejakartapost.com&hl=en-ID&gl=ID&ceid=ID%3Aen"
+    lang: en
+    country: ID
+    city: Jakarta
+    lat: -6.21
+    lon: 106.85
+    mtype: 报纸
+    publisher: jakartapost
+    weight: 0.75
+
+  - id: kyodo_gn
+    name: Kyodo News（Google News 聚合）
+    url: "https://news.google.com/rss/search?q=site%3Aenglish.kyodonews.net&hl=en-US&gl=US&ceid=US%3Aen"
+    lang: en
+    country: JP
+    city: Tokyo
+    lat: 35.68
+    lon: 139.69
+    mtype: 通讯社
+    publisher: kyodo
+    weight: 0.85
+
+  - id: arabiya_gn
+    name: Al Arabiya English（Google News 聚合）
+    url: "https://news.google.com/rss/search?q=site%3Aenglish.alarabiya.net&hl=en-US&gl=US&ceid=US%3Aen"
+    lang: en
+    country: AE
+    city: Dubai
+    lat: 25.20
+    lon: 55.27
+    mtype: 电视新闻
+    publisher: alarabiya
+    weight: 0.80
+
+  - id: wsj_world
+    name: The Wall Street Journal World
+    url: https://feeds.a.dj.com/rss/RSSWorldNews.xml
+    lang: en
+    country: US
+    city: New York
+    lat: 40.71
+    lon: -74.01
+    mtype: 报纸
+    publisher: wsj
+    weight: 0.90
+
+  - id: lefigaro
+    name: Le Figaro
+    url: https://www.lefigaro.fr/rss/figaro_actualites.xml
+    lang: fr
+    country: FR
+    city: Paris
+    lat: 48.86
+    lon: 2.35
+    mtype: 报纸
+    publisher: lefigaro
+    weight: 0.80
+
+  - id: rappler
+    name: Rappler
+    url: https://www.rappler.com/feed/
+    lang: en
+    country: PH
+    city: Manila
+    lat: 14.60
+    lon: 120.98
+    mtype: 网络媒体
+    publisher: rappler
+    weight: 0.70
+
+  - id: chosun
+    name: Chosun Ilbo
+    url: "https://www.chosun.com/arc/outboundfeeds/rss/?outputType=xml"
+    lang: ko
+    country: KR
+    city: Seoul
+    lat: 37.57
+    lon: 126.98
+    mtype: 报纸
+    publisher: chosun
+    weight: 0.75
+
+  - id: fox_world
+    name: Fox News World
+    url: https://feeds.foxnews.com/foxnews/world
+    lang: en
+    country: US
+    city: New York
+    lat: 40.71
+    lon: -74.01
+    mtype: 电视新闻
+    publisher: foxnews
+    weight: 0.85
+
+
 # 社区（与媒体分开统计）
 community:
   - id: hn

@@ -6,6 +6,7 @@ from datetime import datetime, timedelta, timezone
 from difflib import SequenceMatcher
 
 from .common import load_yaml
+from .headline_policy import official_item_allowed
 
 OFFICIAL_SECTIONS = [
     ("时政", ["习近平", "李强", "政治局", "国务院", "外交部", "人大", "政协", "党中央",
@@ -112,7 +113,7 @@ def build_official(conn, days: int = 2, limit: int = 10) -> list[dict]:
         if not key or key in seen or (url_key and url_key in seen_urls):
             continue
         sec = _section_of(title, r["summary"] or "")
-        if not sec:
+        if not sec or not official_item_allowed(sid, sec, title, r["summary"] or ""):
             continue
         seen.add(key)
         if url_key:

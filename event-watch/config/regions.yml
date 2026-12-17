@@ -1,28 +1,28 @@
 regions:
   - id: mideast
     name: 中东与北非
-    sources: [aljazeera, aljazeera_ar, haaretz, jpost, almonitor, mee, bbcpersian, rt_ar, hurriyet, bbc_turkce]
+    sources: [aljazeera, aljazeera_ar, haaretz, jpost, almonitor, mee, bbcpersian, rt_ar, hurriyet, bbc_turkce, arabiya_gn]
   - id: africa
     name: 撒哈拉以南非洲
-    sources: [africanews, rfi_afrique, punchng, allafrica]
+    sources: [africanews, rfi_afrique, punchng, allafrica, news24_gn]
   - id: latam
     name: 拉丁美洲
     sources: [bbcmundo, agenciabrasil, elpais_es, rt_es]
   - id: south_asia
     name: 南亚
-    sources: [bbc_hindi, thehindu, toi, indianexpress]
+    sources: [bbc_hindi, thehindu, toi, indianexpress, dawn_gn]
   - id: southeast_asia
     name: 东南亚
-    sources: [vnexpress, vnexpress_vn, cna, bangkokpost, thediplomat, nikkei_asia]
+    sources: [vnexpress, vnexpress_vn, cna, bangkokpost, thediplomat, nikkei_asia, straits_gn, jakarta_gn, rappler]
   - id: russia_cis
     name: 俄罗斯与中亚
     sources: [tass_ru, meduza_ru, rt_ru, rt_en]
   - id: east_asia
     name: 东亚
-    sources: [google_news_cn, cgtn_china, chinanews_china, nhk_ja, asahi_ja, yonhap_en, hani_en, scmp, taiwan_cna, chinanews, cgtn]
+    sources: [nhk_ja, asahi_ja, yonhap_en, hani_en, scmp, taiwan_cna, kyodo_gn, chosun]
   - id: europe
     name: 欧洲
-    sources: [bbc_world, sky_world, france24, france24_fr, dw_world, dw_zh, elpais_es, rt_de, rt_fr]
+    sources: [bbc_world, sky_world, france24, france24_fr, dw_world, dw_zh, elpais_es, rt_de, rt_fr, guardian_gn, lemonde_gn, lefigaro, reuters_gn, afp_gn]
   - id: north_america
     name: 北美
-    sources: [npr_world, nyt_world, nyt_zh, cnn_world, cnbc_world]
+    sources: [npr_world, nyt_world, nyt_zh, cnn_world, cnbc_world, ap_gn, bloomberg_gn, wapo_gn, wsj_world, fox_world]
