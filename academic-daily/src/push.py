@@ -175,9 +175,8 @@ def _feishu_card(selected: list, stats: dict, day: str, news_items: list | None 
     web = web_url if web_url is not None else (f"{base}/b/latest.html" if base else "")
     published_all = [r for r in selected if not _is_preprint_item(r)]
     preprints_all = [r for r in selected if _is_preprint_item(r)]
-    priority = [r for r in selected if r.get("domain") == "B5"]
-    priority += [r for r in selected if r.get("domain") not in ("B5", "B2")]
-    shown = priority[:15]
+    priority = _select_push_items(selected)
+    shown = priority
     remaining = max(0, len(selected) - len(shown))
     published = [r for r in shown if not _is_preprint_item(r)]
     preprints = [r for r in shown if _is_preprint_item(r)]
@@ -224,6 +223,51 @@ def _feishu_card(selected: list, stats: dict, day: str, news_items: list | None 
             "elements": elements,
         },
     }
+
+
+def _select_push_items(selected: list) -> list:
+    """飞书卡片最多展示 15 条：B5 休眠优先，B2 线粒体不展示。"""
+    priority = [r for r in selected if r.get("domain") == "B5"]
+    priority += [r for r in selected if r.get("domain") not in ("B5", "B2")]
+    return priority[:15]
+
+
+def _push_seen_path():
+    return ROOT / "data" / "push_seen.json"
+
+
+def _push_key(r: dict) -> str:
+    return (r.get("doi") or r.get("url") or (r.get("title") or "").lower()[:120]).strip().lower()
+
+
+def _read_push_seen() -> dict:
+    try:
+        return json.loads(_push_seen_path().read_text(encoding="utf-8")) or {}
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def _filter_incremental(selected: list, scope: str) -> list:
+    seen = _read_push_seen()
+    out = []
+    for r in selected:
+        key = f"{scope}|{_push_key(r)}"
+        if key in seen:
+            continue
+        out.append(r)
+    return out
+
+
+def _mark_push_seen(shown: list, scope: str) -> None:
+    seen = _read_push_seen()
+    today = now_cn().strftime("%Y-%m-%d")
+    for r in shown:
+        seen[f"{scope}|{_push_key(r)}"] = today
+    try:
+        _push_seen_path().parent.mkdir(parents=True, exist_ok=True)
+        _push_seen_path().write_text(json.dumps(seen, ensure_ascii=False, indent=1), encoding="utf-8")
+    except Exception as e:  # noqa: BLE001
+        log(f"push seen write failed: {e}")
 
 
 def _feishu_targets(cfg: dict, allow_stable: bool = True) -> list[tuple[str, str, str]]:
@@ -339,9 +383,17 @@ def send_zhang(selected: list, stats: dict, day: str | None = None) -> bool:
         if not webhook:
             log("zhang test feishu skipped: empty webhook")
             return False
-        payload = _feishu_card(selected, stats, day, keyword=keyword, display_name=display,
+        scope = "zhang_test"
+        inc = _filter_incremental(selected, scope)
+        if not inc:
+            log("zhang test feishu skipped: no new articles")
+            return False
+        payload = _feishu_card(inc, stats, day, keyword=keyword, display_name=display,
                                web_url=web_url, include_summary=True)
-        return _post_feishu("zhang-test", webhook, secret, payload)
+        ok = _post_feishu("zhang-test", webhook, secret, payload)
+        if ok:
+            _mark_push_seen(_select_push_items(inc), scope)
+        return ok
     if not _stable_allowed():
         log("zhang stable feishu skipped: stable push disabled until AD_ALLOW_STABLE_PUSH=1")
         return False
@@ -353,10 +405,16 @@ def send_zhang(selected: list, stats: dict, day: str | None = None) -> bool:
     if not _daily_push_allowed("zhang_daily"):
         return False
     keyword = os.environ.get("AD_FEISHU_ZHANG_KEYWORD", "zhanglab学术日报").strip()
-    payload = _feishu_card(selected, stats, day, keyword=keyword, display_name=display,
+    scope = "zhang_stable"
+    inc = _filter_incremental(selected, scope)
+    if not inc:
+        log("zhang stable feishu skipped: no new articles")
+        return False
+    payload = _feishu_card(inc, stats, day, keyword=keyword, display_name=display,
                            web_url=web_url, include_summary=True)
     ok = _post_feishu("zhang-stable", webhook, secret, payload)
     if ok:
+        _mark_push_seen(_select_push_items(inc), scope)
         _mark_daily_push("zhang_daily")
     return ok
 
@@ -415,10 +473,14 @@ def send(selected: list, stats: dict, news_items: list | None = None) -> bool:
     if channel == "feishu":
         if _target_mode() != "test" and not _daily_push_allowed("lilab_daily"):
             return False
-        push_selected = _filter_hib_for_push(selected)
+        scope = "lilab_test" if _target_mode() == "test" else "lilab_stable"
+        push_selected = _filter_incremental(selected, scope)
+        if not push_selected:
+            log("lilab feishu skipped: no new articles")
+            return False
         ok = _send_feishu(cfg, push_selected, stats, news_items)
         if ok:
-            _mark_hib_pushed(push_selected)
+            _mark_push_seen(_select_push_items(push_selected), scope)
             if _target_mode() != "test":
                 _mark_daily_push("lilab_daily")
         return ok
