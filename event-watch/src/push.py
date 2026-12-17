@@ -1,6 +1,7 @@
-"""项目 A 推送到飞书：每日热点摘要 + 关注事件。
+"""项目 A 的飞书推送入口（已停用）。
 
-用法：python -m src.push
+事件观察台独立于学术日报，不再向飞书推送本项目的任何内容。
+保留模块仅用于兼容旧命令；send() 直接成功返回，不发起任何网络请求。
 """
 from __future__ import annotations
 
@@ -20,7 +21,9 @@ from .regions import build_regions
 from .official import build_official
 
 DOMAIN_LABELS = [("politics", "时政"), ("tech", "科技"), ("society", "社会")]
-FEISHU_KEYWORD = "lilab学术日报"
+# 事件观察台独立运营，不接入学术日报的飞书通道。
+A_PUSH_ENABLED = False
+FEISHU_KEYWORD = "事件观察台"
 
 
 def _site_base() -> str:
@@ -232,6 +235,10 @@ def _post_feishu(name: str, webhook: str, secret: str, payload: dict) -> bool:
 
 
 def send():
+    if not A_PUSH_ENABLED:
+        log("event-watch Feishu push disabled: project A is independent")
+        print("event-watch Feishu push disabled")
+        return True
     cfg = load_yaml("push.yml") or {}
     if not (cfg.get("enabled") or os.environ.get("AD_PUSH_ENABLED") == "1"):
         return False

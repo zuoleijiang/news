@@ -1,4 +1,5 @@
-enabled: true
-channel: feishu
+# 事件观察台不使用飞书推送，独立于学术日报。
+enabled: false
+channel: none
 feishu_webhook: ""
 feishu_secret: ""
