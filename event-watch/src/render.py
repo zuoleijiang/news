@@ -242,9 +242,11 @@ _TR_SCRIPT = r"""
   function process(){
     var nodes=document.querySelectorAll('a[target="_blank"][rel="noopener"], li > a, #overview h1');
     nodes.forEach(function(el){
-      if(el.closest('.tr-btn,.tr-box,.back,.follow-btn,.follow-fallback,.global-item')) return;
+      if(el.closest('.tr-btn,.tr-box,.back,.follow-btn,.follow-fallback,[data-tr-skip]')) return;
       var text=(el.textContent||'').trim();
-      if(text.length<4 || /[\u4e00-\u9fff]/.test(text)) return;
+      if(text.length<2) return;
+      var hasHan=/[\u4e00-\u9fff]/.test(text), hasKana=/[\u3040-\u30ff]/.test(text), hasHangul=/[\uac00-\ud7af]/.test(text);
+      if(hasHan && !hasKana && !hasHangul) return;
       addBtn(el,text,'t:'+text);
     });
   }
@@ -670,7 +672,7 @@ def render_event(ev: dict, members: list[dict], sources: dict, followed_id: int 
                      '<div class="stats">仅展示与事件标题匹配的 HN 帖子；样本有限，不代表全球舆论。</div>'
                      f'<ul class="reports">{"".join(c_items)}</ul>')
     return (_head(ev["title"]) +
-            f'<a class="back" href="../index.html">← 返回热点榜</a> · <a class="back" href="../../index.html">← 返回总入口</a>'
+            f'<a class="back" href="../index.html">← 返回热点榜</a> · <a class="back" href="../../archive.html">事件观察台归档</a>'
             f'<div class="stats">{follow_html}</div>'
             f'<div id="action-status" class="stats" style="color:#0f766e"></div>'
             '<div class="nav-row"><span class="nav-label">事件栏目</span><div class="sec-tabs" id="event-tabs"></div></div>'
@@ -947,9 +949,8 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
         f'<div class="stats">文章 {meta.get("articles", 0)} · 事件 {meta.get("events", 0)} · 来源 {meta.get("sources", 0)} · 社区 {meta.get("community", 0)}</div></header>',
         '<div id="action-status" class="stats" style="color:#0f766e"></div>',
         '<div class="nav-row"><span class="nav-label">跨项目入口</span><nav class="topnav" aria-label="跨项目入口">'
-        '<a href="../index.html">← 返回总入口</a>'
         '<a href="../b/weekly.html">科研周报</a>'
-        '<a href="../b/index.html">统一入口</a><a href="../archive.html">历史归档</a></nav></div>',
+        '<a href="../b/index.html">学术日报入口</a><a href="../archive.html">事件观察台归档</a></nav></div>',
         # 非事件页最上方：全事件地图
         _hot_map_svg(_all_map_events(), base="world.svg", events_prefix="events/",
                      heading="全球事件地图"),
@@ -1006,14 +1007,14 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
     def _gtr_html(zh: str, title: str) -> str:
         if zh:
             return f'<div class="gtr">中文：{esc(zh)}</div>'
-        if _has_cjk(title):
-            return ""
-        return '<div class="gtr gtr-pending">中文翻译暂不可用</div>'
+        return ""
 
     def _global_item_html(it: dict) -> str:
         agg = '<span class="chip">聚合</span>' if it.get("aggregate") else ""
+        has_zh = bool(it.get("zh_t")) or _has_cjk(it.get("title") or "")
+        skip = ' data-tr-skip="1"' if has_zh else ""
         return (
-            f'<div class="global-item"><div class="gt"><a href="{esc(it.get("url"))}" target="_blank" rel="noopener">'
+            f'<div class="global-item"{skip}><div class="gt"><a href="{esc(it.get("url"))}" target="_blank" rel="noopener">'
             f'{esc(it.get("title"), 160)}</a></div>'
             f'<div class="gm"><span class="src-name">{esc(it.get("source") or "未知来源")}</span> {agg} · '
             f'{esc(_fmt_local(it.get("published")))} 北京时间</div>'
@@ -1381,7 +1382,7 @@ def render_topic(tp: dict, events: list[dict], sources: dict) -> str:
     countries = "".join(f'<span class="chip c">{esc(_country_zh(c))}</span>'
                         for c in (tp.get("countries") or "").split(",") if c)
     return (_head(f'{tp.get("name")} · 专题', "page-medium")
-            + f'<a class="back" href="../index.html">← 返回热点榜</a> · <a class="back" href="../../index.html">← 返回总入口</a>'
+            + f'<a class="back" href="../index.html">← 返回热点榜</a> · <a class="back" href="../../archive.html">事件观察台归档</a>'
             + f'<header><h1>{esc(tp.get("name"))}</h1><div class="sub">{meta}</div>'
               f'<div class="stats">话题热度 {float(tp.get("heat") or 0):.2f}</div>{reason}'
               f'<div class="stats">{countries}</div></header>'
@@ -1593,7 +1594,7 @@ def render_follow(f: dict, articles: list, sources: dict) -> str:
         f'{" · " + esc((f.get("unfollowed_at") or "")[:16].replace("T", " ")) if f.get("unfollowed_at") else ""}</div>'
     )
     return (_head(f["title"], "page-medium") +
-            f'<a class="back" href="../index.html">← 返回热点榜</a> · <a class="back" href="../../index.html">← 返回总入口</a>'
+            f'<a class="back" href="../index.html">← 返回热点榜</a> · <a class="back" href="../../archive.html">事件观察台归档</a>'
             f'<div class="stats">{refresh_html} {unfollow_html}</div>'
             f'<div id="action-status" class="stats" style="color:#0f766e"></div>'
             + status_html +
