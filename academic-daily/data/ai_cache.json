@@ -1527,5 +1527,357 @@
   "model": "deepseek-chat",
   "prompt_version": "academic-daily-v2-batch",
   "ts": "2026-12-17T02:04:21Z"
+ },
+ "7ee0007f7ecae9d261c5266041bf65c361b979db64e8e8e0176cc94b5d3810f5": {
+  "takeaway": "TIA1通过结合cGAS mRNA 3'UTR抑制其翻译，P362L突变解除抑制并增强先天免疫信号。",
+  "points": [
+   "TIA1结合cGAS mRNA 3'UTR并抑制其翻译",
+   "P362L突变破坏该结合，升高cGAS翻译与cGAS-STING信号",
+   "在TDP-43蛋白病背景下加剧病理并加速神经退行"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T21:43:31Z"
+ },
+ "stable:a5048bc66bd2437192c1345bb1bf4a07e4e5d477db76ed8f8358fb4fadb23892": {
+  "takeaway": "TIA1通过结合cGAS mRNA 3'UTR抑制其翻译，P362L突变解除抑制并增强先天免疫信号。",
+  "points": [
+   "TIA1结合cGAS mRNA 3'UTR并抑制其翻译",
+   "P362L突变破坏该结合，升高cGAS翻译与cGAS-STING信号",
+   "在TDP-43蛋白病背景下加剧病理并加速神经退行"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T21:43:31Z"
+ },
+ "7e543807a5efb0ba5f64b76965894dd462390355b2957af32ccdaa3a6dcc5f4e": {
+  "takeaway": "CRISPRi-seq绘制肺炎链球菌泛基因组抗生素敏感性图谱，发现保守与谱系特异脆弱点。",
+  "points": [
+   "覆盖9株不同耐药谱、血清型与谱系的菌株",
+   "不同作用机制抗生素呈现特异的基因组应激特征",
+   "mutS2与spv_1295缺失提高阿奇霉素敏感性"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T21:43:31Z"
+ },
+ "stable:464c6caec36d7d1a7fcecf5345a5a4446f17dcc375ac85eee155f6ae5b4bc53c": {
+  "takeaway": "CRISPRi-seq绘制肺炎链球菌泛基因组抗生素敏感性图谱，发现保守与谱系特异脆弱点。",
+  "points": [
+   "覆盖9株不同耐药谱、血清型与谱系的菌株",
+   "不同作用机制抗生素呈现特异的基因组应激特征",
+   "mutS2与spv_1295缺失提高阿奇霉素敏感性"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T21:43:31Z"
+ },
+ "dedd3573f55a48db8d913188ef4996cb8ea3ab49121c44b42cf1f0a569c973c6": {
+  "takeaway": "EMC6通过增强HRD1介导的ERAD减轻内质网应激，从而缓解心肌肥厚。",
+  "points": [
+   "肥厚人心与小鼠心脏中EMC6表达上调",
+   "EMC6过表达改善TAC模型心功能与重构，敲除激活ER应激",
+   "EMC6促进HRD1 mRNA在ER定位与翻译，HRD1敲低消除保护作用"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T21:43:31Z"
+ },
+ "stable:84d475cce0e87dbb0d44f6ccf2f8fed048a24f4ade97c83399e6ee1915e0f0a3": {
+  "takeaway": "EMC6通过增强HRD1介导的ERAD减轻内质网应激，从而缓解心肌肥厚。",
+  "points": [
+   "肥厚人心与小鼠心脏中EMC6表达上调",
+   "EMC6过表达改善TAC模型心功能与重构，敲除激活ER应激",
+   "EMC6促进HRD1 mRNA在ER定位与翻译，HRD1敲低消除保护作用"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T21:43:31Z"
+ },
+ "65280f2d5754f8aa398c47311d327c24e69f13a863acaf52326b6bf2dd356248": {
+  "takeaway": "横断面研究提示尿氟水平与成人胰岛功能相关，且存在性别差异与基因变异交互作用。",
+  "points": [
+   "男性CUF与胰岛素、HOMA2-B、HOMA2-IR负相关",
+   "女性CUF与空腹血糖升高、HOMA2-B降低相关",
+   "女性CUF与rs13306703存在交互，男性存在多维交互"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T21:43:31Z"
+ },
+ "stable:8ab2b93bdbe04c123718273e605191248e218775a1c40f374df074625c95f846": {
+  "takeaway": "横断面研究提示尿氟水平与成人胰岛功能相关，且存在性别差异与基因变异交互作用。",
+  "points": [
+   "男性CUF与胰岛素、HOMA2-B、HOMA2-IR负相关",
+   "女性CUF与空腹血糖升高、HOMA2-B降低相关",
+   "女性CUF与rs13306703存在交互，男性存在多维交互"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T21:43:31Z"
+ },
+ "2081b34d031d2b84dfdc1bd7cbbd9538890a8b9f942775a9e15e4fcfacd8ff1d": {
+  "takeaway": "天然抗生素saskemycin选择性靶向分枝杆菌核糖体小亚基的独特位点。",
+  "points": [
+   "SKM结合小亚基上临床抗生素未靶向的位点",
+   "破坏解码中心，阻止aa-tRNA稳定结合A位",
+   "产生菌通过16S rRNA甲基化自抗，解释其选择性"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T21:43:31Z"
+ },
+ "stable:e94a4a436d1642f478d481a23c17b26977c099eb25ef78b49fc8a68a2244a175": {
+  "takeaway": "天然抗生素saskemycin选择性靶向分枝杆菌核糖体小亚基的独特位点。",
+  "points": [
+   "SKM结合小亚基上临床抗生素未靶向的位点",
+   "破坏解码中心，阻止aa-tRNA稳定结合A位",
+   "产生菌通过16S rRNA甲基化自抗，解释其选择性"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T21:43:31Z"
+ },
+ "de0b2a9ed11fcf5c007a62d9df87fc22b119e561498285eac3f003c06e8fa88e": {
+  "takeaway": "qRIBOmap实现同一细胞转录组与翻译组的空间共分析，揭示衰老脑的翻译重塑。",
+  "points": [
+   "结合竞争性探针杂交与80S核糖体识别，原位量化翻译效率",
+   "共分析2043个基因，发现衰老中细胞类型特异的转录-翻译偏移",
+   "翻译组受衰老扰动强于转录组，神经元尤为明显"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T21:43:31Z"
+ },
+ "stable:41fd307f106ba9c2457994c04ec130282b3150abb2e72a7f25699aa2976aa80b": {
+  "takeaway": "qRIBOmap实现同一细胞转录组与翻译组的空间共分析，揭示衰老脑的翻译重塑。",
+  "points": [
+   "结合竞争性探针杂交与80S核糖体识别，原位量化翻译效率",
+   "共分析2043个基因，发现衰老中细胞类型特异的转录-翻译偏移",
+   "翻译组受衰老扰动强于转录组，神经元尤为明显"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T21:43:31Z"
+ },
+ "19acc8846ffc37497b13753187f592b94c7ca0d9557c14dfc80ec0751e9d804e": {
+  "takeaway": "用核糖体测序评估eIF4E直接与间接抑制对BRAFV600E黑色素瘤翻译组的影响。",
+  "points": [
+   "使用m7GpppX帽竞争性抑制剂与MNK1/2抑制剂eFT-508",
+   "鉴定受eIF4E抑制影响的迁移、分化与致癌信号相关基因",
+   "这些抑制剂可作为研究eIF4E调控翻译的化学探针"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T21:43:31Z"
+ },
+ "stable:e82f5bff7432fe8cd863faff4564b8bc79f48b0912f4e58796285e266ab5fc86": {
+  "takeaway": "用核糖体测序评估eIF4E直接与间接抑制对BRAFV600E黑色素瘤翻译组的影响。",
+  "points": [
+   "使用m7GpppX帽竞争性抑制剂与MNK1/2抑制剂eFT-508",
+   "鉴定受eIF4E抑制影响的迁移、分化与致癌信号相关基因",
+   "这些抑制剂可作为研究eIF4E调控翻译的化学探针"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T21:43:31Z"
+ },
+ "1dde1e8cb863a7f714667b461866511244cc2779aaf81f71c1cf34195acf8522": {
+  "takeaway": "基于密码子的cPEI从蛋白丰度学习效率权重，跨生命三域预测蛋白表达。",
+  "points": [
+   "从347物种860141个基因学习61个密码子效率权重",
+   "压缩为十级“通用变速箱”保留99.6%蛋白组准确度",
+   "与酵母核糖体A位停留时间负相关，具物理动力学基础"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T21:43:31Z"
+ },
+ "stable:28b23178bf7bb55e53e8d78f8ce251bf3164cde2b8550023782dc6349402672e": {
+  "takeaway": "基于密码子的cPEI从蛋白丰度学习效率权重，跨生命三域预测蛋白表达。",
+  "points": [
+   "从347物种860141个基因学习61个密码子效率权重",
+   "压缩为十级“通用变速箱”保留99.6%蛋白组准确度",
+   "与酵母核糖体A位停留时间负相关，具物理动力学基础"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T21:43:31Z"
+ },
+ "8f67ee373fb23aaaadc5eeb87695614fc9b4f203a2062ef5743c33f0ffbbff36": {
+  "takeaway": "PhantEM用真实噪声谱生成体电镜去噪基准对，合成噪声与真实噪声难以区分。",
+  "points": [
+   "由真实体积、分割标签与无样本噪声区生成基准对",
+   "噪声为具三维功率谱的高斯噪声，含方向与频率相关性",
+   "构建8个公开数据集基准对，6种去噪器排序基本一致"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T21:43:31Z"
+ },
+ "stable:e9870dbc1793564316d1b4fd06a98fcd86eb2c10064e24de2c3c0ef68cf160ca": {
+  "takeaway": "PhantEM用真实噪声谱生成体电镜去噪基准对，合成噪声与真实噪声难以区分。",
+  "points": [
+   "由真实体积、分割标签与无样本噪声区生成基准对",
+   "噪声为具三维功率谱的高斯噪声，含方向与频率相关性",
+   "构建8个公开数据集基准对，6种去噪器排序基本一致"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T21:43:31Z"
+ },
+ "af4fcefbd29d0ddcb74da0718ca66de1f5079da9f0e65cec6bd5af6becfd111a": {
+  "takeaway": "基准测试显示，配备检索、分步推导与代码执行的LLM智能体物理推理表现最佳。",
+  "points": [
+   "200例基准覆盖10个物理领域，评估7种智能体架构",
+   "混合智能体综合得分0.676，基线为0.157",
+   "检索叠加代码执行未显示额外增益，结果均为单次运行"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T21:43:31Z"
+ },
+ "stable:7030a6275ad1c8528e3777c25bccef7b2afb1d7f8da07b21ff97cbf9241f4282": {
+  "takeaway": "基准测试显示，配备检索、分步推导与代码执行的LLM智能体物理推理表现最佳。",
+  "points": [
+   "200例基准覆盖10个物理领域，评估7种智能体架构",
+   "混合智能体综合得分0.676，基线为0.157",
+   "检索叠加代码执行未显示额外增益，结果均为单次运行"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T21:43:31Z"
+ },
+ "7c5a64daf64eb69fc7a4e59ecf4af88efa21f00303cf213853033f55d2d7cfd1": {
+  "takeaway": "细菌Eleos GTP酶通过重塑病毒膜囊泡阻断感染，跨域GTP酶具类似免疫特性。",
+  "points": [
+   "Eleos靶向早期噬菌体感染囊泡，体外诱导膜变形与多层结构",
+   "原位cryo-ET捕获EPI囊泡结构崩溃，伴随病毒转录复制停滞",
+   "人GIMAP5限制SARS-CoV-2并定位于晚期内体/溶酶体"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T21:43:31Z"
+ },
+ "stable:610f2dabf87a6ef8ec1ccf4072c09b0919f56d6c43f1c75b1be16683a980c06d": {
+  "takeaway": "细菌Eleos GTP酶通过重塑病毒膜囊泡阻断感染，跨域GTP酶具类似免疫特性。",
+  "points": [
+   "Eleos靶向早期噬菌体感染囊泡，体外诱导膜变形与多层结构",
+   "原位cryo-ET捕获EPI囊泡结构崩溃，伴随病毒转录复制停滞",
+   "人GIMAP5限制SARS-CoV-2并定位于晚期内体/溶酶体"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T21:43:31Z"
+ },
+ "b9e9f8fcac5fc01a62abb24cfabff0d15958f3926a865df5ad5ff23ca2f6a324": {
+  "takeaway": "专家引导的自适应上下文提升LLM智能体从文献中解析环肽结构的准确率。",
+  "points": [
+   "错误驱动自进化可提取95%渗透性值与99%机器可读结构",
+   "专家规则将文档解读结构准确率提升至90%，含未审文章",
+   "在10篇新文章上结构提取正确率达97%，并扩展至溶解度与稳定性"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T21:43:31Z"
+ },
+ "stable:c9269b4276fe4b45d5217955e25165e104610fc139315e8b93365d932515dec8": {
+  "takeaway": "专家引导的自适应上下文提升LLM智能体从文献中解析环肽结构的准确率。",
+  "points": [
+   "错误驱动自进化可提取95%渗透性值与99%机器可读结构",
+   "专家规则将文档解读结构准确率提升至90%，含未审文章",
+   "在10篇新文章上结构提取正确率达97%，并扩展至溶解度与稳定性"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T21:43:31Z"
+ },
+ "d58c44860c286414f64de7a7aaf648ff7cd767648e3d276a1c94ebc4d8956c48": {
+  "takeaway": "NPC-ExM以核孔复合体为基准优化膨胀显微流程，提升纳米尺度成像可靠性。",
+  "points": [
+   "协同优化锚定、化学均质化、免疫标记与水化凝胶成像",
+   "提高NPC标记覆盖度，降低膨胀相关结构变异",
+   "揭示有丝分裂细胞中NPC群体的区室相关结构多样性"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T21:43:31Z"
+ },
+ "stable:7e904f38c94e48beb2a93c51dafed7e653001853b1c7ffabd26eacebb9060a3a": {
+  "takeaway": "NPC-ExM以核孔复合体为基准优化膨胀显微流程，提升纳米尺度成像可靠性。",
+  "points": [
+   "协同优化锚定、化学均质化、免疫标记与水化凝胶成像",
+   "提高NPC标记覆盖度，降低膨胀相关结构变异",
+   "揭示有丝分裂细胞中NPC群体的区室相关结构多样性"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T21:43:31Z"
+ },
+ "1c45f6ec3f3e75d34ece7b8a717f92b3410ce20673636ca1bf9aca459c921533": {
+  "takeaway": "综述受体药理学从经典占位模型向多态构象与偏向性信号框架的演进。",
+  "points": [
+   "区分亲和力、内在效能、受体激活与受体后信号放大",
+   "讨论偏向性激动及参考配体、检测系统等对偏倚测量的影响",
+   "cryo-EM、分子动力学、AI与PET等用于连接结构与药理功能"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T21:43:31Z"
+ },
+ "stable:b20e764426d47835bd057feca1d9c9cd20682f8e80d6c553cd20fcd8617bc54d": {
+  "takeaway": "综述受体药理学从经典占位模型向多态构象与偏向性信号框架的演进。",
+  "points": [
+   "区分亲和力、内在效能、受体激活与受体后信号放大",
+   "讨论偏向性激动及参考配体、检测系统等对偏倚测量的影响",
+   "cryo-EM、分子动力学、AI与PET等用于连接结构与药理功能"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T21:43:31Z"
+ },
+ "3ce855b1b7426f32210278aebfec43de23507eeca64ae50fe38c1bca2baad101": {
+  "takeaway": "培养温度是液体诱导dauer线虫特性的关键决定因素，25°C培养有不利影响。",
+  "points": [
+   "亲代温度影响很小，但25°C培养产生更少dauer",
+   "25°C下固体表面运动受损，液体游泳不受影响",
+   "dauer仍保留急性热休克应答能力，25°C下应激报告基因轻度激活"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T21:44:08Z"
+ },
+ "stable:e1895e9c49356c08d5e3caf0c2fd47727ccda253d80a1fc2ae35b05837b05879": {
+  "takeaway": "培养温度是液体诱导dauer线虫特性的关键决定因素，25°C培养有不利影响。",
+  "points": [
+   "亲代温度影响很小，但25°C培养产生更少dauer",
+   "25°C下固体表面运动受损，液体游泳不受影响",
+   "dauer仍保留急性热休克应答能力，25°C下应激报告基因轻度激活"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T21:44:08Z"
+ },
+ "dec640c83e8102983c9d25bf52446a8975f0b9d3d2162adcb12e6aa729535483": {
+  "takeaway": "多巴胺丰度可解耦α-syn诱导的神经退行与寿命，二者机制不同。",
+  "points": [
+   "过表达CAT-2升高DA加重A53T诱导的DA能神经退行",
+   "Δcat-2突变耗竭DA可挽救神经元存活",
+   "DA-α-syn相互作用具多效性：局部氧化应激致退行，全身TFEB/hlh-30依赖重塑延长寿命"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T21:44:08Z"
+ },
+ "stable:bcee8a2c4fcf834fe8f6e6f5c76eb70748a828f8f66b8c81f94a4e7f66e6fc88": {
+  "takeaway": "多巴胺丰度可解耦α-syn诱导的神经退行与寿命，二者机制不同。",
+  "points": [
+   "过表达CAT-2升高DA加重A53T诱导的DA能神经退行",
+   "Δcat-2突变耗竭DA可挽救神经元存活",
+   "DA-α-syn相互作用具多效性：局部氧化应激致退行，全身TFEB/hlh-30依赖重塑延长寿命"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-17T21:44:08Z"
  }
 }
