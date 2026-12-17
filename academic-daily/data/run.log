@@ -1390,3 +1390,34 @@
 [2026-12-17 00:41:20] ai enrich: selected=9 cap=9 cache_hits=8 pending=1 batch=25 max_calls=2
 [2026-12-17 00:41:21] ai enrich done: ok=9 cache_hits=8 api_calls=1 pending=1 cache_entries=137
 [2026-12-17 00:41:23] feishu[zhang-stable] push ok
+[2026-12-17 00:57:26] run start days=5 top=8 ai=True
+[2026-12-17 00:57:48] europepmc B3 failed: GET failed https://www.ebi.ac.uk/europepmc/webservices/rest/search: HTTP 503
+[2026-12-17 00:57:49] pubmed[B3]: 117 records
+[2026-12-17 00:58:11] europepmc B1 failed: GET failed https://www.ebi.ac.uk/europepmc/webservices/rest/search: HTTP 503
+[2026-12-17 00:58:12] pubmed[B1]: 120 records
+[2026-12-17 00:58:34] europepmc B2 failed: GET failed https://www.ebi.ac.uk/europepmc/webservices/rest/search: HTTP 503
+[2026-12-17 00:58:35] pubmed[B2]: 69 records
+[2026-12-17 00:58:59] europepmc B4 failed: GET failed https://www.ebi.ac.uk/europepmc/webservices/rest/search: HTTP 503
+[2026-12-17 00:59:00] pubmed[B4]: 120 records
+[2026-12-17 00:59:22] europepmc B5 failed: GET failed https://www.ebi.ac.uk/europepmc/webservices/rest/search: HTTP 503
+[2026-12-17 00:59:23] pubmed[B5]: 86 records
+[2026-12-17 00:59:25] arxiv: 300 records
+[2026-12-17 00:59:26] ai enrich: selected=26 cap=26 cache_hits=26 pending=0 batch=25 max_calls=2
+[2026-12-17 00:59:26] ai enrich done: ok=26 cache_hits=26 api_calls=0 pending=0 cache_entries=137
+[2026-12-17 00:59:26] ai digest: 26/26
+[2026-12-17 00:59:54] news feed failed 钛媒体: HTTPSConnectionPool(host='www.tmtpost.com', port=443): Read timed out. (read timeout=25)
+[2026-12-17 00:59:54] news fetched: 9 matched, returning 9
+[2026-12-17 00:59:54] run done {'received': 812, 'kept': 77, 'selected': 26, 'dropped_no_anchor': 332, 'dropped_no_match': 206, 'dropped_admission': 28, 'dropped_insitu': 0, 'dropped_cross_domain_dup': 6} ai=26
+[2026-12-17 00:59:54] feishu lilab_daily skipped: already pushed today
+[2026-12-17 01:00:17] celegans epmc W1 failed: GET failed https://www.ebi.ac.uk/europepmc/webservices/rest/search: HTTP 503
+[2026-12-17 01:00:39] celegans epmc W1 failed: GET failed https://www.ebi.ac.uk/europepmc/webservices/rest/search: HTTP 503
+[2026-12-17 01:00:40] pubmed[W1]: 80 records
+[2026-12-17 01:01:03] celegans epmc W2 failed: GET failed https://www.ebi.ac.uk/europepmc/webservices/rest/search: HTTP 503
+[2026-12-17 01:01:25] celegans epmc W2 failed: GET failed https://www.ebi.ac.uk/europepmc/webservices/rest/search: HTTP 503
+[2026-12-17 01:01:26] pubmed[W2]: 79 records
+[2026-12-17 01:01:48] celegans epmc W3 failed: GET failed https://www.ebi.ac.uk/europepmc/webservices/rest/search: HTTP 503
+[2026-12-17 01:02:10] celegans epmc W3 failed: GET failed https://www.ebi.ac.uk/europepmc/webservices/rest/search: HTTP 503
+[2026-12-17 01:02:11] pubmed[W3]: 80 records
+[2026-12-17 01:02:11] ai enrich: selected=9 cap=9 cache_hits=9 pending=0 batch=25 max_calls=2
+[2026-12-17 01:02:11] ai enrich done: ok=9 cache_hits=9 api_calls=0 pending=0 cache_entries=137
+[2026-12-17 01:02:11] feishu zhang_daily skipped: already pushed today
