@@ -461,6 +461,36 @@ def _pick_domestic(cand, quota, used, used_titles):
     return chosen
 
 
+def _load_domestic_pool(since_dt, until_dt):
+    path = ROOT / "data" / "weekly_domestic_pool.json"
+    try:
+        d = json.loads(path.read_text(encoding="utf-8"))
+        raw = d.get("items") if isinstance(d, dict) else d
+        if not isinstance(raw, list):
+            return []
+    except Exception:  # noqa: BLE001
+        return []
+    out = []
+    for rec in raw:
+        if not isinstance(rec, dict) or not rec.get("title"):
+            continue
+        dt = parse_dt(rec.get("published_iso") or rec.get("_dt") or "")
+        if dt is None:
+            continue
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        if dt < since_dt or dt > until_dt:
+            continue
+        rec = dict(rec)
+        rec["_dt"] = dt
+        rec["_key"] = rec.get("_key") or _norm_title(rec.get("title") or "")[:80]
+        rec.setdefault("source", "")
+        rec.setdefault("url", "")
+        rec.setdefault("summary", "")
+        out.append(rec)
+    return out
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="科研周报：各领域 1–3 条本周大事件")
     ap.add_argument("--days", type=int, default=7)
@@ -493,6 +523,12 @@ def main(argv=None) -> int:
     cand_n = int(wcfg.get("candidate_per_field", 15))
     items = fetch_all(args.days, since_dt=since_dt, until_dt=until_dt)
     items = uniq_by_key(items)
+    # 合并每日快照池中的国内候选，避免 RSS 保留时间短导致上一周国内栏目为空
+    seen_keys = {x["_key"] for x in items}
+    for extra in _load_domestic_pool(since_dt, until_dt):
+        if extra.get("_key") not in seen_keys:
+            items.append(extra)
+            seen_keys.add(extra.get("_key"))
 
     # 先为每个领域独立构建候选池，避免前面的宽泛领域把后续专业领域的候选吃完
     field_pools = {}
