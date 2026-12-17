@@ -75,6 +75,16 @@ def is_national_official(title: str, summary: str = "", heat: float = 0, n_sourc
     return float(heat or 0) >= threshold or int(n_sources or 0) >= src_threshold
 
 
+def military_item_allowed(title: str, summary: str = "") -> bool:
+    p = policy()
+    text = (title or "") + " " + (summary or "")
+    if is_soft(title, summary):
+        return False
+    if _hit(text, p.get("military_feature_keywords") or []):
+        return False
+    return _hit(text, p.get("military_keywords") or [])
+
+
 def official_item_allowed(source_id: str, section: str, title: str, summary: str = "",
                           *, heat: float = 0, n_sources: int = 0) -> bool:
     p = policy()

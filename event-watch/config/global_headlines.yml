@@ -83,7 +83,6 @@ official_allowed_sections:
   - 时政
   - 国际
   - 经济
-  - 军事
   - 科技
 official_excluded_sources:
   - people_scitech
@@ -701,3 +700,111 @@ official_province_names:
   - 澳门
 official_local_exception_heat: 3.0
 official_local_exception_sources: 4
+
+# 军事与安全：取多类权威军事来源，不押注单一媒体的单条头条。
+military_sources:
+  - defense_news
+  - breaking_defense
+  - twz
+  - defense_one
+  - military_times
+  - janes_gn
+  - mod_gov_cn
+  - china_mil_81
+  - cctv_mil
+military_keywords:
+  - war
+  - conflict
+  - military
+  - defense
+  - defence
+  - army
+  - navy
+  - air force
+  - missile
+  - weapon
+  - weapons
+  - troops
+  - deployment
+  - exercise
+  - wargame
+  - drone
+  - drones
+  - nuclear
+  - submarine
+  - warship
+  - fighter jet
+  - aircraft carrier
+  - artillery
+  - airstrike
+  - ceasefire
+  - nato
+  - pentagon
+  - procurement
+  - military budget
+  - 军事
+  - 国防
+  - 军队
+  - 海军
+  - 空军
+  - 陆军
+  - 火箭军
+  - 演习
+  - 演训
+  - 军演
+  - 导弹
+  - 战机
+  - 舰艇
+  - 航母
+  - 潜艇
+  - 武器装备
+  - 部队
+  - 战区
+  - 战备
+  - 空袭
+  - 冲突
+  - 停火
+  - 军费
+  - 国防预算
+  - 军事行动
+  - 联合军演
+  - 维和
+  - 军工
+  - 武器采购
+  - 兵员
+  - 动员
+military_feature_keywords:
+  - opinion
+  - commentary
+  - editorial
+  - analysis
+  - feature
+  - profile
+  - obituary
+  - human interest
+  - veteran
+  - veterans
+  - parade
+  - ceremony
+  - memorial
+  - museum
+  - podcast
+  - newsletter
+  - photo
+  - photos
+  - quiz
+  - crossword
+  - history
+  - 评论
+  - 社论
+  - 特写
+  - 人物
+  - 故事
+  - 纪实
+  - 组图
+  - 影像
+  - 军史
+  - 军营开放日
+  - 文艺
+  - 演出
+  - 与时间赛跑

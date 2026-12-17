@@ -959,11 +959,12 @@ def _hot_map_svg(events: list[dict], base: str = "world.svg", events_prefix: str
 def render_index(events: list[dict], community: list[dict], meta: dict, follows: list | None = None,
                  topics: list | None = None, regions: list | None = None,
                  official: list | None = None, health: dict | None = None,
-                 sources: dict | None = None) -> str:
+                 military: list | None = None, sources: dict | None = None) -> str:
     follows = follows or []
     topics = topics or []
     regions = regions or []
     official = official or []
+    military = military or []
     sources = sources or {}
     dlabel = dict(DOMAIN_LABELS)
     parts = [
@@ -1062,6 +1063,26 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
             "n_sources": len({x.get("source") for x in off_items if x.get("source")}),
             "n_langs": 1, "official": True,
         })
+    if military:
+        mitems, seen_mil = [], set()
+        for it in military:
+            key = (it.get("title") or "").strip().lower()
+            if not key or key in seen_mil:
+                continue
+            seen_mil.add(key)
+            mitems.append({
+                "title": it.get("title") or "", "url": it.get("url") or "",
+                "source": it.get("source_name") or it.get("source") or "",
+                "published": it.get("published") or "",
+                "zh_t": it.get("zh_t") or it.get("zh_title") or "", "aggregate": False,
+            })
+        if mitems:
+            global_groups.append({
+                "name": "军事与安全", "items": mitems, "visible": 2,
+                "n_sources": len({x.get("source") for x in mitems if x.get("source")}),
+                "n_langs": len({it.get("lang") for it in military if it.get("lang")}),
+                "official": False, "military": True,
+            })
     for rg in regions:
         items, seen_rg = [], set()
         for it in rg.get("items") or []:
@@ -1082,10 +1103,11 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
                 "official": False,
             })
     official_groups = [g for g in global_groups if g.get("official")]
-    other_groups = [g for g in global_groups if not g.get("official")]
+    military_groups = [g for g in global_groups if g.get("military")]
+    other_groups = [g for g in global_groups if not g.get("official") and not g.get("military")]
     other_groups.sort(key=lambda g: max((x.get("published") or "" for x in g["items"]), default=""),
                       reverse=True)
-    global_groups = official_groups + other_groups
+    global_groups = official_groups + military_groups + other_groups
 
     right = ['<section class="home-col panel">', '<h2 id="global-headlines">全球头条</h2>',
              '<div class="stats">按区域划分；每条标注媒体来源，外文标题附中文翻译。</div>']
@@ -1424,17 +1446,17 @@ def render_topic(tp: dict, events: list[dict], sources: dict) -> str:
 
 
 def write_all(events, community, meta, sources_by_id, follows=None, topics=None, regions=None,
-              official=None, health=None) -> str:
+              official=None, health=None, military=None) -> str:
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "world.svg").write_text(_world_svg(), encoding="utf-8")
     try:
         from .global_translate import attach_global_titles
-        attach_global_titles(official, regions)
+        attach_global_titles(official, regions, military)
     except Exception as e:  # noqa: BLE001
         print("global title translation failed:", e)
     (OUT / "index.html").write_text(
         render_index(events, community, meta, follows, topics, regions, official, health,
-                     sources_by_id), encoding="utf-8")
+                     military=military, sources=sources_by_id), encoding="utf-8")
     from .common import db
     try:
         fmap = {r["seed_event_id"]: r["id"] for r in db().execute(

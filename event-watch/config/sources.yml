@@ -1290,6 +1290,116 @@ sources:
     weight: 0.85
 
 
+  # ---------------- 军事与安全：权威军事专业媒体/官方军事来源 ----------------
+  - id: defense_news
+    name: Defense News
+    url: "https://www.defensenews.com/arc/outboundfeeds/rss/?outputType=xml"
+    lang: en
+    country: US
+    city: Washington DC
+    lat: 38.90
+    lon: -77.04
+    mtype: 军事媒体
+    publisher: defensenews
+    weight: 0.90
+
+  - id: breaking_defense
+    name: Breaking Defense
+    url: https://breakingdefense.com/feed/
+    lang: en
+    country: US
+    city: Washington DC
+    lat: 38.90
+    lon: -77.04
+    mtype: 军事媒体
+    publisher: breakingdefense
+    weight: 0.82
+
+  - id: twz
+    name: The War Zone
+    url: https://www.twz.com/feed
+    lang: en
+    country: US
+    city: New York
+    lat: 40.71
+    lon: -74.01
+    mtype: 军事媒体
+    publisher: twz
+    weight: 0.85
+
+  - id: defense_one
+    name: Defense One
+    url: https://www.defenseone.com/rss/all/
+    lang: en
+    country: US
+    city: Washington DC
+    lat: 38.90
+    lon: -77.04
+    mtype: 军事媒体
+    publisher: defenseone
+    weight: 0.82
+
+  - id: military_times
+    name: Military Times
+    url: "https://www.militarytimes.com/arc/outboundfeeds/rss/?outputType=xml"
+    lang: en
+    country: US
+    city: Washington DC
+    lat: 38.90
+    lon: -77.04
+    mtype: 军事媒体
+    publisher: militarytimes
+    weight: 0.78
+
+  - id: janes_gn
+    name: Janes（Google News 聚合）
+    url: "https://news.google.com/rss/search?q=site%3Ajanes.com&hl=en-US&gl=US&ceid=US%3Aen"
+    lang: en
+    country: GB
+    city: London
+    lat: 51.51
+    lon: -0.13
+    mtype: 军事情报与防务媒体
+    publisher: janes
+    weight: 0.90
+
+  - id: mod_gov_cn
+    name: 中国国防部（Google News 聚合）
+    url: "https://news.google.com/rss/search?q=site%3Amod.gov.cn&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans"
+    lang: zh
+    country: CN
+    city: Beijing
+    lat: 39.90
+    lon: 116.40
+    mtype: 官方机构
+    publisher: mod_gov_cn
+    weight: 0.90
+
+  - id: china_mil_81
+    name: 中国军网（Google News 聚合）
+    url: "https://news.google.com/rss/search?q=site%3A81.cn&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans"
+    lang: zh
+    country: CN
+    city: Beijing
+    lat: 39.90
+    lon: 116.40
+    mtype: 官方军事媒体
+    publisher: 81
+    weight: 0.85
+
+  - id: cctv_mil
+    name: 央视军事（Google News 聚合）
+    url: "https://news.google.com/rss/search?q=site%3Amilitary.cctv.com&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans"
+    lang: zh
+    country: CN
+    city: Beijing
+    lat: 39.90
+    lon: 116.40
+    mtype: 电视新闻
+    publisher: cctv_mil
+    weight: 0.80
+
+
 # 社区（与媒体分开统计）
 community:
   - id: hn

@@ -14,6 +14,7 @@ from .topics import build_topics
 from .regions import build_regions
 from .localize import attach as attach_localizations, attach_all_titles
 from .official import build_official, build_source_health
+from .military import build_military
 from .auto_topics import refresh_auto_topics
 from .topic_brief import attach_briefs
 
@@ -110,9 +111,10 @@ def main(argv=None) -> int:
     attach_localizations(conn, topics, regions, max_new=0)
     attach_briefs(conn, topics, max_new=0)
     official = build_official(conn)
+    military = build_military(conn)
     health = build_source_health(conn)
     path = write_all(events, community_rows, meta, sources, follows, topics, regions,
-                     official=official, health=health)
+                     official=official, health=health, military=military)
     log(f"done: {meta}")
     print(f"抓取 {len(media)} 篇 · 事件 {n_events} · 列表页 {path}")
     return 0
