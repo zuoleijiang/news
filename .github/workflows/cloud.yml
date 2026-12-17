@@ -58,7 +58,7 @@ jobs:
           AD_FEISHU_WEBHOOK_ZHANG_STABLE: ${{ secrets.AD_FEISHU_WEBHOOK_ZHANG_STABLE }}
           AD_FEISHU_SECRET_ZHANG_STABLE: ${{ secrets.AD_FEISHU_SECRET_ZHANG_STABLE }}
           AD_PUSH_TARGET: test
-          FEEDBACK_ENDPOINT: ${{ secrets.FEEDBACK_ENDPOINT }}
+          FEEDBACK_ENDPOINT: https://ntfy.sh/lilab-feedback-pool-20261216-a7f3c9
         run: |
           cd event-watch
           python -m src.sync_issues
@@ -105,7 +105,7 @@ jobs:
           AD_FEISHU_SECRET_ZHANG_STABLE: ${{ secrets.AD_FEISHU_SECRET_ZHANG_STABLE }}
           AD_PUSH_TARGET: ${{ inputs.test_push == 'true' && 'test' || 'stable' }}
           AD_ALLOW_STABLE_PUSH: "1"
-          FEEDBACK_ENDPOINT: ${{ secrets.FEEDBACK_ENDPOINT }}
+          FEEDBACK_ENDPOINT: https://ntfy.sh/lilab-feedback-pool-20261216-a7f3c9
         run: |
           cd academic-daily
           python -m src.run --days 5 --top 8 --ai --push
