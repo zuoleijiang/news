@@ -210,7 +210,7 @@ body.page-medium{max-width:980px}
     nodes.forEach(function(el){
       if(el.closest('.tr-btn,.tr-box,.back,.follow-btn,.follow-fallback,.global-item')) return;
       var text=(el.textContent||'').trim();
-      if(text.length<10 || !/[A-Za-z]{3,}/.test(text) || /[\u4e00-\u9fff]/.test(text)) return;
+      if(text.length<4 || /[\u4e00-\u9fff]/.test(text)) return;
       addBtn(el,text,'t:'+text);
     });
   }
