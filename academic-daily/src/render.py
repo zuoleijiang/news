@@ -197,10 +197,17 @@ def _feedback_ui() -> str:
   }
   function sendOne(item, action){
     var ep=endpoint();
-    if(!ep || ep.indexOf('feishu')>=0){ep='https://ntfy.sh/lilab-feedback-pool-20261216-a7f3c9';}
-    var payload={page:'Lilab/ZhangLab学术日报', action:action, items:[item]};
+    if(!ep || ep.indexOf('feishu')>=0 || ep.indexOf('ntfy')>=0){ep='https://api.npoint.io/b3b3139be5cf4868bdb9';}
     msg('正在提交线上反馈...');
-    fetch(ep,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+    fetch(ep,{cache:'no-store'})
+      .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+      .then(function(doc){
+        var arr=(doc && Array.isArray(doc.items)) ? doc.items : [];
+        var rec=Object.assign({},item,{page:'Lilab/ZhangLab学术日报',action:action});
+        if(!rec.id){rec.id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
+        arr.push(rec);
+        return fetch(ep,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:'Lilab/ZhangLab学术日报',items:arr})});
+      })
       .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);msg('已提交线上反馈：'+item.verdict);})
       .catch(function(e){msg('线上提交失败：'+e.message+'（本地保留，可再次点击重试）');});
   }
