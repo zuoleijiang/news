@@ -325,18 +325,20 @@ def _post_feishu(name: str, webhook: str, secret: str, payload: dict) -> bool:
         ).decode("utf-8")
         body["timestamp"] = ts
         body["sign"] = sign
-    try:
-        r = requests.post(webhook, json=body, timeout=30)
-        data = r.json() if "json" in r.headers.get("content-type", "") else {}
-        code = data.get("code", data.get("StatusCode", 0))
-        if r.status_code < 300 and code in (0, None):
-            log(f"feishu[{name}] push ok")
-            return True
-        log(f"feishu[{name}] push fail {r.status_code}: {r.text[:200]}")
-        return False
-    except Exception as e:  # noqa: BLE001
-        log(f"feishu[{name}] push error: {e}")
-        return False
+    for attempt in range(2):
+        try:
+            r = requests.post(webhook, json=body, timeout=30)
+            data = r.json() if "json" in r.headers.get("content-type", "") else {}
+            code = data.get("code", data.get("StatusCode", 0))
+            if r.status_code < 300 and code in (0, None):
+                log(f"feishu[{name}] push ok")
+                return True
+            log(f"feishu[{name}] push fail {r.status_code}: {r.text[:200]}")
+        except Exception as e:  # noqa: BLE001
+            log(f"feishu[{name}] push error: {e}")
+        if attempt == 0:
+            time.sleep(2)
+    return False
 
 
 def _send_feishu(cfg: dict, selected: list, stats: dict, news_items: list | None = None) -> bool:

@@ -12,20 +12,31 @@ def main() -> int:
     day = now_cn().strftime("%Y-%m-%d")
     ok_l = False
     ok_z = False
+    missing = []
     p1 = OUT / f"{day}.json"
     if p1.exists():
         d = json.loads(p1.read_text(encoding="utf-8"))
-        ok_l = push.send(d.get("items") or [], d.get("stats") or {}, d.get("news") or [])
-        log(f"lilab push-only: {ok_l}")
+        if d.get("day") != day:
+            missing.append(f"{p1.name}: day={d.get('day')}")
+        else:
+            ok_l = push.send(d.get("items") or [], d.get("stats") or {}, d.get("news") or [])
+            log(f"lilab push-only: {ok_l}")
     else:
-        log(f"lilab push-only skipped: missing {p1.name}")
+        missing.append(p1.name)
     p2 = OUT / f"celegans-{day}.json"
     if p2.exists():
         d = json.loads(p2.read_text(encoding="utf-8"))
-        ok_z = push.send_zhang(d.get("items") or [], d.get("stats") or {}, day=day)
-        log(f"zhang push-only: {ok_z}")
+        if d.get("day") != day:
+            missing.append(f"{p2.name}: day={d.get('day')}")
+        else:
+            ok_z = push.send_zhang(d.get("items") or [], d.get("stats") or {}, day=day)
+            log(f"zhang push-only: {ok_z}")
     else:
-        log(f"zhang push-only skipped: missing {p2.name}")
+        missing.append(p2.name)
+    if missing:
+        log("push-only FAILED: " + "; ".join(missing))
+        print("push-only FAILED: " + "; ".join(missing))
+        return 1
     return 0
 
 
