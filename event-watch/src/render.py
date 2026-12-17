@@ -242,7 +242,7 @@ _TR_SCRIPT = r"""
     nodes.forEach(function(el){
       if(el.closest('.tr-btn,.tr-box,.back,.follow-btn,.follow-fallback,.global-item')) return;
       var text=(el.textContent||'').trim();
-      if(text.length<10 || !/[A-Za-z]{3,}/.test(text) || /[\u4e00-\u9fff]/.test(text)) return;
+      if(text.length<4 || /[\u4e00-\u9fff]/.test(text)) return;
       addBtn(el,text,'t:'+text);
     });
   }
@@ -959,7 +959,7 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
             return f'<div class="gtr">中文：{esc(zh)}</div>'
         if _has_cjk(title):
             return ""
-        return f'<div class="gtr gtr-pending" data-tr-text="{esc(title)}">中文翻译加载中…</div>'
+        return '<div class="gtr gtr-pending">中文翻译暂不可用</div>'
 
     def _global_item_html(it: dict) -> str:
         agg = '<span class="chip">聚合</span>' if it.get("aggregate") else ""
@@ -980,7 +980,7 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
         off_items.append({
             "title": it.get("title") or "", "url": it.get("url") or "",
             "source": it.get("source_name") or "", "published": it.get("published") or "",
-            "zh_t": "", "aggregate": bool(it.get("aggregate")),
+            "zh_t": it.get("zh_t") or it.get("zh_title") or "", "aggregate": bool(it.get("aggregate")),
         })
     off_items.sort(key=lambda x: x.get("published") or "", reverse=True)
     if off_items:
@@ -1247,47 +1247,6 @@ b.classList.add('active');
 var pane=document.querySelector('.topic-pane[data-topic-pane="'+b.dataset.topicTab+'"]');
 if(pane)pane.classList.add('active');});});
 </script>""")
-    parts.append("""<script>
-(function(){
-  var LS='global_tr_cache_v1';
-  var cache={}; try{cache=JSON.parse(localStorage.getItem(LS)||'{}')||{};}catch(e){}
-  function save(){try{localStorage.setItem(LS,JSON.stringify(cache));}catch(e){}}
-  function bad(z){return !z || /INVALID SOURCE|QUOTA|MYMEMORY WARNING|NO QUERY SPECIFIED|LANGUAGE PAIR|'AUTO'/i.test(String(z));}
-  function fetchTr(el){
-    var text=el.getAttribute('data-tr-text')||''; if(!text)return;
-    var key='g:'+text;
-    if(cache[key]){el.textContent='中文：'+cache[key];el.classList.remove('gtr-pending','gtr-fail');return;}
-    if(el.dataset.loading==='1')return; el.dataset.loading='1';
-    el.classList.remove('gtr-fail'); el.classList.add('gtr-pending'); el.textContent='中文翻译中…';
-    fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text.slice(0,400))+'&langpair=autodetect|zh-CN',{cache:'no-store'})
-      .then(function(r){return r.json();}).then(function(j){
-        var z=j&&j.responseData&&j.responseData.translatedText;
-        if(bad(z) || (j&&j.quotaFinished)) throw new Error('translation error');
-        cache[key]=z; save(); el.dataset.loading=''; el.classList.remove('gtr-pending','gtr-fail');
-        el.textContent='中文：'+z;
-      }).catch(function(){ el.dataset.loading=''; el.classList.remove('gtr-pending'); el.classList.add('gtr-fail');
-        el.textContent='中文翻译暂不可用，点击重试';
-        el.onclick=function(){el.onclick=null;fetchTr(el);};
-      });
-  }
-  function run(els,base){
-    els.forEach(function(el,i){
-      var d=el.closest('details');
-      if(d && !d.open)return;
-      var text=el.getAttribute('data-tr-text')||'';
-      if(cache['g:'+text]){fetchTr(el);}
-      else{setTimeout(function(){fetchTr(el);}, Math.min((base+i)*140,1400));}
-    });
-  }
-  run(Array.prototype.slice.call(document.querySelectorAll('[data-tr-text]')),0);
-  document.querySelectorAll('details').forEach(function(d){
-    d.addEventListener('toggle',function(){
-      if(!d.open)return;
-      run(Array.prototype.slice.call(d.querySelectorAll('[data-tr-text]')),0);
-    });
-  });
-})();
-</script>""")
     parts.append('<footer>项目 A · 事件观察台：广度=出版方去重×权重×48h衰减；讨论=社区帖 points+评论（独立于媒体，不进事实层）。领域由关键词分类。</footer>')
     parts.append(_action_ui_script() + '</body></html>')
     return "".join(parts)
@@ -1378,6 +1337,11 @@ def write_all(events, community, meta, sources_by_id, follows=None, topics=None,
               official=None, health=None) -> str:
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "world.svg").write_text(_world_svg(), encoding="utf-8")
+    try:
+        from .global_translate import attach_global_titles
+        attach_global_titles(official, regions)
+    except Exception as e:  # noqa: BLE001
+        print("global title translation failed:", e)
     (OUT / "index.html").write_text(
         render_index(events, community, meta, follows, topics, regions, official, health), encoding="utf-8")
     from .common import db
