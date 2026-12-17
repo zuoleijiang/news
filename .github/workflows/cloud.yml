@@ -9,6 +9,7 @@ on:
     types: [opened]
   schedule:
     - cron: '0 18 * * *'
+    - cron: '0 19 * * *'
     - cron: '30 0 * * *'
     - cron: '30 18 * * *'
     - cron: '30 0 * * 1'
@@ -76,7 +77,7 @@ jobs:
           git push
 
   daily-b:
-    if: (github.event_name == 'schedule' && github.event.schedule == '0 18 * * *') || (github.event_name == 'workflow_dispatch' && inputs.job == 'b')
+    if: (github.event_name == 'schedule' && (github.event.schedule == '0 18 * * *' || github.event.schedule == '0 19 * * *')) || (github.event_name == 'workflow_dispatch' && inputs.job == 'b')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -109,6 +110,11 @@ jobs:
           AD_NO_PUSH: "1"
           FEEDBACK_ENDPOINT: https://api.npoint.io/b3b3139be5cf4868bdb9
         run: |
+          DAY=$(TZ=Asia/Shanghai date +%F)
+          if [ -f "academic-daily/data/out/$DAY.json" ] && [ -f "academic-daily/data/out/celegans-$DAY.json" ]; then
+            echo "daily B already generated for $DAY"
+            exit 0
+          fi
           cd academic-daily
           python -m src.run --days 5 --top 8 --ai
           python -m src.celegans
