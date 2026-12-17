@@ -37,6 +37,15 @@ def publish_a() -> None:
         shutil.copy2(world, ROOT / "a" / "world.svg")
     idx = idx_path.read_text(encoding="utf-8")
     (ROOT / "a" / "index.html").write_text(_footer_link(idx, "../archive.html"), encoding="utf-8")
+    # AI / 搜索引擎可读文件：A 目录内副本 + 站点根目录发现入口
+    for name in ("llms.txt", "summary.md"):
+        src = a_out / name
+        if src.exists():
+            shutil.copy2(src, ROOT / "a" / name)
+    for name in ("llms.txt", "sitemap.xml", "robots.txt"):
+        src = a_out / name
+        if src.exists():
+            shutil.copy2(src, ROOT / name)
     for sub in ("events", "follows"):
         for m in set(re.findall(rf'href="({sub}/[0-9a-fA-F]+\.html)"', idx)):
             src = a_out / m

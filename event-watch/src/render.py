@@ -274,8 +274,31 @@ _TR_SCRIPT = r"""
 """
 
 
-def _head(title: str, body_class: str = "") -> str:
+def _head(title: str, body_class: str = "", canonical: str = "", description: str = "") -> str:
     cls = f' class="{esc(body_class)}"' if body_class else ""
+    base = "https://zuoleijiang.github.io/news"
+    canonical = canonical or (base + "/a/index.html")
+    desc = description or ("事件观察台：全球时政、科技、社会热点事件聚合，包含全球事件地图、媒体热点、"
+                           "全球头条、政治/经济/军事/外交领域头条、专题与个人关注事件流。")
+    ld = json.dumps({
+        "@context": "https://schema.org", "@type": "WebSite",
+        "name": "事件观察台", "url": canonical, "description": desc,
+        "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "观察台", "url": base + "/"},
+    }, ensure_ascii=False).replace("</", "<\\/")
+    meta = (
+        f'<meta name="description" content="{esc(desc)}">'
+        f'<meta name="robots" content="index,follow">'
+        f'<link rel="canonical" href="{esc(canonical)}">'
+        f'<meta property="og:type" content="website">'
+        f'<meta property="og:site_name" content="事件观察台">'
+        f'<meta property="og:title" content="{esc(title)}">'
+        f'<meta property="og:description" content="{esc(desc)}">'
+        f'<meta property="og:url" content="{esc(canonical)}">'
+        f'<meta name="twitter:card" content="summary">'
+        f'<link rel="alternate" type="text/markdown" href="{base}/a/summary.md">'
+        f'<link rel="alternate" type="text/plain" href="{base}/a/llms.txt">'
+        f'<script type="application/ld+json">{ld}</script>'
+    )
     jumps = (
         '<div class="page-jumps" aria-label="页面跳转">'
         '<button type="button" class="page-jump" data-jump="top">↑ 顶部</button>'
@@ -294,7 +317,7 @@ def _head(title: str, body_class: str = "") -> str:
     )
     return (f'<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width,initial-scale=1">'
-            f'<title>{esc(title)}</title><style>{CSS}</style>{_TR_SCRIPT}</head><body{cls}>{jumps}')
+            f'<title>{esc(title)}</title>{meta}<style>{CSS}</style>{_TR_SCRIPT}</head><body{cls}>{jumps}')
 
 
 def _country_zh(code: str) -> str:
@@ -705,7 +728,9 @@ def render_event(ev: dict, members: list[dict], sources: dict, followed_id: int 
         comm_html = ('<h2 id="community">社区讨论（Hacker News / Lobsters · 英文样本，非事实层）</h2>'
                      '<div class="stats">仅展示与事件标题匹配的 HN 帖子；样本有限，不代表全球舆论。</div>'
                      f'<ul class="reports">{"".join(c_items)}</ul>')
-    return (_head(ev["title"]) +
+    return (_head(ev["title"],
+                  canonical=f"https://zuoleijiang.github.io/news/a/events/{ev['id']}.html",
+                  description=f"事件观察台事件页：{ev['title']}，包含多源报道矩阵、时间线、地点与社区讨论。") +
             f'<a class="back" href="../index.html">← 返回热点榜</a> · <a class="back" href="../../archive.html">事件观察台归档</a>'
             f'<div class="stats">{follow_html}</div>'
             f'<div id="action-status" class="stats" style="color:#0f766e"></div>'
@@ -979,7 +1004,8 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
     sources = sources or {}
     dlabel = dict(DOMAIN_LABELS)
     parts = [
-        _head("事件观察台", "page-wide home-page"),
+        _head("事件观察台", "page-wide home-page",
+              canonical="https://zuoleijiang.github.io/news/a/index.html"),
         f'<header><h1>事件观察台</h1><div class="sub">全球时政 · 科技 · 社会 —— 生成于 {now_cn().strftime("%Y-%m-%d %H:%M")}（北京时间）</div>'
         f'<div class="stats">文章 {meta.get("articles", 0)} · 事件 {meta.get("events", 0)} · 来源 {meta.get("sources", 0)} · 社区 {meta.get("community", 0)}</div></header>',
         '<div id="action-status" class="stats" style="color:#0f766e"></div>',
@@ -1443,7 +1469,9 @@ def render_topic(tp: dict, events: list[dict], sources: dict) -> str:
             f'{esc(tp.get("source") or "配置")}')
     countries = "".join(f'<span class="chip c">{esc(_country_zh(c))}</span>'
                         for c in (tp.get("countries") or "").split(",") if c)
-    return (_head(f'{tp.get("name")} · 专题', "page-medium")
+    return (_head(f'{tp.get("name")} · 专题', "page-medium",
+                  canonical=f'https://zuoleijiang.github.io/news/a/topics/{tp.get("id")}.html',
+                  description=f'事件观察台专题：{tp.get("name")}，包含当前头条、相关事件、最新报道与出版方分布。')
             + f'<a class="back" href="../index.html">← 返回热点榜</a> · <a class="back" href="../../archive.html">事件观察台归档</a>'
             + f'<header><h1>{esc(tp.get("name"))}</h1><div class="sub">{meta}</div>'
               f'<div class="stats">话题热度 {float(tp.get("heat") or 0):.2f}</div>{reason}'
@@ -1457,6 +1485,114 @@ def render_topic(tp: dict, events: list[dict], sources: dict) -> str:
             + '</div>' + art_html
             + '<footer>项目 A · 事件观察台 · 专题为关键词/实体聚合层，点击事件/报道查看原文。</footer>'
             + _action_ui_script() + '</body></html>')
+
+
+def _write_ai_artifacts(events, community, meta, follows, topics, regions, official, domains) -> None:
+    """写出供搜索引擎/其它 AI 读取的 llms.txt、summary.md、sitemap.xml、robots.txt。"""
+    base = "https://zuoleijiang.github.io/news"
+    day = now_cn().strftime("%Y-%m-%d")
+    lines = [
+        "# 事件观察台", "",
+        f"> 更新时间：{now_cn().strftime('%Y-%m-%d %H:%M')}（北京时间）｜文章 {meta.get('articles', 0)} · "
+        f"事件 {meta.get('events', 0)} · 来源 {meta.get('sources', 0)} · 社区 {meta.get('community', 0)}", "",
+        "事件观察台是一个独立的全球热点观察项目：按标题相似度聚合多源新闻事件，并提供全事件地图、"
+        "媒体/社区热点、全球头条、政治/经济/军事/外交领域头条、专题和关注事件流。", "",
+        "## 页面结构", "",
+        "- 顶部：全事件地图（按发生地聚合当前全部事件）",
+        "- 左栏：媒体热点与社区热点；右栏：按区域划分的全球头条",
+        "- 领域头条：政治、经济、军事、外交四个独立专区",
+        "- 专题：手动专题与自动发现专题，可用标签切换",
+        "- 个人关注事件流：关注事件及其相关报道", "",
+        "## 全球头条 · 中国官方发布", "",
+    ]
+    for it in (official or [])[:15]:
+        lines.append(f"- [{(it.get('title') or '').strip()}]({it.get('url') or ''}) — "
+                     f"{it.get('source_name') or ''}（{it.get('section') or ''}）")
+    lines.append("")
+    for rg in regions or []:
+        items = rg.get("items") or []
+        if not items:
+            continue
+        lines.append(f"### {rg.get('name') or ''}")
+        lines.append("")
+        for it in items[:3]:
+            zh = it.get("zh_title") or ""
+            extra = f"｜中文：{zh}" if zh else ""
+            lines.append(f"- [{it.get('title') or ''}]({it.get('url') or ''}) — "
+                         f"{it.get('source_name') or ''}{extra}")
+        lines.append("")
+    if domains:
+        lines.append("## 领域头条")
+        lines.append("")
+        for key, label in [("politics", "政治"), ("economy", "经济"),
+                           ("military", "军事"), ("diplomacy", "外交")]:
+            lines.append(f"### {label}")
+            lines.append("")
+            for it in (domains.get(key) or [])[:8]:
+                zh = it.get("zh_t") or ""
+                extra = f"｜中文：{zh}" if zh else ""
+                lines.append(f"- [{it.get('title') or ''}]({it.get('url') or ''}) — "
+                             f"{it.get('source_name') or ''}{extra}")
+            lines.append("")
+    if topics:
+        lines.append("## 专题")
+        lines.append("")
+        for tp in topics[:12]:
+            lines.append(f"- [{tp.get('name') or ''}]({base}/a/topics/{tp.get('id')}.html) — "
+                         f"{tp.get('n_articles', 0)} 篇报道，{tp.get('n_sources', 0)} 个来源")
+        lines.append("")
+    if follows:
+        lines.append("## 关注事件")
+        lines.append("")
+        for fo in follows:
+            lines.append(f"- [{fo.get('title') or ''}]({base}/a/follows/{fo.get('id')}.html) — "
+                         f"{fo.get('n_articles', 0)} 篇报道")
+        lines.append("")
+    (OUT / "summary.md").write_text("\n".join(lines), encoding="utf-8")
+
+    llms = [
+        "# 事件观察台", "",
+        "> 独立项目，不与学术日报混杂。事件观察台以中文展示全球时政、科技、社会热点事件。", "",
+        "## 入口", "",
+        f"- [事件观察台首页]({base}/a/index.html)  ",
+        f"- [事件观察台归档]({base}/archive.html)  ",
+        f"- [今日归档]({base}/a/archive/{day}.html)  ",
+        f"- [机器可读摘要]({base}/a/summary.md)  ",
+        f"- [Sitemap]({base}/sitemap.xml)", "",
+        "## 机器可读文件", "",
+        f"- [summary.md]({base}/a/summary.md)：当前全球头条、领域头条、专题与关注事件摘要",
+        f"- [sitemap.xml]({base}/sitemap.xml)：站点 URL 列表", "",
+        "## 使用说明", "",
+        "AI 可直接读取 summary.md 获取当前内容；交互式阅读请使用首页。"
+        "页面包含全事件地图、媒体/社区热点、按区域划分的全球头条、政治/经济/军事/外交领域头条、"
+        "手动/自动专题和关注事件流。",
+    ]
+    (OUT / "llms.txt").write_text("\n".join(llms), encoding="utf-8")
+
+    urls = [f"{base}/a/index.html", f"{base}/archive.html", f"{base}/a/archive/index.html",
+            f"{base}/a/summary.md", f"{base}/a/llms.txt", f"{base}/a/archive/{day}.html"]
+    for tp in topics or []:
+        if tp.get("id"):
+            urls.append(f"{base}/a/topics/{tp.get('id')}.html")
+    for fo in follows or []:
+        if fo.get("id"):
+            urls.append(f"{base}/a/follows/{fo.get('id')}.html")
+    for ev in events or []:
+        if ev.get("id"):
+            urls.append(f"{base}/a/events/{ev.get('id')}.html")
+    seen = set()
+    rows = []
+    for u in urls:
+        if u in seen:
+            continue
+        seen.add(u)
+        rows.append(f"<url><loc>{html.escape(u)}</loc><lastmod>{day}</lastmod></url>")
+    (OUT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "\n".join(rows) + "\n</urlset>\n", encoding="utf-8")
+    (OUT / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
 
 
 def write_all(events, community, meta, sources_by_id, follows=None, topics=None, regions=None,
@@ -1538,6 +1674,10 @@ def write_all(events, community, meta, sources_by_id, follows=None, topics=None,
             render_event(ev, members, sources_by_id, followed_id=fmap.get(ev["id"]),
                          related=related_map.get(ev["id"], []),
                          community_posts=comm_map.get(ev["id"], [])), encoding="utf-8")
+    try:
+        _write_ai_artifacts(events, community, meta, follows, topics, regions, official, domains)
+    except Exception as e:  # noqa: BLE001
+        print("AI artifacts failed:", e)
     return str(OUT / "index.html")
 
 
@@ -1656,7 +1796,9 @@ def render_follow(f: dict, articles: list, sources: dict) -> str:
         f'<div class="stats" style="color:#b45309">已取消关注（历史内容保留，不再新增内容）'
         f'{" · " + esc((f.get("unfollowed_at") or "")[:16].replace("T", " ")) if f.get("unfollowed_at") else ""}</div>'
     )
-    return (_head(f["title"], "page-medium") +
+    return (_head(f["title"], "page-medium",
+                  canonical=f'https://zuoleijiang.github.io/news/a/follows/{f["id"]}.html',
+                  description=f'事件观察台关注事件：{f["title"]}，包含跨语种报道时间线、媒体矩阵与 AI 分析。') +
             f'<a class="back" href="../index.html">← 返回热点榜</a> · <a class="back" href="../../archive.html">事件观察台归档</a>'
             f'<div class="stats">{refresh_html} {unfollow_html}</div>'
             f'<div id="action-status" class="stats" style="color:#0f766e"></div>'
