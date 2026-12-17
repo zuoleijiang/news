@@ -26,7 +26,8 @@ OFFICIAL_SECTIONS = [
     ("军事", ["军事", "国防", "海军", "空军", "导弹", "演训", "军演", "边防", "部队", "军队",
               "武器", "军机", "军舰"]),
 ]
-SECTION_QUOTA = {label: (4 if label == "时政" else 1) for label, _ in OFFICIAL_SECTIONS}
+SECTION_QUOTA = {label: (4 if label == "时政" else (2 if label == "军事" else 1))
+                 for label, _ in OFFICIAL_SECTIONS}
 
 
 def _norm_title(title: str) -> str:

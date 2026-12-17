@@ -8,7 +8,7 @@ from src.topics import build_topics
 from src.regions import build_regions
 from src.localize import attach as attach_localizations, attach_all_titles
 from src.official import build_official, build_source_health
-from src.military import build_military
+from src.domain_headlines import build_domain_headlines
 from src.topic_brief import attach_briefs
 
 
@@ -33,7 +33,7 @@ def main() -> None:
     attach_briefs(conn, topics, max_new=0)
     print(write_all(events, community, meta, sources, follows, topics, regions,
                     official=build_official(conn), health=build_source_health(conn),
-                    military=build_military(conn)))
+                    domains=build_domain_headlines(conn)))
     for row in conn.execute("SELECT * FROM followed_events").fetchall():
         f = dict(row)
         arts = [dict(r) for r in conn.execute(

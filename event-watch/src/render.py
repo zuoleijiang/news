@@ -182,6 +182,17 @@ body.page-medium{max-width:980px}
 @media (max-width:640px){.page-jumps{right:10px;bottom:12px}.page-jump{padding:6px 8px;font-size:11px}}
 .global-group details.region-more{margin:2px 0 0}
 .global-group details.region-more summary{font-size:11px}
+.domain-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0 4px}
+.domain-card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:12px 14px;
+             box-shadow:0 1px 2px rgba(15,23,42,.03)}
+.domain-card h3{margin:0 0 6px;font-size:14px;color:#0f172a;letter-spacing:0}
+.domain-item{padding:7px 0;border-bottom:1px dashed #e2e8f0}
+.domain-item:last-child{border-bottom:0}
+.domain-item .gt{font-size:13px;line-height:1.45;font-weight:600}
+.domain-item .gt a{color:#1e293b}
+.domain-item .gm{font-size:10.8px;color:#94a3b8;margin-top:2px}
+.domain-item .gtr{font-size:11.5px;color:#475569;margin-top:3px;line-height:1.45}
+@media (max-width:760px){.domain-grid{grid-template-columns:1fr}}
 .region-more{margin:8px 0 0}
 .region-more summary{font-size:12.5px;color:#0f766e}
 .region-list{display:grid;gap:8px;margin-top:6px}
@@ -959,12 +970,12 @@ def _hot_map_svg(events: list[dict], base: str = "world.svg", events_prefix: str
 def render_index(events: list[dict], community: list[dict], meta: dict, follows: list | None = None,
                  topics: list | None = None, regions: list | None = None,
                  official: list | None = None, health: dict | None = None,
-                 military: list | None = None, sources: dict | None = None) -> str:
+                 domains: dict | None = None, sources: dict | None = None) -> str:
     follows = follows or []
     topics = topics or []
     regions = regions or []
     official = official or []
-    military = military or []
+    domains = domains or {}
     sources = sources or {}
     dlabel = dict(DOMAIN_LABELS)
     parts = [
@@ -1063,26 +1074,6 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
             "n_sources": len({x.get("source") for x in off_items if x.get("source")}),
             "n_langs": 1, "official": True,
         })
-    if military:
-        mitems, seen_mil = [], set()
-        for it in military:
-            key = (it.get("title") or "").strip().lower()
-            if not key or key in seen_mil:
-                continue
-            seen_mil.add(key)
-            mitems.append({
-                "title": it.get("title") or "", "url": it.get("url") or "",
-                "source": it.get("source_name") or it.get("source") or "",
-                "published": it.get("published") or "",
-                "zh_t": it.get("zh_t") or it.get("zh_title") or "", "aggregate": False,
-            })
-        if mitems:
-            global_groups.append({
-                "name": "军事与安全", "items": mitems, "visible": 2,
-                "n_sources": len({x.get("source") for x in mitems if x.get("source")}),
-                "n_langs": len({it.get("lang") for it in military if it.get("lang")}),
-                "official": False, "military": True,
-            })
     for rg in regions:
         items, seen_rg = [], set()
         for it in rg.get("items") or []:
@@ -1103,11 +1094,10 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
                 "official": False,
             })
     official_groups = [g for g in global_groups if g.get("official")]
-    military_groups = [g for g in global_groups if g.get("military")]
-    other_groups = [g for g in global_groups if not g.get("official") and not g.get("military")]
+    other_groups = [g for g in global_groups if not g.get("official")]
     other_groups.sort(key=lambda g: max((x.get("published") or "" for x in g["items"]), default=""),
                       reverse=True)
-    global_groups = official_groups + military_groups + other_groups
+    global_groups = official_groups + other_groups
 
     right = ['<section class="home-col panel">', '<h2 id="global-headlines">全球头条</h2>',
              '<div class="stats">按区域划分；每条标注媒体来源，外文标题附中文翻译。</div>']
@@ -1130,6 +1120,30 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
         right.append('<div class="empty">暂无全球头条。</div>')
     right.append('</section>')
     parts.append('<div class="home-grid">' + "".join(left + right) + '</div>')
+
+    # 领域专区：政治 / 经济 / 军事 / 外交各自独立展示媒体头条
+    if domains:
+        parts.append('<div class="section-head"><h2 id="field-headlines">领域头条</h2>'
+                     '<span class="sub">政治 · 经济 · 军事 · 外交</span></div>')
+        parts.append('<div class="domain-grid">')
+        for key, label in [("politics", "政治"), ("economy", "经济"),
+                           ("military", "军事"), ("diplomacy", "外交")]:
+            items = domains.get(key) or []
+            parts.append(f'<section class="domain-card"><h3>{label}头条</h3>')
+            if not items:
+                parts.append('<div class="empty">暂无该领域头条。</div>')
+            for it in items[:8]:
+                has_zh = bool(it.get("zh_t")) or _has_cjk(it.get("title") or "")
+                skip = ' data-tr-skip="1"' if has_zh else ""
+                parts.append(
+                    f'<div class="domain-item"{skip}><div class="gt">'
+                    f'<a href="{esc(it.get("url"))}" target="_blank" rel="noopener">'
+                    f'{esc(it.get("title"), 150)}</a></div>'
+                    f'<div class="gm"><span class="src-name">{esc(it.get("source_name") or "未知来源")}</span> · '
+                    f'{esc(_fmt_local(it.get("published")))} 北京时间</div>'
+                    f'{_gtr_html(it.get("zh_t") or "", it.get("title") or "")}</div>')
+            parts.append('</section>')
+        parts.append('</div>')
 
     def topic_card(tp):
         head_parts = []
@@ -1446,17 +1460,18 @@ def render_topic(tp: dict, events: list[dict], sources: dict) -> str:
 
 
 def write_all(events, community, meta, sources_by_id, follows=None, topics=None, regions=None,
-              official=None, health=None, military=None) -> str:
+              official=None, health=None, domains=None) -> str:
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "world.svg").write_text(_world_svg(), encoding="utf-8")
+    domain_items = [it for items in (domains or {}).values() for it in items]
     try:
         from .global_translate import attach_global_titles
-        attach_global_titles(official, regions, military)
+        attach_global_titles(official, regions, domain_items)
     except Exception as e:  # noqa: BLE001
         print("global title translation failed:", e)
     (OUT / "index.html").write_text(
         render_index(events, community, meta, follows, topics, regions, official, health,
-                     military=military, sources=sources_by_id), encoding="utf-8")
+                     domains=domains, sources=sources_by_id), encoding="utf-8")
     from .common import db
     try:
         fmap = {r["seed_event_id"]: r["id"] for r in db().execute(

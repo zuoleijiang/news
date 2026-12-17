@@ -37,6 +37,16 @@ def is_soft(title: str, summary: str = "") -> bool:
     return _hit((title or "") + " " + (summary or ""), policy().get("soft_keywords") or [])
 
 
+def has_feature_keywords(title: str, summary: str = "") -> bool:
+    return _hit((title or "") + " " + (summary or ""),
+                policy().get("military_feature_keywords") or [])
+
+
+def count_keywords(title: str, summary: str, words: list[str]) -> int:
+    text = (title or "") + " " + (summary or "")
+    return sum(1 for w in words or [] if _hit(text, [w]))
+
+
 def is_hard(title: str, summary: str = "") -> bool:
     return _hit((title or "") + " " + (summary or ""), policy().get("hard_keywords") or [])
 
@@ -95,4 +105,8 @@ def official_item_allowed(source_id: str, section: str, title: str, summary: str
         return False
     if not is_national_official(title, summary, heat, n_sources):
         return False
-    return not is_soft(title, summary)
+    if is_soft(title, summary):
+        return False
+    if section == "军事" and not military_item_allowed(title, summary):
+        return False
+    return True

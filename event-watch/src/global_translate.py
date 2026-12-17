@@ -66,7 +66,7 @@ def _translate(title: str):
         return ""
 
 
-def attach_global_titles(official, regions, military=None, max_new: int = 120) -> None:
+def attach_global_titles(official, regions, extra_items=None, max_new: int = 120) -> None:
     _load()
     changed = False
     before = len(_CACHE)
@@ -89,7 +89,7 @@ def attach_global_titles(official, regions, military=None, max_new: int = 120) -
     for rg in regions or []:
         for it in rg.get("items") or []:
             put(it, "zh_title")
-    for it in military or []:
+    for it in extra_items or []:
         put(it, "zh_t")
     if changed:
         _save()

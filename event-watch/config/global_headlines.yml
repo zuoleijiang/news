@@ -83,6 +83,7 @@ official_allowed_sections:
   - 时政
   - 国际
   - 经济
+  - 军事
   - 科技
 official_excluded_sources:
   - people_scitech
@@ -808,3 +809,264 @@ military_feature_keywords:
   - 文艺
   - 演出
   - 与时间赛跑
+  - gift
+  - gifts
+  - souvenir
+  - goodie
+  - first lady
+  - outfit
+  - dress
+  - photo
+  - video
+  - trivia
+  - fun facts
+  - 礼物
+  - 纪念品
+  - 花絮
+  - 趣闻
+  - подарок
+  - подарили
+  - подарок
+  - подарили
+  - сувенир
+  - не сразу
+  - наряд
+  - платье
+
+# 领域专区关键词（用于政治/经济/军事/外交四个独立专区）。
+domain_keywords:
+  politics:
+    - election
+    - president
+    - prime minister
+    - government
+    - minister
+    - parliament
+    - congress
+    - senate
+    - policy
+    - security
+    - border
+    - strike
+    - protest
+    - coup
+    - 选举
+    - 总统
+    - 总理
+    - 首相
+    - 政府
+    - 议会
+    - 政策
+    - 安全
+    - 边境
+    - 抗议
+    - 政变
+    - выборы
+    - выборах
+    - избирател
+    - президент
+    - правительств
+    - парламент
+    - политик
+    - protesta
+    - gobierno
+    - elecciones
+    - président
+    - gouvernement
+    - élection
+    - gouvernement
+    - gouvernement
+    - 選挙
+    - 大統領
+    - 政府
+    - 議会
+    - 선거
+    - 대통령
+    - 정부
+    - 의회
+    - انتخابات
+    - حكومة
+    - رئيس
+  economy:
+    - economy
+    - economic
+    - inflation
+    - central bank
+    - budget
+    - debt
+    - oil
+    - gas
+    - energy
+    - trade
+    - tariff
+    - market
+    - finance
+    - business
+    - investment
+    - exports
+    - imports
+    - gdp
+    - growth
+    - recession
+    - 经济
+    - 贸易
+    - 关税
+    - 通胀
+    - 央行
+    - 预算
+    - 债务
+    - 石油
+    - 天然气
+    - 能源
+    - 金融
+    - 市场
+    - 投资
+    - 出口
+    - 进口
+    - 财政
+    - 企业
+    - 就业
+    - 产业
+    - экономик
+    - инфляц
+    - бюджет
+    - нефть
+    - энерг
+    - торгов
+    - рынок
+    - economía
+    - inflación
+    - petróleo
+    - economía
+    - commerce
+    - économie
+    - pétrole
+    - 経済
+    - 貿易
+    - 関税
+    - 市場
+    - 경제
+    - 무역
+    - 관세
+    - 시장
+    - اقتصاد
+    - نفط
+    - طاقة
+    - تجارة
+  military:
+    - war
+    - conflict
+    - military
+    - defense
+    - defence
+    - army
+    - navy
+    - air force
+    - missile
+    - weapon
+    - weapons
+    - troops
+    - deployment
+    - exercise
+    - wargame
+    - drone
+    - drones
+    - nuclear weapon
+    - nuclear submarine
+    - nuclear missile
+    - submarine
+    - warship
+    - fighter jet
+    - aircraft carrier
+    - artillery
+    - airstrike
+    - ceasefire
+    - nato
+    - pentagon
+    - procurement
+    - 军事
+    - 国防
+    - 军队
+    - 海军
+    - 空军
+    - 陆军
+    - 火箭军
+    - 演习
+    - 演训
+    - 军演
+    - 导弹
+    - 战机
+    - 舰艇
+    - 航母
+    - 潜艇
+    - 武器装备
+    - 部队
+    - 战区
+    - 战备
+    - 空袭
+    - 冲突
+    - 停火
+    - 军费
+    - 国防预算
+    - 军事行动
+    - 联合军演
+    - 维和
+    - 军工
+    - 武器采购
+    - войн
+    - армия
+    - военн
+    - ракет
+    - конфликт
+    - санкц
+    - guerra
+    - militar
+    - conflicto
+    - guerre
+    - militaire
+    - conflit
+    - 戦争
+    - 軍事
+    - 軍隊
+    - 戦争
+    - 전쟁
+    - 군사
+    - 군대
+    - حرب
+    - جيش
+    - عسكري
+    - صاروخ
+  diplomacy:
+    - diplomacy
+    - diplomatic
+    - summit
+    - foreign minister
+    - ambassador
+    - treaty
+    - bilateral
+    - talks
+    - visit
+    - united nations
+    - 外交
+    - 峰会
+    - 外长
+    - 大使
+    - 条约
+    - 双边
+    - 会谈
+    - 访问
+    - 联合国
+    - дипломат
+    - саммит
+    - переговор
+    - дипломатия
+    - cumbre
+    - diplomacia
+    - diplomatie
+    - sommet
+    - 外交
+    - 首脳会談
+    - 외교
+    - 정상회담
+    - دبلوماسية
+    - قمة
