@@ -211,6 +211,50 @@ body.page-medium{max-width:980px}
 @media (max-width:700px){.global-map .map-layout{grid-template-columns:1fr}.global-map .map-side{position:static;max-height:none}
 .topic-grid{grid-template-columns:1fr}}
 @media (max-width:640px){.map-layout{grid-template-columns:1fr}.map-side{position:static;max-height:none}}
+
+/* ---- 排版自检修复：4 级文字层级、统一卡片间距、可访问性与响应式 ---- */
+:root{--meta:#64748b;--meta-strong:#475569;--card-pad:12px 14px}
+h1{font-size:22px}
+h2{font-size:17px}
+.panel h2{font-size:17px}
+.stats,.sub{color:var(--meta)}
+.panel .ev .m{font-size:12px;line-height:1.5}
+.global-item .gm,.domain-item .gm,.region-meta,.region-block .rmeta,.region-card .rim,.region-card .rmeta{
+  font-size:12px;color:var(--meta);line-height:1.5;white-space:normal}
+.src-name{font-size:12px}
+.src-tag{font-size:12px;line-height:1.5;padding:1px 6px;white-space:normal;max-width:100%}
+.gtr,.domain-item .gtr{font-size:12px;line-height:1.5}
+.empty{color:var(--meta)}
+.follow-note,.follow-fallback,.nav-label{color:var(--meta)}
+.nav-label{font-size:12px}
+.rsum{font-size:12px;color:var(--meta)}
+.global-item .gt,.domain-item .gt,.topic-grid .ev .t{font-size:14px}
+.domain-card h3{font-size:12px;font-weight:700;color:var(--meta-strong);letter-spacing:.3px;margin:0 0 8px}
+.region-badge{font-size:12px}
+.panel,.domain-card,.topic-grid .ev,.stream-card{padding:12px 14px}
+.global-group{padding:10px}
+.global-item{padding:7px 0}
+.domain-item{padding:8px 0}
+.tr-btn{min-height:32px;display:inline-flex;align-items:center;padding:4px 9px}
+.topic-tab{min-height:32px}
+.page-jump{min-height:32px;padding:8px 11px}
+details summary{padding:5px 0;font-size:12px}
+.global-group details.region-more summary{font-size:12px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{
+  outline:2px solid #0f766e;outline-offset:2px}
+.global-item .gt a,.domain-item .gt a,.topic-grid .m a,.ev .t,.gtr,.src-tag{
+  overflow-wrap:anywhere;word-break:break-word}
+.topic-headline{display:flex;align-items:flex-start;gap:4px}
+.topic-headline .src-tag{flex:0 0 auto}
+.topic-headline a{flex:1 1 auto;min-width:0}
+.domain-more{margin-top:6px;border-top:1px dashed #e2e8f0;padding-top:4px}
+.domain-more summary{font-size:12px;color:#0f766e;padding:6px 0}
+@media (max-width:700px){
+  .global-map .map-side{max-height:260px;overflow:auto}
+}
+@media (max-width:640px){
+  .tr-btn,.page-jump{min-height:40px}
+}
 """
 
 
@@ -1158,16 +1202,24 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
             parts.append(f'<section class="domain-card"><h3>{label}头条</h3>')
             if not items:
                 parts.append('<div class="empty">暂无该领域头条。</div>')
-            for it in items[:8]:
+            def _domain_item_html(it):
                 has_zh = bool(it.get("zh_t")) or _has_cjk(it.get("title") or "")
                 skip = ' data-tr-skip="1"' if has_zh else ""
-                parts.append(
+                return (
                     f'<div class="domain-item"{skip}><div class="gt">'
                     f'<a href="{esc(it.get("url"))}" target="_blank" rel="noopener">'
                     f'{esc(it.get("title"), 150)}</a></div>'
                     f'<div class="gm"><span class="src-name">{esc(it.get("source_name") or "未知来源")}</span> · '
                     f'{esc(_fmt_local(it.get("published")))} 北京时间</div>'
                     f'{_gtr_html(it.get("zh_t") or "", it.get("title") or "")}</div>')
+            for it in items[:4]:
+                parts.append(_domain_item_html(it))
+            rest = items[4:]
+            if rest:
+                parts.append(f'<details class="domain-more"><summary>更多 {len(rest)} 条</summary>')
+                for it in rest:
+                    parts.append(_domain_item_html(it))
+                parts.append('</details>')
             parts.append('</section>')
         parts.append('</div>')
 
@@ -1180,9 +1232,9 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
             extra = ((f'<div class="tr">中文：{esc(zh_t)}</div>' if zh_t else "")
                      + (f'<div class="rsum">{esc(zh_s)}</div>' if zh_s else ""))
             head_parts.append(
-                f'<div class="m">· <span class="src-tag">{esc(src_name)}</span>'
+                f'<div class="m"><div class="topic-headline"><span class="src-tag">{esc(src_name)}</span>'
                 f'<a href="{esc(t.get("url"))}" target="_blank" rel="noopener">'
-                f'{esc(t.get("title"), 130)}</a>{extra}</div>')
+                f'{esc(t.get("title"), 130)}</a></div>{extra}</div>')
         heads = "".join(head_parts)
         ctry = tp.get("countries") or ""
         if tp.get("followed"):
