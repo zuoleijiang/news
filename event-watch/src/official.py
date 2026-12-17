@@ -98,6 +98,15 @@ def build_official(conn, days: int = 2, limit: int = 10) -> list[dict]:
     since = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
     rows = conn.execute(
         "SELECT * FROM articles WHERE published >= ? ORDER BY published DESC", (since,)).fetchall()
+    heat_map = {}
+    try:
+        for hr in conn.execute(
+                """SELECT ea.article_id, MAX(e.heat) AS h, MAX(e.n_sources) AS ns
+                   FROM event_articles ea JOIN events e ON e.id = ea.event_id
+                   GROUP BY ea.article_id""").fetchall():
+            heat_map[hr["article_id"]] = (float(hr["h"] or 0), int(hr["ns"] or 0))
+    except Exception:  # noqa: BLE001
+        heat_map = {}
     candidates, seen, seen_urls = [], set(), set()
     for r in rows:
         sid = r["source_id"]
@@ -113,7 +122,9 @@ def build_official(conn, days: int = 2, limit: int = 10) -> list[dict]:
         if not key or key in seen or (url_key and url_key in seen_urls):
             continue
         sec = _section_of(title, r["summary"] or "")
-        if not sec or not official_item_allowed(sid, sec, title, r["summary"] or ""):
+        heat, n_sources = heat_map.get(r["id"], (0.0, 0))
+        if not sec or not official_item_allowed(sid, sec, title, r["summary"] or "",
+                                                 heat=heat, n_sources=n_sources):
             continue
         seen.add(key)
         if url_key:
@@ -121,6 +132,7 @@ def build_official(conn, days: int = 2, limit: int = 10) -> list[dict]:
         candidates.append({
             "id": r["id"], "source_id": sid, "source_name": source_name,
             "title": title, "url": r["url"] or "", "published": r["published"] or "",
+            "summary": r["summary"] or "",
             "lang": r["lang"] or "", "aggregate": sid.startswith("google_news_cn"),
             "section": sec,
         })
