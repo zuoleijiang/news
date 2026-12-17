@@ -48,6 +48,17 @@ def _read_gate() -> dict:
 
 def _daily_push_allowed(kind: str, now=None) -> bool:
     now = now or now_cn()
+    # 定时任务提前到 08:20 启动；在 08:15-08:30 之间等待到 08:30，避免调度提前或处理过快导致错过窗口
+    if now.hour == 8 and 15 <= now.minute < 30:
+        try:
+            target = now.replace(minute=30, second=0, microsecond=0)
+            wait_s = (target - now).total_seconds()
+            if 0 < wait_s <= 15 * 60:
+                log(f"waiting for daily 08:30 window ({wait_s:.0f}s)")
+                time.sleep(wait_s + 1)
+                now = now_cn()
+        except Exception as e:  # noqa: BLE001
+            log(f"daily window wait failed: {e}")
     if not (now.hour == 8 and 30 <= now.minute < 60):
         log(f"feishu {kind} skipped: outside daily 08:30 window ({now.strftime('%H:%M')})")
         return False
