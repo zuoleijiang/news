@@ -1,0 +1,20 @@
+# 事件观察台
+
+> 独立项目，不与学术日报混杂。事件观察台以中文展示全球时政、科技、社会热点事件。
+
+## 入口
+
+- [事件观察台首页](https://zuoleijiang.github.io/news/a/index.html)  
+- [事件观察台归档](https://zuoleijiang.github.io/news/archive.html)  
+- [今日归档](https://zuoleijiang.github.io/news/a/archive/2026-12-17.html)  
+- [机器可读摘要](https://zuoleijiang.github.io/news/a/summary.md)  
+- [Sitemap](https://zuoleijiang.github.io/news/sitemap.xml)
+
+## 机器可读文件
+
+- [summary.md](https://zuoleijiang.github.io/news/a/summary.md)：当前全球头条、领域头条、专题与关注事件摘要
+- [sitemap.xml](https://zuoleijiang.github.io/news/sitemap.xml)：站点 URL 列表
+
+## 使用说明
+
+AI 可直接读取 summary.md 获取当前内容；交互式阅读请使用首页。页面包含全事件地图、媒体/社区热点、按区域划分的全球头条、政治/经济/军事/外交领域头条、手动/自动专题和关注事件流。

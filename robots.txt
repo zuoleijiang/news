@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://zuoleijiang.github.io/news/sitemap.xml
