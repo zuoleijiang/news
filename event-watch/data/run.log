@@ -307,3 +307,12 @@
 [2026-12-17 01:47:03] classify: {'total': 7579, 'cached': 6572, 'classified': 0, 'rule_kept': 1007, 'todo': 1007}
 [2026-12-17 01:47:21] done: {'articles': 10810, 'events': 7580, 'sources': 91, 'community': 200}
 [2026-12-17 01:47:28] feishu[test] push ok 200: {"StatusCode":0,"StatusMessage":"success","code":0,"data":{},"msg":"success"}
+[2026-12-17 01:50:03] feed fail indianexpress: GET failed https://indianexpress.com/section/india/feed/: HTTP 403
+[2026-12-17 01:50:03] media fetched: 2398 from 91 sources
+[2026-12-17 01:50:04] community fetched: 125
+[2026-12-17 01:50:04] cluster input: 8797 articles
+[2026-12-17 01:50:04] noise dropped: 191, kept: 8497
+[2026-12-17 01:50:43] events built: 7585
+[2026-12-17 01:50:44] classify: {'total': 7584, 'cached': 6563, 'classified': 0, 'rule_kept': 1021, 'todo': 1021}
+[2026-12-17 01:50:56] done: {'articles': 10827, 'events': 7585, 'sources': 91, 'community': 200}
+[2026-12-17 01:51:02] feishu[test] push ok 200: {"StatusCode":0,"StatusMessage":"success","code":0,"data":{},"msg":"success"}
