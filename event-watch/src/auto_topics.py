@@ -97,13 +97,13 @@ def refresh_auto_topics(conn, days: int = 2, limit: int = 4) -> list[dict]:
                         "anchors": [a], "terms": [], "score": n, "reason": ""})
             used_anchors.add(a)
 
-    # 让自动专题名更自然：LLM 只做命名/理由，失败时保留规则名
+    # 规则名兜底；LLM 命名只在显式开启时执行，并按 anchors + 标题样本缓存。
     if out:
         try:
             from . import llm
-            if llm.available():
-                lines = []
-                for i, x in enumerate(out, 1):
+            if llm.feature_enabled("auto_topic"):
+                inputs = []
+                for x in out:
                     samples = []
                     for r in rows:
                         ans = entity_anchors((r["title"] or "") + " " + (r["summary"] or ""))
@@ -112,16 +112,28 @@ def refresh_auto_topics(conn, days: int = 2, limit: int = 4) -> list[dict]:
                                 samples.append(r["title"])
                             if len(samples) >= 3:
                                 break
-                    lines.append(f"[{i}] 实体：{'、'.join(_label(a) for a in x['anchors'])}\n"
-                                 "标题样本：" + " | ".join(samples))
-                prompt = ("下面是自动发现的新闻候选专题（由高频共同出现的实体生成）。"
-                          "请为每个候选给出更自然、简洁的中文专题名（不超过 14 字，不要使用 ×、+、/ 等机械拼接），"
-                          "并写一句不超过 40 字的关注理由（只基于标题样本，不要编造）。"
-                          "输出 JSON 数组：[{\"i\":1,\"name\":\"...\",\"reason\":\"...\"}]，只输出 JSON。\n\n"
-                          + "\n\n".join(lines))
-                arr = llm._parse_json(llm.chat(
-                    "你是新闻编辑，负责给新闻专题起自然、简短的中文名。只输出 JSON。",
-                    prompt, max_tokens=1500, temperature=0.2))
+                    inputs.append((x, samples))
+                cache_key = llm.make_key(
+                    "auto_topic",
+                    [{"anchors": x["anchors"], "samples": samples} for x, samples in inputs],
+                    llm.MODEL, llm.PROMPT_VERSION["auto_topic"])
+                arr = llm.cache_get("auto_topic", cache_key)
+                if arr is None:
+                    lines = []
+                    for i, (x, samples) in enumerate(inputs, 1):
+                        lines.append(f"[{i}] 实体：{'、'.join(_label(a) for a in x['anchors'])}\n"
+                                     "标题样本：" + " | ".join(samples))
+                    prompt = ("下面是自动发现的新闻候选专题（由高频共同出现的实体生成）。"
+                              "请为每个候选给出更自然、简洁的中文专题名（不超过 14 字，不要使用 ×、+、/ 等机械拼接），"
+                              "并写一句不超过 40 字的关注理由（只基于标题样本，不要编造）。"
+                              "输出 JSON 数组：[{\"i\":1,\"name\":\"...\",\"reason\":\"...\"}]，只输出 JSON。\n\n"
+                              + "\n\n".join(lines))
+                    arr = llm._parse_json(llm.chat(
+                        "你是新闻编辑，负责给新闻专题起自然、简短的中文名。只输出 JSON。",
+                        prompt, max_tokens=1500, temperature=0.2, feature="auto_topic"))
+                    if isinstance(arr, list):
+                        llm.cache_set("auto_topic", cache_key, arr, model=llm.MODEL,
+                                      prompt_version=llm.PROMPT_VERSION["auto_topic"], ttl_days=30)
                 if isinstance(arr, list):
                     for item in arr:
                         if not isinstance(item, dict):

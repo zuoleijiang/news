@@ -8,14 +8,14 @@ from . import llm
 from .common import log
 
 
-def attach_briefs(conn, topics, max_new: int = 6) -> int:
+def attach_briefs(conn, topics, max_new: int = 0) -> int:
     try:
         cache = {r["topic_id"]: {"brief": r["brief"], "model": r["model"]} for r in conn.execute(
             "SELECT topic_id, brief, model FROM topic_briefs").fetchall()}
     except Exception:  # noqa: BLE001
         cache = {}
     current_model = getattr(llm, "MODEL", "llm") + "|v2"
-    if max_new > 0 and llm.available():
+    if max_new > 0 and llm.feature_enabled("topic_brief"):
         need = [t for t in topics if t.get("id") not in cache
                 or cache.get(t.get("id"), {}).get("model") != current_model][:max_new]
         if need:
@@ -32,7 +32,7 @@ def attach_briefs(conn, topics, max_new: int = 6) -> int:
             try:
                 arr = llm._parse_json(llm.chat(
                     "你是新闻编辑，负责专题简要分析。只输出 JSON。",
-                    prompt, max_tokens=1800, temperature=0.2))
+                    prompt, max_tokens=1800, temperature=0.2, feature="topic_brief"))
                 if isinstance(arr, list):
                     for x in arr:
                         if not isinstance(x, dict):

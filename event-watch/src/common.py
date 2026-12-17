@@ -138,6 +138,15 @@ def db() -> sqlite3.Connection:
     CREATE TABLE IF NOT EXISTS topic_briefs(
       topic_id TEXT PRIMARY KEY, brief TEXT, model TEXT, ts TEXT
     );
+    CREATE TABLE IF NOT EXISTS llm_cache(
+      feature TEXT, cache_key TEXT, payload TEXT, model TEXT, prompt_version TEXT,
+      created TEXT, expires TEXT, PRIMARY KEY(feature, cache_key)
+    );
+    CREATE TABLE IF NOT EXISTS llm_call_log(
+      id INTEGER PRIMARY KEY AUTOINCREMENT, ts TEXT, feature TEXT, model TEXT, status TEXT,
+      prompt_tokens INTEGER DEFAULT 0, completion_tokens INTEGER DEFAULT 0,
+      duration_ms INTEGER DEFAULT 0, cache_hit INTEGER DEFAULT 0, detail TEXT
+    );
     """)
     cols = {r[1] for r in conn.execute("PRAGMA table_info(events)")}
     if "domain" not in cols:
@@ -153,6 +162,8 @@ def db() -> sqlite3.Connection:
         conn.execute("ALTER TABLE followed_events ADD COLUMN active INTEGER DEFAULT 1")
     if "unfollowed_at" not in fcols:
         conn.execute("ALTER TABLE followed_events ADD COLUMN unfollowed_at TEXT")
+    if "analysis_sig" not in fcols:
+        conn.execute("ALTER TABLE followed_events ADD COLUMN analysis_sig TEXT")
     ecols = {r[1] for r in conn.execute("PRAGMA table_info(events)")}
     if "n_reposts" not in ecols:
         conn.execute("ALTER TABLE events ADD COLUMN n_reposts INTEGER DEFAULT 0")

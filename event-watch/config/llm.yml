@@ -1,0 +1,10 @@
+# A 项目 LLM 策略：规则优先、有限增强。
+# 环境变量（EW_LLM_*）优先于本文件。
+master: true
+classify_mode: rules
+auto_topic_mode: rule
+follow_mode: hybrid
+analyze_mode: on_change
+topic_brief_mode: "off"
+title_mode: cache_only
+max_calls_per_run: 12

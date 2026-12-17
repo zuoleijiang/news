@@ -11,12 +11,13 @@ def _has_cjk(s: str) -> bool:
     return any("\u4e00" <= ch <= "\u9fff" for ch in (s or ""))
 
 
-def attach_all_titles(conn, events, extra=None, max_new: int = 800) -> int:
+def attach_all_titles(conn, events, extra=None, max_new: int = 0) -> int:
     """为渲染用事件标题、成员文章标题和关注事件标题补充中文译文（缓存优先）。"""
     import json
     import re
     conn.execute("CREATE TABLE IF NOT EXISTS translations("
                  "article_id TEXT PRIMARY KEY, zh_title TEXT, zh_summary TEXT, model TEXT, ts TEXT)")
+    conn.commit()
     cache = {r["article_id"]: r["zh_title"] for r in conn.execute(
         "SELECT article_id, zh_title FROM translations").fetchall()}
     seen, order = set(), []
@@ -42,8 +43,11 @@ def attach_all_titles(conn, events, extra=None, max_new: int = 800) -> int:
         if fo.get("id"):
             add("fo:" + str(fo["id"]), fo.get("title") or "")
 
-    need = order[:max_new]
-    if need and llm.available():
+    if max_new <= 0:
+        need = []
+    else:
+        need = order[:max_new]
+    if need and llm.feature_enabled("title_translate"):
         from datetime import datetime, timezone
         for start in range(0, len(need), 50):
             chunk = need[start:start + 50]
@@ -54,7 +58,7 @@ def attach_all_titles(conn, events, extra=None, max_new: int = 800) -> int:
             try:
                 arr = llm._parse_json(llm.chat(
                     "你是新闻标题中文翻译编辑。只输出 JSON。", prompt,
-                    max_tokens=3000, temperature=0.1))
+                    max_tokens=3000, temperature=0.1, feature="title_translate"))
                 if isinstance(arr, list):
                     ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
                     for x in arr:
@@ -130,7 +134,7 @@ def _collect(topics, regions):
     return items, order
 
 
-def attach(conn, topics, regions, max_new: int = 20) -> int:
+def attach(conn, topics, regions, max_new: int = 0) -> int:
     """给 topics/regions 的展示条目附加 zh_title/zh_summary（缓存优先）。"""
     items, order = _collect(topics, regions)
     try:
@@ -139,7 +143,7 @@ def attach(conn, topics, regions, max_new: int = 20) -> int:
     except Exception:  # noqa: BLE001
         cache = {}
 
-    if max_new > 0 and llm.available():
+    if max_new > 0 and llm.feature_enabled("title_translate"):
         need = [items[i] for i in order if i not in cache and (items[i].get("lang") or "") != "zh"][:max_new]
         if need:
             lines = []
@@ -153,7 +157,7 @@ def attach(conn, topics, regions, max_new: int = 20) -> int:
             try:
                 arr = llm._parse_json(llm.chat(
                     "你是新闻编译编辑，负责小语种标题的中文翻译与三句内摘要。只输出 JSON。",
-                    prompt, max_tokens=2200, temperature=0.1))
+                    prompt, max_tokens=2200, temperature=0.1, feature="title_translate"))
                 if isinstance(arr, list):
                     for x in arr:
                         if not isinstance(x, dict):

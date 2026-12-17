@@ -100,6 +100,14 @@ def _clean_ids(ids, allowed):
     return out
 
 
+def _analysis_signature(fid: int, f: dict, ev: list[dict], community: list[dict]) -> str:
+    return llm.make_key(
+        "analyze", fid, f.get("title") or "",
+        [(e.get("article_id"), e.get("title") or "", e.get("summary") or "") for e in ev],
+        [(c.get("id"), c.get("title") or "") for c in community],
+        llm.MODEL, llm.PROMPT_VERSION["analyze"])
+
+
 def analyze_follow(conn, fid: int, sources: dict | None = None) -> dict:
     f = conn.execute("SELECT * FROM followed_events WHERE id = ?", (fid,)).fetchone()
     if not f:
@@ -113,6 +121,22 @@ def analyze_follow(conn, fid: int, sources: dict | None = None) -> dict:
         print("没有可分析的报道。")
         return {}
 
+    sig = _analysis_signature(fid, f, ev, community)
+    existing = None
+    if f.get("analysis"):
+        try:
+            parsed = json.loads(f["analysis"])
+            if isinstance(parsed, dict):
+                existing = parsed
+        except Exception:  # noqa: BLE001
+            existing = None
+    if f.get("analysis_sig") == sig and existing:
+        print("分析输入未变化，复用缓存。")
+        return existing
+    if not llm.feature_enabled("analyze"):
+        print("A 分析 LLM 已关闭，保留旧分析。")
+        return existing or {}
+
     ev_text = "\n".join(
         f"[{e['id']}]（{e['tier']}，{e['source']}，{e['date']}）{e['title']}\n    {e['summary']}"
         for e in ev)
@@ -121,27 +145,23 @@ def analyze_follow(conn, fid: int, sources: dict | None = None) -> dict:
     ) or "（无）"
     prompt = PROMPT.format(title=f["title"], evidence=ev_text, community=comm_text)
 
-    if not llm.available():
-        print("未配置 AD_LLM_KEY")
-        return {}
-
     txt = ""
     try:
         txt = llm.chat("你是严格的新闻事实分析编辑。只根据给定证据作答，只输出 JSON。", prompt,
-                       max_tokens=2500, temperature=0.1)
+                       max_tokens=2500, temperature=0.1, feature="analyze")
     except Exception as e:  # noqa: BLE001
         from .common import log
         log(f"analyze LLM failed fid={fid}: {e}")
         print(f"LLM 分析暂不可用，保留旧分析：{e}")
-        return {}
+        return existing or {}
     try:
         raw = llm._parse_json(txt)
     except Exception as e:  # noqa: BLE001
         print("LLM 输出不是合法 JSON:", str(e)[:120])
-        return {}
+        return existing or {}
     if not isinstance(raw, dict):
         print("LLM 输出不是 JSON 对象")
-        return {}
+        return existing or {}
 
     eids = {e["id"] for e in ev}
     cids = {c["id"] for c in community}
@@ -197,8 +217,8 @@ def analyze_follow(conn, fid: int, sources: dict | None = None) -> dict:
         "analysis": validated,
         "community": community,
     }
-    conn.execute("UPDATE followed_events SET analysis = ?, last_analysis = ? WHERE id = ?",
-                 (json.dumps(payload, ensure_ascii=False), payload["generated"], fid))
+    conn.execute("UPDATE followed_events SET analysis = ?, last_analysis = ?, analysis_sig = ? WHERE id = ?",
+                 (json.dumps(payload, ensure_ascii=False), payload["generated"], sig, fid))
     conn.commit()
 
     # 重渲染关注页

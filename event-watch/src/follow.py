@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 from datetime import datetime, timedelta, timezone
@@ -55,6 +56,52 @@ def _anchor_titles(title: str, titles: list[str], k: int = 3) -> list[str]:
     return out
 
 
+def _rule_keywords(title: str, titles: list[str]) -> dict:
+    """无 LLM 时的关键词兜底：直接用种子标题的实体/词干。"""
+    words = []
+    for t in [title] + list(titles or []):
+        for w in sorted(tokens(t or "")):
+            w = str(w).strip().lower()
+            if len(w) < 2 or w.isdigit() or w in words:
+                continue
+            words.append(w)
+            if len(words) >= 24:
+                break
+        if len(words) >= 24:
+            break
+    return {"rule": words} if words else {}
+
+
+def _rule_prejudge(a: dict) -> dict | None:
+    """规则高置信候选直接接收；其余才交给 LLM（hybrid 模式）。"""
+    hits = int(a.get("_hits") or 0)
+    sim = float(a.get("_sim") or 0.0)
+    if hits >= 4 or sim >= 0.50:
+        return {"same": True, "conf": 0.90, "why": "规则高置信"}
+    if hits >= 2 and sim >= 0.35:
+        return {"same": True, "conf": 0.78, "why": "规则标题+关键词"}
+    return None
+
+
+def _verdict_key(fid: int, f_title: str, seed_titles: list[str], a: dict) -> str:
+    return llm.make_key(
+        "follow_judge", fid, f_title or "", sorted(seed_titles or []), a.get("id"),
+        a.get("title") or "", a.get("summary") or "", llm.MODEL,
+        llm.PROMPT_VERSION["follow_judge"])
+
+
+def _add_verdict(conn, fid: int, a: dict, v: dict, source: str) -> int:
+    try:
+        conf = float(v.get("conf") or 0)
+    except (TypeError, ValueError):
+        conf = 0.0
+    if not v.get("same") or conf < 0.6:
+        return 0
+    cur = conn.execute("INSERT OR IGNORE INTO followed_articles VALUES (?,?,?,?,?)",
+                       (fid, a["id"], conf, source, _now()))
+    return int(cur.rowcount or 0)
+
+
 def add(conn, event_id: str) -> int | None:
     ev = conn.execute("SELECT * FROM events WHERE id = ?", (event_id,)).fetchone()
     if not ev:
@@ -75,11 +122,13 @@ def add(conn, event_id: str) -> int | None:
            WHERE ea.event_id = ? ORDER BY a.published""", (event_id,)).fetchall()]
     titles = _anchor_titles(ev["title"], [a["title"] for a in arts])
     keywords = {}
-    if llm.available():
+    if llm.feature_enabled("follow_keywords"):
         try:
             keywords = llm.expand_keywords(ev["title"], titles)
         except Exception as e:  # noqa: BLE001
             log(f"expand_keywords failed: {e}")
+    if not keywords:
+        keywords = _rule_keywords(ev["title"], titles)
     cur = conn.execute(
         """INSERT INTO followed_events(title, seed_event_id, keywords, seed_articles, created, last_refresh)
            VALUES (?,?,?,?,?,?)""",
@@ -179,14 +228,17 @@ def refresh(conn, fid: int, days: int = 7, max_cand: int = 30, batch: int = 8,
     seed_titles = _anchor_titles(f["title"], [a["title"] for a in seed_rows])
 
     keywords = json.loads(f["keywords"] or "{}")
-    if not keywords and llm.available():
-        try:
-            keywords = llm.expand_keywords(f["title"], seed_titles)
-            conn.execute("UPDATE followed_events SET keywords = ? WHERE id = ?",
-                         (json.dumps(keywords, ensure_ascii=False), fid))
-            conn.commit()
-        except Exception as e:  # noqa: BLE001
-            log(f"expand_keywords failed: {e}")
+    if not keywords:
+        if llm.feature_enabled("follow_keywords"):
+            try:
+                keywords = llm.expand_keywords(f["title"], seed_titles)
+            except Exception as e:  # noqa: BLE001
+                log(f"expand_keywords failed: {e}")
+        if not keywords:
+            keywords = _rule_keywords(f["title"], seed_titles)
+        conn.execute("UPDATE followed_events SET keywords = ? WHERE id = ?",
+                     (json.dumps(keywords, ensure_ascii=False), fid))
+        conn.commit()
 
     since = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
     rows = [dict(r) for r in conn.execute(
@@ -218,23 +270,70 @@ def refresh(conn, fid: int, days: int = 7, max_cand: int = 30, batch: int = 8,
     scored.sort(key=lambda x: x["_score"], reverse=True)
     cands = scored[:max_cand]
     added = 0
-    if cands and llm.available():
-        for i in range(0, len(cands), batch):
-            chunk = cands[i:i + batch]
-            try:
-                verdicts = llm.judge_candidates(f["title"], seed_titles, chunk)
-            except Exception as e:  # noqa: BLE001
-                log(f"judge failed: {e}")
-                continue
-            for v in verdicts:
-                idx = v["i"] - 1
-                if not (0 <= idx < len(chunk)):
+    if cands:
+        conn.commit()
+        mode = llm.follow_mode()
+        decisions = []
+        pending = []
+        for a in cands:
+            if mode != "full":
+                rv = _rule_prejudge(a)
+                if rv:
+                    decisions.append((a, rv, "rule"))
                     continue
-                if v["same"] and v["conf"] >= 0.6:
-                    a = chunk[idx]
-                    conn.execute("INSERT OR IGNORE INTO followed_articles VALUES (?,?,?,?,?)",
-                                 (fid, a["id"], float(v["conf"]), "llm", _now()))
-                    added += 1
+            ckey = _verdict_key(fid, f["title"], seed_titles, a)
+            cached = llm.cache_get("follow_judge", ckey)
+            if isinstance(cached, dict) and "same" in cached:
+                decisions.append((a, cached, "llm"))
+            else:
+                pending.append((a, ckey))
+
+        for a, v, src in decisions:
+            added += _add_verdict(conn, fid, a, v, src)
+        conn.commit()
+
+        if pending and llm.feature_enabled("follow_judge"):
+            try:
+                max_batches = max(0, int(os.environ.get("EW_LLM_JUDGE_MAX_PER_FOLLOW", "2")))
+            except (TypeError, ValueError):
+                max_batches = 2
+            batches = 0
+            for start in range(0, len(pending), batch):
+                if batches >= max_batches or llm.budget_left() <= 0:
+                    break
+                chunk_pending = pending[start:start + batch]
+                chunk = [a for a, _ in chunk_pending]
+                try:
+                    verdicts = llm.judge_candidates(f["title"], seed_titles, chunk)
+                except (llm.LLMDisabled, llm.BudgetExceeded) as e:
+                    log(f"judge stopped: {e}")
+                    break
+                except Exception as e:  # noqa: BLE001
+                    log(f"judge failed: {e}")
+                    batches += 1
+                    continue
+                batches += 1
+                payloads = []
+                for v in verdicts:
+                    try:
+                        idx = int(v.get("i")) - 1
+                    except (TypeError, ValueError):
+                        continue
+                    if not (0 <= idx < len(chunk_pending)):
+                        continue
+                    a, ckey = chunk_pending[idx]
+                    payloads.append((a, ckey, {
+                        "same": bool(v.get("same")), "conf": float(v.get("conf") or 0),
+                        "why": str(v.get("why") or "")[:200],
+                    }))
+                # 先写独立缓存连接，再写主连接并提交，避免两个连接同时持有写锁。
+                for a, ckey, payload in payloads:
+                    llm.cache_set("follow_judge", ckey, payload, model=llm.MODEL,
+                                  prompt_version=llm.PROMPT_VERSION["follow_judge"], ttl_days=14)
+                for a, ckey, payload in payloads:
+                    added += _add_verdict(conn, fid, a, payload, "llm")
+                conn.commit()
+
     conn.execute("UPDATE followed_events SET last_refresh = ? WHERE id = ?", (_now(), fid))
     conn.commit()
     _render(conn, fid)
