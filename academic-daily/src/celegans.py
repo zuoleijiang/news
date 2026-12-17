@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import html
+import json
+import os
 import re
 import sys
 from datetime import datetime
@@ -181,10 +183,17 @@ def main():
     out.write_text(body, encoding="utf-8")
     print("HTML:", out)
     try:
-        from . import push as push_mod
-        push_mod.send_zhang(selected, stats_all, day=day)
+        (OUT / f"celegans-{day}.json").write_text(json.dumps(
+            {"day": day, "items": selected, "stats": stats_all},
+            ensure_ascii=False, indent=1, default=str), encoding="utf-8")
     except Exception as e:  # noqa: BLE001
-        log(f"zhang stable push failed: {e}")
+        log(f"celegans json write failed: {e}")
+    if os.environ.get("AD_NO_PUSH") != "1":
+        try:
+            from . import push as push_mod
+            push_mod.send_zhang(selected, stats_all, day=day)
+        except Exception as e:  # noqa: BLE001
+            log(f"zhang stable push failed: {e}")
     print("selected", len(selected), {d: sum(1 for r in selected if r.get("domain") == d) for d in ("W1", "W2", "W3")})
 
 
