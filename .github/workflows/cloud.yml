@@ -58,7 +58,7 @@ jobs:
           AD_FEISHU_WEBHOOK_ZHANG_STABLE: ${{ secrets.AD_FEISHU_WEBHOOK_ZHANG_STABLE }}
           AD_FEISHU_SECRET_ZHANG_STABLE: ${{ secrets.AD_FEISHU_SECRET_ZHANG_STABLE }}
           AD_PUSH_TARGET: test
-          FEEDBACK_ENDPOINT: https://ntfy.sh/lilab-feedback-pool-20261216-a7f3c9
+          FEEDBACK_ENDPOINT: https://api.npoint.io/b3b3139be5cf4868bdb9
         run: |
           cd event-watch
           python -m src.sync_issues
@@ -105,7 +105,7 @@ jobs:
           AD_FEISHU_SECRET_ZHANG_STABLE: ${{ secrets.AD_FEISHU_SECRET_ZHANG_STABLE }}
           AD_PUSH_TARGET: ${{ inputs.test_push == 'true' && 'test' || 'stable' }}
           AD_ALLOW_STABLE_PUSH: "1"
-          FEEDBACK_ENDPOINT: https://ntfy.sh/lilab-feedback-pool-20261216-a7f3c9
+          FEEDBACK_ENDPOINT: https://api.npoint.io/b3b3139be5cf4868bdb9
         run: |
           cd academic-daily
           python -m src.run --days 5 --top 8 --ai --push
@@ -219,40 +219,35 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install requests
-      - name: Pull ntfy feedback
+      - name: Pull npoint feedback
         env:
-          FEEDBACK_TOPIC: lilab-feedback-pool-20261216-a7f3c9
+          FEEDBACK_POOL_URL: https://api.npoint.io/b3b3139be5cf4868bdb9
         run: |
           python3 - <<'PY'
-          import os, json, pathlib, requests
-          topic = os.environ["FEEDBACK_TOPIC"]
-          r = requests.get(f"https://ntfy.sh/{topic}/json?poll=1", timeout=30)
+          import os, json, pathlib, requests, hashlib
+          url = os.environ["FEEDBACK_POOL_URL"]
+          r = requests.get(url, timeout=30)
           r.raise_for_status()
+          doc = r.json() if isinstance(r.json(), dict) else {}
+          items = doc.get("items") or []
           out = pathlib.Path("feedback/feedback.jsonl")
           seen = set()
           if out.exists():
               for line in out.read_text(encoding="utf-8", errors="ignore").splitlines():
                   try:
-                      seen.add(json.loads(line).get("id"))
+                      seen.add(str(json.loads(line).get("id")))
                   except Exception:
                       pass
           new = []
-          for line in r.text.splitlines():
-              try:
-                  ev = json.loads(line)
-              except Exception:
+          for it in items:
+              if not isinstance(it, dict):
                   continue
-              if ev.get("event") != "message":
+              mid = str(it.get("id") or "")
+              if not mid:
+                  mid = hashlib.sha1(json.dumps(it, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16]
+              if mid in seen:
                   continue
-              mid = ev.get("id")
-              if not mid or mid in seen:
-                  continue
-              payload = ev.get("message") or ""
-              try:
-                  data = json.loads(payload)
-              except Exception:
-                  data = {"raw": payload}
-              new.append({"id": mid, "time": ev.get("time"), "topic": topic, "data": data})
+              new.append({"id": mid, "data": it})
           if new:
               out.parent.mkdir(parents=True, exist_ok=True)
               with out.open("a", encoding="utf-8") as f:
