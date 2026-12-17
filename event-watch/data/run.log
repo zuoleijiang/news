@@ -381,3 +381,13 @@
 [2026-12-17 02:52:08] classify: {'total': 8478, 'cached': 6302, 'classified': 0, 'rule_kept': 2176, 'todo': 2176}
 [2026-12-17 02:52:38] done: {'articles': 12182, 'events': 8479, 'sources': 118, 'community': 200}
 [2026-12-17 02:52:38] event-watch Feishu push disabled: project A is independent
+[2026-12-17 02:55:00] feed fail indianexpress: GET failed https://indianexpress.com/section/india/feed/: HTTP 403
+[2026-12-17 02:55:19] feed fail rt_es: GET failed https://actualidad.rt.com/rss: HTTPSConnectionPool(host='actualidad-rt.com', port=443): Max retries exceeded with url: /rss (Caused by ConnectTimeoutError(<HTTPSConnection(host='actualidad-rt.com', port=443) at 0x78713866e5a0>, 'Connection to actualidad-rt.com timed out. (connect timeout=10)'))
+[2026-12-17 02:55:26] media fetched: 3311 from 118 sources
+[2026-12-17 02:55:27] community fetched: 125
+[2026-12-17 02:55:27] cluster input: 9963 articles
+[2026-12-17 02:55:28] noise dropped: 230, kept: 9618
+[2026-12-17 02:56:34] events built: 8492
+[2026-12-17 02:56:35] classify: {'total': 8491, 'cached': 6291, 'classified': 0, 'rule_kept': 2200, 'todo': 2200}
+[2026-12-17 02:57:19] done: {'articles': 12213, 'events': 8492, 'sources': 118, 'community': 200}
+[2026-12-17 02:57:26] event-watch Feishu push disabled: project A is independent
