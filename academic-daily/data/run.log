@@ -1428,3 +1428,7 @@
 [2026-12-17 01:12:55] weekly candidates: 166
 [2026-12-17 01:14:31] weekly translations: cache_entries=218
 [2026-12-17 01:14:32] feishu[test] push ok
+[2026-12-17 01:15:58] weekly feed failed 钛媒体: HTTPSConnectionPool(host='www.tmtpost.com', port=443): Read timed out. (read timeout=25)
+[2026-12-17 01:15:58] weekly candidates: 166
+[2026-12-17 01:16:01] weekly translations: cache_entries=218
+[2026-12-17 01:16:02] feishu[test] push ok
