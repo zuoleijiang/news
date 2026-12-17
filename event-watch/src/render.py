@@ -713,17 +713,38 @@ def _source_name(source_id, sources: dict | None) -> str:
     return str(src.get("name") or src.get("publisher") or source_id)
 
 
+def _format_source_names(names: list[str], limit: int = 3) -> str:
+    if not names:
+        return ""
+    if len(names) > limit:
+        return "、".join(names[:limit]) + f" 等 {len(names)} 家"
+    return "、".join(names)
+
+
 def _event_source_summary(ev: dict, sources: dict | None, limit: int = 3) -> str:
     names = []
     for m in ev.get("members") or []:
         name = _source_name(m.get("source_id"), sources)
         if name not in names:
             names.append(name)
-    if not names:
+    return _format_source_names(names, limit)
+
+
+def _follow_source_summary(fid, sources: dict | None, limit: int = 3) -> str:
+    try:
+        from .common import db
+        rows = db().execute(
+            """SELECT DISTINCT a.source_id FROM followed_articles fa
+               JOIN articles a ON a.id = fa.article_id WHERE fa.follow_id = ?""",
+            (fid,)).fetchall()
+    except Exception:  # noqa: BLE001
         return ""
-    if len(names) > limit:
-        return "、".join(names[:limit]) + f" 等 {len(names)} 家"
-    return "、".join(names)
+    names = []
+    for r in rows:
+        name = _source_name(r["source_id"], sources)
+        if name not in names:
+            names.append(name)
+    return _format_source_names(names, limit)
 
 
 def _tabs_group_script(bar_id: str, defs: list, pane_class: str, btn_class: str) -> str:
@@ -1149,11 +1170,13 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
     if not follows and not ft_events:
         parts.append('<div class="empty">还没有关注事件。打开任意事件页，点击“关注此事件”即可。</div>')
     for fo in follows:
+        src_sum = _follow_source_summary(fo.get("id"), sources)
+        src_line = f'来源：{esc(src_sum)} · ' if src_sum else ""
         parts.append(
             f'<a class="ev" href="follows/{fo["id"]}.html">'
             f'<div><span class="rank">★</span><span class="t">{esc(fo["title"], 150)}</span></div>'
             f'{_zh_line(fo.get("title_zh"))}'
-            f'<div class="m">{fo.get("n_articles", 0)} 篇 · {fo.get("n_langs", 0)} 种语言 · '
+            f'<div class="m">{src_line}{fo.get("n_articles", 0)} 篇 · {fo.get("n_langs", 0)} 种语言 · '
             f'{fo.get("n_sources", 0)} 个来源 · 刷新 {esc(_fmt_local(fo.get("last_refresh")))}</div></a>')
     if ft_events:
         parts.append('<h3 style="margin:14px 0 4px;padding-top:6px;border-top:1px solid #e2e8f0">'
