@@ -1,6 +1,6 @@
 # 事件观察台
 
-> 更新时间：2026-12-18 11:13（北京时间）｜文章 16151 · 事件 7574 · 来源 118 · 社区 200
+> 更新时间：2026-12-18 11:20（北京时间）｜文章 16151 · 事件 7574 · 来源 118 · 社区 200
 
 事件观察台是一个独立的全球热点观察项目：按标题相似度聚合多源新闻事件，并提供全事件地图、媒体/社区热点、全球头条、政治/经济/军事/外交领域头条、专题和关注事件流。
 
@@ -126,11 +126,11 @@
 
 ## 专题
 
-- [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 418 篇报道，60 个来源
-- [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 519 篇报道，50 个来源
+- [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 417 篇报道，60 个来源
+- [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 518 篇报道，50 个来源
 - [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 312 篇报道，45 个来源
-- [G20 峰会](https://zuoleijiang.github.io/news/a/topics/g20.html) — 230 篇报道，46 个来源
-- [自动发现：联合国](https://zuoleijiang.github.io/news/a/topics/auto-un.html) — 386 篇报道，39 个来源
+- [G20 峰会](https://zuoleijiang.github.io/news/a/topics/g20.html) — 228 篇报道，46 个来源
+- [自动发现：联合国](https://zuoleijiang.github.io/news/a/topics/auto-un.html) — 385 篇报道，39 个来源
 
 ## 关注事件
 
