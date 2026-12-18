@@ -10,7 +10,6 @@ on:
   schedule:
     - cron: '0 18 * * *'
     - cron: '0 19 * * *'
-    - cron: '30 0 * * *'
     - cron: '30 18 * * *'
     - cron: '30 0 * * 1'
     - cron: '0 1,7,13 * * *'
@@ -128,46 +127,6 @@ jobs:
           git add -A
           git add -f "academic-daily/data/out/$(TZ=Asia/Shanghai date +%F).json" "academic-daily/data/out/celegans-$(TZ=Asia/Shanghai date +%F).json" || true
           git diff --cached --quiet || git commit -m "daily b"
-          git pull --rebase origin main || true
-          git push
-
-  daily-b-push:
-    if: (github.event_name == 'schedule' && github.event.schedule == '30 0 * * *') || (github.event_name == 'workflow_dispatch' && inputs.job == 'b-push')
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: pip install -r requirements.txt
-      - name: Prepare env
-        run: |
-          cat > github.env <<EOF
-          GITHUB_USER=${{ github.repository_owner }}
-          GITHUB_REPO=${{ github.event.repository.name }}
-          GITHUB_TOKEN=${{ secrets.GITHUB_TOKEN }}
-          GITHUB_BRANCH=main
-          SITE_BASE=https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
-          EOF
-      - name: Push B daily only
-        env:
-          AD_FEISHU_WEBHOOK: ${{ secrets.AD_FEISHU_WEBHOOK }}
-          AD_FEISHU_SECRET: ${{ secrets.AD_FEISHU_SECRET }}
-          AD_FEISHU_WEBHOOK_STABLE: ${{ secrets.AD_FEISHU_WEBHOOK_STABLE }}
-          AD_FEISHU_SECRET_STABLE: ${{ secrets.AD_FEISHU_SECRET_STABLE }}
-          AD_FEISHU_WEBHOOK_ZHANG_STABLE: ${{ secrets.AD_FEISHU_WEBHOOK_ZHANG_STABLE }}
-          AD_FEISHU_SECRET_ZHANG_STABLE: ${{ secrets.AD_FEISHU_SECRET_ZHANG_STABLE }}
-          AD_PUSH_TARGET: ${{ inputs.test_push == 'true' && 'test' || 'stable' }}
-          AD_ALLOW_STABLE_PUSH: "1"
-        run: |
-          cd academic-daily
-          python -m src.push_daily
-      - name: Commit push state
-        run: |
-          git config user.name "cloud-bot"
-          git config user.email "actions@users.noreply.github.com"
-          git add -A
-          git diff --cached --quiet || git commit -m "daily b push"
           git pull --rebase origin main || true
           git push
 
