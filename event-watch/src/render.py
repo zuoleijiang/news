@@ -257,6 +257,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .topic-source .src-name{font-weight:600}
 .domain-more{margin-top:6px;border-top:1px dashed #e2e8f0;padding-top:4px}
 .domain-more summary{font-size:12px;color:#0f766e;padding:6px 0}
+.hot-section{border-radius:10px;padding:10px 12px 4px;margin:10px 0 0}
+.hot-media{background:#f8fafc;border-left:3px solid #0f766e}
+.hot-community{background:#fff7ed;border-left:3px solid #b45309}
+.hot-section h3{margin:0 0 3px;display:flex;align-items:center;gap:6px;font-size:13px;color:#0f172a;letter-spacing:0}
+.hot-badge{display:inline-block;font-size:11px;line-height:1.5;border-radius:999px;padding:1px 7px;color:#fff;font-weight:700}
+.hot-badge.media{background:#0f766e}
+.hot-badge.community{background:#b45309}
+.hot-desc{font-size:12px;color:#64748b;line-height:1.5;margin:0 0 4px}
 .topic-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .follow-state{display:inline-flex;align-items:center;padding:6px 12px;border-radius:18px;background:#e2e8f0;color:#334155;font-size:13px;font-weight:600}
 .follow-cancelled{display:inline-flex;align-items:center;padding:6px 12px;border-radius:18px;background:#fff7ed;color:#b45309;font-size:13px;font-weight:600}
@@ -1301,8 +1309,10 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
 
     top_hot = sorted([e for e in events if (e.get("n_sources") or 0) >= 2],
                      key=lambda e: e.get("heat") or 0, reverse=True)[:6]
+    top_hot_ids = {e.get("id") for e in top_hot}
     left = ['<section class="home-col panel">', '<h2 id="hot">媒体 / 社区热点</h2>']
-    left.append('<h3>媒体热点 · 多源事件</h3>')
+    left.append('<div class="hot-section hot-media"><h3><span class="hot-badge media">媒体</span>媒体热点 · 多源事件</h3>'
+                '<div class="hot-desc">按媒体覆盖数、出版方数量与报道热度排序；看的是媒体报道广度。</div>')
     if top_hot:
         for i, ev in enumerate(top_hot, 1):
             src_sum = _event_source_summary(ev, sources)
@@ -1315,12 +1325,14 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
                 f'{_gtr_html(ev_zh, ev_title)}'
                 f'<div class="m">{src_line}{esc(dlabel.get(ev.get("domain") or "society", ev.get("domain") or ""))} · '
                 f'{ev.get("n_sources", 0)} 个出版方 · {ev.get("n_articles", 0)} 篇 · '
-                f'热度 {float(ev.get("heat") or 0):.2f}</div></div>')
+                f'媒体热度 {float(ev.get("heat") or 0):.2f}</div></div>')
     else:
         left.append('<div class="empty">暂无多源事件。</div>')
-    left.append('<h3>社区热点</h3>')
-    comm_evs = sorted([e for e in events if (e.get("community_heat") or 0) > 0],
+    left.append('</div>')
+    comm_evs = sorted([e for e in events if (e.get("community_heat") or 0) > 0 and e.get("id") not in top_hot_ids],
                       key=lambda e: e.get("community_heat") or 0, reverse=True)[:5]
+    left.append('<div class="hot-section hot-community"><h3><span class="hot-badge community">社区</span>社区热点</h3>'
+                '<div class="hot-desc">按 Hacker News / Lobsters 的讨论分与评论量排序；仅代表社区讨论，不等于事实。</div>')
     if comm_evs:
         for i, ev in enumerate(comm_evs, 1):
             src_sum = _event_source_summary(ev, sources)
@@ -1331,7 +1343,7 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
                 f'<div class="ev" data-tr-skip="1"><div><span class="rank">{i}</span>'
                 f'<a class="t" href="events/{esc(ev["id"])}.html">{esc(ev_title, 150)}</a></div>'
                 f'{_gtr_html(ev_zh, ev_title)}'
-                f'<div class="m">{src_line}社区讨论 {float(ev.get("community_heat") or 0):.0f} · '
+                f'<div class="m">{src_line}社区讨论分 {float(ev.get("community_heat") or 0):.0f} · '
                 f'{ev.get("n_sources", 0)} 个出版方 · {ev.get("n_articles", 0)} 篇</div></div>')
     elif community:
         for i, c in enumerate(sorted(community, key=lambda x: (x.get("points") or 0) + 2 * (x.get("comments") or 0),
@@ -1346,7 +1358,7 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
                 f'{esc(c.get("source") or "Hacker News")}</div></div>')
     else:
         left.append('<div class="empty">暂无社区热点。</div>')
-    left.append('</section>')
+    left.append('</div></section>')
 
     # 右栏：全球头条（按区域分小项展示；每条标媒体来源，外文标题自动附中文翻译）
 
