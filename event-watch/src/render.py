@@ -120,7 +120,7 @@ h2[id],header[id]{scroll-margin-top:58px}
 .pager{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:12.5px;color:#64748b}
 .pager button{border:1px solid #e2e8f0;background:#fff;border-radius:10px;padding:3px 10px;font-size:12.5px;cursor:pointer;color:#0f766e}
 .pager button[disabled]{opacity:.4;cursor:default}
-.tr-btn{margin-left:6px;padding:2px 7px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;color:#0f766e;font-size:12px;cursor:pointer}
+.tr-btn{margin-left:6px;padding:2px 7px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;color:#0f766e;font-size:12px;cursor:pointer;white-space:nowrap}
 .tr-btn:hover{border-color:#0f766e}.tr-box{margin:4px 0;padding:5px 8px;background:#f0fdfa;border-left:3px solid #0f766e;color:#134e4a;font-size:13px;line-height:1.5}
 body.page-wide{max-width:1180px}
 body.page-medium{max-width:980px}
@@ -244,9 +244,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
   outline:2px solid #0f766e;outline-offset:2px}
 .global-item .gt a,.domain-item .gt a,.topic-grid .m a,.ev .t,.gtr,.src-tag{
   overflow-wrap:anywhere;word-break:break-word}
-.topic-headline{display:flex;align-items:flex-start;gap:4px}
-.topic-headline .src-tag{flex:0 0 auto}
+.topic-headline{display:flex;align-items:flex-start;gap:6px}
 .topic-headline a{flex:1 1 auto;min-width:0}
+.topic-headline .tr-btn{flex:0 0 auto;white-space:nowrap;margin-left:0}
+.topic-source{font-size:12px;line-height:1.5;color:var(--meta);margin-top:2px}
+.topic-source .src-name{font-weight:600}
 .domain-more{margin-top:6px;border-top:1px dashed #e2e8f0;padding-top:4px}
 .domain-more summary{font-size:12px;color:#0f766e;padding:6px 0}
 @media (max-width:700px){
@@ -1232,9 +1234,11 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
             extra = ((f'<div class="tr">中文：{esc(zh_t)}</div>' if zh_t else "")
                      + (f'<div class="rsum">{esc(zh_s)}</div>' if zh_s else ""))
             head_parts.append(
-                f'<div class="m"><div class="topic-headline"><span class="src-tag">{esc(src_name)}</span>'
+                f'<div class="m"><div class="topic-headline">'
                 f'<a href="{esc(t.get("url"))}" target="_blank" rel="noopener">'
-                f'{esc(t.get("title"), 130)}</a></div>{extra}</div>')
+                f'{esc(t.get("title"), 130)}</a></div>'
+                f'<div class="topic-source">来源：<span class="src-name">{esc(src_name)}</span></div>'
+                f'{extra}</div>')
         heads = "".join(head_parts)
         ctry = tp.get("countries") or ""
         if tp.get("followed"):
