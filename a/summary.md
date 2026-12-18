@@ -1,6 +1,6 @@
 # 事件观察台
 
-> 更新时间：2026-12-18 10:31（北京时间）｜文章 15806 · 事件 7448 · 来源 118 · 社区 200
+> 更新时间：2026-12-18 10:38（北京时间）｜文章 15859 · 事件 7462 · 来源 118 · 社区 200
 
 事件观察台是一个独立的全球热点观察项目：按标题相似度聚合多源新闻事件，并提供全事件地图、媒体/社区热点、全球头条、政治/经济/军事/外交领域头条、专题和关注事件流。
 
@@ -21,8 +21,8 @@
 - [菲律宾副总统莎拉被弹劾--国际](https://news.google.com/rss/articles/CBMia0FVX3lxTE1LdFh0bGFmVzM5Zno4QzZ0akRDd2lJN2xFc2tsNldtR0NfMEd6V3lKZkhVTVJpSFhraHkwTE4yU3VfUThvSEQxMHc3Qk8zM3lRcW84NVhLTEpVNC1CdW45d011TlBkTXZMV3E0?oc=5) — 人民网（国际）
 - [国家移民管理局：6项新政支持高标准建设海南自由贸易港](https://news.google.com/rss/articles/CBMie0FVX3lxTE1TZGl2ZTdMRVRyNVhHMmZYRkwwSU9KQWpWMlVKVVp4WVBiMlBkVkhRX0R1QVRnbTFqQ3pVMmxGQmdxS0FsOGtmVkprUGtIdTBmcGtGbWVLVlVNU2pRclo1R0IyQVFvRTdhLXVHYjlvT29pUFNLSDc1QzBKRQ?oc=5) — 央视网（经济）
 - [规范多学科诊疗体系 胶质瘤治疗生态持续创新](https://news.google.com/rss/articles/CBMihgFBVV95cUxNMlFvaXlaRHE2TmpFUktUR29GRVhPazI3OEw4WDhmSDkyRlJFcVhNNGlReGZqdk51blhxdzJxeVhnWnVBVGFFTFdBeFRYX2tMaTRkTGdocC1tSUNSSDh6NXFPLVYtV2o0LWlHaUZ4YTRpQjMtaTFkMmR1dEJGTEtMTUNXWVV0Zw?oc=5) — 新华网（科技）
+- [凛冬砺刃！武警官兵掀起冬季练兵热潮](https://news.google.com/rss/articles/CBMifkFVX3lxTE9OU04zNWRXREwwdHRfWFgxOVRuUlRESHdyaHVoNXdIQ1VYdm5jMjgySEJ1OVJRLTBNaFcwcGZUcGtCSW1lMU54YTcwMGVHWkNUdVVxN2pOVUZ4aWNfUmJSSE9fcTFJMkRfNFplazk1NERfMFJaNmtzcVgwekZHUQ?oc=5) — 军事频道（军事）
 - [海军航空大学某团组织飞行训练](https://news.google.com/rss/articles/CBMib0FVX3lxTFBLQVdXYnJQaURJM0Jyb0FZU3MwMks5R3hrdklDX1AzdjFlRTF1TnB1U29rZ0laMTQ0dW9fR2ZRTFhYbjdRdHM4X2JPLU5FSlpHdFQxOEhEeGJVRVZ2VnR2MHZPUjhsNHkzeVkwTXRZWQ?oc=5) — 人民网军事（军事）
-- [以军宣布：打死哈马斯政治局成员之子及海军部队指挥官](https://www.chinanews.com.cn/gj/2026/12-17/10750531.shtml) — 中国新闻网·国际（军事）
 
 ### 中东与北非
 
@@ -32,9 +32,9 @@
 
 ### 撒哈拉以南非洲
 
+- [Seven missing after fire breaks out on tanker off Djibouti’s coast](https://punchng.com/seven-missing-after-fire-breaks-out-on-tanker-off-djiboutis-coast/?utm_source=rss.punchng.com&utm_medium=web) — Punch (Nigeria)｜中文：吉布提海岸外油轮失火，7人失踪
+- [Sicily to offer €500 a month to stop young people leaving](https://punchng.com/sicily-to-offer-e500-a-month-to-stop-young-people-leaving/?utm_source=rss.punchng.com&utm_medium=web) — Punch (Nigeria)｜中文：西西里将每月发放500欧元，以阻止年轻人离开
 - [Indigenous languages fading as parents favour English, stakeholders warn](https://punchng.com/indigenous-languages-fading-as-parents-favour-english-stakeholders-warn/?utm_source=rss.punchng.com&utm_medium=web) — Punch (Nigeria)｜中文：利益相关方警告：随着父母更青睐英语，土著语言正在消亡
-- [INEC bars 54 officials from 2027 polls](https://punchng.com/inec-bars-54-officials-from-2027-polls/?utm_source=rss.punchng.com&utm_medium=web) — Punch (Nigeria)｜中文：尼日利亚独立国家选举委员会禁止54名官员参加2027年选举
-- [US visit: Sanwo-Olu tackles Tinubu’s critics](https://punchng.com/us-visit-sanwo-olu-tackles-tinubus-critics/?utm_source=rss.punchng.com&utm_medium=web) — Punch (Nigeria)｜中文：美国之行：Sanwo-Olu回应对Tinubu的批评
 
 ### 拉丁美洲
 
@@ -44,9 +44,9 @@
 
 ### 南亚
 
-- ['Prohibitory orders apply to all': CM on not allowing Mamata to visit Bengal mine site](https://timesofindia.indiatimes.com/india/prohibitory-orders-apply-to-all-even-me-cm-suvendu-on-not-allowing-mamata-to-visit-bengal-mine-blast-site/articleshow/136837307.cms) — Times of India｜中文：“禁令适用于所有人”：首席部长表示不允许玛玛塔前往西孟加拉邦矿区
-- [Bengal builder ordered to refund couple after failing to construct bungalow in 4 years](https://timesofindia.indiatimes.com/city/kolkata/a-west-bengal-couple-pays-rs-5-2-lakh-advance-for-a-rs-26-lakh-bungalow-in-2018-but-finds-no-construction-even-after-four-years-developer-ignores-refund-requests-and-legal-notice-consumer-panel-orders-repayment-with-9-interest-rs-50000-compensation/articleshow/136837257.cms) — Times of India｜中文：孟加拉建筑商因4年未建成平房而被勒令向夫妇退款
-- [Madras HC warns of Presidential rule in Tamil Nadu over govt flouting court orders](https://timesofindia.indiatimes.com/india/madras-hc-warns-of-presidential-rule-in-tamil-nadu-over-government-flouting-court-orders/articleshow/136837249.cms) — Times of India｜中文：马德拉斯高等法院警告称，鉴于政府无视法院命令，泰米尔纳德邦可能实施总统统治
+- [एपस्टीन फ़ाइल्स पर ट्रंप क्यों घिरे, विधेयक में क्या है और कब जारी होंगे नए दस्तावेज़?](https://www.bbc.com/hindi/articles/cq074429lpkjo?at_medium=RSS&at_campaign=rss) — BBC हिंदी｜中文：为什么特朗普因爱泼斯坦文件而陷入困境？法案内容是什么？新文件何时发布？
+- [PM Modi returns from landmark 4-nation tour; 3 major trade deals signed](https://timesofindia.indiatimes.com/india/pm-modi-returns-to-delhi-after-4-nation-tour-inking-of-historic-us-eu-trade-deals-grand-welcome-cancelled-over-bengal-mine-tragedy/articleshow/136837396.cms) — Times of India｜中文：莫迪总理结束具有里程碑意义的四国访问归来；签署了三项重大贸易协议
+- [US population growth hits record low amid Trump's immigration crackdown](https://timesofindia.indiatimes.com/world/us/us-population-growth-hits-record-low-as-more-people-leave-than-enter-amid-trumps-immigration-crackdown/articleshow/136837332.cms) — Times of India｜中文：受特朗普移民政策严厉打击影响，美国人口增长率创历史新低
 
 ### 东南亚
 
@@ -56,14 +56,14 @@
 
 ### 俄罗斯与中亚
 
+- [Эксперт Лутовинова объяснила, можно ли контролировать местоположение удалёнщика](https://russiatoday.ru/russia/news/1724657-ekspert-udalyonka-proverka-mesto?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском｜中文：专家卢托维诺娃（Lutovinova）解释了是否可以监控远程办公人员的位置。
+- [Фигурант дела о ДТП с шестью погибшими стал подозреваемым в другом преступлении](https://tass.ru/proisshestviya/28430209) — ТАСС (TASS)｜中文：造成六人死亡的交通事故案件的涉案人员成为另一桩犯罪的嫌疑人。
 - [Каждый третий опрошенный поддержал самозапрет на покупки на маркетплейсах](https://russiatoday.ru/russia/news/1725048-samozapret-pokupki-marketplejsy-rossiya?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском｜中文：三分之一的受访者支持自我禁止在电商平台上购物。
-- [В Подмосковье намерены запустить производство роботов](https://tass.ru/ekonomika/28430207) — ТАСС (TASS)｜中文：莫斯科州计划启动机器人生产。
-- [Врач Подчиненова рассказала, как выбрать безопасную обувь для гололеда](https://tass.ru/obschestvo/28430205) — ТАСС (TASS)｜中文：波德奇涅诺娃医生介绍了如何在结冰路面上选择安全的鞋子。
 
 ### 东亚
 
-- [SNT에너지, 남동발전과 배열회수보일러 등 공급계약 체결…648억원 규모](https://www.chosun.com/economy/industry-company/2026/12/18/MQZTKMZUMQ2TOY3DHFQWEOBUHE/) — Chosun Ilbo｜中文：SNT Energy 与韩国中西部发电公司签订废热回收锅炉等供应合同……合同金额达 648 亿韩元
-- [S. Korea approves 2nd payment of US$7.6 bln for Texas energy project](https://en.yna.co.kr/view/AEN20261218006100320) — Yonhap News｜中文：韩国批准为得克萨斯州能源项目支付第二笔76亿美元的款项
+- [주병기 공정거래위원장, 美 상의 간담회서 “반칙으로 부당한 이익 추구 안 돼”](https://www.chosun.com/economy/economy_general/2026/12/18/MI4DMOBWGE3WIY3EGVQTAYJRMU/) — Chosun Ilbo
+- [정부, 해킹 범죄 법정형 상한 2배로 높인다…보안 특화 AI 내년 1월 투입](https://www.chosun.com/economy/tech_it/2026/12/18/GZRDMYRQGU4WGYZSGMYWKYJVMI/) — Chosun Ilbo｜中文：政府将黑客犯罪的最高法定刑罚提高一倍……明年 1 月将推出专门用于安全的 AI
 - [US State Department rejects Beijing account of Trump’s Taiwan remarks as ‘inaccurate’](https://www.scmp.com/news/china/diplomacy/article/3378546/us-state-department-rejects-beijing-account-trumps-taiwan-remarks-inaccurate) — South China Morning Post｜中文：美国国务院驳斥北京对特朗普台湾言论的说法“不准确”
 
 ### 欧洲
@@ -76,7 +76,7 @@
 
 - [Japan core inflation surges to highest in a year as markets brace for BOJ decision](https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html) — CNBC World｜中文：随着市场为日本央行的决定做好准备，日本核心通胀率飙升至一年来的最高水平
 - [ExxonMobil invests $14.5 billion in Papua New Guinea as the country eyes Asian energy market](https://www.cnbc.com/2026/12/17/exxonmobil-papua-new-guinea-lng-asia.html) — CNBC World｜中文：埃克森美孚在巴布亚新几内亚投资145亿美元，该国正着眼于亚洲能源市场
-- [卢特尼克在国会接受“拷问”，为芯片被走私至中国辩解](https://cn.nytimes.com/usa/20261218/lutnick-nvidia-testimony-congress/?utm_source=RSS) — 纽约时报中文网
+- [GOP-led Congress decisively overrides Trump’s veto on Epstein files bill - The Washington Post](https://news.google.com/rss/articles/CBMiswFBVV95cUxOVlc1YS15T1U5Z0w2dGZPaGg4cFpaWExtWmhuU3hqMzR2dzl1UnVwWTEzNThEZ3JPZHBjNHF0OGlYelNZbkdTYm1sV29CSDc4akpnUXlrLWFNelZ1dDZjUmhSN211LXlVS0NwLXVidDZDclZWNDBKalpMYi1WdEV4RndBV2w2MmxpenozMkYzOEpkUDcwZV9iYXlnc3c0ZHpPX2s2ZE56ZHVvZDI0WDVVcklNZw?oc=5) — The Washington Post（Google News 聚合）｜中文：共和党主导的国会果断否决特朗普对爱泼斯坦档案法案的否决——《华盛顿邮报》
 
 ## 领域头条
 
@@ -126,11 +126,11 @@
 
 ## 专题
 
-- [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 424 篇报道，59 个来源
-- [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 517 篇报道，49 个来源
-- [G20 峰会](https://zuoleijiang.github.io/news/a/topics/g20.html) — 230 篇报道，47 个来源
-- [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 313 篇报道，44 个来源
-- [自动发现：联合国](https://zuoleijiang.github.io/news/a/topics/auto-un.html) — 386 篇报道，39 个来源
+- [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 422 篇报道，59 个来源
+- [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 519 篇报道，49 个来源
+- [G20 峰会](https://zuoleijiang.github.io/news/a/topics/g20.html) — 229 篇报道，47 个来源
+- [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 314 篇报道，44 个来源
+- [自动发现：联合国](https://zuoleijiang.github.io/news/a/topics/auto-un.html) — 387 篇报道，39 个来源
 
 ## 关注事件
 
