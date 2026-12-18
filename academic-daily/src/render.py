@@ -270,7 +270,7 @@ def render(selected: list, stats: dict, *, day: str | None = None,
         stat_html = " · ".join(
             f'{label} <b>{stats.get(k, 0)}</b>' for k, label in stat_defs)
     default_legend = """<details class="legend" id="classification"><summary>分类标准与标签说明</summary>
-<b>分栏：</b>已发表论文 = 期刊正式发表的研究型论文；预印本 = arXiv / Europe PMC 预印本（<b>未经同行评审</b>，引用需谨慎）；科研新闻 = 行业新闻与动态；撤稿与科研诚信 = 撤稿、更正、学术诚信相关条目。<br>
+<b>分栏：</b>已发表论文 = 期刊正式发表的研究型论文；预印本 = arXiv / Europe PMC 预印本（<b>未经同行评审</b>，引用需谨慎）；撤稿与科研诚信 = 撤稿、更正、学术诚信相关条目。<br>
 <b>领域：</b>B1 = 翻译调控（核糖体/翻译机器、翻译起始延伸终止、翻译调控、休眠）；B2 = 线粒体翻译（mitoribosome、mt-tRNA、mt-mRNA、线粒体翻译及新奇方向）；B3 = 冷冻电镜（原位结构、计算方法、方法学、硬件）；B4 = 应激翻译调控（热激/氧化应激/ER 应激/UPR/ISR/应激颗粒等与翻译、核糖体交叉）；B5 = 核糖体休眠（hibernation/dormancy、RaiA/YfiA/HPF/RMF/Stm1/Balon/SerZ 等，检索回溯 30 天）。<br>
 <b>来源与顶刊：</b>论文展示实际杂志/来源名称，不显示内部评级；仅对配置中的顶级期刊标注“顶刊”，用于重点提示，不代表论文质量结论。预印本单独标记，来源名照常显示。<br>
 <b>B3 优先级：</b>P0 原位（1.00）&gt; P0 AI/算法（0.95）&gt; P1 方法（0.70）&gt; P2 硬件（0.20，需能力突破证据）。<br>
@@ -399,9 +399,6 @@ def render(selected: list, stats: dict, *, day: str | None = None,
                 f'<div class="nt">{link}</div>'
                 f'<div class="nx">{_esc(it.get("summary"), 260)}</div></div>')
 
-    ranked_regular = sorted(regular,
-                            key=lambda it: (_news_importance(it), it.get("published_iso") or ""),
-                            reverse=True)
     ranked_integrity = sorted(integrity,
                               key=lambda it: (_news_importance(it), it.get("published_iso") or ""),
                               reverse=True)
@@ -409,7 +406,6 @@ def render(selected: list, stats: dict, *, day: str | None = None,
     tab_defs = [
         ("published", "已发表论文", len(published_all)),
         ("preprints", "预印本", len(preprints_all)),
-        ("news", "科研新闻", len(ranked_regular)),
         ("integrity", "撤稿/科研诚信", len(ranked_integrity)),
     ]
 
@@ -448,25 +444,10 @@ def render(selected: list, stats: dict, *, day: str | None = None,
         parts.append('<div class="empty">今日无预印本入选条目。</div>')
     parts.append('</section>')
 
-    # 3) 科研新闻
-    parts.append('<section class="panel" id="panel-news" role="tabpanel">')
-    parts.append('<h2>科研新闻与行业动态（非论文条目）</h2>')
-    parts.append('<div class="note">常规科研新闻按重要性 + 时间排序，直接展示前 5 条，其余可展开；新闻与论文分栏，不与论文混排。完整历史见科研新闻检索页。</div>')
-    if ranked_regular:
-        parts.extend(news_html(it) for it in ranked_regular[:5])
-        rest_news = ranked_regular[5:]
-        if rest_news:
-            parts.append(
-                f'<details style="margin:10px 0"><summary>展开其余 {len(rest_news)} 条科研新闻</summary>'
-                + "".join(news_html(it) for it in rest_news) + '</details>')
-    else:
-        parts.append('<div class="note">今日无匹配的常规科研新闻。</div>')
-    parts.append('</section>')
-
-    # 4) 撤稿与科研诚信
+    # 3) 撤稿与科研诚信
     parts.append('<section class="panel" id="panel-integrity" role="tabpanel">')
     parts.append('<h2>撤稿与科研诚信</h2>')
-    parts.append('<div class="note">撤稿、更正、科研诚信相关条目单独成栏，与常规新闻和论文分开；按重要性 + 时间排序，直接展示前 5 条。</div>')
+    parts.append('<div class="note">撤稿、更正、科研诚信相关条目单独成栏，与论文分开；按重要性 + 时间排序，直接展示前 5 条。</div>')
     if ranked_integrity:
         parts.extend(news_html(it) for it in ranked_integrity[:5])
         rest_integrity = ranked_integrity[5:]
