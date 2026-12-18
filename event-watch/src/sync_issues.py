@@ -65,10 +65,13 @@ def sync() -> int:
                 if not ev:
                     msg = "该事件已不在当前事件表中（可能已过期），请回到最新热点页重新点击关注。"
                 else:
-                    row = conn.execute("SELECT id FROM followed_events WHERE seed_event_id = ?",
+                    row = conn.execute("SELECT id, active FROM followed_events WHERE seed_event_id = ?",
                                        (eid,)).fetchone()
-                    if row:
+                    if row and (row["active"] or 0) != 0:
                         msg = f"已在关注列表中（关注事件 #{row['id']}）。"
+                    elif row:
+                        fid = follow.add(conn, eid)
+                        msg = f"已重新关注事件 #{fid}；历史内容保留，下次刷新会继续更新。" if fid else "重新关注失败，请稍后重试。"
                     else:
                         fid = follow.add(conn, eid)
                         msg = f"已加入关注事件（#{fid}），下次刷新会做跨语种聚合。" if fid else "加入关注失败，请稍后重试。"
