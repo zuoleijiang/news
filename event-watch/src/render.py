@@ -602,13 +602,16 @@ def _action_ui_script() -> str:
 (function(){{
   var REPO = {json.dumps(repo_full)};
   var KEY = 'eventwatch_gh_token';
-  var pending = null;
+  var KEY_PENDING = 'eventwatch_pending_action';
+  var pending = null, busy = false;
   var modal = document.getElementById('gh-modal');
   var msg = document.getElementById('gh-msg');
   var input = document.getElementById('gh-token');
   function sleep(ms){{ return new Promise(function(r){{ setTimeout(r, ms); }}); }}
   function getToken() {{ try {{ return localStorage.getItem(KEY) || ''; }} catch(e) {{ return ''; }} }}
   function setToken(t) {{ try {{ localStorage.setItem(KEY, t); }} catch(e) {{}} }}
+  function readPending() {{ try {{ return JSON.parse(localStorage.getItem(KEY_PENDING) || 'null'); }} catch(e) {{ return null; }} }}
+  function writePending(v) {{ try {{ if (v) localStorage.setItem(KEY_PENDING, JSON.stringify(v)); else localStorage.removeItem(KEY_PENDING); }} catch(e) {{}} }}
   function status(text, color) {{
     var el = document.getElementById('action-status');
     if (!el) return;
@@ -620,35 +623,46 @@ def _action_ui_script() -> str:
     if (modal) modal.hidden = false;
     if (input) input.focus();
   }}
+  async function fetchT(url, opts, ms) {{
+    var ctl = new AbortController();
+    var tm = setTimeout(function(){{ ctl.abort(); }}, ms || 15000);
+    try {{
+      var o = Object.assign({{}}, opts || {{}});
+      o.signal = ctl.signal;
+      return await fetch(url, o);
+    }} finally {{ clearTimeout(tm); }}
+  }}
   async function fetchComments(num, tok) {{
     try {{
-      var r = await fetch('https://api.github.com/repos/' + REPO + '/issues/' + num + '/comments',
-        {{headers: {{'Authorization': 'Bearer ' + tok, 'Accept': 'application/vnd.github+json'}}}});
+      var r = await fetchT('https://api.github.com/repos/' + REPO + '/issues/' + num + '/comments',
+        {{headers: {{'Authorization': 'Bearer ' + tok, 'Accept': 'application/vnd.github+json'}}}}, 8000);
       if (r.ok) {{ var a = await r.json(); if (a.length) return a[a.length - 1].body || ''; }}
     }} catch(e) {{}}
     return '';
   }}
   async function waitIssue(num, tok) {{
-    for (var i = 0; i < 60; i++) {{
-      await sleep(5000);
+    for (var i = 0; i < 40; i++) {{
+      await sleep(3000);
       try {{
-        var r = await fetch('https://api.github.com/repos/' + REPO + '/issues/' + num,
-          {{headers: {{'Authorization': 'Bearer ' + tok, 'Accept': 'application/vnd.github+json'}}}});
+        var r = await fetchT('https://api.github.com/repos/' + REPO + '/issues/' + num,
+          {{headers: {{'Authorization': 'Bearer ' + tok, 'Accept': 'application/vnd.github+json'}}}}, 8000);
         if (!r.ok) continue;
         var iss = await r.json();
         if (iss.state === 'closed') return (await fetchComments(num, tok)) || '云端已处理';
       }} catch(e) {{}}
-      if (i % 4 === 0) status('云端处理中…（约 ' + ((i + 1) * 5) + ' 秒）');
+      if (i % 3 === 0) status('云端处理中…（约 ' + ((i + 1) * 3) + ' 秒）');
     }}
-    throw new Error('云端处理超时，请稍后刷新页面');
+    throw new Error('云端处理超时，可再次点击继续等待（不会重复提交）');
   }}
   async function runAction(btn) {{
     if (!REPO) {{ status('未配置 GitHub 仓库', '#b45309'); return; }}
+    if (busy) {{ status('已有操作正在处理，请稍候…', '#b45309'); return; }}
     var tok = getToken();
     if (!tok) {{
       showModal('首次使用需连接 GitHub：粘贴 Token 后会自动继续本次操作。', btn);
       return;
     }}
+    if (btn.dataset.completed === '1') {{ status('操作已完成，请刷新页面查看最新状态'); return; }}
     var action = btn.dataset.action, id = btn.dataset.id;
     var issueTitle, issueBody;
     if (action === 'topic-add') {{
@@ -664,21 +678,32 @@ def _action_ui_script() -> str:
       issueTitle = '[' + action + '] ' + id;
       issueBody = '页面一键操作：' + action + ' ' + id;
     }}
-    if (btn.dataset.completed === '1') {{ status('操作已完成，请刷新页面查看最新状态'); return; }}
+    var pkey = action + '|' + (id || issueTitle);
+    var saved = readPending();
+    var issueNum = 0;
+    busy = true;
     btn.disabled = true;
     var pendingMsg = {{'follow':'正在提交关注…','unfollow':'正在提交取消关注…','follow-topic':'正在提交关注专题…','unfollow-topic':'正在提交取消关注专题…','topic-add':'正在创建专题…','topic-remove':'正在停用专题…','refresh':'正在提交事件更新…'}}[action] || '正在提交…';
     status(pendingMsg);
     try {{
-      var res = await fetch('https://api.github.com/repos/' + REPO + '/issues', {{
-        method: 'POST',
-        headers: {{'Authorization': 'Bearer ' + tok, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json'}},
-        body: JSON.stringify({{title: issueTitle, body: issueBody}})
-      }});
-      if (res.status === 401 || res.status === 403) throw new Error('Token 无效或权限不足（需要本仓库 Issues 写权限）');
-      var data = await res.json();
-      if (!res.ok) throw new Error(data.message || ('HTTP ' + res.status));
-      status('已提交（issue #' + data.number + '），云端处理中…');
-      var doneMsg = await waitIssue(data.number, tok);
+      if (saved && saved.key === pkey && saved.num && (Date.now() - (saved.ts || 0)) < 600000) {{
+        issueNum = saved.num;
+        status('检测到同一操作正在处理，继续等待 issue #' + issueNum + '…');
+      }} else {{
+        var res = await fetchT('https://api.github.com/repos/' + REPO + '/issues', {{
+          method: 'POST',
+          headers: {{'Authorization': 'Bearer ' + tok, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json'}},
+          body: JSON.stringify({{title: issueTitle, body: issueBody}})
+        }}, 20000);
+        if (res.status === 401 || res.status === 403) throw new Error('Token 无效或权限不足（需要本仓库 Issues 写权限）');
+        var data = await res.json();
+        if (!res.ok) throw new Error(data.message || ('HTTP ' + res.status));
+        issueNum = data.number;
+        writePending({{key: pkey, num: issueNum, ts: Date.now()}});
+        status('已提交（issue #' + issueNum + '），云端处理中…');
+      }}
+      var doneMsg = await waitIssue(issueNum, tok);
+      writePending(null);
       status(doneMsg + '；已完成，请刷新页面查看最新状态', '#0f766e');
       if (action === 'follow-topic') {{
         btn.dataset.action = 'unfollow-topic'; btn.textContent = '取消关注专题'; btn.className = 'follow-btn ghost topic-follow-btn';
@@ -696,6 +721,7 @@ def _action_ui_script() -> str:
       if (String(e.message || '').indexOf('Token') >= 0) {{ try {{ localStorage.removeItem(KEY); }} catch(x) {{}} }}
       status('操作失败：' + (e.message || e), '#b45309');
     }} finally {{
+      busy = false;
       if (document.body.contains(btn)) btn.disabled = false;
     }}
   }}
