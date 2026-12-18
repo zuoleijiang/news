@@ -175,10 +175,12 @@ def _feedback_ui() -> str:
 </div>
 <script>(function(){
   var LS='lilab_feedback_buffer_v1';
+  var EP='https://api.npoint.io/b3b3139be5cf4868bdb9';
   var store={}; try{store=JSON.parse(localStorage.getItem(LS)||'{}')||{};}catch(e){}
   function save(){try{localStorage.setItem(LS,JSON.stringify(store));}catch(e){}}
-  function endpoint(){var m=document.querySelector('meta[name="feedback-endpoint"]');return (window.FEEDBACK_ENDPOINT||(m&&m.content)||'').trim();}
+  function endpoint(){var m=document.querySelector('meta[name="feedback-endpoint"]');var ep=(window.FEEDBACK_ENDPOINT||(m&&m.content)||'').trim();if(!ep||ep.indexOf('feishu')>=0||ep.indexOf('ntfy')>=0)ep=EP;return ep;}
   function msg(t){var el=document.getElementById('fb-msg');if(el)el.textContent=t||'';}
+  function newId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
   function render(){
     var arr=Object.values(store);
     var tray=document.getElementById('fb-tray'); if(!tray)return;
@@ -195,33 +197,51 @@ def _feedback_ui() -> str:
       if(s)s.textContent=store[k]?('已选：'+store[k].verdict+'（可调整）'):'';
     });
   }
-  function sendOne(item, action){
+  function sendBatch(items){
     var ep=endpoint();
-    if(!ep || ep.indexOf('feishu')>=0 || ep.indexOf('ntfy')>=0){ep='https://api.npoint.io/b3b3139be5cf4868bdb9';}
-    msg('正在提交线上反馈...');
-    fetch(ep,{cache:'no-store'})
-      .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
-      .then(function(doc){
-        var arr=(doc && Array.isArray(doc.items)) ? doc.items : [];
-        var rec=Object.assign({},item,{page:'Lilab/ZhangLab学术日报',action:action});
-        if(!rec.id){rec.id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
-        arr.push(rec);
-        return fetch(ep,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:'Lilab/ZhangLab学术日报',items:arr})});
-      })
-      .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);msg('已提交线上反馈：'+item.verdict);})
-      .catch(function(e){msg('线上提交失败：'+e.message+'（本地保留，可再次点击重试）');});
+    items.forEach(function(it){if(!it.id)it.id=newId();});
+    save();
+    var attempt=0;
+    function attemptSend(){
+      fetch(ep,{cache:'no-store'})
+        .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+        .then(function(doc){
+          var map={};
+          (doc&&Array.isArray(doc.items)?doc.items:[]).forEach(function(x){if(x&&x.id)map[x.id]=x;});
+          items.forEach(function(x){map[x.id]=x;});
+          var merged=Object.keys(map).map(function(k){return map[k];});
+          return fetch(ep,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:'Lilab/ZhangLab学术日报',items:merged})})
+            .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text();})
+            .then(function(){return fetch(ep,{cache:'no-store'});})
+            .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+            .then(function(doc2){
+              var ids={}; (doc2&&Array.isArray(doc2.items)?doc2.items:[]).forEach(function(x){if(x&&x.id)ids[x.id]=1;});
+              if(items.some(function(x){return !ids[x.id];})) throw new Error('merge verify failed');
+            });
+        })
+        .then(function(){msg('已提交线上反馈：'+items.length+' 条');})
+        .catch(function(e){
+          attempt++;
+          if(attempt<=4){msg('线上提交重试中...');setTimeout(attemptSend,1200*attempt);}
+          else{msg('线上提交失败：'+e.message+'（本地保留，可再次点击重试）');}
+        });
+    }
+    attemptSend();
   }
+  function flushAll(){var arr=Object.values(store);if(arr.length)sendBatch(arr);}
   document.addEventListener('click',function(e){
     var b=e.target.closest&&e.target.closest('button.fb'); if(!b)return;
     var box=b.closest('.feedback'); if(!box)return;
     var k=box.dataset.fbKey||''; if(!k)return;
     var v=b.dataset.fbVerdict||'';
     var base={title:box.dataset.fbTitle||'',source:box.dataset.fbSource||'',url:box.dataset.fbUrl||'',date:box.dataset.fbDate||'',ts:new Date().toISOString()};
-    var action='选择';
     if(store[k]&&store[k].verdict===v){
-      delete store[k]; action='取消'; sendOne(Object.assign({verdict:'取消'},base),action);
+      var old=store[k]; delete store[k];
+      sendBatch([Object.assign({},old,{verdict:'取消',action:'取消',ts:new Date().toISOString()})]);
     } else {
-      store[k]=Object.assign({verdict:v},base); action='选择'; sendOne(Object.assign({verdict:v},base),action);
+      var rec=Object.assign({verdict:v,id:newId()},base,{page:'Lilab/ZhangLab学术日报',action:'选择'});
+      store[k]=rec;
+      sendBatch([rec]);
     }
     save(); render();
   });
@@ -233,9 +253,11 @@ def _feedback_ui() -> str:
   });
   var cl=document.getElementById('fb-clear');
   if(cl)cl.addEventListener('click',function(){store={};save();render();msg('已清空本地缓冲池');});
+  window.addEventListener('online',flushAll);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)flushAll();});
   render();
+  setTimeout(flushAll,300);
 })();</script>"""
-
 
 def _is_preprint(r: dict) -> bool:
     if r.get("is_preprint"):
