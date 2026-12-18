@@ -107,7 +107,7 @@ h2[id],header[id]{scroll-margin-top:58px}
 .pager{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:12.5px;color:#64748b}
 .pager button{border:1px solid #e2e8f0;background:#fff;border-radius:10px;padding:3px 10px;font-size:12.5px;cursor:pointer;color:#0f766e}
 .pager button[disabled]{opacity:.4;cursor:default}
-.tr-btn{margin-left:6px;padding:2px 7px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;color:#0f766e;font-size:12px;cursor:pointer}
+.tr-btn{margin-left:6px;padding:2px 7px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;color:#0f766e;font-size:12px;cursor:pointer;white-space:nowrap}
 .tr-btn:hover{border-color:#0f766e}.tr-box{margin:4px 0;padding:5px 8px;background:#f0fdfa;border-left:3px solid #0f766e;color:#134e4a;font-size:13px;line-height:1.5}
 body.page-wide{max-width:1180px}
 body.page-medium{max-width:980px}
@@ -231,11 +231,20 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
   outline:2px solid #0f766e;outline-offset:2px}
 .global-item .gt a,.domain-item .gt a,.topic-grid .m a,.ev .t,.gtr,.src-tag{
   overflow-wrap:anywhere;word-break:break-word}
-.topic-headline{display:flex;align-items:flex-start;gap:4px}
-.topic-headline .src-tag{flex:0 0 auto}
+.topic-headline{display:flex;align-items:flex-start;gap:6px}
 .topic-headline a{flex:1 1 auto;min-width:0}
+.topic-headline .tr-btn{flex:0 0 auto;white-space:nowrap;margin-left:0}
+.gtr-row{display:flex;align-items:flex-start;gap:6px;flex-wrap:wrap;margin-top:3px}
+.gtr-row .gtr{flex:1 1 150px;min-width:0;margin-top:0}
+.gtr-row .gtr-btn{flex:0 0 auto;margin-left:0;font-size:12px;padding:3px 8px;white-space:nowrap}
+.topic-source{font-size:12px;line-height:1.5;color:var(--meta);margin-top:2px}
+.topic-source .src-name{font-weight:600}
 .domain-more{margin-top:6px;border-top:1px dashed #e2e8f0;padding-top:4px}
 .domain-more summary{font-size:12px;color:#0f766e;padding:6px 0}
+.topic-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.topic-manage{margin:0;font-size:12px}
+.topic-manage summary{font-size:12px;color:#64748b;padding:4px 0}
+.topic-actions .topic-manage{margin:0}
 @media (max-width:700px){
   .global-map .map-side{max-height:260px;overflow:auto}
 }
@@ -245,11 +254,58 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 </style>
 <script>
 (function(){
-  var LS='news_tr_cache_v1';
+  var LS='news_tr_cache_v1', MIN_INTERVAL=1200, lastCall=0;
   var cache={}; try{cache=JSON.parse(localStorage.getItem(LS)||'{}')||{};}catch(e){}
   function save(){try{localStorage.setItem(LS,JSON.stringify(cache));}catch(e){}}
-  function bad(z){return !z || /INVALID SOURCE|QUOTA|MYMEMORY WARNING|NO QUERY SPECIFIED|LANGUAGE PAIR|'AUTO'/i.test(String(z));}
+  function bad(z){return !z || /INVALID SOURCE|QUOTA|MYMEMORY WARNING|NO QUERY SPECIFIED|LANGUAGE PAIR|'AUTO'|Too Many Requests/i.test(String(z));}
   Object.keys(cache).forEach(function(k){if(bad(cache[k])) delete cache[k];}); save();
+  function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
+  function detect(text){
+    if(/[\u3040-\u30ff]/.test(text)) return 'ja';
+    if(/[\uac00-\ud7af]/.test(text)) return 'ko';
+    if(/[\u0600-\u06ff]/.test(text)) return 'ar';
+    if(/[\u0590-\u05ff]/.test(text)) return 'he';
+    if(/[\u0400-\u04ff]/.test(text)) return 'ru';
+    if(/[\u0e00-\u0e7f]/.test(text)) return 'th';
+    if(/[\u0900-\u097f]/.test(text)) return 'hi';
+    return 'en';
+  }
+  function google(text){
+    return fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=zh-CN&dt=t&q='+encodeURIComponent(text.slice(0,450)),{cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error('google '+r.status); return r.json(); })
+      .then(function(data){
+        var segs=(Array.isArray(data)&&Array.isArray(data[0]))?data[0]:[];
+        var z=segs.map(function(s){return Array.isArray(s)&&typeof s[0]==='string'?s[0]:'';}).join('').trim();
+        if(bad(z)) throw new Error('google empty'); return z;
+      });
+  }
+  function mymemory(text){
+    var pair=detect(text)+'|zh-CN';
+    return fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text.slice(0,400))+'&langpair='+encodeURIComponent(pair),{cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error('mymemory '+r.status); return r.json(); })
+      .then(function(j){ var z=j&&j.responseData&&j.responseData.translatedText; if(bad(z)||(j&&j.quotaFinished)) throw new Error('mymemory'); return z; });
+  }
+  var queue=[], active=false;
+  function drain(){
+    if(active||!queue.length) return; active=true;
+    var job=queue.shift();
+    var wait=Math.max(0, MIN_INTERVAL-(Date.now()-lastCall));
+    setTimeout(function(){
+      lastCall=Date.now();
+      google(job.text).catch(function(){ return sleep(MIN_INTERVAL).then(function(){ lastCall=Date.now(); return mymemory(job.text); }); })
+        .then(function(z){ cache[job.key]=z; save(); job.resolve(z); }, function(err){ job.reject(err); })
+        .then(function(){ active=false; drain(); });
+    }, wait);
+  }
+  var EWTr={
+    cached:function(text){ var key='t:'+text; return cache[key]||''; },
+    translate:function(text){
+      var key='t:'+text;
+      if(cache[key]) return Promise.resolve(cache[key]);
+      return new Promise(function(resolve,reject){ queue.push({text:text,key:key,resolve:resolve,reject:reject}); drain(); });
+    }
+  };
+  window.EWTr=EWTr;
   function addBtn(el,text,key){
     if(el.dataset.trDone)return; el.dataset.trDone='1';
     var btn=document.createElement('button'); btn.type='button'; btn.className='tr-btn'; btn.textContent='点击翻译';
@@ -260,21 +316,18 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
       e.preventDefault(); e.stopPropagation();
       if(cache[key]){box.hidden=!box.hidden; btn.textContent=box.hidden?'点击翻译':'收起翻译'; return;}
       btn.disabled=true; btn.textContent='翻译中...';
-      fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text.slice(0,400))+'&langpair=autodetect|zh-CN',{cache:'no-store'})
-        .then(function(r){return r.json();}).then(function(j){
-          var z=j&&j.responseData&&j.responseData.translatedText;
-          if(bad(z) || (j&&j.quotaFinished)) throw new Error('translation error');
-          cache[key]=z; save(); box.textContent='中文：'+z; box.hidden=false; btn.disabled=false; btn.textContent='收起翻译';
-        }).catch(function(){ btn.disabled=false; btn.textContent='翻译失败，重试'; });
+      EWTr.translate(text).then(function(z){ box.textContent='中文：'+z; box.hidden=false; btn.disabled=false; btn.textContent='收起翻译'; })
+        .catch(function(){ btn.disabled=false; btn.textContent='翻译失败，重试'; });
     });
     el.insertAdjacentElement('afterend',btn); btn.insertAdjacentElement('afterend',box);
   }
   function process(){
     var nodes=document.querySelectorAll('a[target="_blank"][rel="noopener"], li > a, #overview h1');
     nodes.forEach(function(el){
-      if(el.closest('.tr-btn,.tr-box,.back,.follow-btn,.follow-fallback,[data-tr-skip]')) return;
+      if(el.closest('.tr-btn,.tr-box,.back,.follow-btn,.follow-fallback,[data-tr-skip],.ai-li,.ai-sources,a.chip,code')) return;
       var text=(el.textContent||'').trim();
-      if(text.length<2) return;
+      if(text.length<4) return;
+      if(/^[\s\[\]0-9EeCc#.,:：\-]+$/.test(text)) return;
       var hasHan=/[\u4e00-\u9fff]/.test(text), hasKana=/[\u3040-\u30ff]/.test(text), hasHangul=/[\uac00-\ud7af]/.test(text);
       if(hasHan && !hasKana && !hasHangul) return;
       addBtn(el,text,'t:'+text);
@@ -283,8 +336,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',process); else process();
 })();
 </script>
-</head><body><div class="page-jumps" aria-label="页面跳转"><button type="button" class="page-jump" data-jump="top">↑ 顶部</button><button type="button" class="page-jump" data-jump="bottom">↓ 底部</button></div><script>(function(){var topBtn=document.querySelector(".page-jump[data-jump=top]");var bottomBtn=document.querySelector(".page-jump[data-jump=bottom]");function maxY(){return Math.max(0,document.documentElement.scrollHeight-window.innerHeight);}function sync(){if(topBtn)topBtn.disabled=window.scrollY<8;if(bottomBtn)bottomBtn.disabled=window.scrollY>=maxY()-8;}if(topBtn)topBtn.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"});});if(bottomBtn)bottomBtn.addEventListener("click",function(){window.scrollTo({top:maxY(),behavior:"smooth"});});window.addEventListener("scroll",sync,{passive:true});window.addEventListener("resize",sync);sync();})();</script><a class="back" href="../index.html">← 返回热点榜</a> · <a class="back" href="../../archive.html">事件观察台归档</a><div class="stats"><button class="follow-btn" data-action="follow" data-id="3efc6b1c4e2153eb">★ 关注此事件</button> <a class="follow-fallback" href="https://github.com/zuoleijiang/news/issues/new?title=%5Bfollow%5D%203efc6b1c4e2153eb&amp;body=%E4%BA%8B%E4%BB%B6%EF%BC%9ASara%20Duterte%2C%20Philippine%20Vice%20President%2C%20Is%20Convicted%20in%20Impeachment%20Vote%0A%E4%BA%8B%E4%BB%B6ID%EF%BC%9A3efc6b1c4e2153eb%0A%0A%EF%BC%88%E6%8F%90%E4%BA%A4%E6%AD%A4%20issue%20%E5%90%8E%EF%BC%8C%E4%B8%8B%E6%AC%A1%E8%87%AA%E5%8A%A8%E4%BB%BB%E5%8A%A1%E4%BC%9A%E6%8A%8A%E5%AE%83%E5%8A%A0%E5%85%A5%E5%85%B3%E6%B3%A8%E4%BA%8B%E4%BB%B6%EF%BC%89" target="_blank" rel="noopener">无法直连？GitHub 提交</a></div><div id="action-status" class="stats" style="color:#0f766e"></div><div class="nav-row"><span class="nav-label">事件栏目</span><div class="sec-tabs" id="event-tabs"></div></div><header id="overview"><h1>Sara Duterte, Philippine Vice President, Is Convicted in Impeachment Vote</h1><div class="sub">8 篇报道 · 5 个独立来源 · 转载 0 篇 · 热度 3.73 · 时政</div><div class="stats">发生地：<span class="chip c">菲律宾</span> </div></header><h2 id="matrix">媒体报道矩阵</h2><div class="stats">单元格=独立出版方数；括号=其中仅转载；同一出版方多 feed 只计一次。</div><div class="table-wrap"><table><tr><th>媒体所在区域</th><th>媒体</th><th>报纸</th><th>网络媒体</th><th>仅转载合计</th></tr><tr><td>美国</td><td class="n">–</td><td class="n">1</td><td class="n">–</td><td class="n">–</td></tr><tr><td>南非</td><td class="n">–</td><td class="n">–</td><td class="n">1</td><td class="n">–</td></tr><tr><td>菲律宾</td><td class="n">–</td><td class="n">–</td><td class="n">1</td><td class="n">–</td></tr><tr><td>香港</td><td class="n">–</td><td class="n">1</td><td class="n">–</td><td class="n">–</td></tr><tr><td>泰国</td><td class="n">1</td><td class="n">–</td><td class="n">–</td><td class="n">–</td></tr></table></div><h2 id="timeline">时间线（北京时间）</h2><ul class="tl"><li><span class="when">12-16 14:23</span><a href="https://www.scmp.com/news/asia/southeast-asia/article/3378276/philippines-sara-duterte-peace-ahead-impeachment-verdict" target="_blank" rel="noopener">Philippines’ Sara Duterte ‘at peace’ ahead of impeachment verdict</a><span class="src">South China Morning Post</span><div class="zh">中文：菲律宾萨拉·杜特尔特在弹劾裁决前表示“心安”</div></li><li><span class="when">12-16 17:45</span><a href="https://www.bangkokpost.com/world/3373531/sara-duterte-impeachment-verdict-looms-in-philippines" target="_blank" rel="noopener">Sara Duterte impeachment verdict looms in Philippines</a><span class="src">Bangkok Post</span></li><li><span class="when">12-16 18:38</span><a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxNOTFjdldSSXRHQVAxVWYtem43d0RFN3FMYTVsUGtVVWZWWWg2LS0tVENWZWFRc25OUkxESEN6S1o5QllSYXMxTjREaXdkSU5PbHBZVEExTFdSRFpHZ2JoQk4yLUthb2VrR013Q2x3RnhEcnFlX0dnOU1JZTNkSnlVMWlES0VYSTllSG9pMkRvbkpRU3BIS0lKc0F0Q3ZlUnZ4WDA0RkU0LXhVZHc?oc=5" target="_blank" rel="noopener">Impeachment verdict looms for Philippine Vice President Sara Duterte - News24</a><span class="src">News24（Google News 聚合）</span></li><li><span class="when">12-17 09:45</span><a href="https://www.bangkokpost.com/world/3373991/philippine-vp-duterte-faces-impeachment-trial-verdict" target="_blank" rel="noopener">Philippine VP Duterte faces impeachment trial verdict</a><span class="src">Bangkok Post</span></li><li><span class="when">12-17 13:01</span><a href="https://www.nytimes.com/2026/12/16/world/asia/philippines-sara-duterte-impeachment-vote.html" target="_blank" rel="noopener">Philippine Senate to Vote on Vice President Sara Duterte’s Impeachment Trial</a><span class="src">New York Times World</span></li><li><span class="when">12-17 19:20</span><a href="https://www.rappler.com/philippines/timeline-sara-duterte-impeachment-trial/" target="_blank" rel="noopener">TIMELINE: Sara Duterte’s impeachment trial</a><span class="src">Rappler</span></li><li><span class="when">12-17 20:57</span><a href="https://www.rappler.com/philippines/vice-president-sara-duterte-impeachment-trial-updates-videos/" target="_blank" rel="noopener">LIVE UPDATES: Impeachment trial of Vice President Sara Duterte</a><span class="src">Rappler</span></li><li><span class="when">12-17 21:18</span><a href="https://www.nytimes.com/2026/12/17/world/asia/philippines-sara-duterte-vice-president-impeachment-vote.html" target="_blank" rel="noopener">Sara Duterte, Philippine Vice President, Is Convicted in Impeachment Vote</a><span class="src">New York Times World</span></li></ul><h2 id="map">地点</h2><div class="stats">橙点=事件发生地，蓝点=媒体所在区域；取消连线，避免视觉拥挤（可用复选框显示/隐藏）</div><div class="map-tools"><label><input type="checkbox" checked data-layer-toggle="ev"> 显示事件发生地</label><label><input type="checkbox" checked data-layer-toggle="media"> 显示媒体所在区域</label></div><svg class="map" viewBox="0 0 660 340" width="100%" role="img" aria-label="事件发生地与媒体所在区域分布图" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px"><image href="../world.svg" x="0" y="0" width="660" height="340" preserveAspectRatio="none"/><circle class="ev-marker" data-layer="ev" cx="553.3" cy="145.6" r="5" fill="#f97316" opacity="0.85"><title>事件发生地：菲律宾</title></circle><circle class="media-marker" data-layer="media" cx="515.2" cy="140.0" r="3.5" fill="#2563eb" opacity="0.85"><title>媒体所在区域：泰国</title></circle><circle class="media-marker" data-layer="media" cx="150.3" cy="96.3" r="3.5" fill="#2563eb" opacity="0.85"><title>媒体所在区域：美国</title></circle><circle class="media-marker" data-layer="media" cx="553.3" cy="145.6" r="3.5" fill="#2563eb" opacity="0.85"><title>媒体所在区域：菲律宾</title></circle><circle class="media-marker" data-layer="media" cx="539.3" cy="127.8" r="3.5" fill="#2563eb" opacity="0.85"><title>媒体所在区域：香港</title></circle><circle class="media-marker" data-layer="media" cx="374.0" cy="224.8" r="3.5" fill="#2563eb" opacity="0.85"><title>媒体所在区域：南非</title></circle><text class="ev-label" data-layer="ev" x="560.3" y="148.6">菲律宾</text></svg><script>(function(){document.querySelectorAll('input[data-layer-toggle]').forEach(function(cb){function sync(){var layer=cb.getAttribute('data-layer-toggle');document.querySelectorAll('[data-layer="'+layer+'"]').forEach(function(el){el.style.display=cb.checked?'':'none';});}cb.addEventListener('change',sync);sync();});})();</script><details id="reports" style="margin-top:18px"><summary>全部报道（8 篇）</summary><ul class="reports"><li><a href="https://www.nytimes.com/2026/12/16/world/asia/philippines-sara-duterte-impeachment-vote.html" target="_blank" rel="noopener">Philippine Senate to Vote on Vice President Sara Duterte’s Impeachment Trial</a><div class="meta">New York Times World · New York · US · 报纸</div></li><li><a href="https://www.nytimes.com/2026/12/17/world/asia/philippines-sara-duterte-vice-president-impeachment-vote.html" target="_blank" rel="noopener">Sara Duterte, Philippine Vice President, Is Convicted in Impeachment Vote</a><div class="meta">New York Times World · New York · US · 报纸</div></li><li><a href="https://www.scmp.com/news/asia/southeast-asia/article/3378276/philippines-sara-duterte-peace-ahead-impeachment-verdict" target="_blank" rel="noopener">Philippines’ Sara Duterte ‘at peace’ ahead of impeachment verdict</a><div class="zh">中文：菲律宾萨拉·杜特尔特在弹劾裁决前表示“心安”</div><div class="meta">South China Morning Post · Hong Kong · HK · 报纸</div></li><li><a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxNOTFjdldSSXRHQVAxVWYtem43d0RFN3FMYTVsUGtVVWZWWWg2LS0tVENWZWFRc25OUkxESEN6S1o5QllSYXMxTjREaXdkSU5PbHBZVEExTFdSRFpHZ2JoQk4yLUthb2VrR013Q2x3RnhEcnFlX0dnOU1JZTNkSnlVMWlES0VYSTllSG9pMkRvbkpRU3BIS0lKc0F0Q3ZlUnZ4WDA0RkU0LXhVZHc?oc=5" target="_blank" rel="noopener">Impeachment verdict looms for Philippine Vice President Sara Duterte - News24</a><div class="meta">News24（Google News 聚合） · Cape Town · ZA · 网络媒体</div></li><li><a href="https://www.bangkokpost.com/world/3373531/sara-duterte-impeachment-verdict-looms-in-philippines" target="_blank" rel="noopener">Sara Duterte impeachment verdict looms in Philippines</a><div class="meta">Bangkok Post · Bangkok · TH · 媒体</div></li><li><a href="https://www.bangkokpost.com/world/3373991/philippine-vp-duterte-faces-impeachment-trial-verdict" target="_blank" rel="noopener">Philippine VP Duterte faces impeachment trial verdict</a><div class="meta">Bangkok Post · Bangkok · TH · 媒体</div></li><li><a href="https://www.rappler.com/philippines/timeline-sara-duterte-impeachment-trial/" target="_blank" rel="noopener">TIMELINE: Sara Duterte’s impeachment trial</a><div class="meta">Rappler · Manila · PH · 网络媒体</div></li><li><a href="https://www.rappler.com/philippines/vice-president-sara-duterte-impeachment-trial-updates-videos/" target="_blank" rel="noopener">LIVE UPDATES: Impeachment trial of Vice President Sara Duterte</a><div class="meta">Rappler · Manila · PH · 网络媒体</div></li></ul></details><div class="stats"><a href="#overview">↑ 返回顶部</a></div><footer>项目 A · 事件观察台（P0）· 自动聚类结果，可能有误；数据以原文为准。</footer><script>(function(){
-var defs=[["matrix", "媒体矩阵"], ["timeline", "时间线"], ["map", "地图"], ["community", "社区"], ["related", "相关事件"], ["reports", "全部报道"]];
+</head><body><div class="page-jumps" aria-label="页面跳转"><button type="button" class="page-jump" data-jump="top">↑ 顶部</button><button type="button" class="page-jump" data-jump="bottom">↓ 底部</button></div><script>(function(){var topBtn=document.querySelector(".page-jump[data-jump=top]");var bottomBtn=document.querySelector(".page-jump[data-jump=bottom]");function maxY(){return Math.max(0,document.documentElement.scrollHeight-window.innerHeight);}function sync(){if(topBtn)topBtn.disabled=window.scrollY<8;if(bottomBtn)bottomBtn.disabled=window.scrollY>=maxY()-8;}if(topBtn)topBtn.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"});});if(bottomBtn)bottomBtn.addEventListener("click",function(){window.scrollTo({top:maxY(),behavior:"smooth"});});window.addEventListener("scroll",sync,{passive:true});window.addEventListener("resize",sync);sync();})();</script><a class="back" href="../index.html">← 返回热点榜</a> · <a class="back" href="../../archive.html">事件观察台归档</a><div class="stats"><button class="follow-btn" data-action="follow" data-id="3efc6b1c4e2153eb">★ 关注此事件</button> <a class="follow-fallback" href="https://github.com/zuoleijiang/news/issues/new?title=%5Bfollow%5D%203efc6b1c4e2153eb&amp;body=%E4%BA%8B%E4%BB%B6%EF%BC%9ASara%20Duterte%2C%20Philippine%20Vice%20President%2C%20Is%20Convicted%20in%20Impeachment%20Vote%0A%E4%BA%8B%E4%BB%B6ID%EF%BC%9A3efc6b1c4e2153eb%0A%0A%EF%BC%88%E6%8F%90%E4%BA%A4%E6%AD%A4%20issue%20%E5%90%8E%EF%BC%8C%E4%B8%8B%E6%AC%A1%E8%87%AA%E5%8A%A8%E4%BB%BB%E5%8A%A1%E4%BC%9A%E6%8A%8A%E5%AE%83%E5%8A%A0%E5%85%A5%E5%85%B3%E6%B3%A8%E4%BA%8B%E4%BB%B6%EF%BC%89" target="_blank" rel="noopener">无需 Token：GitHub 提交</a></div><div id="action-status" class="stats" style="color:#0f766e"></div><div class="nav-row"><span class="nav-label">事件栏目</span><div class="sec-tabs" id="event-tabs"></div></div><header id="overview"><h1>Sara Duterte, Philippine Vice President, Is Convicted in Impeachment Vote</h1><div class="sub">8 篇报道 · 5 个独立来源 · 转载 0 篇 · 热度 4.19 · 时政</div><div class="stats">发生地：<span class="chip c">菲律宾</span> </div></header><section class="global-map local-map" id="event-map"><div class="map-head"><h2>事件发生地与媒体点阵</h2></div><div class="stats">橙点=事件发生地，蓝点=媒体所在区域；取消连线，避免视觉拥挤（可用复选框显示/隐藏）</div><div class="map-tools"><label><input type="checkbox" checked data-layer-toggle="ev"> 显示事件发生地</label><label><input type="checkbox" checked data-layer-toggle="media"> 显示媒体所在区域</label></div><svg class="map" viewBox="0 0 660 340" width="100%" role="img" aria-label="事件发生地与媒体所在区域分布图" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px"><image href="../world.svg" x="0" y="0" width="660" height="340" preserveAspectRatio="none"/><circle class="ev-marker" data-layer="ev" cx="553.3" cy="145.6" r="5" fill="#f97316" opacity="0.85"><title>事件发生地：菲律宾</title></circle><circle class="media-marker" data-layer="media" cx="515.2" cy="140.0" r="3.5" fill="#2563eb" opacity="0.85"><title>媒体所在区域：泰国</title></circle><circle class="media-marker" data-layer="media" cx="150.3" cy="96.3" r="3.5" fill="#2563eb" opacity="0.85"><title>媒体所在区域：美国</title></circle><circle class="media-marker" data-layer="media" cx="553.3" cy="145.6" r="3.5" fill="#2563eb" opacity="0.85"><title>媒体所在区域：菲律宾</title></circle><circle class="media-marker" data-layer="media" cx="539.3" cy="127.8" r="3.5" fill="#2563eb" opacity="0.85"><title>媒体所在区域：香港</title></circle><circle class="media-marker" data-layer="media" cx="374.0" cy="224.8" r="3.5" fill="#2563eb" opacity="0.85"><title>媒体所在区域：南非</title></circle><text class="ev-label" data-layer="ev" x="560.3" y="148.6">菲律宾</text></svg><script>(function(){document.querySelectorAll('input[data-layer-toggle]').forEach(function(cb){function sync(){var layer=cb.getAttribute('data-layer-toggle');document.querySelectorAll('[data-layer="'+layer+'"]').forEach(function(el){el.style.display=cb.checked?'':'none';});}cb.addEventListener('change',sync);sync();});})();</script></section><h2 id="matrix">媒体报道矩阵</h2><div class="stats">单元格=独立出版方数；括号=其中仅转载；同一出版方多 feed 只计一次。</div><div class="table-wrap"><table><tr><th>媒体所在区域</th><th>媒体</th><th>报纸</th><th>网络媒体</th><th>仅转载合计</th></tr><tr><td>菲律宾</td><td class="n">–</td><td class="n">–</td><td class="n">1</td><td class="n">–</td></tr><tr><td>香港</td><td class="n">–</td><td class="n">1</td><td class="n">–</td><td class="n">–</td></tr><tr><td>美国</td><td class="n">–</td><td class="n">1</td><td class="n">–</td><td class="n">–</td></tr><tr><td>泰国</td><td class="n">1</td><td class="n">–</td><td class="n">–</td><td class="n">–</td></tr><tr><td>南非</td><td class="n">–</td><td class="n">–</td><td class="n">1</td><td class="n">–</td></tr></table></div><h2 id="timeline">时间线（北京时间）</h2><ul class="tl"><li><span class="when">12-16 14:23</span><a href="https://www.scmp.com/news/asia/southeast-asia/article/3378276/philippines-sara-duterte-peace-ahead-impeachment-verdict" target="_blank" rel="noopener">Philippines’ Sara Duterte ‘at peace’ ahead of impeachment verdict</a><span class="src">South China Morning Post</span><div class="zh">中文：菲律宾萨拉·杜特尔特在弹劾裁决前表示“心安”</div></li><li><span class="when">12-16 17:45</span><a href="https://www.bangkokpost.com/world/3373531/sara-duterte-impeachment-verdict-looms-in-philippines" target="_blank" rel="noopener">Sara Duterte impeachment verdict looms in Philippines</a><span class="src">Bangkok Post</span></li><li><span class="when">12-16 18:38</span><a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxNOTFjdldSSXRHQVAxVWYtem43d0RFN3FMYTVsUGtVVWZWWWg2LS0tVENWZWFRc25OUkxESEN6S1o5QllSYXMxTjREaXdkSU5PbHBZVEExTFdSRFpHZ2JoQk4yLUthb2VrR013Q2x3RnhEcnFlX0dnOU1JZTNkSnlVMWlES0VYSTllSG9pMkRvbkpRU3BIS0lKc0F0Q3ZlUnZ4WDA0RkU0LXhVZHc?oc=5" target="_blank" rel="noopener">Impeachment verdict looms for Philippine Vice President Sara Duterte - News24</a><span class="src">News24（Google News 聚合）</span></li><li><span class="when">12-17 09:45</span><a href="https://www.bangkokpost.com/world/3373991/philippine-vp-duterte-faces-impeachment-trial-verdict" target="_blank" rel="noopener">Philippine VP Duterte faces impeachment trial verdict</a><span class="src">Bangkok Post</span></li><li><span class="when">12-17 13:01</span><a href="https://www.nytimes.com/2026/12/16/world/asia/philippines-sara-duterte-impeachment-vote.html" target="_blank" rel="noopener">Philippine Senate to Vote on Vice President Sara Duterte’s Impeachment Trial</a><span class="src">New York Times World</span></li><li><span class="when">12-17 19:20</span><a href="https://www.rappler.com/philippines/timeline-sara-duterte-impeachment-trial/" target="_blank" rel="noopener">TIMELINE: Sara Duterte’s impeachment trial</a><span class="src">Rappler</span></li><li><span class="when">12-17 20:57</span><a href="https://www.rappler.com/philippines/vice-president-sara-duterte-impeachment-trial-updates-videos/" target="_blank" rel="noopener">LIVE UPDATES: Impeachment trial of Vice President Sara Duterte</a><span class="src">Rappler</span></li><li><span class="when">12-18 10:06</span><a href="https://www.nytimes.com/2026/12/17/world/asia/philippines-sara-duterte-vice-president-impeachment-vote.html" target="_blank" rel="noopener">Sara Duterte, Philippine Vice President, Is Convicted in Impeachment Vote</a><span class="src">New York Times World</span></li></ul><details id="reports" style="margin-top:18px"><summary>全部报道（8 篇）</summary><ul class="reports"><li><a href="https://www.nytimes.com/2026/12/16/world/asia/philippines-sara-duterte-impeachment-vote.html" target="_blank" rel="noopener">Philippine Senate to Vote on Vice President Sara Duterte’s Impeachment Trial</a><div class="meta">New York Times World · New York · US · 报纸</div></li><li><a href="https://www.nytimes.com/2026/12/17/world/asia/philippines-sara-duterte-vice-president-impeachment-vote.html" target="_blank" rel="noopener">Sara Duterte, Philippine Vice President, Is Convicted in Impeachment Vote</a><div class="meta">New York Times World · New York · US · 报纸</div></li><li><a href="https://www.scmp.com/news/asia/southeast-asia/article/3378276/philippines-sara-duterte-peace-ahead-impeachment-verdict" target="_blank" rel="noopener">Philippines’ Sara Duterte ‘at peace’ ahead of impeachment verdict</a><div class="zh">中文：菲律宾萨拉·杜特尔特在弹劾裁决前表示“心安”</div><div class="meta">South China Morning Post · Hong Kong · HK · 报纸</div></li><li><a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxNOTFjdldSSXRHQVAxVWYtem43d0RFN3FMYTVsUGtVVWZWWWg2LS0tVENWZWFRc25OUkxESEN6S1o5QllSYXMxTjREaXdkSU5PbHBZVEExTFdSRFpHZ2JoQk4yLUthb2VrR013Q2x3RnhEcnFlX0dnOU1JZTNkSnlVMWlES0VYSTllSG9pMkRvbkpRU3BIS0lKc0F0Q3ZlUnZ4WDA0RkU0LXhVZHc?oc=5" target="_blank" rel="noopener">Impeachment verdict looms for Philippine Vice President Sara Duterte - News24</a><div class="meta">News24（Google News 聚合） · Cape Town · ZA · 网络媒体</div></li><li><a href="https://www.bangkokpost.com/world/3373531/sara-duterte-impeachment-verdict-looms-in-philippines" target="_blank" rel="noopener">Sara Duterte impeachment verdict looms in Philippines</a><div class="meta">Bangkok Post · Bangkok · TH · 媒体</div></li><li><a href="https://www.bangkokpost.com/world/3373991/philippine-vp-duterte-faces-impeachment-trial-verdict" target="_blank" rel="noopener">Philippine VP Duterte faces impeachment trial verdict</a><div class="meta">Bangkok Post · Bangkok · TH · 媒体</div></li><li><a href="https://www.rappler.com/philippines/timeline-sara-duterte-impeachment-trial/" target="_blank" rel="noopener">TIMELINE: Sara Duterte’s impeachment trial</a><div class="meta">Rappler · Manila · PH · 网络媒体</div></li><li><a href="https://www.rappler.com/philippines/vice-president-sara-duterte-impeachment-trial-updates-videos/" target="_blank" rel="noopener">LIVE UPDATES: Impeachment trial of Vice President Sara Duterte</a><div class="meta">Rappler · Manila · PH · 网络媒体</div></li></ul></details><div class="stats"><a href="#overview">↑ 返回顶部</a></div><footer>项目 A · 事件观察台（P0）· 自动聚类结果，可能有误；数据以原文为准。</footer><script>(function(){
+var defs=[["matrix", "媒体矩阵"], ["timeline", "时间线"], ["community", "社区"], ["related", "相关事件"], ["reports", "全部报道"]];
 var bar=document.getElementById("event-tabs");
 var anchors=defs.map(function(d){return document.getElementById(d[0]);}).filter(Boolean);
 if(!bar||!anchors.length)return;
@@ -397,11 +450,10 @@ render();})();</script><div id="gh-modal" class="gh-modal" hidden>
       issueTitle = '[' + action + '] ' + id;
       issueBody = '页面一键操作：' + action + ' ' + id;
     }
-    var baseline = '';
-    try { baseline = await (await fetch(location.href, {cache:'no-store'})).text(); } catch(e) {}
+    if (btn.dataset.completed === '1') { status('操作已完成，请刷新页面查看最新状态'); return; }
     btn.disabled = true;
-    status(action === 'follow' ? '正在提交关注…' : (action === 'unfollow' ? '正在提交取消关注…' :
-      (action === 'topic-add' ? '正在创建专题…' : (action === 'topic-remove' ? '正在停用专题…' : '正在提交事件更新…'))));
+    var pendingMsg = {'follow':'正在提交关注…','unfollow':'正在提交取消关注…','follow-topic':'正在提交关注专题…','unfollow-topic':'正在提交取消关注专题…','topic-add':'正在创建专题…','topic-remove':'正在停用专题…','refresh':'正在提交事件更新…'}[action] || '正在提交…';
+    status(pendingMsg);
     try {
       var res = await fetch('https://api.github.com/repos/' + REPO + '/issues', {
         method: 'POST',
@@ -413,16 +465,19 @@ render();})();</script><div id="gh-modal" class="gh-modal" hidden>
       if (!res.ok) throw new Error(data.message || ('HTTP ' + res.status));
       status('已提交（issue #' + data.number + '），云端处理中…');
       var doneMsg = await waitIssue(data.number, tok);
-      status(doneMsg + '；等待页面发布…');
-      if (!baseline) { await sleep(45000); location.reload(); return; }
-      for (var i = 0; i < 36; i++) {
-        await sleep(5000);
-        try {
-          var rr = await fetch(location.href.split('#')[0] + '?t=' + Date.now(), {cache:'no-store'});
-          if (rr.ok && (await rr.text()) !== baseline) { location.reload(); return; }
-        } catch(e) {}
+      status(doneMsg + '；已完成，请刷新页面查看最新状态', '#0f766e');
+      if (action === 'follow-topic') {
+        btn.dataset.action = 'unfollow-topic'; btn.textContent = '取消关注专题'; btn.className = 'follow-btn ghost topic-follow-btn';
+      } else if (action === 'unfollow-topic') {
+        btn.dataset.action = 'follow-topic'; btn.textContent = '关注专题'; btn.className = 'follow-btn topic-follow-btn';
+      } else {
+        btn.dataset.completed = '1';
+        if (action === 'follow') btn.textContent = '已关注（刷新查看）';
+        else if (action === 'unfollow') btn.textContent = '已取消关注（刷新查看）';
+        else if (action === 'refresh') btn.textContent = '已更新（刷新查看）';
+        else if (action === 'topic-remove') btn.textContent = '已停用（刷新查看）';
+        else if (action === 'topic-add') btn.textContent = '已提交创建';
       }
-      status('云端已处理，页面尚未同步，请稍后手动刷新', '#b45309');
     } catch(e) {
       if (String(e.message || '').indexOf('Token') >= 0) { try { localStorage.removeItem(KEY); } catch(x) {} }
       status('操作失败：' + (e.message || e), '#b45309');
