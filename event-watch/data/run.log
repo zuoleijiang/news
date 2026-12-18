@@ -598,3 +598,34 @@
 [2026-12-18 10:35:42] classify: {'total': 8068, 'cached': 962, 'classified': 0, 'rule_kept': 7106, 'todo': 7106}
 [2026-12-18 10:36:17] done: {'articles': 18627, 'events': 8068, 'sources': 118, 'community': 200}
 [2026-12-18 10:36:18] event-watch Feishu push disabled: project A is independent
+[2026-12-18 22:19:40] feed fail indianexpress: GET failed https://indianexpress.com/section/india/feed/: HTTP 403
+[2026-12-18 22:19:53] feed fail google_news_cn_people: GET failed https://news.google.com/rss/search?q=site%3Apeople.com.cn&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans: HTTP 503
+[2026-12-18 22:19:54] feed fail google_news_cn: GET failed https://news.google.com/rss/search?q=site%3Anews.cn+OR+site%3Agov.cn+OR+site%3Apeople.com.cn+OR+site%3Acctv.com+OR+site%3Achinadaily.com.cn&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans: HTTP 503
+[2026-12-18 22:19:55] feed fail google_news_cn_cctv: GET failed https://news.google.com/rss/search?q=site%3Acctv.com&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans: HTTP 503
+[2026-12-18 22:19:57] feed fail google_news_cn_gov: GET failed https://news.google.com/rss/search?q=site%3Agov.cn&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans: HTTP 503
+[2026-12-18 22:19:58] feed fail reuters_gn: GET failed https://news.google.com/rss/search?q=site%3Areuters.com&hl=en-US&gl=US&ceid=US%3Aen: HTTP 503
+[2026-12-18 22:19:59] feed fail google_news_cn_chinadaily: GET failed https://news.google.com/rss/search?q=site%3Achinadaily.com.cn&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans: HTTP 503
+[2026-12-18 22:19:59] feed fail ap_gn: GET failed https://news.google.com/rss/search?q=site%3Aapnews.com&hl=en-US&gl=US&ceid=US%3Aen: HTTP 503
+[2026-12-18 22:20:00] feed fail afp_gn: GET failed https://news.google.com/rss/search?q=site%3Aafp.com&hl=en-US&gl=US&ceid=US%3Aen: HTTP 503
+[2026-12-18 22:20:02] feed fail bloomberg_gn: GET failed https://news.google.com/rss/search?q=site%3Abloomberg.com&hl=en-US&gl=US&ceid=US%3Aen: HTTP 429
+[2026-12-18 22:20:10] feed fail wapo_gn: GET failed https://news.google.com/rss/search?q=site%3Awashingtonpost.com&hl=en-US&gl=US&ceid=US%3Aen: HTTP 503
+[2026-12-18 22:20:10] feed fail dawn_gn: GET failed https://news.google.com/rss/search?q=site%3Adawn.com&hl=en-PK&gl=PK&ceid=PK%3Aen: HTTP 429
+[2026-12-18 22:20:17] feed fail jakarta_gn: GET failed https://news.google.com/rss/search?q=site%3Athejakartapost.com&hl=en-ID&gl=ID&ceid=ID%3Aen: HTTP 503
+[2026-12-18 22:20:18] feed fail straits_gn: GET failed https://news.google.com/rss/search?q=site%3Astraitstimes.com&hl=en-SG&gl=SG&ceid=SG%3Aen: HTTP 503
+[2026-12-18 22:20:18] feed fail guardian_gn: GET failed https://news.google.com/rss/search?q=site%3Atheguardian.com&hl=en-GB&gl=GB&ceid=GB%3Aen: HTTP 503
+[2026-12-18 22:20:19] feed fail lemonde_gn: GET failed https://news.google.com/rss/search?q=site%3Alemonde.fr&hl=fr&gl=FR&ceid=FR%3Afr: HTTP 503
+[2026-12-18 22:20:20] feed fail news24_gn: GET failed https://news.google.com/rss/search?q=site%3Anews24.com&hl=en-ZA&gl=ZA&ceid=ZA%3Aen: HTTP 503
+[2026-12-18 22:20:20] feed fail kyodo_gn: GET failed https://news.google.com/rss/search?q=site%3Aenglish.kyodonews.net&hl=en-US&gl=US&ceid=US%3Aen: HTTP 503
+[2026-12-18 22:20:31] feed fail arabiya_gn: GET failed https://news.google.com/rss/search?q=site%3Aenglish.alarabiya.net&hl=en-US&gl=US&ceid=US%3Aen: HTTP 503
+[2026-12-18 22:20:31] feed fail janes_gn: GET failed https://news.google.com/rss/search?q=site%3Ajanes.com&hl=en-US&gl=US&ceid=US%3Aen: HTTP 503
+[2026-12-18 22:20:35] feed fail mod_gov_cn: GET failed https://news.google.com/rss/search?q=site%3Amod.gov.cn&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans: HTTP 503
+[2026-12-18 22:20:38] feed fail cctv_mil: GET failed https://news.google.com/rss/search?q=site%3Amilitary.cctv.com&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans: HTTP 503
+[2026-12-18 22:20:39] feed fail china_mil_81: GET failed https://news.google.com/rss/search?q=site%3A81.cn&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans: HTTP 503
+[2026-12-18 22:20:39] media fetched: 2206 from 118 sources
+[2026-12-18 22:20:40] community fetched: 125
+[2026-12-18 22:20:40] cluster input: 8488 articles
+[2026-12-18 22:20:40] noise dropped: 152, kept: 8234
+[2026-12-18 22:21:42] events built: 7325
+[2026-12-18 22:21:46] classify: {'total': 7325, 'cached': 0, 'classified': 0, 'rule_kept': 7325, 'todo': 7325}
+[2026-12-18 22:22:37] done: {'articles': 19835, 'events': 7325, 'sources': 118, 'community': 200}
+[2026-12-18 22:22:37] event-watch Feishu push disabled: project A is independent
