@@ -2055,5 +2055,423 @@
   "model": "deepseek-chat",
   "prompt_version": "academic-daily-v2-batch",
   "ts": "2026-12-18T00:41:10Z"
+ },
+ "c9c5e2e3a86faaf7000608207a04876cd10b5265f5f740e7fb476aa5561be40a": {
+  "takeaway": "综述提出慢性肾病中蛋白稳态失衡驱动损伤，减少折叠负担或比抑制应激反应更有效，尚待验证。",
+  "points": [
+   "肾脏是分泌器官，易感细胞接近蛋白折叠能力极限",
+   "PERK-eIF2α-ATF4通路被激活，调控氨基酸、氧化还原、自噬与死亡",
+   "单基因病中突变蛋白滞留可致纤维化，药物释放可逆转损伤"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T21:31:09Z"
+ },
+ "stable:1599b236eabc0bca39e758ab5be042aaa8d1240f981a9d64903f2a505837055a": {
+  "takeaway": "综述提出慢性肾病中蛋白稳态失衡驱动损伤，减少折叠负担或比抑制应激反应更有效，尚待验证。",
+  "points": [
+   "肾脏是分泌器官，易感细胞接近蛋白折叠能力极限",
+   "PERK-eIF2α-ATF4通路被激活，调控氨基酸、氧化还原、自噬与死亡",
+   "单基因病中突变蛋白滞留可致纤维化，药物释放可逆转损伤"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T21:31:09Z"
+ },
+ "350cdde9a7d8e91237a020a07de0f6b1984e9b696856e32a142568f8a897a3ed": {
+  "takeaway": "综述总结miRNA、lncRNA和circRNA在Ang II介导心血管重塑中的调控机制及诊疗潜力。",
+  "points": [
+   "ncRNA通过靶RNA抑制、转录调控、RNA互作等机制影响多条信号通路",
+   "功能效应高度依赖细胞类型，ceRNA互作受丰度、亲和力与共定位约束",
+   "循环ncRNA有诊断预后潜力，但需前瞻性验证；治疗需比较核酸干预与递送平台"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T21:31:09Z"
+ },
+ "stable:a73d1774cd27be26b870f09f2d4d95c5d10ca4e9a3742629e75776200c5bb8e5": {
+  "takeaway": "综述总结miRNA、lncRNA和circRNA在Ang II介导心血管重塑中的调控机制及诊疗潜力。",
+  "points": [
+   "ncRNA通过靶RNA抑制、转录调控、RNA互作等机制影响多条信号通路",
+   "功能效应高度依赖细胞类型，ceRNA互作受丰度、亲和力与共定位约束",
+   "循环ncRNA有诊断预后潜力，但需前瞻性验证；治疗需比较核酸干预与递送平台"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T21:31:09Z"
+ },
+ "2a75e65d5ac63253c583ae7d8f1f46fc735b57968682305662df806e8f616c1b": {
+  "takeaway": "PRDX1通过维持硒蛋白合成促进细胞对铜胁迫的耐受，连接铜稳态、硒代谢与氧化还原翻译调控。",
+  "points": [
+   "CRISPR筛选发现硒蛋白合成是铜胁迫耐受的决定因素",
+   "铜在UGA重编码水平损害硒蛋白合成，PRDX1为维持其表达所必需",
+   "补硒可缓解PRDX1缺失细胞的铜敏感性，且不降低胞内铜积累"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T21:31:09Z"
+ },
+ "stable:ce7e06bece001ae77e45a4b16ae19a746a4512877b3c7301cc0b7094c32542fc": {
+  "takeaway": "PRDX1通过维持硒蛋白合成促进细胞对铜胁迫的耐受，连接铜稳态、硒代谢与氧化还原翻译调控。",
+  "points": [
+   "CRISPR筛选发现硒蛋白合成是铜胁迫耐受的决定因素",
+   "铜在UGA重编码水平损害硒蛋白合成，PRDX1为维持其表达所必需",
+   "补硒可缓解PRDX1缺失细胞的铜敏感性，且不降低胞内铜积累"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T21:31:09Z"
+ },
+ "af0a7e802c2b92b14c0d9c2df3d3bba01689311b726608c5b1d220a078708122": {
+  "takeaway": "综述提出大麻素与放射性同位素联合治疗前列腺癌的框架，但证据与转化障碍仍多。",
+  "points": [
+   "mCRPC对AR抑制剂、紫杉烷和PSMA靶向放射配体治疗可产生耐药",
+   "CBD与THC机制互补，相互作用依赖剂量、比例和肿瘤背景",
+   "提出五种放射增敏假说，但存在药代动力学不匹配等主要局限"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T21:31:09Z"
+ },
+ "stable:47d429083e598ee97014e5e7e6b70063bbb8237f54567bf1876912864b78926d": {
+  "takeaway": "综述提出大麻素与放射性同位素联合治疗前列腺癌的框架，但证据与转化障碍仍多。",
+  "points": [
+   "mCRPC对AR抑制剂、紫杉烷和PSMA靶向放射配体治疗可产生耐药",
+   "CBD与THC机制互补，相互作用依赖剂量、比例和肿瘤背景",
+   "提出五种放射增敏假说，但存在药代动力学不匹配等主要局限"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T21:31:09Z"
+ },
+ "24052e99d7afbe10891c91646a22631eabd973b107f812d8222a47feec09c76a": {
+  "takeaway": "比较斑马鱼与人内皮细胞，区分出46个保守的血流响应核心基因，并提示应变是重要机械输入。",
+  "points": [
+   "两物种血流均关联血管发育程序并降低内皮细胞增殖",
+   "约半数重叠基因方向相反，但46个基因在多种条件下同向变化",
+   "保守核心富集迁移、BMP/TGF-β信号与血管发育；应变比单纯剪切更一致"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T21:31:09Z"
+ },
+ "stable:3c90806a89970514af0b3b3febdff912fc0e8bca122b138e6f38d978aa66c193": {
+  "takeaway": "比较斑马鱼与人内皮细胞，区分出46个保守的血流响应核心基因，并提示应变是重要机械输入。",
+  "points": [
+   "两物种血流均关联血管发育程序并降低内皮细胞增殖",
+   "约半数重叠基因方向相反，但46个基因在多种条件下同向变化",
+   "保守核心富集迁移、BMP/TGF-β信号与血管发育；应变比单纯剪切更一致"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T21:31:09Z"
+ },
+ "52c5170c88aff2a47ff2a7221715b5fc8d8a7522d76e0d37673cac37260b441a": {
+  "takeaway": "分离酵母rRNA基因的蛋白质组揭示UV损伤后转录停滞与NER期间染色质重塑的动态变化。",
+  "points": [
+   "UV后RNAPI在首个嘧啶二聚体处停滞解离，下游被核小体取代",
+   "NER进程中RNAPI延伸恢复、染色质重新开放",
+   "质谱显示转录因子、组蛋白修饰酶、重塑复合物和伴侣蛋白显著变化"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T21:31:09Z"
+ },
+ "stable:93ea9c85fe3d5dd005afbc107b47f1e7944fd1e1a1091d817305d3d6e32bab13": {
+  "takeaway": "分离酵母rRNA基因的蛋白质组揭示UV损伤后转录停滞与NER期间染色质重塑的动态变化。",
+  "points": [
+   "UV后RNAPI在首个嘧啶二聚体处停滞解离，下游被核小体取代",
+   "NER进程中RNAPI延伸恢复、染色质重新开放",
+   "质谱显示转录因子、组蛋白修饰酶、重塑复合物和伴侣蛋白显著变化"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T21:31:09Z"
+ },
+ "669e46488f6d614935cc8d85564aba4f1ad3ec532056dd14c9250eb2b7cb2923": {
+  "takeaway": "综述评估羟基酪醇对脑衰老的机制证据，指出体外抗氧化活性不能等同于体内作用，转化证据有限。",
+  "points": [
+   "HT在实验系统中调控蛋白稳态、线粒体、氧化还原和神经免疫等通路",
+   "人脑中的浓度与活性化学形式仍不确定，线粒体研究多未考虑衰老",
+   "尚无纯化HT试验证实可预防认知下降或神经退行"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T21:31:09Z"
+ },
+ "stable:975bc12eb6a97fe152b887e6f0981610e3cdd906feea4e0cbba85f696d81141f": {
+  "takeaway": "综述评估羟基酪醇对脑衰老的机制证据，指出体外抗氧化活性不能等同于体内作用，转化证据有限。",
+  "points": [
+   "HT在实验系统中调控蛋白稳态、线粒体、氧化还原和神经免疫等通路",
+   "人脑中的浓度与活性化学形式仍不确定，线粒体研究多未考虑衰老",
+   "尚无纯化HT试验证实可预防认知下降或神经退行"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T21:31:09Z"
+ },
+ "9d3d9be2c974eb09d2c7b114a7e565cda2a639858f738741b3371626ed3c8412": {
+  "takeaway": "急性敲低EIF4G1显示多数转录本核糖体结合不受影响，但部分mRNA敏感或增强，并激活iRQC。",
+  "points": [
+   "EIF4G1缺失致重多聚核糖体崩溃、80S单核糖体积累并激活iRQC",
+   "鉴定出1250个敏感mRNA和1663个翻译增强mRNA",
+   "增强转录本倾向更长且CDS GC含量更高，报告基因证实GC含量可促进翻译"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T21:31:09Z"
+ },
+ "stable:1a54f4bd11260a083786fe4a671df16fc90ecb3d542174f91c59d657b2e0b0dd": {
+  "takeaway": "急性敲低EIF4G1显示多数转录本核糖体结合不受影响，但部分mRNA敏感或增强，并激活iRQC。",
+  "points": [
+   "EIF4G1缺失致重多聚核糖体崩溃、80S单核糖体积累并激活iRQC",
+   "鉴定出1250个敏感mRNA和1663个翻译增强mRNA",
+   "增强转录本倾向更长且CDS GC含量更高，报告基因证实GC含量可促进翻译"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T21:31:09Z"
+ },
+ "6ca7160c634cba33670d6e13d56a3dc36b3647e9aa0cd532cafac6d2ddf96c83": {
+  "takeaway": "长期高脂饮食在小鼠多器官诱导类衰老改变，涉及IgG相关炎症衰老和LARS2相关线粒体功能障碍。",
+  "points": [
+   "整合14种组织多组学与单细胞图谱，发现炎症激活和线粒体功能障碍",
+   "HFD促进免疫球蛋白积累，IgG可在体外诱导衰老相关表型",
+   "HFD与衰老共同抑制LARS2，其缺失致间充质干细胞衰老，激活可缓解"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T21:31:09Z"
+ },
+ "stable:7174cc100b116feae2007bfacbe841fc32132bc824768526b826040308af340f": {
+  "takeaway": "长期高脂饮食在小鼠多器官诱导类衰老改变，涉及IgG相关炎症衰老和LARS2相关线粒体功能障碍。",
+  "points": [
+   "整合14种组织多组学与单细胞图谱，发现炎症激活和线粒体功能障碍",
+   "HFD促进免疫球蛋白积累，IgG可在体外诱导衰老相关表型",
+   "HFD与衰老共同抑制LARS2，其缺失致间充质干细胞衰老，激活可缓解"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T21:31:09Z"
+ },
+ "e73355a87ecd39762e212643d243baba668d58db30d5621bae46c1bea409c886": {
+  "takeaway": "组装中华粗榧完整线粒体基因组，重复序列比例在比较的裸子植物中最高，并重建系统发育关系。",
+  "points": [
+   "线粒体基因组731,007 bp，GC含量39.51%，主环状结构",
+   "注释32个蛋白编码、11个tRNA和3个rRNA基因，含多拷贝基因",
+   "重复序列占33%，未检测到叶绿体来源片段；Taxaceae与Cupressaceae聚类"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T21:31:09Z"
+ },
+ "stable:ec154e9915239ab7117aa76be0fa4c1ffd31c68963e5d87732de05464f38e71e": {
+  "takeaway": "组装中华粗榧完整线粒体基因组，重复序列比例在比较的裸子植物中最高，并重建系统发育关系。",
+  "points": [
+   "线粒体基因组731,007 bp，GC含量39.51%，主环状结构",
+   "注释32个蛋白编码、11个tRNA和3个rRNA基因，含多拷贝基因",
+   "重复序列占33%，未检测到叶绿体来源片段；Taxaceae与Cupressaceae聚类"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T21:31:09Z"
+ },
+ "186d04be5a8dee0c99627bff09ff845fe9bacefcb6c9fddb220ccf80709ed311": {
+  "takeaway": "AMRpredictor基于可解释机器学习预测ESKAPEE病原体耐药，并揭示启动子区域贡献20–30%预测重要性。",
+  "points": [
+   "训练于18,916个基因组组装和40种抗生素表型，多数组合准确率与F1超0.90",
+   "采用系统发育阻断验证，并在36例血流感染中24–48小时给出耐药谱",
+   "SHAP可解释层显示非编码启动子结构占预测重要性20–30%"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T21:31:09Z"
+ },
+ "stable:792382de5e48c6bb580fbf5aa15941c014eae4e7e397ce12c8b3f927d2d64678": {
+  "takeaway": "AMRpredictor基于可解释机器学习预测ESKAPEE病原体耐药，并揭示启动子区域贡献20–30%预测重要性。",
+  "points": [
+   "训练于18,916个基因组组装和40种抗生素表型，多数组合准确率与F1超0.90",
+   "采用系统发育阻断验证，并在36例血流感染中24–48小时给出耐药谱",
+   "SHAP可解释层显示非编码启动子结构占预测重要性20–30%"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T21:31:09Z"
+ },
+ "6f8ad14b352c7ecaa573b0a18190804403c82aaa8dae1bfbebf4a5bfc56ceb2d": {
+  "takeaway": "AI在甲状腺滤泡上皮病变H&E切片中识别出DICER1突变的通用形态学特征，AUC达0.9872。",
+  "points": [
+   "129例成人DICER1突变病例多组学分析显示RNA加工、核糖体生物发生等通路下调",
+   "PathOrchestra模型从常规H&E预测突变状态，优于BRAF和RAS模型",
+   "发现胶质丰富巨滤泡与流产型微滤泡混合的稳定形态特征，见于98.4%病例"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T21:31:09Z"
+ },
+ "stable:305f85ba2bc7238a6a84a1ff94c2699ead72d93b105e3f97a312e94a4007f04b": {
+  "takeaway": "AI在甲状腺滤泡上皮病变H&E切片中识别出DICER1突变的通用形态学特征，AUC达0.9872。",
+  "points": [
+   "129例成人DICER1突变病例多组学分析显示RNA加工、核糖体生物发生等通路下调",
+   "PathOrchestra模型从常规H&E预测突变状态，优于BRAF和RAS模型",
+   "发现胶质丰富巨滤泡与流产型微滤泡混合的稳定形态特征，见于98.4%病例"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T21:31:09Z"
+ },
+ "a8deeefc68753cc45f961abb81c4793716db71ae298246e29a74dde799e18d77": {
+  "takeaway": "TomoSegNet用含生物物理膜模型的模拟器生成训练数据，在冷冻电镜断层膜分割上优于现有模型。",
+  "points": [
+   "现有机器学习膜分割受人工标注训练集限制，泛化性不足",
+   "开发整合膜生物物理模型的冷冻电镜断层模拟器生成代表性训练数据",
+   "仅用合成数据训练的模型在多样实验数据上表现更优，尤其能预测因成像畸变丢失的膜"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T21:31:09Z"
+ },
+ "stable:d52b52cedb2a4fc6e4904746db3df4c2e3ca27ee107370028830f21ef840b75c": {
+  "takeaway": "TomoSegNet用含生物物理膜模型的模拟器生成训练数据，在冷冻电镜断层膜分割上优于现有模型。",
+  "points": [
+   "现有机器学习膜分割受人工标注训练集限制，泛化性不足",
+   "开发整合膜生物物理模型的冷冻电镜断层模拟器生成代表性训练数据",
+   "仅用合成数据训练的模型在多样实验数据上表现更优，尤其能预测因成像畸变丢失的膜"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T21:31:09Z"
+ },
+ "25679205befa78b68557efce56026d19151cc5d1ec041c1e87342461167ff569": {
+  "takeaway": "LUD-IMMD通过迭代多掩码蒸馏实现无配对图像去噪，在真实基准和冷冻电镜去噪任务上优于现有方法。",
+  "points": [
+   "基于概率图模型在干净和噪声域构建伪配对以训练去噪器",
+   "多掩码策略缓解不完美合成样本影响，并提供理论分析",
+   "迭代自蒸馏提升去噪性能与推理效率"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T21:31:09Z"
+ },
+ "stable:623a5eda34133466ecc2d7447abfdbc73c6d759e40939fc508e2f37858ccc90e": {
+  "takeaway": "LUD-IMMD通过迭代多掩码蒸馏实现无配对图像去噪，在真实基准和冷冻电镜去噪任务上优于现有方法。",
+  "points": [
+   "基于概率图模型在干净和噪声域构建伪配对以训练去噪器",
+   "多掩码策略缓解不完美合成样本影响，并提供理论分析",
+   "迭代自蒸馏提升去噪性能与推理效率"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T21:31:09Z"
+ },
+ "fb56d8c1dda12f71d66f08d8002fac8bc4b418b8b54a8d817e24a9bef33277ea": {
+  "takeaway": "Bucket-TRBO用LLM仅提出候选区域，保留全局探索支持，提升高维贝叶斯优化效率与最终解质量。",
+  "points": [
+   "LLM指导限于初始化和重启时的区域选择，不预测目标值或直接决策",
+   "代理建模、采集优化和信任域自适应仍基于目标观测",
+   "全局探索保证误导性指导下的命中概率下界；五个高维科学设计基准上优于基线"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T21:31:09Z"
+ },
+ "stable:d81188afee3d2cdd31fb4d6f4619e6cd5043e524a47a63e9b287c27438bb02a1": {
+  "takeaway": "Bucket-TRBO用LLM仅提出候选区域，保留全局探索支持，提升高维贝叶斯优化效率与最终解质量。",
+  "points": [
+   "LLM指导限于初始化和重启时的区域选择，不预测目标值或直接决策",
+   "代理建模、采集优化和信任域自适应仍基于目标观测",
+   "全局探索保证误导性指导下的命中概率下界；五个高维科学设计基准上优于基线"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T21:31:09Z"
+ },
+ "f487ed47df2e557bc75385e700e23b1277c1ff4aaee7d0a9689d6ff1f42c23b2": {
+  "takeaway": "FlexNM为免训练双平面框架，在保持局部N:M模式的同时实现模型级全局稀疏容量分配。",
+  "points": [
+   "将稠密功能单元分解为两个互补N:M稀疏平面",
+   "用校准集结构梯度二阶矩估计基础平面与互补平面重要性",
+   "在LLaMA-2、LLaMA3和Qwen上持续改进代表性N:M剪枝器"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T21:31:09Z"
+ },
+ "stable:381501470e5235cae66842703426fda7b631f77e42c044b31542db0f71b97a8c": {
+  "takeaway": "FlexNM为免训练双平面框架，在保持局部N:M模式的同时实现模型级全局稀疏容量分配。",
+  "points": [
+   "将稠密功能单元分解为两个互补N:M稀疏平面",
+   "用校准集结构梯度二阶矩估计基础平面与互补平面重要性",
+   "在LLaMA-2、LLaMA3和Qwen上持续改进代表性N:M剪枝器"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T21:31:09Z"
+ },
+ "065f8976f83736ba030ee31e455ea204da41aadd715c2693da3975b13fbc2f7f": {
+  "takeaway": "用GPT5-nano自动评分开放式言语任务，MCI在整体、活动和动作得分上低于认知正常者，但未通过FDR校正。",
+  "points": [
+   "190人（132 CU、58 MCI）回答“描述晨间 routine”，WhisperX自动转录",
+   "12个问题覆盖时间顺序、流畅性、连贯性等七个领域，链式思维二元判断",
+   "MCI整体、活动和动作得分较低，但无效应通过FDR校正"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T21:31:09Z"
+ },
+ "stable:f781a75e17a0af2e9a4a8a4935e893e847c796df55546ac7b72e786cea765078": {
+  "takeaway": "用GPT5-nano自动评分开放式言语任务，MCI在整体、活动和动作得分上低于认知正常者，但未通过FDR校正。",
+  "points": [
+   "190人（132 CU、58 MCI）回答“描述晨间 routine”，WhisperX自动转录",
+   "12个问题覆盖时间顺序、流畅性、连贯性等七个领域，链式思维二元判断",
+   "MCI整体、活动和动作得分较低，但无效应通过FDR校正"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T21:31:09Z"
+ },
+ "ce0d595b066ca0513329444d8b0a49eb5b65c7c147ebf8d8da1624e3b6d44aa5": {
+  "takeaway": "Mesorhabditis线虫中发现第三种PDE基序，序列高度保守且基因组中重复扩增。",
+  "points": [
+   "该基序序列约束性远高于另两组的PDE基序",
+   "被消除DNA中也有多拷贝基序并诱导切割",
+   "基序在基因组中丰度高于随机预期，提示进化扩增"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T21:31:41Z"
+ },
+ "stable:125fa4e2d251c05e1aeca8ccde867905f3fc2b1bcfaf7de8aad0a306e7e848b4": {
+  "takeaway": "Mesorhabditis线虫中发现第三种PDE基序，序列高度保守且基因组中重复扩增。",
+  "points": [
+   "该基序序列约束性远高于另两组的PDE基序",
+   "被消除DNA中也有多拷贝基序并诱导切割",
+   "基序在基因组中丰度高于随机预期，提示进化扩增"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T21:31:41Z"
+ },
+ "ca3484cc013f37ca6400380b7e5ddc1cfa2bfad0062ff4e962d889293b1ee0b2": {
+  "takeaway": "褪黑素可缓解F-53B诱导的线虫衰老与帕金森样表型，或与抗氧化及DAT-1调控相关。",
+  "points": [
+   "褪黑素降低脂褐素积累并改善运动参数",
+   "减少异常行为、多巴胺能神经元损伤及α-突触核蛋白聚集",
+   "降低dat-1 mRNA、DAT-1荧光及ROS水平"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T21:31:41Z"
+ },
+ "stable:1320c0da6d9b4dbfe9fad0c2de6d7dcbecf69851d52bd0ea51d68d5e1dd367cf": {
+  "takeaway": "褪黑素可缓解F-53B诱导的线虫衰老与帕金森样表型，或与抗氧化及DAT-1调控相关。",
+  "points": [
+   "褪黑素降低脂褐素积累并改善运动参数",
+   "减少异常行为、多巴胺能神经元损伤及α-突触核蛋白聚集",
+   "降低dat-1 mRNA、DAT-1荧光及ROS水平"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T21:31:41Z"
  }
 }

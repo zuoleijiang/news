@@ -1,0 +1,149 @@
+{
+ "day": "2026-12-19",
+ "items": [
+  {
+   "source": "europepmc",
+   "external_id": "PMC13877573",
+   "doi": "",
+   "title": "Molecular analysis of the virulence of the acne-associated Cutibacterium acnes strain using Caenorhabditis elegans",
+   "abstract": "",
+   "journal": "Frontiers in microbiology",
+   "pub_date": "2026-12-18",
+   "pub_type": "research-article,Journal Article",
+   "authors": "Kobo H, Tsuru A, Hamazaki Y, Tomida S, Kurauchi R, Sasaki H, Tanimoto Y, Kage-Nakadai E.",
+   "affiliation": "Graduate School of Human Life Science, Osaka Metropolitan University , ,",
+   "url": "https://europepmc.org/article/PMC/PMC13877573",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.27649999999999997,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "ai_error": "abstract too short"
+  },
+  {
+   "source": "europepmc",
+   "external_id": "PPR1397251",
+   "doi": "10.64898/2026.12.16.774489",
+   "title": "A highly constrained and repeated motif mediates programmed DNA elimination in <i>Mesorhabditis</i> nematodes",
+   "abstract": "Somatic programmed DNA elimination (PDE), the systematic removal of parts of the genome during early embryogenesis, is convergently found across the tree of eukaryotes - including in animals. We have recently found it to be surprisingly widespread among free-living nematodes, where it occurs in three distinct clades. For two of these (  Oscheius /  Auanema and  Caenorhabditis ), recent genomic studies have identified motifs that specify the sites of chromosome breakage during PDE, and, intriguingly, these motifs are not conserved between the two groups. Here, we reveal that a third and distinct motif occurs in  Mesorhabditis . Using genomics and functional approaches, we found that the  Mesorhabditis motif is much more highly-constrained at the sequence level than in the other two groups. This enabled us to finely track its occurrence patterns in genomes, leading to two novel findings. First, the  Mesorhabditis SFE is also found in many copies in the eliminated DNA, where it also induces cleavage; as a consequence, the eliminated DNA is extensively cleaved during PDE. This could provide a mechanistic basis for its loss during PDE, and may be a general property in nematodes. Second, the  Mesorhabditis motif is more abundant than expected at random in genomes. This suggests that evolutionary forces have duplicated this motif in genomes. Overall, our discovery of a third and distinct motif implies that the PDE machinery has been extensively turned over, or been lost and gained multiple times, through the course of the ~300 million years of evolution of these free-living nematodes on Earth.",
+   "journal": "bioRxiv",
+   "pub_date": "2026-12-17",
+   "pub_type": "Preprint",
+   "authors": "Letcher B, Launay C, Wenger E, Kieninger M, Lemoine A, Stevens L, Betermier M, Blaxter M, Duret L, Delattre M.",
+   "affiliation": "",
+   "url": "https://europepmc.org/article/PPR/PPR1397251",
+   "is_preprint": true,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "preprint",
+   "score": 0.45999999999999996,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "Mesorhabditis线虫中发现第三种PDE基序，序列高度保守且基因组中重复扩增。",
+   "points": [
+    "该基序序列约束性远高于另两组的PDE基序",
+    "被消除DNA中也有多拷贝基序并诱导切割",
+    "基序在基因组中丰度高于随机预期，提示进化扩增"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "43202382",
+   "doi": "10.1242/jeb.252695",
+   "title": "Cultivation temperature shapes physiology and behavior in liquid-induced C. elegans dauers.",
+   "abstract": "The dauer larval stage of nematodes is a stress-resistant, non-feeding, and highly remodeled life form, providing a powerful model of phenotypic plasticity. Methods to induce dauer development vary widely in the C. elegans community, and standardized frameworks are needed to reduce variability and strengthen behavioral studies. Here, we examined the effects of parental and generational cultivation temperatures on the physiology and behavior of liquid-induced dauers to establish a robust experimental framework. Parental temperature had little impact, but cultivation at 25°C had detrimental effects. Compared to 20°C, 25°C liquid cultures yielded fewer dauers and impaired locomotion on solid surfaces (nictation, crawling), while swimming in liquid remained unaffected. Dauers retained a strong capacity to respond to acute heat shock, yet exhibited mild stress reporter activation at 25°C. Our findings show that cultivation temperature is a key determinant of dauer properties, enabling more reliable behavioral assays in liquid-induced dauers.",
+   "journal": "The Journal of experimental biology",
+   "pub_date": "2026-12-17",
+   "pub_type": "Journal Article",
+   "authors": "Roy C, Allah IF, Le TA, Bozan UK, Schoofs L, Temmerman L.",
+   "affiliation": "Animal Physiology and Neurobiology, Department of Biology, University of Leuven (KU Leuven), Leuven, Belgium.",
+   "url": "https://europepmc.org/article/MED/43202382",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.3605,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "培养温度是液体诱导dauer线虫特性的关键决定因素，25°C培养有不利影响。",
+   "points": [
+    "亲代温度影响很小，但25°C培养产生更少dauer",
+    "25°C下固体表面运动受损，液体游泳不受影响",
+    "dauer仍保留急性热休克应答能力，25°C下应激报告基因轻度激活"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "43205228",
+   "doi": "10.1016/j.ecoenv.2026.121204",
+   "title": "Melatonin alleviates the aging effects of 6:2 chlorinated polyfluoroalkyl ether sulfonate (F-53B) in C. elegans possibly via antioxidant effects and attenuation of DAT-1 dysregulation.",
+   "abstract": "6:2 Chlorinated polyfluoroalkyl ether sulfonate (F-53B) has been widely detected in human samples and its adverse effects on aging are increasingly recognized, highlighting the urgent need for effective strategies to alleviate its toxicity. Melatonin (MT) is an indole compound with antioxidant properties that plays an essential role in alleviating adverse effects of pollutants. Nevertheless, whether MT can alleviate the aging effects of F-53B, and the underlying mechanisms involved, remain largely unknown. In this study, we utilized multiple strains of C. elegans to investigate the alleviating effects of MT on aging and Parkinson's disease (PD) -like disorders induced by F-53B. Co-exposure to MT (0.1-10 µM) alleviated F-53B-induced aging, such as lipofuscin accumulation was significantly reduced by 6.7%-23.3%, and locomotion parameters including wavelength and center point speed were significantly increased by up to 8.4% and 12.9%, respectively. MT also alleviated PD-like disorders, including decreasing the incidence of abnormal behaviors from 25.8% to 13.8%, mitigating the dopaminergic neuron damage, and reducing α-synuclein expression and aggregation. Mechanistically, MT attenuated F-53B-induced dat-1 mRNA levels by 15.4%-43.4% and DAT-1-associated fluorescence by 1.2%-6.8%, accompanied by an 11.8%-23.4% reduction in reactive oxygen species (ROS) levels. Our results suggest that MT-mediated protection against F-53B-induced aging and PD-like phenotypes is associated with attenuation of oxidative stress and DAT-1 dysregulation. This study provides evidence that MT can mitigate low-concentration F-53B-induced aging and PD-like phenotypes and offer a potential intervention strategy to protect the health of the elderly population.",
+   "journal": "Ecotoxicology and environmental safety",
+   "pub_date": "2026-12-17",
+   "pub_type": "IM,Journal Article",
+   "authors": "Li Y, Pan T, Dong K, Chen Y, Zhao M, Hu H, Li R, Wang C, Yu J, Li H.",
+   "affiliation": "Institute for Environmental Pollution and Health, School of Environmental and Chemical Engineering, Shanghai University, Shanghai 200444, China. Electronic address: huili2018@shu.edu.cn.",
+   "url": "https://europepmc.org/article/MED/43205228",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.3185,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "褪黑素可缓解F-53B诱导的线虫衰老与帕金森样表型，或与抗氧化及DAT-1调控相关。",
+   "points": [
+    "褪黑素降低脂褐素积累并改善运动参数",
+    "减少异常行为、多巴胺能神经元损伤及α-突触核蛋白聚集",
+    "降低dat-1 mRNA、DAT-1荧光及ROS水平"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "43202583",
+   "doi": "10.1242/dmm.053118",
+   "title": "Dopamine abundance uncouples neurodegeneration and lifespan in a C. elegans model of Parkinson's disease.",
+   "abstract": "The neuropathology of Parkinson's disease is characterized by α-synuclein (α-syn) aggregation and dopaminergic (DAergic) neurodegeneration. While neuronal loss in C. elegans α-syn-induced neurodegeneration models is temporally age-dependent, prior research indicates it is uncoupled from the organismal aging process. Here we examined transgenic C. elegans expressing human A53T α-syn in DAergic neurons to determine the impact of localized DA metabolism on both neurodegeneration and organismal lifespan. Increasing endogenous DA levels through overexpression of tyrosine hydroxylase (CAT-2) exacerbated A53T-induced DAergic degeneration, whereas DA depletion via Δcat-2 mutation rescued neuronal survival. By mutating a DA-interaction motif within α-syn, neurodegeneration was rendered insensitive to DA manipulation, thus confirming a structural basis for in vivo toxicity. We identified a DA-α-syn interaction whereby neuronal stress induces physiological responses in C. elegans. Genetically, this interaction acts pleiotropically. We observe localized DAergic neurodegeneration via oxidative stress and organism-wide, TFEB/hlh-30-dependent proteostatic remodeling that extends lifespan. Modulating autophagy, without exacerbating DA-mediated oxidative stress, represents a promising strategy to preserve adaptive systemic remodeling while limiting targeted neuronal damage.",
+   "journal": "Disease models & mechanisms",
+   "pub_date": "2026-12-17",
+   "pub_type": "Journal Article",
+   "authors": "Willicott CW, Altman TJ, Kimble LC, Berkowitz LA, Caldwell GA, Caldwell KA.",
+   "affiliation": "Department of Neurology, Center for Neurodegeneration and Experimental Therapeutics, Heersink School of Medicine, Nathan Shock Center of Excellence in the Basic Biology of Aging, University of Alabama at Birmingham, Birmingham, AL 35294, USA.",
+   "url": "https://europepmc.org/article/MED/43202583",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.301875,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "多巴胺丰度可解耦α-syn诱导的神经退行与寿命，二者机制不同。",
+   "points": [
+    "过表达CAT-2升高DA加重A53T诱导的DA能神经退行",
+    "Δcat-2突变耗竭DA可挽救神经元存活",
+    "DA-α-syn相互作用具多效性：局部氧化应激致退行，全身TFEB/hlh-30依赖重塑延长寿命"
+   ]
+  }
+ ],
+ "stats": {
+  "received": 685,
+  "kept": 8,
+  "selected": 5,
+  "dropped_no_anchor": 0,
+  "dropped_no_match": 245,
+  "dropped_admission": 0,
+  "dropped_insitu": 0
+ }
+}
