@@ -87,8 +87,11 @@ footer{margin-top:26px;font-size:12px;color:#94a3b8;border-top:1px solid #e2e8f0
 .map-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:12.5px;color:#475569;margin:6px 0}
 .map-tools label{display:inline-flex;align-items:center;gap:4px;cursor:pointer}
 .map-layout{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:12px;align-items:start}
-.map-side{position:sticky;top:10px;max-height:430px;overflow:auto;border:1px solid #e2e8f0;border-radius:8px;padding:8px;background:#fff}
-.map-side .side-title{font-size:12px;color:#475569;font-weight:600;margin:4px 0 6px}
+.map-side{position:sticky;top:10px;max-height:430px;overflow:auto;border:1px solid #e2e8f0;border-radius:8px;padding:8px;background:#fff;display:flex;flex-direction:column;gap:6px}
+.map-side .side-title{font-size:12px;color:#475569;font-weight:600;margin:4px 0 2px}
+.side-hint{font-weight:400;color:#64748b;font-size:11.5px;margin-left:4px}
+.map-side .map-panel{max-height:200px;overflow:auto;min-height:36px;border-bottom:1px solid #e2e8f0;padding-bottom:4px}
+.map-side .region-btns{max-height:190px;overflow:auto;padding-right:2px}
 .map-panel .ev{padding:8px 0;border-bottom:1px solid #f1f5f9}
 .map-panel a.ev-link{display:block;color:#1e293b;font-size:13px;line-height:1.4;padding:4px 0}
 .map-panel a.ev-link:hover{color:#0f766e}
@@ -1224,9 +1227,9 @@ def _hot_map_svg(events: list[dict], base: str = "world.svg", events_prefix: str
         '<span>点击圆点或右侧区域列表查看事件（不刷新页面）</span></div>'
         '<div class="map-layout"><div>' + "".join(parts) + '</div>'
         '<aside class="map-side">'
-        '<div class="side-title">区域事件列表</div>'
-        f'<div class="region-btns">{buttons}</div>'
+        '<div class="side-title">区域事件列表 <span class="side-hint">点击地区切换</span></div>'
         '<div id="map-event-panel" class="map-panel"><div class="stats">点击地图圆点或区域按钮查看事件列表。</div></div>'
+        f'<div class="region-btns">{buttons}</div>'
         '</aside></div>'
         f'<script type="application/json" id="map-events-data" data-events-prefix="{esc(events_prefix)}">{payload}</script>'
         '<script>(function(){var meta=document.getElementById("map-events-data");var data={};'
@@ -1248,6 +1251,7 @@ def _hot_map_svg(events: list[dict], base: str = "world.svg", events_prefix: str
         'document.querySelectorAll(".hot-country").forEach(function(g){g.addEventListener("click",function(){show(g.getAttribute("data-country"));});'
         'g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();show(g.getAttribute("data-country"));}});});'
         'document.querySelectorAll(".region-btn").forEach(function(b){b.addEventListener("click",function(){show(b.getAttribute("data-country"));});});'
+        'var firstBtn=document.querySelector(".region-btn");if(firstBtn)show(firstBtn.getAttribute("data-country"));'
         '})();</script>'
         '<script>(function(){document.querySelectorAll("input[data-layer-toggle]").forEach(function(cb){'
         'function sync(){var layer=cb.getAttribute("data-layer-toggle");document.querySelectorAll(\'[data-layer="\'+layer+\'"]\').forEach(function(el){el.style.display=cb.checked?"":"none";});}'
