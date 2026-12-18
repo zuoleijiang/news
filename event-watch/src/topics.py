@@ -7,7 +7,7 @@ from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 
 from .cluster import detect_countries
-from .common import load_yaml
+from .common import load_yaml, log
 from .entities import entity_anchors
 
 
@@ -148,3 +148,24 @@ def build_topics(conn, days: int = 2, limit: int = 10) -> list[dict]:
         })
     out.sort(key=lambda x: x["heat"], reverse=True)
     return out[:limit]
+
+
+def refresh_topic_data(conn, topic_id: str, days: int = 2) -> dict:
+    """手动更新专题数据：抓取最新新闻、重建事件与自动专题，不改关注状态。"""
+    from .fetch import fetch_media
+    from .run import persist
+    from .cluster import build_events
+    from .classify import classify_pending
+    from .auto_topics import refresh_auto_topics
+    media = fetch_media(days=days, conn=conn)
+    persist(media, [], conn)
+    events_n = build_events(days=days)
+    try:
+        classify_pending(conn)
+    except Exception as e:  # noqa: BLE001
+        log(f"update-topic classify failed: {e}")
+    try:
+        refresh_auto_topics(conn)
+    except Exception as e:  # noqa: BLE001
+        log(f"update-topic auto topics failed: {e}")
+    return {"ok": True, "fetched": len(media), "events": events_n, "topic_id": topic_id}

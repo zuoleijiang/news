@@ -157,6 +157,21 @@ def sync() -> int:
                 else:
                     msg = (f"事件 #{row['id']} 内容已更新：新增 {added} 篇报道，但 AI 分析生成失败"
                            f"（{ai_err[:80]}）；请稍后重试。")
+        elif low.startswith("[update-topic]"):
+            num = iss.get("number")
+            m = re.search(r"\[update-topic\]\s+([A-Za-z0-9_-]+)", title, re.I)
+            tid = m.group(1) if m else ""
+            if not tid:
+                msg = "缺少专题 ID，无法更新。"
+            else:
+                try:
+                    from .topics import refresh_topic_data
+                    res = refresh_topic_data(conn, tid, days=2)
+                    msg = (f"专题更新完成：新增抓取 {res.get('fetched', 0)} 篇新闻，"
+                           f"当前事件 {res.get('events', 0)} 个。")
+                except Exception as e:  # noqa: BLE001
+                    log(f"update-topic failed {tid}: {e}")
+                    msg = f"专题更新失败：{e}"
         elif low.startswith("[follow-topic]"):
             m = re.search(r"\[follow-topic\]\s+([A-Za-z0-9_-]+)", title, re.I)
             topics = topic_catalog(conn)

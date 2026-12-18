@@ -595,6 +595,19 @@ def _topic_follow_controls(tp: dict) -> str:
     return state + btn + fallback
 
 
+def _topic_update_controls(tp: dict) -> str:
+    tid = tp.get("id")
+    if not tid:
+        return ""
+    url = _github_action_url("update-topic", tid)
+    btn = (
+        f'<button class="follow-btn ghost update-btn" style="padding:2px 10px;font-size:12px" '
+        f'data-action="update-topic" data-id="{esc(tid)}">更新专题</button>')
+    fallback = (f' <a class="follow-fallback" href="{esc(url)}" target="_blank" rel="noopener">'
+                f'无需 Token：GitHub 提交</a>' if url else "")
+    return btn + fallback
+
+
 def _topic_manage_controls(tp: dict) -> str:
     if tp.get("source") != "手动创建" or not tp.get("id"):
         return ""
@@ -709,7 +722,7 @@ def _action_ui_script() -> str:
     var orig = {{action: action, text: btn.textContent, cls: btn.className}};
     busy = true;
     btn.disabled = true;
-    var pendingMsg = {{'follow':'正在提交关注…','unfollow':'正在提交取消关注…','follow-topic':'正在提交关注专题…','unfollow-topic':'正在提交取消关注专题…','topic-add':'正在创建专题…','topic-remove':'正在停用专题…','refresh':'正在提交事件更新…','update-event':'正在更新事件…'}}[action] || '正在提交…';
+    var pendingMsg = {{'follow':'正在提交关注…','unfollow':'正在提交取消关注…','follow-topic':'正在提交关注专题…','unfollow-topic':'正在提交取消关注专题…','topic-add':'正在创建专题…','topic-remove':'正在停用专题…','refresh':'正在提交事件更新…','update-event':'正在更新事件…','update-topic':'正在更新专题…'}}[action] || '正在提交…';
     // 先给即时的关注状态反馈；若云端提交失败，catch 中回滚。
     if (action === 'follow-topic') {{
       btn.dataset.action = 'unfollow-topic'; btn.textContent = '取消关注专题'; btn.className = 'follow-btn ghost topic-follow-btn';
@@ -722,6 +735,7 @@ def _action_ui_script() -> str:
       else if (action === 'unfollow') btn.textContent = '已取消关注（处理中…）';
       else if (action === 'refresh') btn.textContent = '更新中…';
       else if (action === 'update-event') btn.textContent = '事件更新中…';
+      else if (action === 'update-topic') btn.textContent = '专题更新中…';
       else if (action === 'topic-remove') btn.textContent = '停用中…';
       status(pendingMsg);
     }}
@@ -755,6 +769,7 @@ def _action_ui_script() -> str:
         else if (action === 'unfollow') btn.textContent = '已取消关注（刷新查看）';
         else if (action === 'refresh') btn.textContent = '已更新（刷新查看）';
         else if (action === 'update-event') btn.textContent = '已更新（刷新查看）';
+        else if (action === 'update-topic') btn.textContent = '已更新（刷新查看）';
         else if (action === 'topic-remove') btn.textContent = '已停用（刷新查看）';
         else if (action === 'topic-add') btn.textContent = '已提交创建';
       }}
@@ -784,7 +799,7 @@ def _action_ui_script() -> str:
     var p = readPending();
     if (p && p.num && (Date.now() - (p.ts || 0)) < 600000) {{
       var a = String(p.key || '').split('|')[0];
-      var names = {{'follow':'关注事件','unfollow':'取消关注事件','follow-topic':'关注专题','unfollow-topic':'取消关注专题','update-event':'更新事件','refresh':'更新事件','topic-add':'创建专题','topic-remove':'停用专题'}};
+      var names = {{'follow':'关注事件','unfollow':'取消关注事件','follow-topic':'关注专题','unfollow-topic':'取消关注专题','update-event':'更新事件','update-topic':'更新专题','refresh':'更新事件','topic-add':'创建专题','topic-remove':'停用专题'}};
       status('云端处理中：' + (names[a] || '关注操作') + '（issue #' + p.num + '）…完成后刷新查看', '#b45309');
     }}
   }})();
@@ -1839,7 +1854,7 @@ def render_topic(tp: dict, events: list[dict], sources: dict) -> str:
             + f'<header><h1>{esc(tp.get("name"))}</h1><div class="sub">{meta}</div>'
               f'<div class="stats">话题热度 {float(tp.get("heat") or 0):.2f}</div>{reason}'
               f'<div class="stats">{countries}</div>'
-              f'<div class="stats topic-actions" style="margin-top:8px">{_topic_follow_controls(tp)}{_topic_manage_controls(tp)}</div></header>'
+              f'<div class="stats topic-actions" style="margin-top:8px">{_topic_follow_controls(tp)}{_topic_update_controls(tp)}{_topic_manage_controls(tp)}</div></header>'
             + _local_map_html(occ, mcodes, "相关事件发生地与媒体点阵")
             + brief_html + top_html + ev_html
             + '<h2>出版方分布</h2><div>'
