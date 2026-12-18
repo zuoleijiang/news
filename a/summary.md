@@ -1,6 +1,6 @@
 # 事件观察台
 
-> 更新时间：2026-12-18 11:27（北京时间）｜文章 16151 · 事件 7574 · 来源 118 · 社区 200
+> 更新时间：2026-12-18 11:30（北京时间）｜文章 16217 · 事件 7576 · 来源 118 · 社区 200
 
 事件观察台是一个独立的全球热点观察项目：按标题相似度聚合多源新闻事件，并提供全事件地图、媒体/社区热点、全球头条、政治/经济/军事/外交领域头条、专题和关注事件流。
 
@@ -18,17 +18,17 @@
 - [生态环境部召开部常务会议](https://news.google.com/rss/articles/CBMidkFVX3lxTE1Jb0dwa0RxMHVPdmQ2LW0xa0dvdlhTazU3UkFWWnkyWVpLWU5rY21YaXVLRG9PU0tWUllVZTROVzN4cTlLY3JveTBMb1VNUDI5OXdsbDJIT1RveS1BbENHUEx6NmJpdHAwcnJ1djVaYnhsQmVOYmc?oc=5) — 中华人民共和国生态环境部（时政）
 - [习主席的外交故事：一本书，一座桥- 中国日报网](https://news.google.com/rss/articles/CBMigAFBVV95cUxPVU5sME9Kb3lUR1JxX1BQbDdrTkszOGNPSzM1QUFlYnh1d2JfUXM1bFNLSGxCU3lyV29RbHFBV19pc2lkcmJLck9vb2l1b2RHOUx5Zkt6WjhLUjRwR281bU1DeTVwMG9sZjFCQnFlMHpVVEZ3alJ4Y2kwQ3pGZGROSA?oc=5) — China Daily（时政）
 - [以高度政治责任感深化研究阐释 不断把学习贯彻习近平党建思想引向深入](https://news.google.com/rss/articles/CBMiakFVX3lxTE43VHU2UlJyZUpvWHZqVHh4VWVDSks2SWQ4eFBOR3pyUWg4bDFwQzA3LTlVQnY3TXA3OHc0SktmRldwRURXU0pKbHNFRDN6UG1lczNyOTJvNWIxMHE3WXBNeHRGTV9MUEhaNWc?oc=5) — 中国共产党新闻网（时政）
-- [欧盟与乌克兰签署协定加强国防工业合作](https://news.google.com/rss/articles/CBMieEFVX3lxTE5CVU1mUEE2RzBjOWtweWZhRjZPN0FWX1NmQnhUM2JrT3JZTTlUWW9XRTNkRVBuTk9jRDlHODVTOEFDa0lvd3VMdGdkRUtBZlVQSWlVSkwweGNkUFFXUDBwLTVqdXRjWlNfYjRpazhBM3VtTVpJZUxqSA?oc=5) — 央视网（国际）
-- [商务部：近期对三家欧盟企业在华实体开展外国补贴影响初步调查](https://news.google.com/rss/articles/CBMifEFVX3lxTFBsNmo3ZXA1V3p3c3hidXJVeHJzMG1fZ2RodE9lbnRzZGhQRUhweGMyTUlGTU9UcThHcTFuU0dyODFyc21NR19VVy1vTXd6eGdjZS1QazZTaGlXUHdlSGxYdERPZjdZcE5GdnM4YV9Bd253X2tua3kwaXUxOEo?oc=5) — 中国日报网（经济）
-- [规范多学科诊疗体系 胶质瘤治疗生态持续创新](https://news.google.com/rss/articles/CBMihgFBVV95cUxNMlFvaXlaRHE2TmpFUktUR29GRVhPazI3OEw4WDhmSDkyRlJFcVhNNGlReGZqdk51blhxdzJxeVhnWnVBVGFFTFdBeFRYX2tMaTRkTGdocC1tSUNSSDh6NXFPLVYtV2o0LWlHaUZ4YTRpQjMtaTFkMmR1dEJGTEtMTUNXWVV0Zw?oc=5) — 新华网（科技）
+- [日本央行年内第三次加息](https://news.google.com/rss/articles/CBMif0FVX3lxTE55blF2UDhxQkRKeEZFd0t0X3hmXy1fZjExZ1YtYTVGLUpkNzVfSWJYWnBaWDNFR1kzdVlGeDY0amN5a3RoWUl0cE5vSUk0X3BIQUdkUGhkUC0tYnEzREJNM2NpcHpnZ1dCeWhrdWlWVDkwQ1RjUENvWG9wSjVhWnM?oc=5) — 新华网（国际）
+- [国家移民管理局：6项新政支持高标准建设海南自由贸易港](https://news.google.com/rss/articles/CBMie0FVX3lxTE1TZGl2ZTdMRVRyNVhHMmZYRkwwSU9KQWpWMlVKVVp4WVBiMlBkVkhRX0R1QVRnbTFqQ3pVMmxGQmdxS0FsOGtmVkprUGtIdTBmcGtGbWVLVlVNU2pRclo1R0IyQVFvRTdhLXVHYjlvT29pUFNLSDc1QzBKRQ?oc=5) — 央视网（经济）
+- [机器人将拥有数字身份](https://news.google.com/rss/articles/CBMiakFVX3lxTE83cnhLdk02LXFyMHZNNmVIOFNUV2FaNnowY2luc1BnVnVqWV80dzkwYTFibXl6OHFwZTFndkk0X3pZUkI4c2FZZTRNVmpaZXBFaVgzdnJ1Qkp3dnlvU2dHNUJOY3RfTmpFWVE?oc=5) — 人民网（科技）
+- [人民子弟兵持续奋战在抗震救灾一线](https://news.google.com/rss/articles/CBMifkFVX3lxTFA4Ny1TcjhBRjkyNTRFaE5tYkpMWUZjWHhwazJ2LU5LX0dUVEJ1SjZWT3RJME5rZS04M3p0UUtQaEp0VjRYalgzM2hFandxMnVXc0pNYi1YZlFDaGo3cDlXQk0xLVNsR0JCUGtzdXNJeldaQUxaQjkyS0hzQ3F6QQ?oc=5) — 军事频道（军事）
 - [海军航空大学某团组织飞行训练](https://news.google.com/rss/articles/CBMib0FVX3lxTFBLQVdXYnJQaURJM0Jyb0FZU3MwMks5R3hrdklDX1AzdjFlRTF1TnB1U29rZ0laMTQ0dW9fR2ZRTFhYbjdRdHM4X2JPLU5FSlpHdFQxOEhEeGJVRVZ2VnR2MHZPUjhsNHkzeVkwTXRZWQ?oc=5) — 人民网军事（军事）
-- [凛冬砺刃！武警官兵掀起冬季练兵热潮](https://news.google.com/rss/articles/CBMifkFVX3lxTE9OU04zNWRXREwwdHRfWFgxOVRuUlRESHdyaHVoNXdIQ1VYdm5jMjgySEJ1OVJRLTBNaFcwcGZUcGtCSW1lMU54YTcwMGVHWkNUdVVxN2pOVUZ4aWNfUmJSSE9fcTFJMkRfNFplazk1NERfMFJaNmtzcVgwekZHUQ?oc=5) — 军事频道（军事）
 
 ### 中东与北非
 
-- [أربع طرق للوقاية من الإتفلونزا](https://rtarabic.com/health/1864811-%D8%A3%D8%B1%D8%A8%D8%B9-%D8%B7%D8%B1%D9%82-%D9%84%D9%84%D9%88%D9%82%D8%A7%D9%8A%D8%A9-%D9%85%D9%86-%D8%A7%D9%84%D8%A5%D8%AA%D9%81%D9%84%D9%88%D9%86%D8%B2%D8%A7/) — RT Arabic｜中文：预防流感的四种方法
+- [After flydubai attack, transportation minister strips ministry of foreign flight security role](https://www.jpost.com/israel-news/article-918619) — The Jerusalem Post｜中文：迪拜航空袭击事件后，交通部长剥夺了外国航班安全部的职责
+- [Australia's Bondi Beach inquiry says attack may not have been preventable](https://www.jpost.com/diaspora/antisemitism/article-918622) — The Jerusalem Post｜中文：澳大利亚邦迪海滩调查称袭击可能无法预防
 - [Argentinian court eases house arrest conditions for ex-President Kirchner](https://www.aljazeera.com/news/2026/12/18/argentinian-court-eases-house-arrest-conditions-for-ex-president-kirchner?traffic_source=rss) — Al Jazeera｜中文：阿根廷法院放宽前总统基什内尔的软禁条件
-- [House sinks $1.15 trillion NDAA for third time over Iran war, threatening Israel defense programs](https://www.jpost.com/american-politics/article-918615) — The Jerusalem Post｜中文：众议院因伊朗战争问题第三次否决1.15万亿美元的国防授权法案，威胁到以色列的国防计划
 
 ### 撒哈拉以南非洲
 
@@ -38,33 +38,33 @@
 
 ### 拉丁美洲
 
+- [EE.UU. ataca embarcación en "rutas del narcotráfico" en el Caribe y mata a 3 personas (VIDEO)](https://actualidad-rt.com/actualidad/643426-eeuu-atacar-barco-rutas-narcotrafico-caribe-3-muerte?utm_source=rss&utm_medium=rss&utm_campaign=all) — RT en Español｜中文：美国在加勒比海“贩毒路线”上袭击一艘船只，造成3人死亡（视频）
 - [¿Qué dice la nueva ley Epstein aprobada por el Congreso de EE.UU. y por qué Trump intentó bloquearla?](https://www.bbc.com/mundo/articles/c6jd770yndrmo?at_medium=RSS&at_campaign=rss) — BBC Mundo｜中文：美国国会批准的爱泼斯坦新法案有何规定？特朗普为何试图阻止？
 - [Las razones por las que Venezuela liderará el crecimiento económico en Sudamérica en 2026](https://actualidad-rt.com/actualidad/643376-razones-venezuela-liderarar-crecimiento-economico-suramerica?utm_source=rss&utm_medium=rss&utm_campaign=all) — RT en Español｜中文：委内瑞拉2026年引领南美洲经济增长的原因
-- [¿Por qué las exolunas podrían ser el nuevo lugar para buscar vida alienígena?](https://actualidad-rt.com/actualidad/643421-exolunas-nuevo-lugar-buscar-vida-alienigena?utm_source=rss&utm_medium=rss&utm_campaign=all) — RT en Español｜中文：为什么系外卫星可能是寻找外星生命的全新场所？
 
 ### 南亚
 
-- [Bengal mine tragedy: Unlisted miners, fresh blast fears deepen crisis; toll hits 36](https://timesofindia.indiatimes.com/india/bengal-mine-disaster-unlisted-miners-secondary-blast-fears-delays-in-dna-testing-top-developments/articleshow/136837775.cms) — Times of India｜中文：孟加拉矿难：未列入名单的矿工，新的爆炸恐惧加剧了危机；死亡人数达到36人
-- [Iran's Guards say four tankers exploded after hitting mines in Hormuz - Dawn](https://news.google.com/rss/articles/CBMipAFBVV95cUxQWUtIQzVDaVdUNm1YUzNSU0JtY0ZPS25CeXl0cE5MXzY1UG5XRHE1eGtwdi1fQW9rTzBncWRiNkhLZGhLWUkzcE9SRnl4WWpWZkdfNVFKc3F6YUhrQnlZUWg2RVE2V3h4X2ZLTUdBVkNoMHRKWXBOVFFqZGpxYnZDY0tKWm9mRkJ0UGZZU29NckpqWGt2UlFpVncxbkFiWVJNVENnVg?oc=5) — Dawn（Google News 聚合）｜中文：伊朗卫队称，四艘油轮在霍尔木兹海峡触雷后爆炸 - Dawn
-- [एपस्टीन फ़ाइल्स पर ट्रंप क्यों घिरे, विधेयक में क्या है और कब जारी होंगे नए दस्तावेज़?](https://www.bbc.com/hindi/articles/cq074429lpkjo?at_medium=RSS&at_campaign=rss) — BBC हिंदी｜中文：为什么特朗普因爱泼斯坦文件而陷入困境？法案内容是什么？新文件何时发布？
+- [Zuckerberg replaces Larry Page as third-richest; two worries hurting Google stock](https://timesofindia.indiatimes.com/technology/tech-news/mark-zuckerberg-becomes-worlds-third-richest-person-replaces-larry-page-here-are-two-things-troubling-google-investors-and-hurting-companys-stock/articleshow/136838311.cms) — Times of India｜中文：扎克伯格取代拉里·佩奇成为第三富有的人；两大担忧损害了谷歌股票
+- [Kanpur hospital attendant slaps 85-year-old ICU patient after she asks for water - video](https://timesofindia.indiatimes.com/city/kanpur/85-year-old-kanpur-woman-asks-icu-attendant-for-water-in-private-hospital-gets-slapped-and-thrown-onto-bed-cctv-footage-captures-assault/articleshow/136838178.cms) — Times of India｜中文：坎普尔医院服务员在 85 岁 ICU 病人要水后打了她一巴掌 - 视频
+- [US engineers and researchers urge lawmakers to reject bill mandating KYC on GitHub, Hugging Face](https://timesofindia.indiatimes.com/technology/tech-news/engineers-researchers-and-professors-of-americas-top-universities-and-companies-send-open-letter-to-us-lawmakers-say-reject-the-bill-that-makes-kyc-compulsory-on-github-and-hugging-face-to-download-/articleshow/136838220.cms) — Times of India｜中文：美国工程师和研究人员敦促立法者拒绝在 GitHub 上强制进行 KYC 的法案，Hugging Face
 
 ### 东南亚
 
-- [LIVE UPDATES: Impeachment trial of Vice President Sara Duterte](https://www.rappler.com/philippines/vice-president-sara-duterte-impeachment-trial-updates-videos/) — Rappler｜中文：实时更新：对副总统莎拉·杜特尔特的弹劾审判
+- [Bank of Japan hikes interest rates to 31-year high](https://www.channelnewsasia.com/east-asia/bank-japan-hikes-interest-rates-31-year-high-6724716) — CNA (Channel NewsAsia)｜中文：日本央行将利率上调至31年新高
+- [HIGHLIGHTS: Impeachment trial of Vice President Sara Duterte](https://www.rappler.com/philippines/vice-president-sara-duterte-impeachment-trial-updates-videos/) — Rappler｜中文：亮点：副总统萨拉·杜特尔特的弹劾审判
 - [Among Senate siblings, only Tulfo brothers voted alike in Sara Duterte trial](https://www.rappler.com/newsbreak/inside-track/how-senator-siblings-voted-sara-duterte-impeachment-trial/) — Rappler｜中文：在参议院兄弟姐妹中，只有图尔福兄弟在萨拉·杜特尔特审判中投票相同
-- [How the Sara Duterte camp took the guilty verdict](https://www.rappler.com/philippines/sara-duterte-camp-reaction-moves-impeachment-guilty-verdict/) — Rappler｜中文：萨拉·杜特尔特阵营如何做出有罪判决
 
 ### 俄罗斯与中亚
 
-- [Детонация склада под Киевом уничтожила свыше 200 ракет и тонны взрывчатки](https://russiatoday.ru/ussr/news/1725058-vzryv-sklad-kiev-boepripasy?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском｜中文：基辅附近一座仓库的爆炸摧毁了 200 多枚导弹和数吨炸药
-- [Эксперт Смирнов: субсидии на детские кресла могут снизить нагрузку на таксистов](https://tass.ru/ekonomika/28430233) — ТАСС (TASS)｜中文：专家斯米尔诺夫：儿童座椅补贴可减轻出租车司机负担
-- [Более 50% опрошенных родителей считают безопасным зимнее катание с горок](https://tass.ru/obschestvo/28430259) — ТАСС (TASS)｜中文：超过 50% 的受访家长认为冬季滑梯安全
+- [В Хабаровском крае выросло число законодательных инициатив от муниципалитетов](https://tass.ru/obschestvo/28430283) — ТАСС (TASS)｜中文：哈巴罗夫斯克边疆区市政府的立法举措数量有所增加
+- [Декабрьские осадки начали восполнять многомесячный дефицит влаги в Москве](https://tass.ru/obschestvo/28430287) — ТАСС (TASS)｜中文：12月降水开始弥补莫斯科长达数月的水分不足
+- [В ГД объяснили, могут ли коллекторы взыскивать долги за ЖКХ](https://tass.ru/obschestvo/28430291) — ТАСС (TASS)｜中文：国家杜马解释追债人是否可以追收住房和公共服务债务
 
 ### 东亚
 
 - [More people leave US than arrive for first time in 72 years amid immigration crackdown](https://www.scmp.com/news/world/united-states-canada/article/3378555/more-people-leave-us-arrive-first-time-72-years-amid-immigration-crackdown) — South China Morning Post｜中文：移民镇压导致离开美国的人数超过抵达美国的人数，这是 72 年来首次
+- [채용 한파에도 AI 개발자 몸값 상승… 美선 연봉 2억6000만원 돌파](https://www.chosun.com/economy/tech_it/2026/12/18/MU2DIYRXMI4DQZJVMY2TIMBQHE/) — Chosun Ilbo｜中文：AI开发者薪资不顾招聘寒潮上涨...美国年薪超2.6亿韩元
 - [North Korean hackers take record US$8 billion in crypto as AI fuels huge heists](https://www.scmp.com/week-asia/economics/article/3378540/north-korean-hackers-take-record-us8-billion-crypto-ai-fuels-huge-heists) — South China Morning Post｜中文：人工智能助长大规模抢劫，朝鲜黑客盗取创纪录的 80 亿美元加密货币
-- [Budget ministry, SK hynix join forces for carbon removal tech](https://en.yna.co.kr/view/AEN20261218006500320) — Yonhap News｜中文：预算部与SK海力士联手开发碳去除技术
 
 ### 欧洲
 
@@ -76,7 +76,7 @@
 
 - [Japan raises rates to fresh 31-year high as core inflation surges to highest in a year](https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html) — CNBC World｜中文：日本加息至31年来新高，核心通胀飙升至一年来最高水平
 - [Massive pay-to-play scheme sold access to U.S. government secrets, feds allege - The Washington Post](https://news.google.com/rss/articles/CBMiygFBVV95cUxQcWs3aElEblpmMXRsenVneG1LZTVKVjZmMHVIVHFZRndyQ09JZV9IR1BnaU91LXZrcHdwT05wRVB2NzRldXFxbng3c1l2NmpoNHRVUjNVZTA0N2JXWjk0VGl6bWptWUQ1VWp4X01TMFVUa3ZmQkhSTThaX1BTOG1CODFlbFdBcW9tTExWSjgwUUlHNURsWDU2QU02V092YkF3TXFjVEM0SFlQSU5hbGtnMjJoVllMWFZaTUxkWnAxNXVzZVFPajE0Q1Rn?oc=5) — The Washington Post（Google News 聚合）｜中文：联邦政府称大规模付费游戏计划出售美国政府机密 - 《华盛顿邮报》
-- [How Congress voted on overriding Trump’s veto of Epstein bill - The Washington Post](https://news.google.com/rss/articles/CBMixAFBVV95cUxQNVlDU2RXcERiNFlnQTZwcnR1OEZiWTRFR0lxdENlaGtDMk9YZlVNUFMxbmttUFlWUU95MTZCZm9BNWZMdTVRMTh6d1dFX183OW9BR3VyY0Q4eVV2Tmd5Y2dBdF9OYUd1ekNqU1BjY2JEby1nUzBVRl9iY1JQc21qLTE2Ulltd3JqODRXOXgtVVI0V3NQSk5ueXlRMjZ5dXQxMzFybHNrdzVIQ3ZhdG5fQVY5VUloaGszY0kzaWlIQlotOVdF?oc=5) — The Washington Post（Google News 聚合）｜中文：国会如何投票推翻特朗普对爱泼斯坦法案的否决 - 华盛顿邮报
+- [Washington ramps up high-level planning for possible military operation in Cuba: report](https://www.foxnews.com/world/washington-ramps-high-level-planning-possible-military-operation-cuba-report) — Fox News World｜中文：据报道，华盛顿正在加紧制定针对可能在古巴开展军事行动的高级别计划
 
 ## 领域头条
 
@@ -126,11 +126,11 @@
 
 ## 专题
 
-- [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 417 篇报道，60 个来源
-- [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 518 篇报道，50 个来源
+- [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 415 篇报道，60 个来源
+- [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 521 篇报道，50 个来源
 - [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 312 篇报道，45 个来源
-- [G20 峰会](https://zuoleijiang.github.io/news/a/topics/g20.html) — 226 篇报道，46 个来源
-- [自动发现：联合国](https://zuoleijiang.github.io/news/a/topics/auto-un.html) — 385 篇报道，39 个来源
+- [G20 峰会](https://zuoleijiang.github.io/news/a/topics/g20.html) — 223 篇报道，46 个来源
+- [自动发现：联合国](https://zuoleijiang.github.io/news/a/topics/auto-un.html) — 386 篇报道，39 个来源
 
 ## 关注事件
 
