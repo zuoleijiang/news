@@ -1,6 +1,6 @@
 # 事件观察台
 
-> 更新时间：2026-12-18 18:28（北京时间）｜文章 18519 · 事件 7980 · 来源 118 · 社区 200
+> 更新时间：2026-12-18 18:32（北京时间）｜文章 18545 · 事件 7999 · 来源 118 · 社区 200
 
 事件观察台是一个独立的全球热点观察项目：按标题相似度聚合多源新闻事件，并提供全事件地图、媒体/社区热点、全球头条、政治/经济/军事/外交领域头条、专题和关注事件流。
 
@@ -26,9 +26,9 @@
 
 ### 中东与北非
 
-- [من محركين صاروخيين إلى 35 ألف عقوبة.. حكاية بدأت قبل أن يصبح بوتين رئيسا](https://rtarabic.com/world/1865148-%D9%85%D9%86-%D9%85%D8%AD%D8%B1%D9%83%D9%8A%D9%86-%D8%B5%D8%A7%D8%B1%D9%88%D8%AE%D9%8A%D9%8A%D9%86-%D8%A5%D9%84%D9%89-35-%D8%A3%D9%84%D9%81-%D8%B9%D9%82%D9%88%D8%A8%D8%A9-%D8%AD%D9%83%D8%A7%D9%8A%D8%A9-%D8%A8%D8%AF%D8%A3%D8%AA-%D9%82%D8%A8%D9%84-%D8%A3%D9%86-%D9%8A%D8%B5%D8%A8%D8%AD-%D8%A8%D9%88%D8%AA%D9%8A%D9%86-%D8%B1%D8%A6%D9%8A%D8%B3%D8%A7/) — RT Arabic｜中文：从两台火箭发动机到35,000次处罚……故事始于普京就任总统之前
+- [Israel vows to protect media after attacks in right-wing protests](https://www.al-monitor.com/originals/2026/12/israel-vows-protect-media-after-attacks-right-wing-protests) — Al-Monitor｜中文：以色列誓言在右翼抗议活动发生袭击后保护媒体
 - [Israel's diplomatic renaissance: What the world expects from Eisenkot's government - opinion](https://www.jpost.com/opinion/article-918550) — The Jerusalem Post｜中文：以色列的外交复兴：世界对艾森科特政府的期望 - 观点
-- [A diplomatic breeze is blowing through Israel, but there's no change in the weather](https://www.jpost.com/israel-news/politics-and-diplomacy/article-918599) — The Jerusalem Post｜中文：外交风吹过以色列，但天气没有变化
+- [Nepal minister to visit Syria, Israel amid protests over IDF killing of peacekeepers](https://www.haaretz.com/middle-east-news/syria/2026-12-18/ty-article/nepal-minister-to-visit-syria-israel-amid-protests-over-killing-of-peacekeepers/000001a2-884d-d329-a1a6-bbcf69e00000) — Haaretz｜中文：尼泊尔部长将访问叙利亚和以色列，抗议以色列国防军杀害维和人员
 
 ### 撒哈拉以南非洲
 
@@ -56,9 +56,9 @@
 
 ### 俄罗斯与中亚
 
-- [В Луганске назвали тяжёлым состояние четверых после атаки ВСУ по маршрутке](https://russiatoday.ru/ussr/news/1725214-lugansk-marshrutka-ataka-sostoyanie?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском｜中文：在卢甘斯克，乌克兰武装部队袭击了一辆小巴，造成四人伤势严重
-- [Захарова назвала фантазией слова главы МО Норвегии о нападении России на НАТО](https://russiatoday.ru/world/news/1725215-zakharova-norvegiya-nato-rossiya?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском｜中文：扎哈罗娃称挪威国防部长关于俄罗斯袭击北约的言论纯属幻想
-- [Роскачество: домашний холодец хранится в холодильнике не более трёх суток](https://russiatoday.ru/russia/news/1725193-roskachestvo-holodec-polza?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском｜中文：Roskoshestvo：自制肉冻在冰箱中保存不超过三天
+- [Банк России сохранил ключевую ставку на уровне 14%](https://russiatoday.ru/business/news/1724747-cb-stavka-ekonomika?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском｜中文：俄罗斯央行将关键利率维持在14%
+- [Гуменник: из открытий сезона — можно попадать в призы, не прыгая четверные](https://russiatoday.ru/sport/news/1725218-gumennik-otkrytiya-sezona?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском｜中文：Gumennik：从本赛季的发现来看 - 无需四周跳即可获得奖项
+- [Трапиров: нежелание Мерца говорить о нацизме на Украине связано с геополитикой](https://russiatoday.ru/world/news/1725217-trapirov-nezhelanie-merc?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском｜中文：特拉皮罗夫：梅尔茨不愿谈论乌克兰的纳粹主义与地缘政治有关
 
 ### 东亚
 
@@ -127,9 +127,9 @@
 ## 专题
 
 - [爱泼斯坦事件](https://zuoleijiang.github.io/news/a/topics/custom-f37a1d0221.html) — 42 篇报道，20 个来源
-- [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 550 篇报道，53 个来源
-- [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 381 篇报道，58 个来源
-- [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 296 篇报道，42 个来源
+- [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 553 篇报道，53 个来源
+- [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 379 篇报道，58 个来源
+- [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 297 篇报道，42 个来源
 - [G20 峰会](https://zuoleijiang.github.io/news/a/topics/g20.html) — 156 篇报道，39 个来源
 - [自动发现：G7](https://zuoleijiang.github.io/news/a/topics/auto-g7.html) — 5 篇报道，4 个来源
 - [自动发现：马克龙 × 联合国](https://zuoleijiang.github.io/news/a/topics/auto-macron-un.html) — 3 篇报道，3 个来源
