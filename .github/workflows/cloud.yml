@@ -126,6 +126,7 @@ jobs:
           git config user.name "cloud-bot"
           git config user.email "actions@users.noreply.github.com"
           git add -A
+          git add -f "academic-daily/data/out/$(TZ=Asia/Shanghai date +%F).json" "academic-daily/data/out/celegans-$(TZ=Asia/Shanghai date +%F).json" || true
           git diff --cached --quiet || git commit -m "daily b"
           git pull --rebase origin main || true
           git push
