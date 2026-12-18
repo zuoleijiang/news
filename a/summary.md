@@ -1,6 +1,6 @@
 # 事件观察台
 
-> 更新时间：2026-12-18 10:43（北京时间）｜文章 15879 · 事件 7466 · 来源 118 · 社区 200
+> 更新时间：2026-12-18 10:48（北京时间）｜文章 15939 · 事件 7510 · 来源 118 · 社区 200
 
 事件观察台是一个独立的全球热点观察项目：按标题相似度聚合多源新闻事件，并提供全事件地图、媒体/社区热点、全球头条、政治/经济/军事/外交领域头条、专题和关注事件流。
 
@@ -44,27 +44,27 @@
 
 ### 南亚
 
+- [Iran's Guards say four tankers exploded after hitting mines in Hormuz - Dawn](https://news.google.com/rss/articles/CBMipAFBVV95cUxQWUtIQzVDaVdUNm1YUzNSU0JtY0ZPS25CeXl0cE5MXzY1UG5XRHE1eGtwdi1fQW9rTzBncWRiNkhLZGhLWUkzcE9SRnl4WWpWZkdfNVFKc3F6YUhrQnlZUWg2RVE2V3h4X2ZLTUdBVkNoMHRKWXBOVFFqZGpxYnZDY0tKWm9mRkJ0UGZZU29NckpqWGt2UlFpVncxbkFiWVJNVENnVg?oc=5) — Dawn（Google News 聚合）｜中文：伊朗卫队称，四艘油轮在霍尔木兹海峡触雷后爆炸 - Dawn
 - [एपस्टीन फ़ाइल्स पर ट्रंप क्यों घिरे, विधेयक में क्या है और कब जारी होंगे नए दस्तावेज़?](https://www.bbc.com/hindi/articles/cq074429lpkjo?at_medium=RSS&at_campaign=rss) — BBC हिंदी｜中文：为什么特朗普因爱泼斯坦文件而陷入困境？法案内容是什么？新文件何时发布？
-- [PM Modi returns from landmark 4-nation tour; 3 major trade deals signed](https://timesofindia.indiatimes.com/india/pm-modi-returns-to-delhi-after-4-nation-tour-inking-of-historic-us-eu-trade-deals-grand-welcome-cancelled-over-bengal-mine-tragedy/articleshow/136837396.cms) — Times of India｜中文：莫迪总理结束具有里程碑意义的四国访问归来；签署了三项重大贸易协议
-- [US population growth hits record low amid Trump's immigration crackdown](https://timesofindia.indiatimes.com/world/us/us-population-growth-hits-record-low-as-more-people-leave-than-enter-amid-trumps-immigration-crackdown/articleshow/136837332.cms) — Times of India｜中文：受特朗普移民政策严厉打击影响，美国人口增长率创历史新低
+- [Australian homeowner wins A$2.17 million after neighbour's excavation collapses driveway](https://timesofindia.indiatimes.com/world/australia/an-australian-homeowners-driveway-collapsed-after-excavation-work-at-a-neighbouring-apartment-construction-site-removed-support-near-his-property-boundary-an-appeals-court-has-upheld-an-a2-17-million-damages-award/articleshow/136785594.cms) — Times of India｜中文：澳大利亚房主因邻居挖掘导致车道坍塌而赢得217万澳元赔偿
 
 ### 东南亚
 
-- [Singapore to strengthen 'AI Commons' in region as ASEAN chair: PM Wong](https://www.channelnewsasia.com/singapore/singapore-canada-ai-commons-lawrence-wong-6724516) — CNA (Channel NewsAsia)｜中文：新加坡总理黄循财：新加坡将以东盟主席国的身份加强本地区的“人工智能公共资源”
 - [[Market Rider] Is the Philippines upskilling workers properly amid AI use?](https://www.rappler.com/business/market-rider-is-philippines-upskilling-workers-properly-amid-ai-use/) — Rappler｜中文：[Market Rider] 在人工智能应用的背景下，菲律宾是否正在妥善地提升劳动者的技能？
 - [Energy crisis, BARMM elections, and everything in between: Regions in 2026](https://www.rappler.com/philippines/regions-wrap-2026/) — Rappler｜中文：能源危机、邦萨摩洛自治区选举以及其他所有事项：2026 年各地区情况
+- [Work on Vietnam's $67B bullet train could start in late 2027](https://e.vnexpress.net/news/news/traffic/work-on-vietnam-s-67b-bullet-train-could-start-in-late-2027-5157392.html) — VnExpress International｜中文：越南耗资670亿美元的高铁项目或将于2027年末开工
 
 ### 俄罗斯与中亚
 
-- [Единые учебники по обществознанию для 11-х классов появятся в 2027 году](https://russiatoday.ru/russia/news/1725053-novye-uchebniki-obshchestvoznanie-shkola?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском｜中文：面向11年级学生的统一社会学教科书将于2027年面世
-- [Эксперт Лутовинова объяснила, можно ли контролировать местоположение удалёнщика](https://russiatoday.ru/russia/news/1724657-ekspert-udalyonka-proverka-mesto?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском｜中文：专家卢托维诺娃（Lutovinova）解释了是否可以监控远程办公人员的位置。
-- [Фигурант дела о ДТП с шестью погибшими стал подозреваемым в другом преступлении](https://tass.ru/proisshestviya/28430209) — ТАСС (TASS)｜中文：造成六人死亡的交通事故案件的涉案人员成为另一桩犯罪的嫌疑人。
+- [Эксперт Еремкин не ожидает резкого падения рубля в 2027 году](https://tass.ru/ekonomika/28430215) — ТАСС (TASS)｜中文：专家叶列姆金预计2027年卢布不会大幅贬值
+- [Осужденная на 24 года за подрыв ж/д путей жительница Забайкалья обжаловала приговор](https://tass.ru/proisshestviya/28430217) — ТАСС (TASS)｜中文：因炸毁铁路而被判处24年徒刑的外贝加尔居民对判决提出上诉
+- [SCMP: Китай разработал многоразовый БПЛА для борьбы с роями дронов](https://tass.ru/mezhdunarodnaya-panorama/28430213) — ТАСС (TASS)｜中文：《南华早报》：中国研制出可重复使用无人机，用于对抗无人机群
 
 ### 东亚
 
-- [주병기 공정거래위원장, 美 상의 간담회서 “반칙으로 부당한 이익 추구 안 돼”](https://www.chosun.com/economy/economy_general/2026/12/18/MI4DMOBWGE3WIY3EGVQTAYJRMU/) — Chosun Ilbo
-- [정부, 해킹 범죄 법정형 상한 2배로 높인다…보안 특화 AI 내년 1월 투입](https://www.chosun.com/economy/tech_it/2026/12/18/GZRDMYRQGU4WGYZSGMYWKYJVMI/) — Chosun Ilbo｜中文：政府将黑客犯罪的最高法定刑罚提高一倍……明年 1 月将推出专门用于安全的 AI
 - [US State Department rejects Beijing account of Trump’s Taiwan remarks as ‘inaccurate’](https://www.scmp.com/news/china/diplomacy/article/3378546/us-state-department-rejects-beijing-account-trumps-taiwan-remarks-inaccurate) — South China Morning Post｜中文：美国国务院驳斥北京对特朗普台湾言论的说法“不准确”
+- [S. Korea approves 2nd payment of US$7.6 bln for Texas energy project](https://en.yna.co.kr/view/AEN20261218006100320) — Yonhap News｜中文：韩国批准为得克萨斯州能源项目支付第二笔76亿美元的款项
+- [「不適切な処理受け継いだ」福岡県議会の前事務局長、視察不正認める](http://www.asahi.com/articles/ASVDL0HBQVDLTIPE01BM.html?ref=rss) — 朝日新聞｜中文：福冈县议会前事务局长承认视察舞弊行为，称“继承了不当的处理方式”
 
 ### 欧洲
 
@@ -126,10 +126,10 @@
 
 ## 专题
 
-- [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 421 篇报道，59 个来源
-- [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 519 篇报道，49 个来源
-- [G20 峰会](https://zuoleijiang.github.io/news/a/topics/g20.html) — 228 篇报道，47 个来源
-- [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 313 篇报道，44 个来源
+- [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 420 篇报道，59 个来源
+- [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 521 篇报道，50 个来源
+- [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 313 篇报道，45 个来源
+- [G20 峰会](https://zuoleijiang.github.io/news/a/topics/g20.html) — 227 篇报道，47 个来源
 - [自动发现：联合国](https://zuoleijiang.github.io/news/a/topics/auto-un.html) — 387 篇报道，39 个来源
 
 ## 关注事件

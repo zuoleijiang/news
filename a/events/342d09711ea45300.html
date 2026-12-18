@@ -250,11 +250,58 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 </style>
 <script>
 (function(){
-  var LS='news_tr_cache_v1';
+  var LS='news_tr_cache_v1', MIN_INTERVAL=1200, lastCall=0;
   var cache={}; try{cache=JSON.parse(localStorage.getItem(LS)||'{}')||{};}catch(e){}
   function save(){try{localStorage.setItem(LS,JSON.stringify(cache));}catch(e){}}
-  function bad(z){return !z || /INVALID SOURCE|QUOTA|MYMEMORY WARNING|NO QUERY SPECIFIED|LANGUAGE PAIR|'AUTO'/i.test(String(z));}
+  function bad(z){return !z || /INVALID SOURCE|QUOTA|MYMEMORY WARNING|NO QUERY SPECIFIED|LANGUAGE PAIR|'AUTO'|Too Many Requests/i.test(String(z));}
   Object.keys(cache).forEach(function(k){if(bad(cache[k])) delete cache[k];}); save();
+  function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
+  function detect(text){
+    if(/[\u3040-\u30ff]/.test(text)) return 'ja';
+    if(/[\uac00-\ud7af]/.test(text)) return 'ko';
+    if(/[\u0600-\u06ff]/.test(text)) return 'ar';
+    if(/[\u0590-\u05ff]/.test(text)) return 'he';
+    if(/[\u0400-\u04ff]/.test(text)) return 'ru';
+    if(/[\u0e00-\u0e7f]/.test(text)) return 'th';
+    if(/[\u0900-\u097f]/.test(text)) return 'hi';
+    return 'en';
+  }
+  function google(text){
+    return fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=zh-CN&dt=t&q='+encodeURIComponent(text.slice(0,450)),{cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error('google '+r.status); return r.json(); })
+      .then(function(data){
+        var segs=(Array.isArray(data)&&Array.isArray(data[0]))?data[0]:[];
+        var z=segs.map(function(s){return Array.isArray(s)&&typeof s[0]==='string'?s[0]:'';}).join('').trim();
+        if(bad(z)) throw new Error('google empty'); return z;
+      });
+  }
+  function mymemory(text){
+    var pair=detect(text)+'|zh-CN';
+    return fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text.slice(0,400))+'&langpair='+encodeURIComponent(pair),{cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error('mymemory '+r.status); return r.json(); })
+      .then(function(j){ var z=j&&j.responseData&&j.responseData.translatedText; if(bad(z)||(j&&j.quotaFinished)) throw new Error('mymemory'); return z; });
+  }
+  var queue=[], active=false;
+  function drain(){
+    if(active||!queue.length) return; active=true;
+    var job=queue.shift();
+    var wait=Math.max(0, MIN_INTERVAL-(Date.now()-lastCall));
+    setTimeout(function(){
+      lastCall=Date.now();
+      google(job.text).catch(function(){ return sleep(MIN_INTERVAL).then(function(){ lastCall=Date.now(); return mymemory(job.text); }); })
+        .then(function(z){ cache[job.key]=z; save(); job.resolve(z); }, function(err){ job.reject(err); })
+        .then(function(){ active=false; drain(); });
+    }, wait);
+  }
+  var EWTr={
+    cached:function(text){ var key='t:'+text; return cache[key]||''; },
+    translate:function(text){
+      var key='t:'+text;
+      if(cache[key]) return Promise.resolve(cache[key]);
+      return new Promise(function(resolve,reject){ queue.push({text:text,key:key,resolve:resolve,reject:reject}); drain(); });
+    }
+  };
+  window.EWTr=EWTr;
   function addBtn(el,text,key){
     if(el.dataset.trDone)return; el.dataset.trDone='1';
     var btn=document.createElement('button'); btn.type='button'; btn.className='tr-btn'; btn.textContent='点击翻译';
@@ -265,21 +312,18 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
       e.preventDefault(); e.stopPropagation();
       if(cache[key]){box.hidden=!box.hidden; btn.textContent=box.hidden?'点击翻译':'收起翻译'; return;}
       btn.disabled=true; btn.textContent='翻译中...';
-      fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text.slice(0,400))+'&langpair=autodetect|zh-CN',{cache:'no-store'})
-        .then(function(r){return r.json();}).then(function(j){
-          var z=j&&j.responseData&&j.responseData.translatedText;
-          if(bad(z) || (j&&j.quotaFinished)) throw new Error('translation error');
-          cache[key]=z; save(); box.textContent='中文：'+z; box.hidden=false; btn.disabled=false; btn.textContent='收起翻译';
-        }).catch(function(){ btn.disabled=false; btn.textContent='翻译失败，重试'; });
+      EWTr.translate(text).then(function(z){ box.textContent='中文：'+z; box.hidden=false; btn.disabled=false; btn.textContent='收起翻译'; })
+        .catch(function(){ btn.disabled=false; btn.textContent='翻译失败，重试'; });
     });
     el.insertAdjacentElement('afterend',btn); btn.insertAdjacentElement('afterend',box);
   }
   function process(){
     var nodes=document.querySelectorAll('a[target="_blank"][rel="noopener"], li > a, #overview h1');
     nodes.forEach(function(el){
-      if(el.closest('.tr-btn,.tr-box,.back,.follow-btn,.follow-fallback,[data-tr-skip]')) return;
+      if(el.closest('.tr-btn,.tr-box,.back,.follow-btn,.follow-fallback,[data-tr-skip],.ai-li,.ai-sources,a.chip,code')) return;
       var text=(el.textContent||'').trim();
-      if(text.length<2) return;
+      if(text.length<4) return;
+      if(/^[\s\[\]0-9EeCc#.,:：\-]+$/.test(text)) return;
       var hasHan=/[\u4e00-\u9fff]/.test(text), hasKana=/[\u3040-\u30ff]/.test(text), hasHangul=/[\uac00-\ud7af]/.test(text);
       if(hasHan && !hasKana && !hasHangul) return;
       addBtn(el,text,'t:'+text);
@@ -288,7 +332,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',process); else process();
 })();
 </script>
-</head><body><div class="page-jumps" aria-label="页面跳转"><button type="button" class="page-jump" data-jump="top">↑ 顶部</button><button type="button" class="page-jump" data-jump="bottom">↓ 底部</button></div><script>(function(){var topBtn=document.querySelector(".page-jump[data-jump=top]");var bottomBtn=document.querySelector(".page-jump[data-jump=bottom]");function maxY(){return Math.max(0,document.documentElement.scrollHeight-window.innerHeight);}function sync(){if(topBtn)topBtn.disabled=window.scrollY<8;if(bottomBtn)bottomBtn.disabled=window.scrollY>=maxY()-8;}if(topBtn)topBtn.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"});});if(bottomBtn)bottomBtn.addEventListener("click",function(){window.scrollTo({top:maxY(),behavior:"smooth"});});window.addEventListener("scroll",sync,{passive:true});window.addEventListener("resize",sync);sync();})();</script><a class="back" href="../index.html">← 返回热点榜</a> · <a class="back" href="../../archive.html">事件观察台归档</a><div class="stats"><button class="follow-btn" data-action="follow" data-id="342d09711ea45300">★ 关注此事件</button> <a class="follow-fallback" href="https://github.com/zuoleijiang/news/issues/new?title=%5Bfollow%5D%20342d09711ea45300&amp;body=%E4%BA%8B%E4%BB%B6%EF%BC%9AWars%2C%20debt%2C%20inflation%2C%20the%20AI%20bubble.%20It%20could%20all%20come%20to%20a%20head%20in%202027%0A%E4%BA%8B%E4%BB%B6ID%EF%BC%9A342d09711ea45300%0A%0A%EF%BC%88%E6%8F%90%E4%BA%A4%E6%AD%A4%20issue%20%E5%90%8E%EF%BC%8C%E4%B8%8B%E6%AC%A1%E8%87%AA%E5%8A%A8%E4%BB%BB%E5%8A%A1%E4%BC%9A%E6%8A%8A%E5%AE%83%E5%8A%A0%E5%85%A5%E5%85%B3%E6%B3%A8%E4%BA%8B%E4%BB%B6%EF%BC%89" target="_blank" rel="noopener">无法直连？GitHub 提交</a></div><div id="action-status" class="stats" style="color:#0f766e"></div><div class="nav-row"><span class="nav-label">事件栏目</span><div class="sec-tabs" id="event-tabs"></div></div><header id="overview"><h1>Wars, debt, inflation, the AI bubble. It could all come to a head in 2027</h1><div class="sub">1 篇报道 · 1 个独立来源 · 转载 0 篇 · 热度 0.84 · 科技</div><div class="stats">发生地：<span class="chip c">中国</span><span class="chip c">美国</span><span class="chip c">乌克兰</span> </div></header><section class="global-map local-map" id="event-map"><div class="map-head"><h2>事件发生地与媒体点阵</h2></div><div class="stats">橙点=事件发生地，蓝点=媒体所在区域；取消连线，避免视觉拥挤（可用复选框显示/隐藏）</div><div class="map-tools"><label><input type="checkbox" checked data-layer-toggle="ev"> 显示事件发生地</label><label><input type="checkbox" checked data-layer-toggle="media"> 显示媒体所在区域</label></div><svg class="map" viewBox="0 0 660 340" width="100%" role="img" aria-label="事件发生地与媒体所在区域分布图" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px"><image href="../world.svg" x="0" y="0" width="660" height="340" preserveAspectRatio="none"/><circle class="ev-marker" data-layer="ev" cx="522.5" cy="103.9" r="5" fill="#f97316" opacity="0.85"><title>事件发生地：中国</title></circle><circle class="ev-marker" data-layer="ev" cx="150.3" cy="96.3" r="5" fill="#f97316" opacity="0.85"><title>事件发生地：美国</title></circle><circle class="ev-marker" data-layer="ev" cx="388.7" cy="77.4" r="5" fill="#f97316" opacity="0.85"><title>事件发生地：乌克兰</title></circle><circle class="media-marker" data-layer="media" cx="539.3" cy="127.8" r="3.5" fill="#2563eb" opacity="0.85"><title>媒体所在区域：香港</title></circle><text class="ev-label" data-layer="ev" x="529.5" y="106.9">中国</text><text class="ev-label" data-layer="ev" x="157.3" y="99.3">美国</text><text class="ev-label" data-layer="ev" x="395.7" y="80.4">乌克兰</text></svg><script>(function(){document.querySelectorAll('input[data-layer-toggle]').forEach(function(cb){function sync(){var layer=cb.getAttribute('data-layer-toggle');document.querySelectorAll('[data-layer="'+layer+'"]').forEach(function(el){el.style.display=cb.checked?'':'none';});}cb.addEventListener('change',sync);sync();});})();</script></section><h2 id="matrix">媒体报道矩阵</h2><div class="stats">单元格=独立出版方数；括号=其中仅转载；同一出版方多 feed 只计一次。</div><div class="table-wrap"><table><tr><th>媒体所在区域</th><th>报纸</th><th>仅转载合计</th></tr><tr><td>香港</td><td class="n">1</td><td class="n">–</td></tr></table></div><h2 id="timeline">时间线（北京时间）</h2><ul class="tl"><li><span class="when">12-18 09:30</span><a href="https://www.scmp.com/opinion/world-opinion/article/3378325/wars-debt-inflation-ai-bubble-it-could-all-come-head-2027" target="_blank" rel="noopener">Wars, debt, inflation, the AI bubble. It could all come to a head in 2027</a><span class="src">South China Morning Post</span></li></ul><details id="reports" style="margin-top:18px"><summary>全部报道（1 篇）</summary><ul class="reports"><li><a href="https://www.scmp.com/opinion/world-opinion/article/3378325/wars-debt-inflation-ai-bubble-it-could-all-come-head-2027" target="_blank" rel="noopener">Wars, debt, inflation, the AI bubble. It could all come to a head in 2027</a><div class="meta">South China Morning Post · Hong Kong · HK · 报纸</div></li></ul></details><div class="stats"><a href="#overview">↑ 返回顶部</a></div><footer>项目 A · 事件观察台（P0）· 自动聚类结果，可能有误；数据以原文为准。</footer><script>(function(){
+</head><body><div class="page-jumps" aria-label="页面跳转"><button type="button" class="page-jump" data-jump="top">↑ 顶部</button><button type="button" class="page-jump" data-jump="bottom">↓ 底部</button></div><script>(function(){var topBtn=document.querySelector(".page-jump[data-jump=top]");var bottomBtn=document.querySelector(".page-jump[data-jump=bottom]");function maxY(){return Math.max(0,document.documentElement.scrollHeight-window.innerHeight);}function sync(){if(topBtn)topBtn.disabled=window.scrollY<8;if(bottomBtn)bottomBtn.disabled=window.scrollY>=maxY()-8;}if(topBtn)topBtn.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"});});if(bottomBtn)bottomBtn.addEventListener("click",function(){window.scrollTo({top:maxY(),behavior:"smooth"});});window.addEventListener("scroll",sync,{passive:true});window.addEventListener("resize",sync);sync();})();</script><a class="back" href="../index.html">← 返回热点榜</a> · <a class="back" href="../../archive.html">事件观察台归档</a><div class="stats"><button class="follow-btn" data-action="follow" data-id="342d09711ea45300">★ 关注此事件</button> <a class="follow-fallback" href="https://github.com/zuoleijiang/news/issues/new?title=%5Bfollow%5D%20342d09711ea45300&amp;body=%E4%BA%8B%E4%BB%B6%EF%BC%9AWars%2C%20debt%2C%20inflation%2C%20the%20AI%20bubble.%20It%20could%20all%20come%20to%20a%20head%20in%202027%0A%E4%BA%8B%E4%BB%B6ID%EF%BC%9A342d09711ea45300%0A%0A%EF%BC%88%E6%8F%90%E4%BA%A4%E6%AD%A4%20issue%20%E5%90%8E%EF%BC%8C%E4%B8%8B%E6%AC%A1%E8%87%AA%E5%8A%A8%E4%BB%BB%E5%8A%A1%E4%BC%9A%E6%8A%8A%E5%AE%83%E5%8A%A0%E5%85%A5%E5%85%B3%E6%B3%A8%E4%BA%8B%E4%BB%B6%EF%BC%89" target="_blank" rel="noopener">无法直连？GitHub 提交</a></div><div id="action-status" class="stats" style="color:#0f766e"></div><div class="nav-row"><span class="nav-label">事件栏目</span><div class="sec-tabs" id="event-tabs"></div></div><header id="overview"><h1>Wars, debt, inflation, the AI bubble. It could all come to a head in 2027</h1><div class="sub">1 篇报道 · 1 个独立来源 · 转载 0 篇 · 热度 0.83 · 科技</div><div class="stats">发生地：<span class="chip c">中国</span><span class="chip c">美国</span><span class="chip c">乌克兰</span> </div></header><section class="global-map local-map" id="event-map"><div class="map-head"><h2>事件发生地与媒体点阵</h2></div><div class="stats">橙点=事件发生地，蓝点=媒体所在区域；取消连线，避免视觉拥挤（可用复选框显示/隐藏）</div><div class="map-tools"><label><input type="checkbox" checked data-layer-toggle="ev"> 显示事件发生地</label><label><input type="checkbox" checked data-layer-toggle="media"> 显示媒体所在区域</label></div><svg class="map" viewBox="0 0 660 340" width="100%" role="img" aria-label="事件发生地与媒体所在区域分布图" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px"><image href="../world.svg" x="0" y="0" width="660" height="340" preserveAspectRatio="none"/><circle class="ev-marker" data-layer="ev" cx="522.5" cy="103.9" r="5" fill="#f97316" opacity="0.85"><title>事件发生地：中国</title></circle><circle class="ev-marker" data-layer="ev" cx="150.3" cy="96.3" r="5" fill="#f97316" opacity="0.85"><title>事件发生地：美国</title></circle><circle class="ev-marker" data-layer="ev" cx="388.7" cy="77.4" r="5" fill="#f97316" opacity="0.85"><title>事件发生地：乌克兰</title></circle><circle class="media-marker" data-layer="media" cx="539.3" cy="127.8" r="3.5" fill="#2563eb" opacity="0.85"><title>媒体所在区域：香港</title></circle><text class="ev-label" data-layer="ev" x="529.5" y="106.9">中国</text><text class="ev-label" data-layer="ev" x="395.7" y="80.4">乌克兰</text><text class="ev-label" data-layer="ev" x="157.3" y="99.3">美国</text></svg><script>(function(){document.querySelectorAll('input[data-layer-toggle]').forEach(function(cb){function sync(){var layer=cb.getAttribute('data-layer-toggle');document.querySelectorAll('[data-layer="'+layer+'"]').forEach(function(el){el.style.display=cb.checked?'':'none';});}cb.addEventListener('change',sync);sync();});})();</script></section><h2 id="matrix">媒体报道矩阵</h2><div class="stats">单元格=独立出版方数；括号=其中仅转载；同一出版方多 feed 只计一次。</div><div class="table-wrap"><table><tr><th>媒体所在区域</th><th>报纸</th><th>仅转载合计</th></tr><tr><td>香港</td><td class="n">1</td><td class="n">–</td></tr></table></div><h2 id="timeline">时间线（北京时间）</h2><ul class="tl"><li><span class="when">12-18 09:30</span><a href="https://www.scmp.com/opinion/world-opinion/article/3378325/wars-debt-inflation-ai-bubble-it-could-all-come-head-2027" target="_blank" rel="noopener">Wars, debt, inflation, the AI bubble. It could all come to a head in 2027</a><span class="src">South China Morning Post</span></li></ul><details id="reports" style="margin-top:18px"><summary>全部报道（1 篇）</summary><ul class="reports"><li><a href="https://www.scmp.com/opinion/world-opinion/article/3378325/wars-debt-inflation-ai-bubble-it-could-all-come-head-2027" target="_blank" rel="noopener">Wars, debt, inflation, the AI bubble. It could all come to a head in 2027</a><div class="meta">South China Morning Post · Hong Kong · HK · 报纸</div></li></ul></details><div class="stats"><a href="#overview">↑ 返回顶部</a></div><footer>项目 A · 事件观察台（P0）· 自动聚类结果，可能有误；数据以原文为准。</footer><script>(function(){
 var defs=[["matrix", "媒体矩阵"], ["timeline", "时间线"], ["community", "社区"], ["related", "相关事件"], ["reports", "全部报道"]];
 var bar=document.getElementById("event-tabs");
 var anchors=defs.map(function(d){return document.getElementById(d[0]);}).filter(Boolean);
