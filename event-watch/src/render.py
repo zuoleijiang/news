@@ -255,6 +255,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .domain-more{margin-top:6px;border-top:1px dashed #e2e8f0;padding-top:4px}
 .domain-more summary{font-size:12px;color:#0f766e;padding:6px 0}
 .topic-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.map-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.legend-item{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.legend-dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:0 0 auto}
+.legend-dot.ev-dot{background:#f97316}
+.legend-dot.media-dot{background:#2563eb}
+.legend-note{color:var(--meta)}
 .topic-manage{margin:0;font-size:12px}
 .topic-manage summary{font-size:12px;color:#64748b;padding:4px 0}
 .topic-actions .topic-manage{margin:0}
@@ -457,7 +463,10 @@ def _local_map_html(occ: list[str], media: list[str], heading: str = "事件发�
     return (
         f'<section class="global-map local-map" id="event-map">'
         f'<div class="map-head"><h2>{esc(heading)}</h2></div>'
-        '<div class="stats">橙点=事件发生地，蓝点=媒体所在区域；取消连线，避免视觉拥挤（可用复选框显示/隐藏）</div>'
+        '<div class="stats map-legend">'
+        '<span class="legend-item"><i class="legend-dot ev-dot" aria-hidden="true"></i>事件发生地</span>'
+        '<span class="legend-item"><i class="legend-dot media-dot" aria-hidden="true"></i>媒体所在区域</span>'
+        '<span class="legend-note">取消连线，避免视觉拥挤（可用复选框显示/隐藏）</span></div>'
         '<div class="map-tools"><label><input type="checkbox" checked data-layer-toggle="ev"> 显示事件发生地</label>'
         '<label><input type="checkbox" checked data-layer-toggle="media"> 显示媒体所在区域</label></div>'
         + _map_svg(occ, media) + _map_toggle_script() + '</section>')
