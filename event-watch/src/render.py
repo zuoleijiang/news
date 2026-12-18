@@ -257,6 +257,16 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .topic-source .src-name{font-weight:600}
 .domain-more{margin-top:6px;border-top:1px dashed #e2e8f0;padding-top:4px}
 .domain-more summary{font-size:12px;color:#0f766e;padding:6px 0}
+.region-more-btn{display:inline-block;margin:4px 0 0;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#0f766e;font-size:12px;padding:4px 9px;cursor:pointer;font-family:inherit}
+.region-more-btn:hover{border-color:#0f766e;background:#f0fdfa}
+.region-modal{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:300;display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;overflow:auto}
+.region-modal[hidden]{display:none}
+.region-modal-box{background:#fff;border-radius:14px;max-width:720px;width:100%;max-height:86vh;display:flex;flex-direction:column;box-shadow:0 14px 40px rgba(15,23,42,.25);overflow:hidden}
+.region-modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid #e2e8f0;position:sticky;top:0;background:#fff;z-index:1}
+.region-modal-head strong{font-size:15px;color:#0f172a}
+.region-modal-close{border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#334155;font-size:12px;padding:6px 10px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.region-modal-close:hover{border-color:#0f766e;color:#0f766e}
+.region-modal-body{padding:4px 16px 14px;overflow:auto}
 .hot-section{border-radius:10px;padding:10px 12px 4px;margin:10px 0 0}
 .hot-media{background:#f8fafc;border-left:3px solid #0f766e}
 .hot-community{background:#fff7ed;border-left:3px solid #b45309}
@@ -1421,7 +1431,7 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
              '<div class="stats">按区域划分；每条标注媒体来源，外文标题附中文翻译。</div>']
     if global_groups:
         right.append('<div class="global-regions">')
-        for g in global_groups:
+        for gi, g in enumerate(global_groups):
             cls = "global-group official" if g.get("official") else "global-group"
             right.append(f'<div class="{cls}"><div class="global-region">'
                          f'<span class="region-badge">{esc(g["name"])}</span>'
@@ -1430,14 +1440,55 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
                 right.append(_global_item_html(it))
             rest = g["items"][g.get("visible", 1):]
             if rest:
-                right.append(f'<details class="region-more"><summary>更多 {len(rest)} 条</summary>'
-                             + "".join(_global_item_html(it) for it in rest) + '</details>')
+                rid = f"region-more-{gi}"
+                right.append(f'<button type="button" class="region-more-btn" data-region-more="{rid}">'
+                             f'更多 {len(rest)} 条</button>')
+                right.append(f'<div class="region-more-data" id="{rid}" hidden>'
+                             + "".join(_global_item_html(it) for it in rest) + '</div>')
             right.append('</div>')
         right.append('</div>')
     else:
         right.append('<div class="empty">暂无全球头条。</div>')
     right.append('</section>')
     parts.append('<div class="home-grid">' + "".join(left + right) + '</div>')
+    parts.append('<div id="region-modal" class="region-modal" hidden>'
+                 '<div class="region-modal-box" role="dialog" aria-modal="true" aria-labelledby="region-modal-title">'
+                 '<div class="region-modal-head"><strong id="region-modal-title"></strong>'
+                 '<button type="button" id="region-modal-close" class="region-modal-close">收起 ✕</button></div>'
+                 '<div id="region-modal-body" class="region-modal-body"></div></div></div>')
+    parts.append("""<script>
+(function(){
+  var modal=document.getElementById('region-modal');
+  var body=document.getElementById('region-modal-body');
+  var title=document.getElementById('region-modal-title');
+  var source=null;
+  if(!modal||!body) return;
+  function closeModal(){
+    if(source){ while(body.firstChild) source.appendChild(body.firstChild); source=null; }
+    modal.hidden=true;
+  }
+  function openModal(btn){
+    var id=btn.getAttribute('data-region-more');
+    var src=document.getElementById(id);
+    if(!src) return;
+    closeModal();
+    while(body.firstChild) body.removeChild(body.firstChild);
+    while(src.firstChild) body.appendChild(src.firstChild);
+    source=src;
+    var grp=btn.closest('.global-group');
+    var badge=grp?grp.querySelector('.region-badge'):null;
+    title.textContent=(badge?badge.textContent:'')+' · 全部头条';
+    modal.hidden=false;
+  }
+  document.querySelectorAll('[data-region-more]').forEach(function(btn){
+    btn.addEventListener('click',function(){ openModal(btn); });
+  });
+  var closeBtn=document.getElementById('region-modal-close');
+  if(closeBtn) closeBtn.addEventListener('click',closeModal);
+  modal.addEventListener('click',function(e){ if(e.target===modal) closeModal(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!modal.hidden) closeModal(); });
+})();
+</script>""")
 
     # 领域专区：政治 / 经济 / 军事 / 外交各自独立展示媒体头条
     if domains:
