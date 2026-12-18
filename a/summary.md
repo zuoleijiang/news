@@ -1,6 +1,6 @@
 # 事件观察台
 
-> 更新时间：2026-12-18 11:51（北京时间）｜文章 16320 · 事件 7587 · 来源 118 · 社区 200
+> 更新时间：2026-12-18 12:12（北京时间）｜文章 16444 · 事件 7601 · 来源 118 · 社区 200
 
 事件观察台是一个独立的全球热点观察项目：按标题相似度聚合多源新闻事件，并提供全事件地图、媒体/社区热点、全球头条、政治/经济/军事/外交领域头条、专题和关注事件流。
 
@@ -14,27 +14,27 @@
 
 ## 全球头条 · 中国官方发布
 
-- [泽连斯基与以色列新任总理通话，邀请其访问乌克兰](https://www.chinanews.com.cn/gj/2026/12-18/10750900.shtml) — 中国新闻网（时政）
+- [中央农村工作会议在京召开 习近平对做好“三农”工作作出重要指示](https://www.chinanews.com.cn/gn/2026/12-18/10750907.shtml) — 中国新闻网（时政）
 - [生态环境部召开部常务会议](https://news.google.com/rss/articles/CBMidkFVX3lxTE1Jb0dwa0RxMHVPdmQ2LW0xa0dvdlhTazU3UkFWWnkyWVpLWU5rY21YaXVLRG9PU0tWUllVZTROVzN4cTlLY3JveTBMb1VNUDI5OXdsbDJIT1RveS1BbENHUEx6NmJpdHAwcnJ1djVaYnhsQmVOYmc?oc=5) — 中华人民共和国生态环境部（时政）
 - [习主席的外交故事：一本书，一座桥- 中国日报网](https://news.google.com/rss/articles/CBMigAFBVV95cUxPVU5sME9Kb3lUR1JxX1BQbDdrTkszOGNPSzM1QUFlYnh1d2JfUXM1bFNLSGxCU3lyV29RbHFBV19pc2lkcmJLck9vb2l1b2RHOUx5Zkt6WjhLUjRwR281bU1DeTVwMG9sZjFCQnFlMHpVVEZ3alJ4Y2kwQ3pGZGROSA?oc=5) — China Daily（时政）
 - [以高度政治责任感深化研究阐释 不断把学习贯彻习近平党建思想引向深入](https://news.google.com/rss/articles/CBMiakFVX3lxTE43VHU2UlJyZUpvWHZqVHh4VWVDSks2SWQ4eFBOR3pyUWg4bDFwQzA3LTlVQnY3TXA3OHc0SktmRldwRURXU0pKbHNFRDN6UG1lczNyOTJvNWIxMHE3WXBNeHRGTV9MUEhaNWc?oc=5) — 中国共产党新闻网（时政）
 - [日本央行年内第三次加息](https://news.google.com/rss/articles/CBMif0FVX3lxTE55blF2UDhxQkRKeEZFd0t0X3hmXy1fZjExZ1YtYTVGLUpkNzVfSWJYWnBaWDNFR1kzdVlGeDY0amN5a3RoWUl0cE5vSUk0X3BIQUdkUGhkUC0tYnEzREJNM2NpcHpnZ1dCeWhrdWlWVDkwQ1RjUENvWG9wSjVhWnM?oc=5) — 新华网（国际）
-- [国家移民管理局：6项新政支持高标准建设海南自由贸易港](https://news.google.com/rss/articles/CBMie0FVX3lxTE1TZGl2ZTdMRVRyNVhHMmZYRkwwSU9KQWpWMlVKVVp4WVBiMlBkVkhRX0R1QVRnbTFqQ3pVMmxGQmdxS0FsOGtmVkprUGtIdTBmcGtGbWVLVlVNU2pRclo1R0IyQVFvRTdhLXVHYjlvT29pUFNLSDc1QzBKRQ?oc=5) — 央视网（经济）
+- [做好投资工作的“加减乘除”](https://news.google.com/rss/articles/CBMieEFVX3lxTFBpZkFRQm9Jc2EyQUR0UXNYU3U5TV9vYUhjZVZoajdDakRieUx0d2I3Z0w4dy1iVDRFRnNldS1FOFM1YmM5SE9fNHNKWkhyUHJaN0pxWWFfNG50engyRGZsN2h4WlU5RlUyaHZHVTRDRlk2bFQ3ZXR5eQ?oc=5) — 央视网（经济）
 - [机器人将拥有数字身份](https://news.google.com/rss/articles/CBMiakFVX3lxTE83cnhLdk02LXFyMHZNNmVIOFNUV2FaNnowY2luc1BnVnVqWV80dzkwYTFibXl6OHFwZTFndkk0X3pZUkI4c2FZZTRNVmpaZXBFaVgzdnJ1Qkp3dnlvU2dHNUJOY3RfTmpFWVE?oc=5) — 人民网（科技）
 - [人民子弟兵持续奋战在抗震救灾一线](https://news.google.com/rss/articles/CBMifkFVX3lxTFA4Ny1TcjhBRjkyNTRFaE5tYkpMWUZjWHhwazJ2LU5LX0dUVEJ1SjZWT3RJME5rZS04M3p0UUtQaEp0VjRYalgzM2hFandxMnVXc0pNYi1YZlFDaGo3cDlXQk0xLVNsR0JCUGtzdXNJeldaQUxaQjkyS0hzQ3F6QQ?oc=5) — 军事频道（军事）
 - [海军航空大学某团组织飞行训练](https://news.google.com/rss/articles/CBMib0FVX3lxTFBLQVdXYnJQaURJM0Jyb0FZU3MwMks5R3hrdklDX1AzdjFlRTF1TnB1U29rZ0laMTQ0dW9fR2ZRTFhYbjdRdHM4X2JPLU5FSlpHdFQxOEhEeGJVRVZ2VnR2MHZPUjhsNHkzeVkwTXRZWQ?oc=5) — 人民网军事（军事）
 
 ### 中东与北非
 
-- [After flydubai attack, transportation minister strips ministry of foreign flight security role](https://www.jpost.com/israel-news/article-918619) — The Jerusalem Post｜中文：迪拜航空袭击事件后，交通部长剥夺了外国航班安全部的职责
-- [Australia's Bondi Beach inquiry says attack may not have been preventable](https://www.jpost.com/diaspora/antisemitism/article-918622) — The Jerusalem Post｜中文：澳大利亚邦迪海滩调查称袭击可能无法预防
-- [ميليباند يبحث في برلين الحرب على إيران وأزمة هرمز](https://www.aljazeera.net/news/2026/12/18/%d9%88%d8%b2%d9%8a%d8%b1-%d8%a7%d9%84%d8%ae%d8%a7%d8%b1%d8%ac%d9%8a%d8%a9-%d8%a7%d9%84%d8%a8%d8%b1%d9%8a%d8%b7%d8%a7%d9%86%d9%8a%d8%a9-%d9%8a%d8%b2%d9%88%d8%b1-%d8%a8%d8%b1%d9%84%d9%8a%d9%86?traffic_source=rss) — الجزيرة (Al Jazeera Arabic)｜中文：米利班德在柏林讨论对伊朗的战争和霍尔木兹海峡危机
+- [إيران: نقل عسكريين أمريكيين إلى مبان مدنية في دول الخليج يثير التساؤل حول سيادتها](https://rtarabic.com/world/1865045-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86-%D9%86%D9%82%D9%84-%D8%B9%D8%B3%D9%83%D8%B1%D9%8A%D9%8A%D9%86-%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D9%8A%D9%8A%D9%86-%D8%A5%D9%84%D9%89-%D9%85%D8%A8%D8%A7%D9%86-%D9%85%D8%AF%D9%86%D9%8A%D8%A9-%D9%81%D9%8A-%D8%AF%D9%88%D9%84-%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC-%D9%8A%D8%AB%D9%8A%D8%B1-%D8%A7%D9%84%D8%AA%D8%B3%D8%A7%D8%A4%D9%84-%D8%AD%D9%88%D9%84-%D8%B3%D9%8A%D8%A7%D8%AF%D8%AA%D9%87%D8%A7/) — RT Arabic
+- [Anti-Arab riots are Netanyahu's last resort to topple Eisenkot](https://www.haaretz.com/israel-news/israel-security/2026-12-18/ty-article/.premium/anti-arab-riots-are-netanyahus-last-resort-to-topple-eisenkot/000001a2-85e8-d04e-adbf-c5fb12c40000) — Haaretz
+- [Israel sought 'security through depth' in Syria. It hit a Turkish-American wall](https://www.haaretz.com/israel-news/israel-security/2026-12-18/ty-article/.premium/israel-sought-security-through-depth-in-syria-it-hit-a-turkish-american-wall/000001a2-85ec-dca6-abe3-b5fe56310000) — Haaretz
 
 ### 撒哈拉以南非洲
 
-- [Seven missing after fire breaks out on tanker off Djibouti’s coast](https://punchng.com/seven-missing-after-fire-breaks-out-on-tanker-off-djiboutis-coast/?utm_source=rss.punchng.com&utm_medium=web) — Punch (Nigeria)｜中文：吉布提海岸外油轮失火，7人失踪
-- [Sicily to offer €500 a month to stop young people leaving](https://punchng.com/sicily-to-offer-e500-a-month-to-stop-young-people-leaving/?utm_source=rss.punchng.com&utm_medium=web) — Punch (Nigeria)｜中文：西西里将每月发放500欧元，以阻止年轻人离开
-- [Indigenous languages fading as parents favour English, stakeholders warn](https://punchng.com/indigenous-languages-fading-as-parents-favour-english-stakeholders-warn/?utm_source=rss.punchng.com&utm_medium=web) — Punch (Nigeria)｜中文：利益相关方警告：随着父母更青睐英语，土著语言正在消亡
+- [RDC: le projet de cantonnement des combattants du FDLR à Kitona divise Kinshasa et Kigali](https://www.rfi.fr/fr/afrique/20261218-rdc-le-projet-de-cantonnement-des-combattants-du-fdlr-%C3%A0-kitona-divise-kinshasa-et-kigali) — RFI Afrique
+- [La Gambie, nouveau point de départ de la migration irrégulière en Afrique de l’Ouest?](https://www.rfi.fr/fr/afrique/20261218-la-gambie-nouveau-point-de-d%C3%A9part-de-la-migration-irr%C3%A9guli%C3%A8re-en-afrique-de-l-ouest) — RFI Afrique
+- [Afrique du Sud: le juge chargé du dossier Kemi Seba se retire, l’audience de nouveau reportée](https://www.rfi.fr/fr/afrique/20261218-afrique-du-sud-le-juge-charg%C3%A9-du-dossier-kemi-seba-se-retire-l-audience-de-nouveau-report%C3%A9e) — RFI Afrique
 
 ### 拉丁美洲
 
@@ -44,39 +44,39 @@
 
 ### 南亚
 
-- ['Victims entitled to truth': Gabbard turns on former boss Trump over Epstein files](https://timesofindia.indiatimes.com/world/us/victims-entitled-to-truth-tulsi-gabbard-turns-on-former-boss-trump-over-release-of-epstein-files/articleshow/136838551.cms) — Times of India｜中文：“受害者有权知道真相”：加巴德对前老板特朗普的爱泼斯坦档案发难
-- [Arizona man who cared for ill aunt loses home after court orders family to leave](https://timesofindia.indiatimes.com/world/us/an-arizona-man-and-his-family-looked-after-his-ill-aunts-home-yard-and-pets-from-2015-he-says-she-promised-them-the-house-but-appeals-judges-have-now-upheld-an-order-requiring-them-to-leave/articleshow/136813411.cms) — Times of India｜中文：亚利桑那州一名男子照顾生病的姑姑，在法院下令家人搬离后失去家园
-- ['Stayed silent for alliance': NCP(SP) flays Rahul for 'insulting' Sharad Pawar](https://timesofindia.indiatimes.com/india/we-remained-silent-for-alliance-ncpsp-hits-back-at-rahul-gandhi-over-deeply-insulting-remarks-against-sharad-pawar/articleshow/136838484.cms) — Times of India｜中文：“为结盟而保持沉默”：NCP(SP)批评拉胡尔“侮辱”夏尔德·帕瓦尔
+- [ED raids AAP leaders across Punjab; party cries political vendetta ahead of polls](https://timesofindia.indiatimes.com/india/ed-raids-residences-of-several-aap-leaders-in-punjab-party-claims-political-vendetta-ahead-of-2027-polls/articleshow/136838891.cms) — Times of India
+- [Bus conductor denies senior citizen concession, court orders Rs 15k relief to passenger](https://timesofindia.indiatimes.com/legal/news/69-year-old-passenger-denied-senior-citizen-concession-by-bus-conductor-charged-rs-70-extra-consumer-court-orders-state-bus-service-to-refund-money-pay-rs-10000-compensation-and-rs-5000-legal-costs-within-45-days/articleshow/136838779.cms) — Times of India
+- [Watch: Suspected Houthi attack sets tanker ablaze off Djibouti; 2 Indians missing](https://timesofindia.indiatimes.com/world/middle-east/watch-suspected-houthi-attack-sets-tanker-ablaze-off-djibouti-2-indians-missing/articleshow/136838715.cms) — Times of India
 
 ### 东南亚
 
-- [Shipping costs to stay elevated until Mideast conflict ends, Goldman Sachs says](https://www.channelnewsasia.com/business/shipping-costs-stay-elevated-until-mideast-conflict-ends-goldman-sachs-says-6724776) — CNA (Channel NewsAsia)｜中文：高盛表示，在中东冲突结束之前，运费将保持高位
-- [Bank of Japan hikes interest rates to 31-year high](https://www.channelnewsasia.com/east-asia/bank-japan-hikes-interest-rates-31-year-high-6724716) — CNA (Channel NewsAsia)｜中文：日本央行将利率上调至31年新高
+- [Singapore still has 'considerable goodwill and trust' amid Megaspeed saga: PM Wong](https://www.channelnewsasia.com/singapore/pm-wong-canada-megaspeed-goodwill-trust-6724561) — CNA (Channel NewsAsia)
 - [HIGHLIGHTS: Impeachment trial of Vice President Sara Duterte](https://www.rappler.com/philippines/vice-president-sara-duterte-impeachment-trial-updates-videos/) — Rappler｜中文：亮点：副总统萨拉·杜特尔特的弹劾审判
+- [Australia's Bondi inquiry says attack may not have been preventable](https://www.channelnewsasia.com/world/australia-bondi-beach-shooting-inquiry-preventable-6724791) — CNA (Channel NewsAsia)
 
 ### 俄罗斯与中亚
 
-- [В Bronevik.com узнали, как после праздников изменятся цены на жилье для туристов](https://tass.ru/obschestvo/28430269) — ТАСС (TASS)｜中文：Bronevik.com了解到，节后游客住宿价格将发生变化。
-- [Data Insight назвала объем покупок с оплатой частями в онлайн-торговле](https://tass.ru/ekonomika/28430315) — ТАСС (TASS)｜中文：Data Insight公布了电商分期付款购物的规模。
-- ["Реал" вышел в 1/8 финала Кубка Испании, несмотря на автогол вратаря](https://tass.ru/sport/28430321) — ТАСС (TASS)｜中文：尽管门将自摆乌龙，“皇马”仍晋级西班牙国王杯1/8决赛。
+- [Военные медики сохранили жизнь раненому с осколком в шее](https://russiatoday.ru/ussr/news/1725060-voennye-mediki-spasli-bojtsa?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском
+- [Продажи подержанных автомобилей в ноябре снизились почти на 13%](https://tass.ru/ekonomika/28430345) — ТАСС (TASS)
+- [В Бурятии при пожаре в поселке сгорели 10 гаражей и 4 машины](https://tass.ru/proisshestviya/28430381) — ТАСС (TASS)
 
 ### 东亚
 
-- [美·日·유로존, 9월 이어 또 금리 동반 인상…日 연 1.5%](https://www.chosun.com/economy/economy_general/2026/12/18/73GBPWBBQFAYFE6GYW64D4DKXU/) — Chosun Ilbo｜中文：继9月之后，美国、日本和欧元区再次同步加息……日本年利率为1.5%
-- [トランプ氏の拒否権、米議会が覆す エプスタイン事件で異例の決定](http://www.asahi.com/articles/ASVDK6H9HVDKUHBI02JM.html?ref=rss) — 朝日新聞｜中文：美国国会推翻特朗普的否决权，就爱泼斯坦案做出罕见决定
-- [More people leave US than arrive for first time in 72 years amid immigration crackdown](https://www.scmp.com/news/world/united-states-canada/article/3378555/more-people-leave-us-arrive-first-time-72-years-amid-immigration-crackdown) — South China Morning Post｜中文：移民镇压导致离开美国的人数超过抵达美国的人数，这是 72 年来首次
+- [상상인플러스저축은행, 고객 개인정보 유출… 계좌 비밀번호까지](https://www.chosun.com/economy/stock-finance/2026/12/18/ME2TMM3BG4YWKNRZHFRGGMZVMM/) — Chosun Ilbo
+- [박지원, 김민석 면전에 “예산 자랑하러 왔나…지지율 하락 사과라도 해야“](https://www.chosun.com/politics/politics_general/2026/12/18/F5GK2BOKV5BNFACSTOBE3DUCUQ/) — Chosun Ilbo
+- [China’s coming AI-powered smart rifle could cut sniper training from a decade to days](https://www.scmp.com/news/china/military/article/3378558/chinas-coming-ai-powered-smart-rifle-could-cut-sniper-training-decade-days) — South China Morning Post
 
 ### 欧洲
 
+- [Australia's Bondi inquiry says attack may not have been preventable - Reuters](https://news.google.com/rss/articles/CBMiwwFBVV95cUxOWU9ydThTVDJieWtXaFJzSGtRUXRJRnVCS2hEMTBZYVpJUXBQRm9iQTFwRld1aFdRZ21kV1VXQ1k5eUR2Q2hOSFJla1h6YTBwUUZMd3dzT3dVV3pFdkJ6WWFsWDRpcWt6UVpuaERNZ0VvU0pSSkRNeXk5V3RVVFNNT2pvd2NjNmZITnpia3laNDlwaFVlUDZIVVY2M3R0bU5oNTM5TVFaUXhuSG9mR0UzbGxpd1hIS1RILXdGQXBWLVhGZnM?oc=5) — Reuters（Google News 聚合）
 - [Analysis: Trump faces onslaught from Congress in preview of what's to come](https://www.bbc.co.uk/news/articles/c6n4kkwwvyl3o?at_medium=RSS&at_campaign=rss) — BBC World｜中文：分析：特朗普面临国会的猛烈攻势，预示着即将发生的事情
 - [In Cuba, solar power drive accelerates in face of US oil blockade - AFP.com](https://news.google.com/rss/articles/CBMihAFBVV95cUxQWkFxVllNUHg5WnBWVFV5RldGb19hTEtPRHI4b3o1cVlMOFBQWmZWeW9vbUpWdUtvb2s1ME5qWlV6VThkYWtBS2w3VUc5bndkNlhCczhOTlJuUWUwQkw3Vm9BQzFEQ3U4STR1Y2ZycndQNzBRM19OczV1RDFUZDFiV3FGZHY?oc=5) — AFP（Google News 聚合）｜中文：面对美国的石油封锁，古巴的太阳能发电发展加速——AFP.com
-- [Zelensky accuses Trump of 'taking Russia's side' after meeting EU chiefs](https://www.france24.com/en/europe/20261218-zelensky-accuses-trump-of-taking-russia-side-after-meeting-eu-chiefs) — France 24 (EN)｜中文：泽连斯基在与欧盟领导人会晤后指责特朗普“站在俄罗斯一边”
 
 ### 北美
 
 - [Rep. Ogles referred to Justice Dept. for possible campaign finance violations - The Washington Post](https://news.google.com/rss/articles/CBMitwFBVV95cUxQZUI1akVacjJpYk1fMFB1M2lNTWlvaXl6cVMxZXR0SVZ5Z0R2U1ZBaGU2MG45ZDRUdVZ2cTRwU3QxVHlZaWpVMnNJOWRydEhiV0VsYnYxTmZaTjlzTnF4cnR5cjBfWTlKbUhtSVRwck5qalVEY1Z0aC15QS1NbFNlZ3pqY0llWHotN3hOSzNkYUhWYk1DWXp0TXE4OV9GdGNxazk4YVR4ODJlVGlwYUF1WHVHNFRYMnc?oc=5) — The Washington Post（Google News 聚合）｜中文：奥格尔斯众议员因涉嫌违反竞选财务规定而被移交司法部——《华盛顿邮报》
-- [How Congress voted on overriding Trump’s veto of Epstein bill - The Washington Post](https://news.google.com/rss/articles/CBMixAFBVV95cUxQNVlDU2RXcERiNFlnQTZwcnR1OEZiWTRFR0lxdENlaGtDMk9YZlVNUFMxbmttUFlWUU95MTZCZm9BNWZMdTVRMTh6d1dFX183OW9BR3VyY0Q4eVV2Tmd5Y2dBdF9OYUd1ekNqU1BjY2JEby1nUzBVRl9iY1JQc21qLTE2Ulltd3JqODRXOXgtVVI0V3NQSk5ueXlRMjZ5dXQxMzFybHNrdzVIQ3ZhdG5fQVY5VUloaGszY0kzaWlIQlotOVdF?oc=5) — The Washington Post（Google News 聚合）｜中文：国会如何投票推翻特朗普对爱泼斯坦法案的否决 - 华盛顿邮报
-- [梁杰财案15岁涉案女孩获准回家候审](https://cn.nytimes.com/usa/20261218/jacky-liang-15-year-old-released-subway-attack/?utm_source=RSS) — 纽约时报中文网
+- [GOP-led Congress decisively overrides Trump’s veto on Epstein files bill - The Washington Post](https://news.google.com/rss/articles/CBMiswFBVV95cUxOVlc1YS15T1U5Z0w2dGZPaGg4cFpaWExtWmhuU3hqMzR2dzl1UnVwWTEzNThEZ3JPZHBjNHF0OGlYelNZbkdTYm1sV29CSDc4akpnUXlrLWFNelZ1dDZjUmhSN211LXlVS0NwLXVidDZDclZWNDBKalpMYi1WdEV4RndBV2w2MmxpenozMkYzOEpkUDcwZV9iYXlnc3c0ZHpPX2s2ZE56ZHVvZDI0WDVVcklNZw?oc=5) — The Washington Post（Google News 聚合）｜中文：共和党主导的国会果断否决特朗普对爱泼斯坦档案法案的否决——《华盛顿邮报》
+- [Japan raises rates to fresh 31-year high as core inflation surges to highest in a year](https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html) — CNBC World｜中文：日本加息至31年来新高，核心通胀飙升至一年来最高水平
 
 ## 领域头条
 
@@ -99,8 +99,8 @@
 - [Iran war live: Eight oil tankers hit in Hormuz in record single-day toll](https://www.aljazeera.com/news/liveblog/2026/12/18/iran-war-live-eight-oil-tankers-hit-in-hormuz-in-record-single-day-toll?traffic_source=rss) — Al Jazeera｜中文：伊朗战争直播：霍尔木兹海峡一天内有八艘油轮遇袭，创下单日遇袭艘数纪录
 - [Musk, SpaceX sued over claims Grok's advice pushed a man into gambling debt, suicide](https://www.channelnewsasia.com/business/musk-spacex-sued-over-claims-groks-advice-pushed-man-gambling-debt-suicide-6724091) — CNA (Channel NewsAsia)｜中文：马斯克、SpaceX因Grok的建议导致一名男子背上赌债并自杀而被起诉
 - [Oil prices rise as Middle East tanker attacks revive supply concerns](https://www.channelnewsasia.com/business/oil-prices-rise-middle-east-tanker-attacks-revive-supply-concerns-6721801) — CNA (Channel NewsAsia)｜中文：中东油轮遇袭令供应担忧再起，油价上涨
-- [海南自贸港封关一年见成效 “零关税”综合享惠货值同比增34.2%](https://www.chinanews.com.cn/cj/2026/12-18/10750866.shtml) — 中国新闻网
 - [European Central Bank raises rates by a quarter point to contain inflation intensified by Iran war - AP News](https://news.google.com/rss/articles/CBMioAFBVV95cUxQT1F4VnZfU0pCOUJNcnMxb2NmY0x2MkliZzdsSWEyajdDNlJ2NnZPdEpRbEd0Q01Dazdfb0REN3JhbTljSVJzV2lBeHJkaFoxT0xDNTdwTmpzcGdRSS1waWpVY2FYdlJHQXBOaDJPdmRxR3RfUUQ4NXlGMWZ2Nm1VNk5xNG1MLUdlRWZRWXAzeW5wMHVHWjM3enEySGxzN0tU?oc=5) — AP（Google News 聚合）｜中文：欧洲央行将利率上调25个基点，以遏制因伊朗战争而加剧的通胀——美联社新闻
+- [G20 leaders diverge from Trump, US and China discuss trade - The Jakarta Post](https://news.google.com/rss/articles/CBMiqAFBVV95cUxQVndqVERrTW9NZDFSaGgtRkMtOWt1QVFvZjVvLXZZdlFZMzhkcEhmdkdFZkk3X05zTDV3eVFva2oxZ2tuM3dRODItWHIyemE2ZkVjcVljbDYzQndlRElONlM5Z2xWdVlNUFR5YXBKYXJsaUF3Y2FKTkpGVlN3bmVjTVRqQUo2dE9pdGVTUlc2T2NCVjdybU5NdVR4ekRhRy1ZSzBLOWRnSDI?oc=5) — The Jakarta Post（Google News 聚合）｜中文：G20领导人与特朗普意见分歧，美国和中国讨论贸易问题——《雅加达邮报》
 
 ### 军事
 
@@ -108,10 +108,10 @@
 - [Macron rebukes Trump over his Ukraine remarks as Zelenskyy seeks missile defense help in Paris - AP News](https://news.google.com/rss/articles/CBMiqwFBVV95cUxPdWNNMWR5aHY1MDFfb0Z4NXQ3Z3hhbzFnYjBuSkVQNmxrYWZKQ2FGOUpqeTVvMGswek03d0M2bTVTci05MHFFWmJVOW1temotOURNREZVMEdwYWdKV0hob2dNNm5ub0hfc2JGQ2gtN1J5Q3NUY3VYbFpHVDU5WFFFakhaVFBEcEh3TmZTZkMyeHZoM3ozVWdLOG1OOElqMDBQbmlKS2NCOEZETU0?oc=5) — AP（Google News 聚合）｜中文：泽连斯基在巴黎寻求导弹防御援助，马克龙就特朗普的乌克兰言论进行斥责 - 美联社新闻
 - [Erdogan says Turkey talking to Indonesia and Russia about offloading defence systems - Reuters](https://news.google.com/rss/articles/CBMi1AFBVV95cUxNOUVJQlFMX0E4MGZudnB5UV9WRXY5Yk5YSEF4UFVNOE9CaFVJS3RxU0NOOEVBcGFLbnNuenRlTXNsUFJOMGF1elpXaDc1NjJBRjY4eWVZXzVfSk5RMzAzVmo1b3IwTkhGdndPYjhkU2tYdGtfdDBrU2N6Q3dYZVVGb0NvaHFpSEN1ODZ3ZzJkU0ZaVTVBWHpfQ0RjQmdVd3dTMzJnNWQ4ME1VX256ckZSRERNQ05hUDFaWlk3UE5PUTZxSk1NeW1BdTJoNHdPZlFLTVVkMA?oc=5) — Reuters（Google News 聚合）｜中文：埃尔多安表示，土耳其正在与印度尼西亚和俄罗斯商谈出售防空系统事宜——路透社
 - [New Israel defense minister hails approval of new homes in West Bank settlements - Al Arabiya English](https://news.google.com/rss/articles/CBMi1AFBVV95cUxQT0l5bUVEd3JZT3dRWHdNTURPRHJDZVR4UThxVy1qZXJmalJKSGxMaTVackRMeDU4c2RTdmRpaVlQQmxheUNSUDAwbFZPMERCd3h5cFRwWno0dkdnWkdMRUUxaEFGR3RBUEVIVFRDSG5MT0s1QmJzdFlqTFFvaXpyV0Uzb254cHlBdHFSVmoyeVF6SWluNUxNb1drdEpNeWtELVhNa0V5VDFlb2ZkcDFkaV9hZ0RVLV9mZi0yaGVEQ2F5SzlvTWFoUGxNY2RMaG9PTnhvTNIB2gFBVV95cUxPazFJZi1GeG41ZEtrNjJQSWowcEo4Y1NZbkJrUTFLWm9aOGJRX3RTNEgxLUI5SFlOZFRxQnMzM1pOelVHYTJOWDZWYVowOGM2RTRwQjExWjFzM2ZmVmJwUmlFb1doMTZkUzhEUDk3ZDBROWpmX2Z4SG1KNEV3UFNNU09FZzc4MU5TeV9EMkQ2Yi1FZVl5cWF6SGtCWkd0Q3E3Y2JBeWtPMlhUell4ZGc3YVk1d3BaV0k0TXFfQ2ZVYjFrT1d2SFlYM294X2RVa0g1dnlJTkFrV25sdw?oc=5) — Al Arabiya English（Google News 聚合）｜中文：以色列新任国防部长对批准在约旦河西岸定居点新建房屋表示欢迎 - 阿拉比亚电视台英文版
+- [Romania prevented multiple Russian-linked sabotage attacks, defence ministry says - Reuters](https://news.google.com/rss/articles/CBMi2wFBVV95cUxNcTRuSnRCT3hEU241c3dMTjBiTER1YzRFbk5LdFRhNjFjNnFYRnZzaVI3MGZGamR5b2xVcWxzd1FvSDBLQ091dkI0OGVBeFQ1N0xPWUFpVmVYallYaWZjczhCMURkMVVrUUJSdUpxNEJvcXM5R0cteERiUlBXQjNkVVd3X1JkX1Y4YUZfRE40aGo2el83dzV6UlBobWlPM0JOWXQ3NU51TW9NMWdaMmh5azRKMi1PcmFCZkZSY0xMS1pwWVR3VG5fdFFBaFhRZEZfYnZxajhzNU1HX1U?oc=5) — Reuters（Google News 聚合）
 - [Pentagon approves first conscientious objector discharge of the Iran war](https://www.aljazeera.com/news/2026/12/16/pentagon-approves-first-conscientious-objector-discharge-of-the-iran-war?traffic_source=rss) — Al Jazeera｜中文：五角大楼批准首名出于良心拒服兵役者退役，不再参与伊朗战争
 - [Babcock teams with Leonardo to offer M-346 to UK - Janes Defence Intelligence](https://news.google.com/rss/articles/CBMivgFBVV95cUxQVDhrdzJlOGNGTUVQbWUtcXlXNVoyRVRYZVBSaXVKOEtSQWxEVE1CbGZLeGg2SWNLeFUwY1ZGRnRCNHE2S1k3alUxd2xsUHlNbmF6UEg4RHdYXzI2dUhKd0VhOGhiTEIwcDg5Q3FJeUtkbTNmZUFoeVVkcEh0XzNKc1l6MTlGcjJpdDFHZE15R1Fkdk91MmhWeGpRM3NEY1kwRU1nbkxiekowSThyTWU1VUVFVnV5WlVXVW9hVnd3?oc=5) — Janes（Google News 聚合）｜中文：Babcock与Leonardo合作向英国提供M-346 - Janes Defence Intelligence
 - [俄国防部称打击乌交通设施和海上船只--国际 - 人民网](https://news.google.com/rss/articles/CBMia0FVX3lxTFB0MktCZGdha2xUeDVQVHFBYzFaNzZnMWoxT0Q5cDRjdGVIcWEyRmJhcjM0dklGVHgzbFh5ZGZjVDhUdjJGMW1MQVFaNXZLN0NteVYzaUNiaEtpdkxXdUpkU2JhSWRacU5UbXc0?oc=5) — 人民网（Google News 聚合）
-- [China's Liaoning aircraft carrier sets record with over two months of far-sea training, state media reports - Reuters](https://news.google.com/rss/articles/CBMivgFBVV95cUxQMm41WV8wNDZyeERjaHV5SGFybU9oQWdlSmZqdWhoLUVXVHZMVXFHNkxFMXo4cnRydGRrWHpNQlM2VTI4T3lTNlV4cGw2OEtRNzg3czJWUXphWUNjdkZKR25mTDhfTW1jUGlfcEpiSGdhWXJJUUxEZzBpUzFKS0RTOFUzNzRoYkZSYVI0YVlHYzAtNnEzUW4wSEhFM3QwM1NRRkRGaVFvN1Qxd1hjUnUwVEN6LU1acEMyTXlsQjFn?oc=5) — Reuters（Google News 聚合）｜中文：据官方媒体报道，中国辽宁号航空母舰创下远海训练超过两个月的纪录——路透社
 
 ### 外交
 
@@ -126,8 +126,8 @@
 
 ## 专题
 
-- [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 416 篇报道，60 个来源
-- [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 525 篇报道，50 个来源
-- [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 310 篇报道，45 个来源
-- [G20 峰会](https://zuoleijiang.github.io/news/a/topics/g20.html) — 221 篇报道，46 个来源
-- [自动发现：联合国](https://zuoleijiang.github.io/news/a/topics/auto-un.html) — 384 篇报道，39 个来源
+- [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 411 篇报道，58 个来源
+- [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 529 篇报道，50 个来源
+- [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 307 篇报道，45 个来源
+- [自动发现：联合国](https://zuoleijiang.github.io/news/a/topics/auto-un.html) — 385 篇报道，40 个来源
+- [G20 峰会](https://zuoleijiang.github.io/news/a/topics/g20.html) — 216 篇报道，46 个来源
