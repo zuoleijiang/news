@@ -404,6 +404,17 @@ def _map_svg(occ: list[str], media: list[str], base: str = "../world.svg") -> st
     return "".join(parts)
 
 
+def _local_map_html(occ: list[str], media: list[str], heading: str = "事件发生地与媒体点阵") -> str:
+    """事件/专题/关注页顶部的局部地图：发生地橙点 + 媒体所在区域蓝点。"""
+    return (
+        f'<section class="global-map local-map" id="event-map">'
+        f'<div class="map-head"><h2>{esc(heading)}</h2></div>'
+        '<div class="stats">橙点=事件发生地，蓝点=媒体所在区域；取消连线，避免视觉拥挤（可用复选框显示/隐藏）</div>'
+        '<div class="map-tools"><label><input type="checkbox" checked data-layer-toggle="ev"> 显示事件发生地</label>'
+        '<label><input type="checkbox" checked data-layer-toggle="media"> 显示媒体所在区域</label></div>'
+        + _map_svg(occ, media) + _map_toggle_script() + '</section>')
+
+
 def _github_issue_url(event_id: str, title: str) -> str:
     env = {}
     p = ROOT.parent / "github.env"
@@ -787,12 +798,10 @@ def render_event(ev: dict, members: list[dict], sources: dict, followed_id: int 
             f'<header id="overview"><h1>{esc(ev["title"])}</h1>{_zh_line(ev.get("title_zh"), "zh-title")}'
             f'<div class="sub">{ev["n_articles"]} 篇报道 · {ev["n_sources"]} 个独立来源 · 转载 {ev.get("n_reposts", 0)} 篇 · 热度 {ev["heat"]:.2f} · {esc(dom)}</div>'
             f'<div class="stats">发生地：{country_chips or "未识别"} {tag_html}</div></header>'
-            f'<h2 id="matrix">媒体报道矩阵</h2>{matrix or "<div class=empty>无</div>"}'
+            + _local_map_html(occ, mcodes)
+            + f'<h2 id="matrix">媒体报道矩阵</h2>{matrix or "<div class=empty>无</div>"}'
             f'<h2 id="timeline">时间线（北京时间）</h2><ul class="tl">{"".join(tl)}</ul>'
-            f'<h2 id="map">地点</h2><div class="stats">橙点=事件发生地，蓝点=媒体所在区域；取消连线，避免视觉拥挤（可用复选框显示/隐藏）</div>'
-            '<div class="map-tools"><label><input type="checkbox" checked data-layer-toggle="ev"> 显示事件发生地</label>'
-            '<label><input type="checkbox" checked data-layer-toggle="media"> 显示媒体所在区域</label></div>'
-            + _map_svg(occ, mcodes) + _map_toggle_script() + comm_html + net_html +
+            + comm_html + net_html +
             f'<details id="reports" style="margin-top:18px"><summary>全部报道（{len(reports)} 篇）</summary>'
             f'<ul class="reports">{"".join(reports)}</ul></details>'
             f'<div class="stats"><a href="#overview">↑ 返回顶部</a></div>'
@@ -891,7 +900,7 @@ panes[0].classList.add('active'); bar.querySelector('.'+'{btn_class}').classList
 
 def _event_tabs_script() -> str:
     body = _tabs_group_script("event-tabs",
-        [["matrix","媒体矩阵"],["timeline","时间线"],["map","地图"],
+        [["matrix","媒体矩阵"],["timeline","时间线"],
          ["community","社区"],["related","相关事件"],["reports","全部报道"]],
         "ev-pane", "sec-tab")
     pager = """<script>(function(){
@@ -1556,6 +1565,21 @@ def render_topic(tp: dict, events: list[dict], sources: dict) -> str:
             f'{esc(tp.get("source") or "配置")}')
     countries = "".join(f'<span class="chip c">{esc(_country_zh(c))}</span>'
                         for c in (tp.get("countries") or "").split(",") if c)
+    # 专题局部地图：相关事件发生地 + 报道媒体所在区域
+    occ_counter = Counter()
+    for ev in evs:
+        for c in (ev.get("countries") or "").split(","):
+            c = c.strip()
+            if c in COUNTRIES:
+                occ_counter[c] += 1
+    if not occ_counter:
+        for c in (tp.get("countries") or "").split(","):
+            c = c.strip()
+            if c in COUNTRIES:
+                occ_counter[c] += 1
+    occ = [c for c, _ in occ_counter.most_common(6)]
+    media_counter = Counter(sources.get(a.get("source_id"), {}).get("country") for a in arts)
+    mcodes = [c for c, _ in media_counter.most_common() if c in COUNTRIES]
     return (_head(f'{tp.get("name")} · 专题', "page-medium",
                   canonical=f'https://zuoleijiang.github.io/news/a/topics/{tp.get("id")}.html',
                   description=f'事件观察台专题：{tp.get("name")}，包含当前头条、相关事件、最新报道与出版方分布。')
@@ -1563,7 +1587,7 @@ def render_topic(tp: dict, events: list[dict], sources: dict) -> str:
             + f'<header><h1>{esc(tp.get("name"))}</h1><div class="sub">{meta}</div>'
               f'<div class="stats">话题热度 {float(tp.get("heat") or 0):.2f}</div>{reason}'
               f'<div class="stats">{countries}</div></header>'
-            + _hot_map_svg(_all_map_events(), base="../world.svg", events_prefix="../events/")
+            + _local_map_html(occ, mcodes, "相关事件发生地与媒体点阵")
             + brief_html + top_html + ev_html
             + '<h2>出版方分布</h2><div>'
             + "".join(f'<span class="chip">{esc(k)} {v}</span>' for k, v in pcounts.most_common(12))
@@ -1894,15 +1918,11 @@ def render_follow(f: dict, articles: list, sources: dict) -> str:
             f'<div class="sub">{len(articles)} 篇报道 · {src_count} 个独立来源 · {len(lang_counts)} 种语言</div>'
             f'<div class="stats">发生地：{occ_chips or "未识别"}｜关注于 {esc(_fmt_local(f.get("created")))}（北京时间） · '
             f'最近刷新 {esc(_fmt_local(f.get("last_refresh")))}（北京时间）</div></header>'
-            + _hot_map_svg(_all_map_events(), base="../world.svg", events_prefix="../events/")
+            + _local_map_html(occ, mcodes, "事件发生地与媒体点阵")
             + ai_html +
             f'<h2>语言分布</h2><div>{lang_chips or "无"}</div>'
             f'<h2>媒体报道矩阵（跨语种）</h2>{matrix or "<div class=empty>无</div>"}'
             f'<h2>时间线（北京时间）</h2><ul class="tl">{"".join(tl)}</ul>'
-            f'<h2>地点</h2><div class="stats">橙点=发生地（由报道文本推断），蓝点=媒体所在区域 · 国界底图 Natural Earth 110m；可用复选框显示/隐藏</div>'
-            '<div class="map-tools"><label><input type="checkbox" checked data-layer-toggle="ev"> 显示事件发生地</label>'
-            '<label><input type="checkbox" checked data-layer-toggle="media"> 显示媒体所在区域</label></div>'
-            + _map_svg(occ, mcodes) + _map_toggle_script() +
             f'<h2>全部报道</h2><ul class="reports">{"".join(reports)}</ul>'
             f'<footer>关注事件 · 跨语种聚合：关键词扩展召回 + LLM 边界判定；结果可能有误，以原文为准。</footer>'
             + _action_ui_script() + '</body></html>')
