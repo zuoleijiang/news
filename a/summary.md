@@ -1,6 +1,6 @@
 # 事件观察台
 
-> 更新时间：2026-12-18 11:45（北京时间）｜文章 16243 · 事件 7574 · 来源 118 · 社区 200
+> 更新时间：2026-12-18 11:51（北京时间）｜文章 16320 · 事件 7587 · 来源 118 · 社区 200
 
 事件观察台是一个独立的全球热点观察项目：按标题相似度聚合多源新闻事件，并提供全事件地图、媒体/社区热点、全球头条、政治/经济/军事/外交领域头条、专题和关注事件流。
 
@@ -14,7 +14,7 @@
 
 ## 全球头条 · 中国官方发布
 
-- [把严明的规矩立起来（大家谈·身边的全面从严治党③）](https://www.chinanews.com.cn/ll/2026/12-18/10750829.shtml) — 中国新闻网（时政）
+- [泽连斯基与以色列新任总理通话，邀请其访问乌克兰](https://www.chinanews.com.cn/gj/2026/12-18/10750900.shtml) — 中国新闻网（时政）
 - [生态环境部召开部常务会议](https://news.google.com/rss/articles/CBMidkFVX3lxTE1Jb0dwa0RxMHVPdmQ2LW0xa0dvdlhTazU3UkFWWnkyWVpLWU5rY21YaXVLRG9PU0tWUllVZTROVzN4cTlLY3JveTBMb1VNUDI5OXdsbDJIT1RveS1BbENHUEx6NmJpdHAwcnJ1djVaYnhsQmVOYmc?oc=5) — 中华人民共和国生态环境部（时政）
 - [习主席的外交故事：一本书，一座桥- 中国日报网](https://news.google.com/rss/articles/CBMigAFBVV95cUxPVU5sME9Kb3lUR1JxX1BQbDdrTkszOGNPSzM1QUFlYnh1d2JfUXM1bFNLSGxCU3lyV29RbHFBV19pc2lkcmJLck9vb2l1b2RHOUx5Zkt6WjhLUjRwR281bU1DeTVwMG9sZjFCQnFlMHpVVEZ3alJ4Y2kwQ3pGZGROSA?oc=5) — China Daily（时政）
 - [以高度政治责任感深化研究阐释 不断把学习贯彻习近平党建思想引向深入](https://news.google.com/rss/articles/CBMiakFVX3lxTE43VHU2UlJyZUpvWHZqVHh4VWVDSks2SWQ4eFBOR3pyUWg4bDFwQzA3LTlVQnY3TXA3OHc0SktmRldwRURXU0pKbHNFRDN6UG1lczNyOTJvNWIxMHE3WXBNeHRGTV9MUEhaNWc?oc=5) — 中国共产党新闻网（时政）
@@ -26,9 +26,9 @@
 
 ### 中东与北非
 
-- [رئيس "أنثروبيك" يقارن نموذج الذكاء الاصطناعي "كلود" بالكلاب الأليفة](https://rtarabic.com/technology/1865040-%D8%B1%D8%A6%D9%8A%D8%B3-%D8%A3%D9%86%D8%AB%D8%B1%D9%88%D8%A8%D9%8A%D9%83-%D9%8A%D9%82%D8%A7%D8%B1%D9%86-%D9%86%D9%85%D9%88%D8%B0%D8%AC-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%83%D9%84%D9%88%D8%AF-%D8%A8%D8%A7%D9%84%D9%83%D9%84%D8%A7%D8%A8-%D8%A7%D9%84%D8%A3%D9%84%D9%8A%D9%81%D8%A9/) — RT Arabic｜中文：Anthropic总裁将人工智能模型“克劳德”比作宠物狗
 - [After flydubai attack, transportation minister strips ministry of foreign flight security role](https://www.jpost.com/israel-news/article-918619) — The Jerusalem Post｜中文：迪拜航空袭击事件后，交通部长剥夺了外国航班安全部的职责
 - [Australia's Bondi Beach inquiry says attack may not have been preventable](https://www.jpost.com/diaspora/antisemitism/article-918622) — The Jerusalem Post｜中文：澳大利亚邦迪海滩调查称袭击可能无法预防
+- [ميليباند يبحث في برلين الحرب على إيران وأزمة هرمز](https://www.aljazeera.net/news/2026/12/18/%d9%88%d8%b2%d9%8a%d8%b1-%d8%a7%d9%84%d8%ae%d8%a7%d8%b1%d8%ac%d9%8a%d8%a9-%d8%a7%d9%84%d8%a8%d8%b1%d9%8a%d8%b7%d8%a7%d9%86%d9%8a%d8%a9-%d9%8a%d8%b2%d9%88%d8%b1-%d8%a8%d8%b1%d9%84%d9%8a%d9%86?traffic_source=rss) — الجزيرة (Al Jazeera Arabic)｜中文：米利班德在柏林讨论对伊朗的战争和霍尔木兹海峡危机
 
 ### 撒哈拉以南非洲
 
@@ -44,27 +44,27 @@
 
 ### 南亚
 
-- [Zuckerberg replaces Larry Page as third-richest; two worries hurting Google stock](https://timesofindia.indiatimes.com/technology/tech-news/mark-zuckerberg-becomes-worlds-third-richest-person-replaces-larry-page-here-are-two-things-troubling-google-investors-and-hurting-companys-stock/articleshow/136838311.cms) — Times of India｜中文：扎克伯格取代拉里·佩奇成为第三富有的人；两大担忧损害了谷歌股票
-- [Kanpur hospital attendant slaps 85-year-old ICU patient after she asks for water - video](https://timesofindia.indiatimes.com/city/kanpur/85-year-old-kanpur-woman-asks-icu-attendant-for-water-in-private-hospital-gets-slapped-and-thrown-onto-bed-cctv-footage-captures-assault/articleshow/136838178.cms) — Times of India｜中文：坎普尔医院服务员在 85 岁 ICU 病人要水后打了她一巴掌 - 视频
-- [US engineers and researchers urge lawmakers to reject bill mandating KYC on GitHub, Hugging Face](https://timesofindia.indiatimes.com/technology/tech-news/engineers-researchers-and-professors-of-americas-top-universities-and-companies-send-open-letter-to-us-lawmakers-say-reject-the-bill-that-makes-kyc-compulsory-on-github-and-hugging-face-to-download-/articleshow/136838220.cms) — Times of India｜中文：美国工程师和研究人员敦促立法者拒绝在 GitHub 上强制进行 KYC 的法案，Hugging Face
+- ['Victims entitled to truth': Gabbard turns on former boss Trump over Epstein files](https://timesofindia.indiatimes.com/world/us/victims-entitled-to-truth-tulsi-gabbard-turns-on-former-boss-trump-over-release-of-epstein-files/articleshow/136838551.cms) — Times of India｜中文：“受害者有权知道真相”：加巴德对前老板特朗普的爱泼斯坦档案发难
+- [Arizona man who cared for ill aunt loses home after court orders family to leave](https://timesofindia.indiatimes.com/world/us/an-arizona-man-and-his-family-looked-after-his-ill-aunts-home-yard-and-pets-from-2015-he-says-she-promised-them-the-house-but-appeals-judges-have-now-upheld-an-order-requiring-them-to-leave/articleshow/136813411.cms) — Times of India｜中文：亚利桑那州一名男子照顾生病的姑姑，在法院下令家人搬离后失去家园
+- ['Stayed silent for alliance': NCP(SP) flays Rahul for 'insulting' Sharad Pawar](https://timesofindia.indiatimes.com/india/we-remained-silent-for-alliance-ncpsp-hits-back-at-rahul-gandhi-over-deeply-insulting-remarks-against-sharad-pawar/articleshow/136838484.cms) — Times of India｜中文：“为结盟而保持沉默”：NCP(SP)批评拉胡尔“侮辱”夏尔德·帕瓦尔
 
 ### 东南亚
 
+- [Shipping costs to stay elevated until Mideast conflict ends, Goldman Sachs says](https://www.channelnewsasia.com/business/shipping-costs-stay-elevated-until-mideast-conflict-ends-goldman-sachs-says-6724776) — CNA (Channel NewsAsia)｜中文：高盛表示，在中东冲突结束之前，运费将保持高位
 - [Bank of Japan hikes interest rates to 31-year high](https://www.channelnewsasia.com/east-asia/bank-japan-hikes-interest-rates-31-year-high-6724716) — CNA (Channel NewsAsia)｜中文：日本央行将利率上调至31年新高
 - [HIGHLIGHTS: Impeachment trial of Vice President Sara Duterte](https://www.rappler.com/philippines/vice-president-sara-duterte-impeachment-trial-updates-videos/) — Rappler｜中文：亮点：副总统萨拉·杜特尔特的弹劾审判
-- [Among Senate siblings, only Tulfo brothers voted alike in Sara Duterte trial](https://www.rappler.com/newsbreak/inside-track/how-senator-siblings-voted-sara-duterte-impeachment-trial/) — Rappler｜中文：在参议院兄弟姐妹中，只有图尔福兄弟在萨拉·杜特尔特审判中投票相同
 
 ### 俄罗斯与中亚
 
-- [The Economist выбрал Венгрию страной 2026 года](https://russiatoday.ru/world/news/1725061-vengriya-strana-goda-reformy?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском｜中文：《经济学人》选择匈牙利作为 2026 年国家
-- [Законодательная дума Хабаровского края в 2026 году приняла 82 закона](https://tass.ru/obschestvo/28430289) — ТАСС (TASS)｜中文：哈巴罗夫斯克边疆区立法杜马2026年通过82项法律
-- [Военные США заявили об ударе по катеру в Карибском море](https://tass.ru/mezhdunarodnaya-panorama/28430297) — ТАСС (TASS)｜中文：美军宣布袭击加勒比海一艘船只
+- [В Bronevik.com узнали, как после праздников изменятся цены на жилье для туристов](https://tass.ru/obschestvo/28430269) — ТАСС (TASS)｜中文：Bronevik.com了解到，节后游客住宿价格将发生变化。
+- [Data Insight назвала объем покупок с оплатой частями в онлайн-торговле](https://tass.ru/ekonomika/28430315) — ТАСС (TASS)｜中文：Data Insight公布了电商分期付款购物的规模。
+- ["Реал" вышел в 1/8 финала Кубка Испании, несмотря на автогол вратаря](https://tass.ru/sport/28430321) — ТАСС (TASS)｜中文：尽管门将自摆乌龙，“皇马”仍晋级西班牙国王杯1/8决赛。
 
 ### 东亚
 
+- [美·日·유로존, 9월 이어 또 금리 동반 인상…日 연 1.5%](https://www.chosun.com/economy/economy_general/2026/12/18/73GBPWBBQFAYFE6GYW64D4DKXU/) — Chosun Ilbo｜中文：继9月之后，美国、日本和欧元区再次同步加息……日本年利率为1.5%
+- [トランプ氏の拒否権、米議会が覆す エプスタイン事件で異例の決定](http://www.asahi.com/articles/ASVDK6H9HVDKUHBI02JM.html?ref=rss) — 朝日新聞｜中文：美国国会推翻特朗普的否决权，就爱泼斯坦案做出罕见决定
 - [More people leave US than arrive for first time in 72 years amid immigration crackdown](https://www.scmp.com/news/world/united-states-canada/article/3378555/more-people-leave-us-arrive-first-time-72-years-amid-immigration-crackdown) — South China Morning Post｜中文：移民镇压导致离开美国的人数超过抵达美国的人数，这是 72 年来首次
-- [채용 한파에도 AI 개발자 몸값 상승… 美선 연봉 2억6000만원 돌파](https://www.chosun.com/economy/tech_it/2026/12/18/MU2DIYRXMI4DQZJVMY2TIMBQHE/) — Chosun Ilbo｜中文：AI开发者薪资不顾招聘寒潮上涨...美国年薪超2.6亿韩元
-- [North Korean hackers take record US$8 billion in crypto as AI fuels huge heists](https://www.scmp.com/week-asia/economics/article/3378540/north-korean-hackers-take-record-us8-billion-crypto-ai-fuels-huge-heists) — South China Morning Post｜中文：人工智能助长大规模抢劫，朝鲜黑客盗取创纪录的 80 亿美元加密货币
 
 ### 欧洲
 
@@ -74,9 +74,9 @@
 
 ### 北美
 
-- [Japan raises rates to fresh 31-year high as core inflation surges to highest in a year](https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html) — CNBC World｜中文：日本加息至31年来新高，核心通胀飙升至一年来最高水平
-- [Massive pay-to-play scheme sold access to U.S. government secrets, feds allege - The Washington Post](https://news.google.com/rss/articles/CBMiygFBVV95cUxQcWs3aElEblpmMXRsenVneG1LZTVKVjZmMHVIVHFZRndyQ09JZV9IR1BnaU91LXZrcHdwT05wRVB2NzRldXFxbng3c1l2NmpoNHRVUjNVZTA0N2JXWjk0VGl6bWptWUQ1VWp4X01TMFVUa3ZmQkhSTThaX1BTOG1CODFlbFdBcW9tTExWSjgwUUlHNURsWDU2QU02V092YkF3TXFjVEM0SFlQSU5hbGtnMjJoVllMWFZaTUxkWnAxNXVzZVFPajE0Q1Rn?oc=5) — The Washington Post（Google News 聚合）｜中文：联邦政府称大规模付费游戏计划出售美国政府机密 - 《华盛顿邮报》
-- [Washington ramps up high-level planning for possible military operation in Cuba: report](https://www.foxnews.com/world/washington-ramps-high-level-planning-possible-military-operation-cuba-report) — Fox News World｜中文：据报道，华盛顿正在加紧制定针对可能在古巴开展军事行动的高级别计划
+- [Rep. Ogles referred to Justice Dept. for possible campaign finance violations - The Washington Post](https://news.google.com/rss/articles/CBMitwFBVV95cUxQZUI1akVacjJpYk1fMFB1M2lNTWlvaXl6cVMxZXR0SVZ5Z0R2U1ZBaGU2MG45ZDRUdVZ2cTRwU3QxVHlZaWpVMnNJOWRydEhiV0VsYnYxTmZaTjlzTnF4cnR5cjBfWTlKbUhtSVRwck5qalVEY1Z0aC15QS1NbFNlZ3pqY0llWHotN3hOSzNkYUhWYk1DWXp0TXE4OV9GdGNxazk4YVR4ODJlVGlwYUF1WHVHNFRYMnc?oc=5) — The Washington Post（Google News 聚合）｜中文：奥格尔斯众议员因涉嫌违反竞选财务规定而被移交司法部——《华盛顿邮报》
+- [How Congress voted on overriding Trump’s veto of Epstein bill - The Washington Post](https://news.google.com/rss/articles/CBMixAFBVV95cUxQNVlDU2RXcERiNFlnQTZwcnR1OEZiWTRFR0lxdENlaGtDMk9YZlVNUFMxbmttUFlWUU95MTZCZm9BNWZMdTVRMTh6d1dFX183OW9BR3VyY0Q4eVV2Tmd5Y2dBdF9OYUd1ekNqU1BjY2JEby1nUzBVRl9iY1JQc21qLTE2Ulltd3JqODRXOXgtVVI0V3NQSk5ueXlRMjZ5dXQxMzFybHNrdzVIQ3ZhdG5fQVY5VUloaGszY0kzaWlIQlotOVdF?oc=5) — The Washington Post（Google News 聚合）｜中文：国会如何投票推翻特朗普对爱泼斯坦法案的否决 - 华盛顿邮报
+- [梁杰财案15岁涉案女孩获准回家候审](https://cn.nytimes.com/usa/20261218/jacky-liang-15-year-old-released-subway-attack/?utm_source=RSS) — 纽约时报中文网
 
 ## 领域头条
 
@@ -118,16 +118,16 @@
 - [叙利亚谴责以色列袭击叙南部联合国设施--国际 - 人民网](https://news.google.com/rss/articles/CBMia0FVX3lxTFAzTjNRMHJmMzByNGtIdmtld21CUzl6amdkYkd4bWRJeTJvZk1UTk0ybVN5TDhjSVEyM3oxY2FaMHg3VnZTNmN0cDhKa0ppeWZ2SFoxV2JRNnM5YnY2alpzcUtLZmNnREl3MnJz?oc=5) — 人民网（Google News 聚合）
 - [China, U.S. agree to cooperate on chips in Xi-Trump talks](https://www.thehindu.com/news/international/china-us-agree-to-cooperate-on-chips-in-xi-trump-talks/article71824229.ece) — The Hindu｜中文：习近平与特朗普会谈，中、美两国同意在芯片领域开展合作
 - [Trump Ends G20 Summit With Criticism of Zelensky and Dinner With Xi](https://www.nytimes.com/live/2026/12/15/us/trump-g20-summit) — New York Times World｜中文：特朗普在G20峰会结束时批评泽连斯基，并与习近平共进晚餐
+- [Trump fires Tammy Bruce as his deputy UN ambassador, official says, following turmoil - AP News](https://news.google.com/rss/articles/CBMipgFBVV95cUxONmFIMHJKb1BXVUdQTmt3dnFPc0JpR2ZuNlYzamhyVGNoZHExeDhUbDR3azdZTVZ5emdrMGwxYm55VjdoMGRxRTRFd2pSQmxBcnMzY25nRTlkWVRZR29zeGpSbVZ6VHpsdEhMV1ZXbHlfNzFLaEJTaDBhRmN2NW9RLTRuc2d2N01zUFgtZmdXckdHUVpQSlNnMEJvaUU4QnZJbHBTX1hB?oc=5) — AP（Google News 聚合）｜中文：据官员透露，在经历动荡之后，特朗普解雇了塔米·布鲁斯（Tammy Bruce）的联合国副大使职务 - 美联社新闻
 - [习近平结束出席二十国集团领导人第二十一次峰会回到北京- 中国日报网 - China Daily](https://news.google.com/rss/articles/CBMigAFBVV95cUxONnRLUC1QQ1p1SEl6b0xRUjllQXJfbGtxR0h1cnlXbjJhY3plSDBCUENzd193eFVPSVVKOFlkcmw1TWxpM09iWS1UNVVWakVCNmxwV21CdzlYdWY0Y1p6b0IxRHFmd09FMGRSWkZydU1xd2lpX0llWHZpSm9YY2tMWQ?oc=5) — 中国日报网（Google News 聚合）
 - [Turkiye in talks with Indonesia over S-400 systems, says Erdogan](https://www.aljazeera.com/news/2026/12/16/erdogan-says-political-will-growing-for-turkiye-rejoining-f-35-programme?traffic_source=rss) — Al Jazeera｜中文：埃尔多安表示，土耳其正在与印度尼西亚就S-400系统进行谈判
 - [Erdogan says Turkey in talks with Indonesia, Russia over defenses that it aims to offload - Al Arabiya English](https://news.google.com/rss/articles/CBMi3wFBVV95cUxPSWNEeXlVbzBmUHVlamQyNXYybGltX0ZhMFBCb0U2VTQyVU02MnozU21iVnFkNHlPZ1I5MG5EeURFbVFiS0M5Y3R5eThFb1hxRVA5QVJHSHliMWtEZHNSTTV0Rkh5R3pjRGw2MVVPbVdQb09DMjZ6a1pWRWpUYkRCWHg0TEJ6S01mR1gxNFZqM2FWU3RueWRId0lNZG84MHNyaVY0X2E4azJZclZZYmthZFRBcm5tSk5MMUdCQy1GX0s1WDJScUNWcWNyUEIyamtyem1XN29GOW16OUoxalIw0gHkAUFVX3lxTE5BTFlMeHo3cWt3RDRjcVpGTy1PNFVQZ2V4aUtfWW5aVmZIZzE2ZWl1WUE4cHFESUxBckJEYmptd2JUWFlJbEJDd25jcWxRNjN1VVVKTHA2RllnNUxyYkx5d3VvdzZUaWhrVm1Mb1phWlRPaHJhTGhSQ1M5bjk0M1JaTGI0b1RMY0tQS1FtTllOWFRQSjFMaEtxcXB0UHBuZG5xR2pxS3JnV1ZKSHdMYjhaU292SkpEUUZnOXViby1zZXZKMXgtSU15aUIwdnhua3VuUWp1WEFWYVRpLWViV2N1OERyaQ?oc=5) — Al Arabiya English（Google News 聚合）｜中文：埃尔多安表示，土耳其正在与印度尼西亚和俄罗斯就其计划卸载的防御系统进行谈判 - 阿拉比亚电视台英文版
-- [Trump fires Tammy Bruce as his deputy UN ambassador, official says, following turmoil - AP News](https://news.google.com/rss/articles/CBMipgFBVV95cUxONmFIMHJKb1BXVUdQTmt3dnFPc0JpR2ZuNlYzamhyVGNoZHExeDhUbDR3azdZTVZ5emdrMGwxYm55VjdoMGRxRTRFd2pSQmxBcnMzY25nRTlkWVRZR29zeGpSbVZ6VHpsdEhMV1ZXbHlfNzFLaEJTaDBhRmN2NW9RLTRuc2d2N01zUFgtZmdXckdHUVpQSlNnMEJvaUU4QnZJbHBTX1hB?oc=5) — AP（Google News 聚合）｜中文：据官员透露，在经历动荡之后，特朗普解雇了塔米·布鲁斯（Tammy Bruce）的联合国副大使职务 - 美联社新闻
 - ['Our Taiwan policy unchanged': US rejects China's 'inaccurate' account of Trump-Xi talks](https://timesofindia.indiatimes.com/world/us/our-taiwan-policy-unchanged-us-rejects-chinas-inaccurate-account-of-trump-xi-talks/articleshow/136837091.cms) — Times of India｜中文：“我们的台湾政策未变”：美国驳斥中国对特朗普与习近平会谈的“不准确”描述
 
 ## 专题
 
-- [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 414 篇报道，60 个来源
-- [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 521 篇报道，50 个来源
+- [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 416 篇报道，60 个来源
+- [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 525 篇报道，50 个来源
 - [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 310 篇报道，45 个来源
-- [G20 峰会](https://zuoleijiang.github.io/news/a/topics/g20.html) — 222 篇报道，46 个来源
+- [G20 峰会](https://zuoleijiang.github.io/news/a/topics/g20.html) — 221 篇报道，46 个来源
 - [自动发现：联合国](https://zuoleijiang.github.io/news/a/topics/auto-un.html) — 384 篇报道，39 个来源

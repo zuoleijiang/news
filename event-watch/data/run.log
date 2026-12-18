@@ -490,3 +490,13 @@
 [2026-12-18 03:33:44] classify: {'total': 7574, 'cached': 2323, 'classified': 0, 'rule_kept': 5251, 'todo': 5251}
 [2026-12-18 03:34:03] done: {'articles': 16243, 'events': 7574, 'sources': 118, 'community': 200}
 [2026-12-18 03:34:03] event-watch Feishu push disabled: project A is independent
+[2026-12-18 03:48:43] feed fail indianexpress: GET failed https://indianexpress.com/section/india/feed/: HTTP 403
+[2026-12-18 03:49:11] feed fail vnexpress_vn: GET failed https://vnexpress.net/rss/tin-moi-nhat.rss: HTTP 503
+[2026-12-18 03:49:11] media fetched: 3216 from 118 sources
+[2026-12-18 03:49:11] community fetched: 125
+[2026-12-18 03:49:12] cluster input: 8950 articles
+[2026-12-18 03:49:12] noise dropped: 213, kept: 8618
+[2026-12-18 03:50:03] events built: 7587
+[2026-12-18 03:50:06] classify: {'total': 7587, 'cached': 2277, 'classified': 0, 'rule_kept': 5310, 'todo': 5310}
+[2026-12-18 03:50:59] done: {'articles': 16320, 'events': 7587, 'sources': 118, 'community': 200}
+[2026-12-18 03:50:59] event-watch Feishu push disabled: project A is independent
