@@ -150,6 +150,62 @@ def build_topics(conn, days: int = 2, limit: int = 10) -> list[dict]:
     return out[:limit]
 
 
+def suggest_topic_terms(conn, name: str, seed_terms: list[str] | None = None) -> list[str]:
+    """为手动专题生成中英文关键词/别名候选；LLM 不可用时退回名称和基础别名。"""
+    seed_terms = [str(t).strip() for t in (seed_terms or []) if str(t).strip()]
+    out: list[str] = []
+
+    def add(x):
+        x = str(x or "").strip().strip("'\"")
+        if x and len(x) <= 80 and x not in out:
+            out.append(x)
+
+    for t in seed_terms:
+        add(t)
+    base = re.sub(r"(事件|专题|话题|议题)$", "", name or "").strip()
+    if base:
+        add(base)
+    # 中文名可补充原样名称；英文名补充常见大小写形式由匹配器统一处理
+    if name:
+        add(name)
+    titles = []
+    try:
+        since = (datetime.now(timezone.utc) - timedelta(days=2)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        rows = conn.execute(
+            "SELECT title FROM articles WHERE published >= ? ORDER BY published DESC LIMIT 200",
+            (since,)).fetchall()
+        keys = [x.lower() for x in ([name, base] + seed_terms) if x and len(x) >= 2]
+        for r in rows:
+            title = r["title"] or ""
+            low = title.lower()
+            if any(k in low for k in keys):
+                titles.append(title)
+            if len(titles) >= 12:
+                break
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        from . import llm
+        if llm.feature_enabled("other"):
+            prompt = (
+                "根据专题名称和样例报道，生成用于中英文新闻检索的关键词/别名。"
+                "只输出 JSON 数组，5 到 10 个字符串；包含中文名、英文名、人名/机构/事件常见写法，不要句子。\n"
+                f"专题名称：{name}\n样例报道：\n" + "\n".join(titles or ["（暂无）"])
+            )
+            txt = llm.chat("你是新闻检索编辑。只输出 JSON 数组。", prompt,
+                           max_tokens=350, temperature=0.2, feature="other")
+            parsed = llm._parse_json(txt)
+            if isinstance(parsed, dict):
+                parsed = parsed.get("terms") or parsed.get("keywords") or []
+            if isinstance(parsed, list):
+                for x in parsed:
+                    if isinstance(x, str):
+                        add(x)
+    except Exception as e:  # noqa: BLE001
+        log(f"suggest_topic_terms LLM fallback: {e}")
+    return out[:12]
+
+
 def refresh_topic_data(conn, topic_id: str, days: int = 2) -> dict:
     """手动更新专题数据：抓取最新新闻、重建事件与自动专题，不改关注状态。"""
     from .fetch import fetch_media

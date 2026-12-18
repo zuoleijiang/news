@@ -207,9 +207,20 @@ def sync() -> int:
             m = re.search(r"terms\s*[:：]\s*(.+)", body, re.S | re.I)
             raw_terms = m.group(1) if m else body
             terms = [t.strip() for t in re.split(r"[,，\n;；]+", raw_terms) if t.strip()][:12]
-            if not name or not terms:
-                msg = "创建专题失败：请在标题提供专题名称，在正文提供关键词（逗号或换行分隔）。"
+            if not name:
+                msg = "创建专题失败：请在标题提供专题名称。"
             else:
+                auto_note = ""
+                if not terms:
+                    try:
+                        from .topics import suggest_topic_terms
+                        terms = suggest_topic_terms(conn, name, [])
+                        auto_note = "（关键词由系统自动生成）" if terms else ""
+                    except Exception as e:  # noqa: BLE001
+                        log(f"topic auto terms failed: {e}")
+                if not terms:
+                    terms = [name]
+                    auto_note = "（仅使用专题名称作为关键词）"
                 tid = "custom-" + hashlib.sha1(name.encode("utf-8")).hexdigest()[:10]
                 now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
                 conn.execute(
@@ -217,7 +228,7 @@ def sync() -> int:
                        ON CONFLICT(id) DO UPDATE SET name=excluded.name, terms=excluded.terms, active=1""",
                     (tid, name, json.dumps(terms, ensure_ascii=False), now))
                 conn.commit()
-                msg = f"已创建手动专题「{name}」（{len(terms)} 个关键词）。"
+                msg = f"已创建手动专题「{name}」（{len(terms)} 个关键词）{auto_note}。"
         elif low.startswith("[topic-remove]"):
             m = re.search(r"\[topic-remove\]\s+([A-Za-z0-9_-]+)", title, re.I)
             tid = m.group(1) if m else ""

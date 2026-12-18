@@ -708,7 +708,7 @@ def _action_ui_script() -> str:
       var termsEl = document.getElementById('new-topic-terms');
       var name = (nameEl && nameEl.value || '').trim();
       var terms = (termsEl && termsEl.value || '').trim();
-      if (!name || !terms) {{ status('请填写专题名称和关键词', '#b45309'); return; }}
+      if (!name) {{ status('请填写专题名称', '#b45309'); return; }}
       issueTitle = '[topic-add] ' + name;
       issueBody = 'terms: ' + terms;
     }} else {{
@@ -1495,10 +1495,10 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
         '<div style="margin-top:8px">'
         '<input id="new-topic-name" placeholder="专题名称（如：某地局势）" '
         'style="width:100%;padding:7px;border:1px solid #cbd5e1;border-radius:6px;margin:4px 0">'
-        '<textarea id="new-topic-terms" rows="2" placeholder="关键词或别名，用逗号或换行分隔" '
+        '<textarea id="new-topic-terms" rows="2" placeholder="关键词或别名，可留空由系统自动生成" '
         'style="width:100%;padding:7px;border:1px solid #cbd5e1;border-radius:6px;margin:4px 0"></textarea>'
         '<button class="follow-btn" data-action="topic-add">提交创建专题</button>'
-        '<span class="follow-note">通过云端创建；创建后可像其他专题一样关注/取消关注</span>'
+        '<span class="follow-note">可只填专题名称，关键词留空会自动生成候选；创建后可像其他专题一样关注/取消关注</span>'
         '</div></details>')
     parts.append('</div>')
     parts.append('<div class="topic-pane" data-topic-pane="auto">')
