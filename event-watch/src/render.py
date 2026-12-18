@@ -681,10 +681,24 @@ def _action_ui_script() -> str:
     var pkey = action + '|' + (id || issueTitle);
     var saved = readPending();
     var issueNum = 0;
+    var orig = {{action: action, text: btn.textContent, cls: btn.className}};
     busy = true;
     btn.disabled = true;
     var pendingMsg = {{'follow':'正在提交关注…','unfollow':'正在提交取消关注…','follow-topic':'正在提交关注专题…','unfollow-topic':'正在提交取消关注专题…','topic-add':'正在创建专题…','topic-remove':'正在停用专题…','refresh':'正在提交事件更新…'}}[action] || '正在提交…';
-    status(pendingMsg);
+    // 先给即时的关注状态反馈；若云端提交失败，catch 中回滚。
+    if (action === 'follow-topic') {{
+      btn.dataset.action = 'unfollow-topic'; btn.textContent = '取消关注专题'; btn.className = 'follow-btn ghost topic-follow-btn';
+      status('已先显示关注，正在云端确认…');
+    }} else if (action === 'unfollow-topic') {{
+      btn.dataset.action = 'follow-topic'; btn.textContent = '关注专题'; btn.className = 'follow-btn topic-follow-btn';
+      status('已先显示取消关注，正在云端确认…');
+    }} else {{
+      if (action === 'follow') btn.textContent = '已关注（处理中…）';
+      else if (action === 'unfollow') btn.textContent = '已取消关注（处理中…）';
+      else if (action === 'refresh') btn.textContent = '更新中…';
+      else if (action === 'topic-remove') btn.textContent = '停用中…';
+      status(pendingMsg);
+    }}
     try {{
       if (saved && saved.key === pkey && saved.num && (Date.now() - (saved.ts || 0)) < 600000) {{
         issueNum = saved.num;
@@ -704,7 +718,7 @@ def _action_ui_script() -> str:
       }}
       var doneMsg = await waitIssue(issueNum, tok);
       writePending(null);
-      status(doneMsg + '；已完成，请刷新页面查看最新状态', '#0f766e');
+      status(doneMsg + '；已完成，请刷新页面核对最新状态', '#0f766e');
       if (action === 'follow-topic') {{
         btn.dataset.action = 'unfollow-topic'; btn.textContent = '取消关注专题'; btn.className = 'follow-btn ghost topic-follow-btn';
       }} else if (action === 'unfollow-topic') {{
@@ -718,8 +732,9 @@ def _action_ui_script() -> str:
         else if (action === 'topic-add') btn.textContent = '已提交创建';
       }}
     }} catch(e) {{
+      btn.dataset.action = orig.action; btn.textContent = orig.text; btn.className = orig.cls;
       if (String(e.message || '').indexOf('Token') >= 0) {{ try {{ localStorage.removeItem(KEY); }} catch(x) {{}} }}
-      status('操作失败：' + (e.message || e), '#b45309');
+      status('操作失败，已恢复原状态：' + (e.message || e), '#b45309');
     }} finally {{
       busy = false;
       if (document.body.contains(btn)) btn.disabled = false;
