@@ -1,6 +1,6 @@
 # 事件观察台
 
-> 更新时间：2026-12-18 12:12（北京时间）｜文章 16444 · 事件 7601 · 来源 118 · 社区 200
+> 更新时间：2026-12-18 12:17（北京时间）｜文章 16444 · 事件 7601 · 来源 118 · 社区 200
 
 事件观察台是一个独立的全球热点观察项目：按标题相似度聚合多源新闻事件，并提供全事件地图、媒体/社区热点、全球头条、政治/经济/军事/外交领域头条、专题和关注事件流。
 
@@ -26,15 +26,15 @@
 
 ### 中东与北非
 
-- [إيران: نقل عسكريين أمريكيين إلى مبان مدنية في دول الخليج يثير التساؤل حول سيادتها](https://rtarabic.com/world/1865045-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86-%D9%86%D9%82%D9%84-%D8%B9%D8%B3%D9%83%D8%B1%D9%8A%D9%8A%D9%86-%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D9%8A%D9%8A%D9%86-%D8%A5%D9%84%D9%89-%D9%85%D8%A8%D8%A7%D9%86-%D9%85%D8%AF%D9%86%D9%8A%D8%A9-%D9%81%D9%8A-%D8%AF%D9%88%D9%84-%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC-%D9%8A%D8%AB%D9%8A%D8%B1-%D8%A7%D9%84%D8%AA%D8%B3%D8%A7%D8%A4%D9%84-%D8%AD%D9%88%D9%84-%D8%B3%D9%8A%D8%A7%D8%AF%D8%AA%D9%87%D8%A7/) — RT Arabic
-- [Anti-Arab riots are Netanyahu's last resort to topple Eisenkot](https://www.haaretz.com/israel-news/israel-security/2026-12-18/ty-article/.premium/anti-arab-riots-are-netanyahus-last-resort-to-topple-eisenkot/000001a2-85e8-d04e-adbf-c5fb12c40000) — Haaretz
-- [Israel sought 'security through depth' in Syria. It hit a Turkish-American wall](https://www.haaretz.com/israel-news/israel-security/2026-12-18/ty-article/.premium/israel-sought-security-through-depth-in-syria-it-hit-a-turkish-american-wall/000001a2-85ec-dca6-abe3-b5fe56310000) — Haaretz
+- [إيران: نقل عسكريين أمريكيين إلى مبان مدنية في دول الخليج يثير التساؤل حول سيادتها](https://rtarabic.com/world/1865045-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86-%D9%86%D9%82%D9%84-%D8%B9%D8%B3%D9%83%D8%B1%D9%8A%D9%8A%D9%86-%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D9%8A%D9%8A%D9%86-%D8%A5%D9%84%D9%89-%D9%85%D8%A8%D8%A7%D9%86-%D9%85%D8%AF%D9%86%D9%8A%D8%A9-%D9%81%D9%8A-%D8%AF%D9%88%D9%84-%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC-%D9%8A%D8%AB%D9%8A%D8%B1-%D8%A7%D9%84%D8%AA%D8%B3%D8%A7%D8%A4%D9%84-%D8%AD%D9%88%D9%84-%D8%B3%D9%8A%D8%A7%D8%AF%D8%AA%D9%87%D8%A7/) — RT Arabic｜中文：伊朗：将美国军人迁入海湾国家的民用建筑引发对其主权问题的质疑
+- [Anti-Arab riots are Netanyahu's last resort to topple Eisenkot](https://www.haaretz.com/israel-news/israel-security/2026-12-18/ty-article/.premium/anti-arab-riots-are-netanyahus-last-resort-to-topple-eisenkot/000001a2-85e8-d04e-adbf-c5fb12c40000) — Haaretz｜中文：反阿拉伯人骚乱是内塔尼亚胡扳倒艾森科特的最后手段
+- [Israel sought 'security through depth' in Syria. It hit a Turkish-American wall](https://www.haaretz.com/israel-news/israel-security/2026-12-18/ty-article/.premium/israel-sought-security-through-depth-in-syria-it-hit-a-turkish-american-wall/000001a2-85ec-dca6-abe3-b5fe56310000) — Haaretz｜中文：以色列在叙利亚寻求“纵深防御”。却撞上了土耳其-美国这堵墙
 
 ### 撒哈拉以南非洲
 
-- [RDC: le projet de cantonnement des combattants du FDLR à Kitona divise Kinshasa et Kigali](https://www.rfi.fr/fr/afrique/20261218-rdc-le-projet-de-cantonnement-des-combattants-du-fdlr-%C3%A0-kitona-divise-kinshasa-et-kigali) — RFI Afrique
-- [La Gambie, nouveau point de départ de la migration irrégulière en Afrique de l’Ouest?](https://www.rfi.fr/fr/afrique/20261218-la-gambie-nouveau-point-de-d%C3%A9part-de-la-migration-irr%C3%A9guli%C3%A8re-en-afrique-de-l-ouest) — RFI Afrique
-- [Afrique du Sud: le juge chargé du dossier Kemi Seba se retire, l’audience de nouveau reportée](https://www.rfi.fr/fr/afrique/20261218-afrique-du-sud-le-juge-charg%C3%A9-du-dossier-kemi-seba-se-retire-l-audience-de-nouveau-report%C3%A9e) — RFI Afrique
+- [RDC: le projet de cantonnement des combattants du FDLR à Kitona divise Kinshasa et Kigali](https://www.rfi.fr/fr/afrique/20261218-rdc-le-projet-de-cantonnement-des-combattants-du-fdlr-%C3%A0-kitona-divise-kinshasa-et-kigali) — RFI Afrique｜中文：刚果民主共和国：卢民主力量战斗人员在基托纳的屯驻计划使金沙萨和基加利产生分歧
+- [La Gambie, nouveau point de départ de la migration irrégulière en Afrique de l’Ouest?](https://www.rfi.fr/fr/afrique/20261218-la-gambie-nouveau-point-de-d%C3%A9part-de-la-migration-irr%C3%A9guli%C3%A8re-en-afrique-de-l-ouest) — RFI Afrique｜中文：冈比亚：西非非正常移民的新起点？
+- [Afrique du Sud: le juge chargé du dossier Kemi Seba se retire, l’audience de nouveau reportée](https://www.rfi.fr/fr/afrique/20261218-afrique-du-sud-le-juge-charg%C3%A9-du-dossier-kemi-seba-se-retire-l-audience-de-nouveau-report%C3%A9e) — RFI Afrique｜中文：南非：负责肯米·塞巴（Kemi Seba）案件的法官退出审理，庭审再次延期
 
 ### 拉丁美洲
 
@@ -44,27 +44,27 @@
 
 ### 南亚
 
-- [ED raids AAP leaders across Punjab; party cries political vendetta ahead of polls](https://timesofindia.indiatimes.com/india/ed-raids-residences-of-several-aap-leaders-in-punjab-party-claims-political-vendetta-ahead-of-2027-polls/articleshow/136838891.cms) — Times of India
-- [Bus conductor denies senior citizen concession, court orders Rs 15k relief to passenger](https://timesofindia.indiatimes.com/legal/news/69-year-old-passenger-denied-senior-citizen-concession-by-bus-conductor-charged-rs-70-extra-consumer-court-orders-state-bus-service-to-refund-money-pay-rs-10000-compensation-and-rs-5000-legal-costs-within-45-days/articleshow/136838779.cms) — Times of India
-- [Watch: Suspected Houthi attack sets tanker ablaze off Djibouti; 2 Indians missing](https://timesofindia.indiatimes.com/world/middle-east/watch-suspected-houthi-attack-sets-tanker-ablaze-off-djibouti-2-indians-missing/articleshow/136838715.cms) — Times of India
+- [ED raids AAP leaders across Punjab; party cries political vendetta ahead of polls](https://timesofindia.indiatimes.com/india/ed-raids-residences-of-several-aap-leaders-in-punjab-party-claims-political-vendetta-ahead-of-2027-polls/articleshow/136838891.cms) — Times of India｜中文：印度执法局突击搜查了旁遮普邦的AAP党领导人；该党在选举前高呼这是政治报复
+- [Bus conductor denies senior citizen concession, court orders Rs 15k relief to passenger](https://timesofindia.indiatimes.com/legal/news/69-year-old-passenger-denied-senior-citizen-concession-by-bus-conductor-charged-rs-70-extra-consumer-court-orders-state-bus-service-to-refund-money-pay-rs-10000-compensation-and-rs-5000-legal-costs-within-45-days/articleshow/136838779.cms) — Times of India｜中文：公交售票员拒绝为老年乘客提供优惠，法院判令向乘客赔偿1.5万卢比
+- [Watch: Suspected Houthi attack sets tanker ablaze off Djibouti; 2 Indians missing](https://timesofindia.indiatimes.com/world/middle-east/watch-suspected-houthi-attack-sets-tanker-ablaze-off-djibouti-2-indians-missing/articleshow/136838715.cms) — Times of India｜中文：视频：疑似胡塞武装袭击导致吉布提附近油轮起火；2名印度人失踪
 
 ### 东南亚
 
-- [Singapore still has 'considerable goodwill and trust' amid Megaspeed saga: PM Wong](https://www.channelnewsasia.com/singapore/pm-wong-canada-megaspeed-goodwill-trust-6724561) — CNA (Channel NewsAsia)
+- [Singapore still has 'considerable goodwill and trust' amid Megaspeed saga: PM Wong](https://www.channelnewsasia.com/singapore/pm-wong-canada-megaspeed-goodwill-trust-6724561) — CNA (Channel NewsAsia)｜中文：新加坡总理黄循财：在Megaspeed事件中，新加坡仍有“相当大的善意和信任”
 - [HIGHLIGHTS: Impeachment trial of Vice President Sara Duterte](https://www.rappler.com/philippines/vice-president-sara-duterte-impeachment-trial-updates-videos/) — Rappler｜中文：亮点：副总统萨拉·杜特尔特的弹劾审判
-- [Australia's Bondi inquiry says attack may not have been preventable](https://www.channelnewsasia.com/world/australia-bondi-beach-shooting-inquiry-preventable-6724791) — CNA (Channel NewsAsia)
+- [Australia's Bondi inquiry says attack may not have been preventable](https://www.channelnewsasia.com/world/australia-bondi-beach-shooting-inquiry-preventable-6724791) — CNA (Channel NewsAsia)｜中文：澳大利亚邦迪袭击事件调查称，袭击可能无法预防
 
 ### 俄罗斯与中亚
 
-- [Военные медики сохранили жизнь раненому с осколком в шее](https://russiatoday.ru/ussr/news/1725060-voennye-mediki-spasli-bojtsa?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском
-- [Продажи подержанных автомобилей в ноябре снизились почти на 13%](https://tass.ru/ekonomika/28430345) — ТАСС (TASS)
-- [В Бурятии при пожаре в поселке сгорели 10 гаражей и 4 машины](https://tass.ru/proisshestviya/28430381) — ТАСС (TASS)
+- [Военные медики сохранили жизнь раненому с осколком в шее](https://russiatoday.ru/ussr/news/1725060-voennye-mediki-spasli-bojtsa?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском｜中文：军医挽救了一名脖子上有弹片的伤员的生命。
+- [Продажи подержанных автомобилей в ноябре снизились почти на 13%](https://tass.ru/ekonomika/28430345) — ТАСС (TASS)｜中文：11月份二手车销量下降近13%
+- [В Бурятии при пожаре в поселке сгорели 10 гаражей и 4 машины](https://tass.ru/proisshestviya/28430381) — ТАСС (TASS)｜中文：布里亚特共和国一村庄发生火灾，10个车库和4辆汽车被烧毁
 
 ### 东亚
 
-- [상상인플러스저축은행, 고객 개인정보 유출… 계좌 비밀번호까지](https://www.chosun.com/economy/stock-finance/2026/12/18/ME2TMM3BG4YWKNRZHFRGGMZVMM/) — Chosun Ilbo
-- [박지원, 김민석 면전에 “예산 자랑하러 왔나…지지율 하락 사과라도 해야“](https://www.chosun.com/politics/politics_general/2026/12/18/F5GK2BOKV5BNFACSTOBE3DUCUQ/) — Chosun Ilbo
-- [China’s coming AI-powered smart rifle could cut sniper training from a decade to days](https://www.scmp.com/news/china/military/article/3378558/chinas-coming-ai-powered-smart-rifle-could-cut-sniper-training-decade-days) — South China Morning Post
+- [상상인플러스저축은행, 고객 개인정보 유출… 계좌 비밀번호까지](https://www.chosun.com/economy/stock-finance/2026/12/18/ME2TMM3BG4YWKNRZHFRGGMZVMM/) — Chosun Ilbo｜中文：尚想人普拉斯储蓄银行客户个人信息泄露……甚至包括账户密码
+- [박지원, 김민석 면전에 “예산 자랑하러 왔나…지지율 하락 사과라도 해야“](https://www.chosun.com/politics/politics_general/2026/12/18/F5GK2BOKV5BNFACSTOBE3DUCUQ/) — Chosun Ilbo｜中文：朴智元在金敏锡面前说：“你是来炫耀预算的吗……至少应该为支持率下降道歉。”
+- [China’s coming AI-powered smart rifle could cut sniper training from a decade to days](https://www.scmp.com/news/china/military/article/3378558/chinas-coming-ai-powered-smart-rifle-could-cut-sniper-training-decade-days) — South China Morning Post｜中文：中国即将推出的由人工智能驱动的智能步枪可以将狙击手训练时间从十年缩短到几天
 
 ### 欧洲
 
@@ -128,6 +128,6 @@
 
 - [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 411 篇报道，58 个来源
 - [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 529 篇报道，50 个来源
-- [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 307 篇报道，45 个来源
-- [自动发现：联合国](https://zuoleijiang.github.io/news/a/topics/auto-un.html) — 385 篇报道，40 个来源
+- [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 306 篇报道，45 个来源
+- [自动发现：联合国](https://zuoleijiang.github.io/news/a/topics/auto-un.html) — 384 篇报道，40 个来源
 - [G20 峰会](https://zuoleijiang.github.io/news/a/topics/g20.html) — 216 篇报道，46 个来源
