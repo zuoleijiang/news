@@ -254,6 +254,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .topic-source .src-name{font-weight:600}
 .domain-more{margin-top:6px;border-top:1px dashed #e2e8f0;padding-top:4px}
 .domain-more summary{font-size:12px;color:#0f766e;padding:6px 0}
+.topic-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.topic-manage{margin:0;font-size:12px}
+.topic-manage summary{font-size:12px;color:#64748b;padding:4px 0}
+.topic-actions .topic-manage{margin:0}
 @media (max-width:700px){
   .global-map .map-side{max-height:260px;overflow:auto}
 }
@@ -534,6 +538,47 @@ def _gh_owner_repo():
     return env.get("GITHUB_USER", ""), env.get("GITHUB_REPO", "")
 
 
+def _github_action_url(action: str, target_id) -> str:
+    """无需浏览器 Token：打开预填好的 GitHub Issue 提交页。"""
+    user, repo = _gh_owner_repo()
+    if not (user and repo) or not action or not target_id:
+        return ""
+    from urllib.parse import quote
+    t = quote(f"[{action}] {target_id}")
+    body = quote(f"页面一键操作：{action} {target_id}")
+    return f"https://github.com/{user}/{repo}/issues/new?title={t}&body={body}"
+
+
+def _topic_follow_controls(tp: dict) -> str:
+    tid = tp.get("id")
+    if not tid:
+        return ""
+    if tp.get("followed"):
+        action, label, cls = "unfollow-topic", "取消关注专题", "follow-btn ghost"
+    else:
+        action, label, cls = "follow-topic", "关注专题", "follow-btn"
+    btn = (
+        f'<button class="{cls} topic-follow-btn" style="padding:2px 10px;font-size:12px" '
+        f'data-action="{action}" data-id="{esc(tid)}">{label}</button>')
+    url = _github_action_url(action, tid)
+    fallback = (f' <a class="follow-fallback" href="{esc(url)}" target="_blank" rel="noopener">'
+                f'无需 Token：GitHub 提交</a>' if url else "")
+    return btn + fallback
+
+
+def _topic_manage_controls(tp: dict) -> str:
+    if tp.get("source") != "手动创建" or not tp.get("id"):
+        return ""
+    tid = tp.get("id")
+    url = _github_action_url("topic-remove", tid)
+    fallback = (f' <a class="follow-fallback" href="{esc(url)}" target="_blank" rel="noopener">'
+                f'无需 Token：GitHub 提交</a>' if url else "")
+    return (
+        '<details class="topic-manage"><summary>专题管理</summary>'
+        f'<button class="follow-btn ghost" style="padding:2px 10px;font-size:12px" '
+        f'data-action="topic-remove" data-id="{esc(tid)}">停用专题</button>{fallback}</details>')
+
+
 def _action_ui_script() -> str:
     user, repo = _gh_owner_repo()
     repo_full = f"{user}/{repo}" if user and repo else ""
@@ -610,11 +655,10 @@ def _action_ui_script() -> str:
       issueTitle = '[' + action + '] ' + id;
       issueBody = '页面一键操作：' + action + ' ' + id;
     }}
-    var baseline = '';
-    try {{ baseline = await (await fetch(location.href, {{cache:'no-store'}})).text(); }} catch(e) {{}}
+    if (btn.dataset.completed === '1') {{ status('操作已完成，请刷新页面查看最新状态'); return; }}
     btn.disabled = true;
-    status(action === 'follow' ? '正在提交关注…' : (action === 'unfollow' ? '正在提交取消关注…' :
-      (action === 'topic-add' ? '正在创建专题…' : (action === 'topic-remove' ? '正在停用专题…' : '正在提交事件更新…'))));
+    var pendingMsg = {{'follow':'正在提交关注…','unfollow':'正在提交取消关注…','follow-topic':'正在提交关注专题…','unfollow-topic':'正在提交取消关注专题…','topic-add':'正在创建专题…','topic-remove':'正在停用专题…','refresh':'正在提交事件更新…'}}[action] || '正在提交…';
+    status(pendingMsg);
     try {{
       var res = await fetch('https://api.github.com/repos/' + REPO + '/issues', {{
         method: 'POST',
@@ -626,16 +670,19 @@ def _action_ui_script() -> str:
       if (!res.ok) throw new Error(data.message || ('HTTP ' + res.status));
       status('已提交（issue #' + data.number + '），云端处理中…');
       var doneMsg = await waitIssue(data.number, tok);
-      status(doneMsg + '；等待页面发布…');
-      if (!baseline) {{ await sleep(45000); location.reload(); return; }}
-      for (var i = 0; i < 36; i++) {{
-        await sleep(5000);
-        try {{
-          var rr = await fetch(location.href.split('#')[0] + '?t=' + Date.now(), {{cache:'no-store'}});
-          if (rr.ok && (await rr.text()) !== baseline) {{ location.reload(); return; }}
-        }} catch(e) {{}}
+      status(doneMsg + '；已完成，请刷新页面查看最新状态', '#0f766e');
+      if (action === 'follow-topic') {{
+        btn.dataset.action = 'unfollow-topic'; btn.textContent = '取消关注专题'; btn.className = 'follow-btn ghost topic-follow-btn';
+      }} else if (action === 'unfollow-topic') {{
+        btn.dataset.action = 'follow-topic'; btn.textContent = '关注专题'; btn.className = 'follow-btn topic-follow-btn';
+      }} else {{
+        btn.dataset.completed = '1';
+        if (action === 'follow') btn.textContent = '已关注（刷新查看）';
+        else if (action === 'unfollow') btn.textContent = '已取消关注（刷新查看）';
+        else if (action === 'refresh') btn.textContent = '已更新（刷新查看）';
+        else if (action === 'topic-remove') btn.textContent = '已停用（刷新查看）';
+        else if (action === 'topic-add') btn.textContent = '已提交创建';
       }}
-      status('云端已处理，页面尚未同步，请稍后手动刷新', '#b45309');
     }} catch(e) {{
       if (String(e.message || '').indexOf('Token') >= 0) {{ try {{ localStorage.removeItem(KEY); }} catch(x) {{}} }}
       status('操作失败：' + (e.message || e), '#b45309');
@@ -786,15 +833,18 @@ def render_event(ev: dict, members: list[dict], sources: dict, followed_id: int 
     tag_html = "".join(f'<span class="chip">{esc(t)}</span>' for t in tags)
     follow_url = _github_issue_url(ev["id"], ev["title"])
     if followed_id:
+        unfollow_url = _github_unfollow_url(followed_id)
         follow_html = (
             f'<a class="follow-btn" href="follows/{followed_id}.html">已关注 · 查看关注页</a> '
             f'<button class="follow-btn ghost" data-action="unfollow" data-id="{followed_id}">取消关注</button>'
-            f'<span class="follow-note">一键取消；历史内容保留</span>')
+            + (f' <a class="follow-fallback" href="{esc(unfollow_url)}" target="_blank" rel="noopener">'
+               f'无需 Token：GitHub 提交</a>' if unfollow_url else "")
+            + f' <span class="follow-note">一键取消；历史内容保留</span>')
     else:
         follow_html = (
             f'<button class="follow-btn" data-action="follow" data-id="{esc(ev["id"])}">★ 关注此事件</button>'
             + (f' <a class="follow-fallback" href="{esc(follow_url)}" target="_blank" rel="noopener">'
-               f'无法直连？GitHub 提交</a>' if follow_url else ""))
+               f'无需 Token：GitHub 提交</a>' if follow_url else ""))
     net_html = ""
     if related:
         net_items = []
@@ -1300,19 +1350,8 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
                 f'{extra}</div>')
         heads = "".join(head_parts)
         ctry = tp.get("countries") or ""
-        if tp.get("followed"):
-            follow_btn = (
-                f'<button class="follow-btn ghost" style="padding:2px 10px;font-size:12px" '
-                f'data-action="unfollow-topic" data-id="{esc(tp.get("id"))}">取消关注专题</button>')
-        else:
-            follow_btn = (
-                f'<button class="follow-btn" style="padding:2px 10px;font-size:12px" '
-                f'data-action="follow-topic" data-id="{esc(tp.get("id"))}">关注专题</button>')
-        remove_btn = ""
-        if tp.get("source") == "手动创建":
-            remove_btn = (
-                f' <button class="follow-btn ghost" style="padding:2px 10px;font-size:12px" '
-                f'data-action="topic-remove" data-id="{esc(tp.get("id"))}">停用专题</button>')
+        follow_btn = _topic_follow_controls(tp)
+        manage_btn = _topic_manage_controls(tp)
         reason = (f'<div class="m">推荐理由：{esc(tp.get("reason"))}</div>' if tp.get("reason") else "")
         meta_line = (f'{tp.get("n_events", 0)} 个事件 · {tp.get("n_articles", 0)} 篇报道 · '
                      f'{tp.get("n_sources", 0)} 个出版方 · {tp.get("n_langs", 0)} 种语言 · '
@@ -1322,7 +1361,7 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
             f'<div class="ev topic-card"><div><span class="rank">◆</span>'
             f'<a class="t" href="topics/{esc(tp.get("id"))}.html">{esc(tp.get("name"))}</a></div>'
             f'<div class="m">{meta_line}</div><div class="m">{source_line}</div>'
-            f'{reason}{heads}<div style="margin-top:6px">{follow_btn}{remove_btn}</div></div>')
+            f'{reason}{heads}<div class="topic-actions" style="margin-top:6px">{follow_btn}{manage_btn}</div></div>')
 
     manual_topics = [t for t in topics if t.get("source") != "自动发现"]
     auto_topics = [t for t in topics if t.get("source") == "自动发现"]
@@ -1622,7 +1661,8 @@ def render_topic(tp: dict, events: list[dict], sources: dict) -> str:
             + f'<a class="back" href="../index.html">← 返回热点榜</a> · <a class="back" href="../../archive.html">事件观察台归档</a>'
             + f'<header><h1>{esc(tp.get("name"))}</h1><div class="sub">{meta}</div>'
               f'<div class="stats">话题热度 {float(tp.get("heat") or 0):.2f}</div>{reason}'
-              f'<div class="stats">{countries}</div></header>'
+              f'<div class="stats">{countries}</div>'
+              f'<div class="stats topic-actions" style="margin-top:8px">{_topic_follow_controls(tp)}{_topic_manage_controls(tp)}</div></header>'
             + _local_map_html(occ, mcodes, "相关事件发生地与媒体点阵")
             + brief_html + top_html + ev_html
             + '<h2>出版方分布</h2><div>'
