@@ -282,11 +282,58 @@ def _fmt_local(s):
 _TR_SCRIPT = r"""
 <script>
 (function(){
-  var LS='news_tr_cache_v1';
+  var LS='news_tr_cache_v1', MIN_INTERVAL=1200, lastCall=0;
   var cache={}; try{cache=JSON.parse(localStorage.getItem(LS)||'{}')||{};}catch(e){}
   function save(){try{localStorage.setItem(LS,JSON.stringify(cache));}catch(e){}}
-  function bad(z){return !z || /INVALID SOURCE|QUOTA|MYMEMORY WARNING|NO QUERY SPECIFIED|LANGUAGE PAIR|'AUTO'/i.test(String(z));}
+  function bad(z){return !z || /INVALID SOURCE|QUOTA|MYMEMORY WARNING|NO QUERY SPECIFIED|LANGUAGE PAIR|'AUTO'|Too Many Requests/i.test(String(z));}
   Object.keys(cache).forEach(function(k){if(bad(cache[k])) delete cache[k];}); save();
+  function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
+  function detect(text){
+    if(/[\u3040-\u30ff]/.test(text)) return 'ja';
+    if(/[\uac00-\ud7af]/.test(text)) return 'ko';
+    if(/[\u0600-\u06ff]/.test(text)) return 'ar';
+    if(/[\u0590-\u05ff]/.test(text)) return 'he';
+    if(/[\u0400-\u04ff]/.test(text)) return 'ru';
+    if(/[\u0e00-\u0e7f]/.test(text)) return 'th';
+    if(/[\u0900-\u097f]/.test(text)) return 'hi';
+    return 'en';
+  }
+  function google(text){
+    return fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=zh-CN&dt=t&q='+encodeURIComponent(text.slice(0,450)),{cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error('google '+r.status); return r.json(); })
+      .then(function(data){
+        var segs=(Array.isArray(data)&&Array.isArray(data[0]))?data[0]:[];
+        var z=segs.map(function(s){return Array.isArray(s)&&typeof s[0]==='string'?s[0]:'';}).join('').trim();
+        if(bad(z)) throw new Error('google empty'); return z;
+      });
+  }
+  function mymemory(text){
+    var pair=detect(text)+'|zh-CN';
+    return fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text.slice(0,400))+'&langpair='+encodeURIComponent(pair),{cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error('mymemory '+r.status); return r.json(); })
+      .then(function(j){ var z=j&&j.responseData&&j.responseData.translatedText; if(bad(z)||(j&&j.quotaFinished)) throw new Error('mymemory'); return z; });
+  }
+  var queue=[], active=false;
+  function drain(){
+    if(active||!queue.length) return; active=true;
+    var job=queue.shift();
+    var wait=Math.max(0, MIN_INTERVAL-(Date.now()-lastCall));
+    setTimeout(function(){
+      lastCall=Date.now();
+      google(job.text).catch(function(){ return sleep(MIN_INTERVAL).then(function(){ lastCall=Date.now(); return mymemory(job.text); }); })
+        .then(function(z){ cache[job.key]=z; save(); job.resolve(z); }, function(err){ job.reject(err); })
+        .then(function(){ active=false; drain(); });
+    }, wait);
+  }
+  var EWTr={
+    cached:function(text){ var key='t:'+text; return cache[key]||''; },
+    translate:function(text){
+      var key='t:'+text;
+      if(cache[key]) return Promise.resolve(cache[key]);
+      return new Promise(function(resolve,reject){ queue.push({text:text,key:key,resolve:resolve,reject:reject}); drain(); });
+    }
+  };
+  window.EWTr=EWTr;
   function addBtn(el,text,key){
     if(el.dataset.trDone)return; el.dataset.trDone='1';
     var btn=document.createElement('button'); btn.type='button'; btn.className='tr-btn'; btn.textContent='点击翻译';
@@ -297,21 +344,18 @@ _TR_SCRIPT = r"""
       e.preventDefault(); e.stopPropagation();
       if(cache[key]){box.hidden=!box.hidden; btn.textContent=box.hidden?'点击翻译':'收起翻译'; return;}
       btn.disabled=true; btn.textContent='翻译中...';
-      fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text.slice(0,400))+'&langpair=autodetect|zh-CN',{cache:'no-store'})
-        .then(function(r){return r.json();}).then(function(j){
-          var z=j&&j.responseData&&j.responseData.translatedText;
-          if(bad(z) || (j&&j.quotaFinished)) throw new Error('translation error');
-          cache[key]=z; save(); box.textContent='中文：'+z; box.hidden=false; btn.disabled=false; btn.textContent='收起翻译';
-        }).catch(function(){ btn.disabled=false; btn.textContent='翻译失败，重试'; });
+      EWTr.translate(text).then(function(z){ box.textContent='中文：'+z; box.hidden=false; btn.disabled=false; btn.textContent='收起翻译'; })
+        .catch(function(){ btn.disabled=false; btn.textContent='翻译失败，重试'; });
     });
     el.insertAdjacentElement('afterend',btn); btn.insertAdjacentElement('afterend',box);
   }
   function process(){
     var nodes=document.querySelectorAll('a[target="_blank"][rel="noopener"], li > a, #overview h1');
     nodes.forEach(function(el){
-      if(el.closest('.tr-btn,.tr-box,.back,.follow-btn,.follow-fallback,[data-tr-skip]')) return;
+      if(el.closest('.tr-btn,.tr-box,.back,.follow-btn,.follow-fallback,[data-tr-skip],.ai-li,.ai-sources,a.chip,code')) return;
       var text=(el.textContent||'').trim();
-      if(text.length<2) return;
+      if(text.length<4) return;
+      if(/^[\s\[\]0-9EeCc#.,:：\-]+$/.test(text)) return;
       var hasHan=/[\u4e00-\u9fff]/.test(text), hasKana=/[\u3040-\u30ff]/.test(text), hasHangul=/[\uac00-\ud7af]/.test(text);
       if(hasHan && !hasKana && !hasHangul) return;
       addBtn(el,text,'t:'+text);
@@ -1470,25 +1514,17 @@ if(pane)pane.classList.add('active');});});
 </script>""")
     parts.append("""<script>
 (function(){
-  var LS='news_tr_cache_v1';
-  var cache={}; try{cache=JSON.parse(localStorage.getItem(LS)||'{}')||{};}catch(e){}
-  function save(){try{localStorage.setItem(LS,JSON.stringify(cache));}catch(e){}}
-  function bad(z){return !z || /INVALID SOURCE|QUOTA|MYMEMORY WARNING|NO QUERY SPECIFIED|LANGUAGE PAIR|'AUTO'/i.test(String(z));}
   function titleOf(btn){var row=btn.closest('.gtr-row');var el=row&&row.querySelector('.gtr');return (el&&el.getAttribute('data-source-title'))||'';}
   function apply(btn,z){var row=btn.closest('.gtr-row');var el=row&&row.querySelector('.gtr');if(el){el.textContent='中文：'+z;el.classList.remove('gtr-pending');}}
   document.querySelectorAll('[data-global-translate]').forEach(function(btn){
-    var text=titleOf(btn); if(!text)return; var key='t:'+text;
-    if(cache[key]) apply(btn,cache[key]);
+    var text=titleOf(btn); if(!text)return;
+    var z=window.EWTr&&window.EWTr.cached(text); if(z) apply(btn,z);
     btn.addEventListener('click',function(){
       if(btn.dataset.loading==='1')return;
+      if(!window.EWTr){ btn.textContent='翻译服务不可用'; return; }
       btn.dataset.loading='1'; btn.disabled=true; btn.textContent='翻译中...';
-      fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text.slice(0,400))+'&langpair=autodetect|zh-CN',{cache:'no-store'})
-        .then(function(r){return r.json();}).then(function(j){
-          var z=j&&j.responseData&&j.responseData.translatedText;
-          if(bad(z)||(j&&j.quotaFinished)) throw new Error('translation error');
-          cache[key]=z; save(); apply(btn,z);
-          btn.dataset.loading=''; btn.disabled=false; btn.textContent='点击翻译';
-        }).catch(function(){ btn.dataset.loading=''; btn.disabled=false; btn.textContent='翻译失败，重试'; });
+      window.EWTr.translate(text).then(function(z){ apply(btn,z); btn.dataset.loading=''; btn.disabled=false; btn.textContent='点击翻译'; })
+        .catch(function(){ btn.dataset.loading=''; btn.disabled=false; btn.textContent='翻译失败，重试'; });
     });
   });
 })();
@@ -1851,7 +1887,7 @@ def render_follow(f: dict, articles: list, sources: dict) -> str:
             for x in ids or []:
                 u = m.get(x) or ""
                 if u:
-                    out.append(f'<a class="chip" href="{esc(u)}" target="_blank" rel="noopener">{esc(x)}</a>')
+                    out.append(f'<a class="chip" href="{esc(u)}" target="_blank" rel="noopener" data-tr-skip="1">{esc(x)}</a>')
                 else:
                     out.append(f'<span class="chip">{esc(x)}</span>')
             return "".join(out)
