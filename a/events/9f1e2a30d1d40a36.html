@@ -252,6 +252,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .history-meta{font-size:12px;color:var(--meta);margin-top:2px}
 .history-hide{flex:0 0 auto;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#64748b;font-size:12px;padding:5px 9px;cursor:pointer}
 .history-hide:hover{border-color:#b45309;color:#b45309}
+.action-toast{position:fixed;left:14px;bottom:14px;z-index:220;max-width:min(420px,calc(100vw - 90px));padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;background:rgba(255,255,255,.96);box-shadow:0 2px 8px rgba(15,23,42,.14);font-size:12px;line-height:1.45;color:#0f766e}
+.action-toast[hidden]{display:none}
 .map-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
 .legend-item{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .legend-dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:0 0 auto}
@@ -409,6 +411,9 @@ render();})();</script><div id="gh-modal" class="gh-modal" hidden>
   var modal = document.getElementById('gh-modal');
   var msg = document.getElementById('gh-msg');
   var input = document.getElementById('gh-token');
+  var toast = document.createElement('div');
+  toast.id = 'action-toast'; toast.className = 'action-toast'; toast.hidden = true;
+  document.body.appendChild(toast);
   function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
   function getToken() { try { return localStorage.getItem(KEY) || ''; } catch(e) { return ''; } }
   function setToken(t) { try { localStorage.setItem(KEY, t); } catch(e) {} }
@@ -416,9 +421,11 @@ render();})();</script><div id="gh-modal" class="gh-modal" hidden>
   function writePending(v) { try { if (v) localStorage.setItem(KEY_PENDING, JSON.stringify(v)); else localStorage.removeItem(KEY_PENDING); } catch(e) {} }
   function status(text, color) {
     var el = document.getElementById('action-status');
-    if (!el) return;
-    el.textContent = text || '';
-    el.style.color = color || '#0f766e';
+    if (el) { el.textContent = text || ''; el.style.color = color || '#0f766e'; }
+    if (toast) {
+      if (text) { toast.textContent = text; toast.style.color = color || '#0f766e'; toast.hidden = false; }
+      else toast.hidden = true;
+    }
   }
   function showModal(text, btn) {
     pending = btn; msg.textContent = text; input.value = '';
@@ -557,5 +564,13 @@ render();})();</script><div id="gh-modal" class="gh-modal" hidden>
   });
   var cancel = document.getElementById('gh-cancel');
   if (cancel) cancel.addEventListener('click', function(){ modal.hidden = true; pending = null; });
+  (function(){
+    var p = readPending();
+    if (p && p.num && (Date.now() - (p.ts || 0)) < 600000) {
+      var a = String(p.key || '').split('|')[0];
+      var names = {'follow':'关注事件','unfollow':'取消关注事件','follow-topic':'关注专题','unfollow-topic':'取消关注专题','update-event':'更新事件','refresh':'更新事件','topic-add':'创建专题','topic-remove':'停用专题'};
+      status('云端处理中：' + (names[a] || '关注操作') + '（issue #' + p.num + '）…完成后刷新查看', '#b45309');
+    }
+  })();
 })();
 </script></body></html>

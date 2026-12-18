@@ -1,6 +1,6 @@
 # 事件观察台
 
-> 更新时间：2026-12-18 12:17（北京时间）｜文章 16444 · 事件 7601 · 来源 118 · 社区 200
+> 更新时间：2026-12-18 12:22（北京时间）｜文章 16480 · 事件 7603 · 来源 118 · 社区 200
 
 事件观察台是一个独立的全球热点观察项目：按标题相似度聚合多源新闻事件，并提供全事件地图、媒体/社区热点、全球头条、政治/经济/军事/外交领域头条、专题和关注事件流。
 
@@ -44,33 +44,33 @@
 
 ### 南亚
 
+- [तमिलनाडु: हाई कोर्ट ने दी राष्ट्रपति शासन लगाने की चेतावनी, क्या उसके पास है यह अधिकार है?](https://www.bbc.com/hindi/articles/c98r77868g4xo?at_medium=RSS&at_campaign=rss) — BBC हिंदी｜中文：泰米尔纳德邦：高等法院警告可能实施总统统治，法院有此权力吗？
 - [ED raids AAP leaders across Punjab; party cries political vendetta ahead of polls](https://timesofindia.indiatimes.com/india/ed-raids-residences-of-several-aap-leaders-in-punjab-party-claims-political-vendetta-ahead-of-2027-polls/articleshow/136838891.cms) — Times of India｜中文：印度执法局突击搜查了旁遮普邦的AAP党领导人；该党在选举前高呼这是政治报复
 - [Bus conductor denies senior citizen concession, court orders Rs 15k relief to passenger](https://timesofindia.indiatimes.com/legal/news/69-year-old-passenger-denied-senior-citizen-concession-by-bus-conductor-charged-rs-70-extra-consumer-court-orders-state-bus-service-to-refund-money-pay-rs-10000-compensation-and-rs-5000-legal-costs-within-45-days/articleshow/136838779.cms) — Times of India｜中文：公交售票员拒绝为老年乘客提供优惠，法院判令向乘客赔偿1.5万卢比
-- [Watch: Suspected Houthi attack sets tanker ablaze off Djibouti; 2 Indians missing](https://timesofindia.indiatimes.com/world/middle-east/watch-suspected-houthi-attack-sets-tanker-ablaze-off-djibouti-2-indians-missing/articleshow/136838715.cms) — Times of India｜中文：视频：疑似胡塞武装袭击导致吉布提附近油轮起火；2名印度人失踪
 
 ### 东南亚
 
-- [Singapore still has 'considerable goodwill and trust' amid Megaspeed saga: PM Wong](https://www.channelnewsasia.com/singapore/pm-wong-canada-megaspeed-goodwill-trust-6724561) — CNA (Channel NewsAsia)｜中文：新加坡总理黄循财：在Megaspeed事件中，新加坡仍有“相当大的善意和信任”
 - [HIGHLIGHTS: Impeachment trial of Vice President Sara Duterte](https://www.rappler.com/philippines/vice-president-sara-duterte-impeachment-trial-updates-videos/) — Rappler｜中文：亮点：副总统萨拉·杜特尔特的弹劾审判
-- [Australia's Bondi inquiry says attack may not have been preventable](https://www.channelnewsasia.com/world/australia-bondi-beach-shooting-inquiry-preventable-6724791) — CNA (Channel NewsAsia)｜中文：澳大利亚邦迪袭击事件调查称，袭击可能无法预防
+- [Among Senate siblings, only Tulfo brothers voted alike in Sara Duterte trial](https://www.rappler.com/newsbreak/inside-track/how-senator-siblings-voted-sara-duterte-impeachment-trial/) — Rappler｜中文：在参议院兄弟姐妹中，只有图尔福兄弟在萨拉·杜特尔特审判中投票相同
+- [Sara Duterte Impeached, Barred From Running in the Philippines’ 2028 Election](https://thediplomat.com/2026/12/sara-duterte-impeached-barred-from-running-in-the-philippines-2028-election/) — The Diplomat｜中文：萨拉·杜特尔特 (Sara Duterte) 被弹劾并被禁止参加菲律宾 2028 年大选
 
 ### 俄罗斯与中亚
 
-- [Военные медики сохранили жизнь раненому с осколком в шее](https://russiatoday.ru/ussr/news/1725060-voennye-mediki-spasli-bojtsa?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском｜中文：军医挽救了一名脖子上有弹片的伤员的生命。
-- [Продажи подержанных автомобилей в ноябре снизились почти на 13%](https://tass.ru/ekonomika/28430345) — ТАСС (TASS)｜中文：11月份二手车销量下降近13%
-- [В Бурятии при пожаре в поселке сгорели 10 гаражей и 4 машины](https://tass.ru/proisshestviya/28430381) — ТАСС (TASS)｜中文：布里亚特共和国一村庄发生火灾，10个车库和4辆汽车被烧毁
+- [Золотодобыча на Камчатке приблизилась к рыбной отрасли по отчислениям в бюджет](https://tass.ru/ekonomika/28430361) — ТАСС (TASS)｜中文：堪察加的金矿开采在对预算的缴款方面已接近渔业。
+- [Вывоз снега с улиц Москвы ведется без остановки](https://tass.ru/obschestvo/28430395) — ТАСС (TASS)｜中文：莫斯科街道上的积雪正在不间断地被清运。
+- [AfD’s lead over Merz’s bloc larger than ever – poll](https://rt-english.com/news/650294-afd-lead-record-merz-bloc/?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT (English)｜中文：民调显示，德国另类选择党对默茨阵营的领先优势比以往任何时候都大
 
 ### 东亚
 
+- [Xi-Trump private dinner at G20; Chinese student’s AI solve claim: SCMP’s 7 highlights](https://www.scmp.com/news/china/diplomacy/article/3378541/xi-trump-private-dinner-g20-chinese-students-ai-solve-claim-scmps-7-highlights) — South China Morning Post｜中文：习近平与特朗普在G20峰会期间的私人晚宴；中国学生的人工智能解题声称：南华早报的7大亮点
 - [상상인플러스저축은행, 고객 개인정보 유출… 계좌 비밀번호까지](https://www.chosun.com/economy/stock-finance/2026/12/18/ME2TMM3BG4YWKNRZHFRGGMZVMM/) — Chosun Ilbo｜中文：尚想人普拉斯储蓄银行客户个人信息泄露……甚至包括账户密码
-- [박지원, 김민석 면전에 “예산 자랑하러 왔나…지지율 하락 사과라도 해야“](https://www.chosun.com/politics/politics_general/2026/12/18/F5GK2BOKV5BNFACSTOBE3DUCUQ/) — Chosun Ilbo｜中文：朴智元在金敏锡面前说：“你是来炫耀预算的吗……至少应该为支持率下降道歉。”
 - [China’s coming AI-powered smart rifle could cut sniper training from a decade to days](https://www.scmp.com/news/china/military/article/3378558/chinas-coming-ai-powered-smart-rifle-could-cut-sniper-training-decade-days) — South China Morning Post｜中文：中国即将推出的由人工智能驱动的智能步枪可以将狙击手训练时间从十年缩短到几天
 
 ### 欧洲
 
-- [Australia's Bondi inquiry says attack may not have been preventable - Reuters](https://news.google.com/rss/articles/CBMiwwFBVV95cUxOWU9ydThTVDJieWtXaFJzSGtRUXRJRnVCS2hEMTBZYVpJUXBQRm9iQTFwRld1aFdRZ21kV1VXQ1k5eUR2Q2hOSFJla1h6YTBwUUZMd3dzT3dVV3pFdkJ6WWFsWDRpcWt6UVpuaERNZ0VvU0pSSkRNeXk5V3RVVFNNT2pvd2NjNmZITnpia3laNDlwaFVlUDZIVVY2M3R0bU5oNTM5TVFaUXhuSG9mR0UzbGxpd1hIS1RILXdGQXBWLVhGZnM?oc=5) — Reuters（Google News 聚合）
+- [Australia inquiry finds no intelligence failure before Bondi attack](https://www.france24.com/en/australia/20261218-australia-inquiry-finds-no-intelligence-failure-before-bondi-attack) — France 24 (EN)｜中文：澳大利亚调查未发现邦迪袭击事件发生前的情报失误
+- [Australia's Bondi inquiry says attack may not have been preventable - Reuters](https://news.google.com/rss/articles/CBMiwwFBVV95cUxOWU9ydThTVDJieWtXaFJzSGtRUXRJRnVCS2hEMTBZYVpJUXBQRm9iQTFwRld1aFdRZ21kV1VXQ1k5eUR2Q2hOSFJla1h6YTBwUUZMd3dzT3dVV3pFdkJ6WWFsWDRpcWt6UVpuaERNZ0VvU0pSSkRNeXk5V3RVVFNNT2pvd2NjNmZITnpia3laNDlwaFVlUDZIVVY2M3R0bU5oNTM5TVFaUXhuSG9mR0UzbGxpd1hIS1RILXdGQXBWLVhGZnM?oc=5) — Reuters（Google News 聚合）｜中文：澳大利亚邦迪袭击案调查称，袭击可能无法预防——路透社
 - [Analysis: Trump faces onslaught from Congress in preview of what's to come](https://www.bbc.co.uk/news/articles/c6n4kkwwvyl3o?at_medium=RSS&at_campaign=rss) — BBC World｜中文：分析：特朗普面临国会的猛烈攻势，预示着即将发生的事情
-- [In Cuba, solar power drive accelerates in face of US oil blockade - AFP.com](https://news.google.com/rss/articles/CBMihAFBVV95cUxQWkFxVllNUHg5WnBWVFV5RldGb19hTEtPRHI4b3o1cVlMOFBQWmZWeW9vbUpWdUtvb2s1ME5qWlV6VThkYWtBS2w3VUc5bndkNlhCczhOTlJuUWUwQkw3Vm9BQzFEQ3U4STR1Y2ZycndQNzBRM19OczV1RDFUZDFiV3FGZHY?oc=5) — AFP（Google News 聚合）｜中文：面对美国的石油封锁，古巴的太阳能发电发展加速——AFP.com
 
 ### 北美
 
@@ -108,7 +108,7 @@
 - [Macron rebukes Trump over his Ukraine remarks as Zelenskyy seeks missile defense help in Paris - AP News](https://news.google.com/rss/articles/CBMiqwFBVV95cUxPdWNNMWR5aHY1MDFfb0Z4NXQ3Z3hhbzFnYjBuSkVQNmxrYWZKQ2FGOUpqeTVvMGswek03d0M2bTVTci05MHFFWmJVOW1temotOURNREZVMEdwYWdKV0hob2dNNm5ub0hfc2JGQ2gtN1J5Q3NUY3VYbFpHVDU5WFFFakhaVFBEcEh3TmZTZkMyeHZoM3ozVWdLOG1OOElqMDBQbmlKS2NCOEZETU0?oc=5) — AP（Google News 聚合）｜中文：泽连斯基在巴黎寻求导弹防御援助，马克龙就特朗普的乌克兰言论进行斥责 - 美联社新闻
 - [Erdogan says Turkey talking to Indonesia and Russia about offloading defence systems - Reuters](https://news.google.com/rss/articles/CBMi1AFBVV95cUxNOUVJQlFMX0E4MGZudnB5UV9WRXY5Yk5YSEF4UFVNOE9CaFVJS3RxU0NOOEVBcGFLbnNuenRlTXNsUFJOMGF1elpXaDc1NjJBRjY4eWVZXzVfSk5RMzAzVmo1b3IwTkhGdndPYjhkU2tYdGtfdDBrU2N6Q3dYZVVGb0NvaHFpSEN1ODZ3ZzJkU0ZaVTVBWHpfQ0RjQmdVd3dTMzJnNWQ4ME1VX256ckZSRERNQ05hUDFaWlk3UE5PUTZxSk1NeW1BdTJoNHdPZlFLTVVkMA?oc=5) — Reuters（Google News 聚合）｜中文：埃尔多安表示，土耳其正在与印度尼西亚和俄罗斯商谈出售防空系统事宜——路透社
 - [New Israel defense minister hails approval of new homes in West Bank settlements - Al Arabiya English](https://news.google.com/rss/articles/CBMi1AFBVV95cUxQT0l5bUVEd3JZT3dRWHdNTURPRHJDZVR4UThxVy1qZXJmalJKSGxMaTVackRMeDU4c2RTdmRpaVlQQmxheUNSUDAwbFZPMERCd3h5cFRwWno0dkdnWkdMRUUxaEFGR3RBUEVIVFRDSG5MT0s1QmJzdFlqTFFvaXpyV0Uzb254cHlBdHFSVmoyeVF6SWluNUxNb1drdEpNeWtELVhNa0V5VDFlb2ZkcDFkaV9hZ0RVLV9mZi0yaGVEQ2F5SzlvTWFoUGxNY2RMaG9PTnhvTNIB2gFBVV95cUxPazFJZi1GeG41ZEtrNjJQSWowcEo4Y1NZbkJrUTFLWm9aOGJRX3RTNEgxLUI5SFlOZFRxQnMzM1pOelVHYTJOWDZWYVowOGM2RTRwQjExWjFzM2ZmVmJwUmlFb1doMTZkUzhEUDk3ZDBROWpmX2Z4SG1KNEV3UFNNU09FZzc4MU5TeV9EMkQ2Yi1FZVl5cWF6SGtCWkd0Q3E3Y2JBeWtPMlhUell4ZGc3YVk1d3BaV0k0TXFfQ2ZVYjFrT1d2SFlYM294X2RVa0g1dnlJTkFrV25sdw?oc=5) — Al Arabiya English（Google News 聚合）｜中文：以色列新任国防部长对批准在约旦河西岸定居点新建房屋表示欢迎 - 阿拉比亚电视台英文版
-- [Romania prevented multiple Russian-linked sabotage attacks, defence ministry says - Reuters](https://news.google.com/rss/articles/CBMi2wFBVV95cUxNcTRuSnRCT3hEU241c3dMTjBiTER1YzRFbk5LdFRhNjFjNnFYRnZzaVI3MGZGamR5b2xVcWxzd1FvSDBLQ091dkI0OGVBeFQ1N0xPWUFpVmVYallYaWZjczhCMURkMVVrUUJSdUpxNEJvcXM5R0cteERiUlBXQjNkVVd3X1JkX1Y4YUZfRE40aGo2el83dzV6UlBobWlPM0JOWXQ3NU51TW9NMWdaMmh5azRKMi1PcmFCZkZSY0xMS1pwWVR3VG5fdFFBaFhRZEZfYnZxajhzNU1HX1U?oc=5) — Reuters（Google News 聚合）
+- [Romania prevented multiple Russian-linked sabotage attacks, defence ministry says - Reuters](https://news.google.com/rss/articles/CBMi2wFBVV95cUxNcTRuSnRCT3hEU241c3dMTjBiTER1YzRFbk5LdFRhNjFjNnFYRnZzaVI3MGZGamR5b2xVcWxzd1FvSDBLQ091dkI0OGVBeFQ1N0xPWUFpVmVYallYaWZjczhCMURkMVVrUUJSdUpxNEJvcXM5R0cteERiUlBXQjNkVVd3X1JkX1Y4YUZfRE40aGo2el83dzV6UlBobWlPM0JOWXQ3NU51TW9NMWdaMmh5azRKMi1PcmFCZkZSY0xMS1pwWVR3VG5fdFFBaFhRZEZfYnZxajhzNU1HX1U?oc=5) — Reuters（Google News 聚合）｜中文：罗马尼亚国防部表示，该国挫败了多起与俄罗斯有关的破坏袭击——路透社
 - [Pentagon approves first conscientious objector discharge of the Iran war](https://www.aljazeera.com/news/2026/12/16/pentagon-approves-first-conscientious-objector-discharge-of-the-iran-war?traffic_source=rss) — Al Jazeera｜中文：五角大楼批准首名出于良心拒服兵役者退役，不再参与伊朗战争
 - [Babcock teams with Leonardo to offer M-346 to UK - Janes Defence Intelligence](https://news.google.com/rss/articles/CBMivgFBVV95cUxQVDhrdzJlOGNGTUVQbWUtcXlXNVoyRVRYZVBSaXVKOEtSQWxEVE1CbGZLeGg2SWNLeFUwY1ZGRnRCNHE2S1k3alUxd2xsUHlNbmF6UEg4RHdYXzI2dUhKd0VhOGhiTEIwcDg5Q3FJeUtkbTNmZUFoeVVkcEh0XzNKc1l6MTlGcjJpdDFHZE15R1Fkdk91MmhWeGpRM3NEY1kwRU1nbkxiekowSThyTWU1VUVFVnV5WlVXVW9hVnd3?oc=5) — Janes（Google News 聚合）｜中文：Babcock与Leonardo合作向英国提供M-346 - Janes Defence Intelligence
 - [俄国防部称打击乌交通设施和海上船只--国际 - 人民网](https://news.google.com/rss/articles/CBMia0FVX3lxTFB0MktCZGdha2xUeDVQVHFBYzFaNzZnMWoxT0Q5cDRjdGVIcWEyRmJhcjM0dklGVHgzbFh5ZGZjVDhUdjJGMW1MQVFaNXZLN0NteVYzaUNiaEtpdkxXdUpkU2JhSWRacU5UbXc0?oc=5) — 人民网（Google News 聚合）
@@ -126,8 +126,8 @@
 
 ## 专题
 
-- [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 411 篇报道，58 个来源
-- [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 529 篇报道，50 个来源
-- [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 306 篇报道，45 个来源
+- [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 414 篇报道，58 个来源
+- [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 527 篇报道，50 个来源
+- [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 303 篇报道，45 个来源
 - [自动发现：联合国](https://zuoleijiang.github.io/news/a/topics/auto-un.html) — 384 篇报道，40 个来源
-- [G20 峰会](https://zuoleijiang.github.io/news/a/topics/g20.html) — 216 篇报道，46 个来源
+- [G20 峰会](https://zuoleijiang.github.io/news/a/topics/g20.html) — 217 篇报道，46 个来源
