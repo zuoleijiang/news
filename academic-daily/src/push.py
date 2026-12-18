@@ -260,10 +260,23 @@ def _read_push_seen() -> dict:
 
 def _filter_incremental(selected: list, scope: str) -> list:
     seen = _read_push_seen()
+    project = scope.split("_", 1)[0]
+    # 稳定版只看自己的历史；测试版同时避开稳定版和测试版已推过的文章，
+    # 避免测试卡片重复展示已经看过的内容，同时不让测试推送消耗稳定版名额。
+    if scope.endswith("_test"):
+        blocked_prefixes = (project + "_stable", project + "_test")
+    else:
+        blocked_prefixes = (scope,)
+    blocked = set()
+    for key in seen:
+        if "|" not in key:
+            continue
+        pre, art = key.split("|", 1)
+        if pre in blocked_prefixes:
+            blocked.add(art)
     out = []
     for r in selected:
-        key = f"{scope}|{_push_key(r)}"
-        if key in seen:
+        if _push_key(r) in blocked:
             continue
         out.append(r)
     return out
