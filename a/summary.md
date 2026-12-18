@@ -1,6 +1,6 @@
 # 事件观察台
 
-> 更新时间：2026-12-18 18:32（北京时间）｜文章 18545 · 事件 7999 · 来源 118 · 社区 200
+> 更新时间：2026-12-18 18:36（北京时间）｜文章 18627 · 事件 8068 · 来源 118 · 社区 200
 
 事件观察台是一个独立的全球热点观察项目：按标题相似度聚合多源新闻事件，并提供全事件地图、媒体/社区热点、全球头条、政治/经济/军事/外交领域头条、专题和关注事件流。
 
@@ -14,8 +14,8 @@
 
 ## 全球头条 · 中国官方发布
 
+- [国务院任免国家工作人员](https://news.google.com/rss/articles/CBMigwFBVV95cUxQWkpjZzYxd2dBYlBTOEZmcWJLU3hpYlZubUtvMVdVRXRnMmdBX0FSdzFqa1VTWXJUTkpBNWVTUlc5NTdob0tXMHF2RmFnZGN5TnBSVURRSE1oOGp1eVloVGJWVERCS2pqalFxSjR5QVlzcVJBNEl6Q3dYbzV3X3hmS3RQWQ?oc=5) — 新华网（时政）
 - [中央军委主席习近平签署命令 发布《军队卫生条例》](https://www.chinanews.com.cn/gn/2026/12-18/10751203.shtml) — 中国新闻网（时政）
-- [外交部：对多米尼克总理斯凯里特获得连任表示祝贺](https://news.google.com/rss/articles/CBMif0FVX3lxTE5iYlBxanZkM1A3VlAzRF8xSkREN2o1SVBuX0RXUHF4eVFwWkF5UFpJbDlYTE1Jc2llbGZEUWZTOUZMTHdNSFJMdTN1RFVldnd2UXBqY3gyYmM0WjdHWUVVOUtWSmpLam5VQXdOSXZvYVotczdNWVBESWxXZUZpRHc?oc=5) — 新华网（时政）
 - [学习新语｜习近平总书记心系乡村全面振兴- 中国日报网](https://news.google.com/rss/articles/CBMif0FVX3lxTFBjYzZET3ZmcTJBMTRuN2xwRGxiaW8tWEpSSEFoMkdScHBrV0FTZWRkUFF1dlhxazl0eVVWSGpUYWp2cXF0MGp2WVBLS2U4T2Q2M0xaRnlUZUVkQmpzZmtBeE51eDRha1J4bEtiQ2FyWmVKY2ZYb1hjcklxazk3RFU?oc=5) — China Daily（时政）
 - [日本央行将政策利率上调至1.5%左右](https://news.google.com/rss/articles/CBMieEFVX3lxTE5uaEtxVzFkelBEYnhWMWlDTlh0UG5aR3hvWTg5aVdWZmszZU90elhNX25CWUU4V3RSNEd5aFlLOTF3V2lNUTM1TjVnWEhiSUZDV096TzFoVm51SGpYaDVpN2NPcWIzTlBEaWlDSmVQaHNCclRCb25qRg?oc=5) — 央视网（时政）
 - [人民网记者在迈阿密街头体验无人驾驶出租车--国际](https://news.google.com/rss/articles/CBMibEFVX3lxTFB2MTlFZXBOTHhjUnJVSV9QN19aaG11RVQ3MHgyNGZ2WFhBM3I1YTlDZFBJb0pvUUNLT2FOQXRWUkcydFBXenhDUFBxMGhac2ZHR3EzSFA0dkY0MVNkem9QRHZKaWN1YXVoVGtFbg?oc=5) — 人民网（国际）
@@ -26,9 +26,9 @@
 
 ### 中东与北非
 
+- [في آخر اجتماعات 2026.. المركزي الروسي يبقي على الفائدة دون تغيير عند 14%](https://rtarabic.com/business/1865157-%D9%81%D9%8A-%D8%A2%D8%AE%D8%B1-%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D8%A7%D8%AA-2026-%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A-%D8%A7%D9%84%D8%B1%D9%88%D8%B3%D9%8A-%D9%8A%D9%82%D8%B1%D8%B1-%D8%AA%D8%AB%D8%A8%D9%8A%D8%AA-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D9%81%D8%A7%D8%A6%D8%AF%D8%A9-%D8%B9%D9%86%D8%AF-%D9%85%D8%B3%D8%AA%D9%88%D8%A7%D9%87%D8%A7-%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A-%D8%A7%D9%84%D8%A8%D8%A7%D9%84%D8%BA-14/) — RT Arabic｜中文：在2026年的最后一次会议中..俄罗斯央行将利率维持在14%不变
 - [Israel vows to protect media after attacks in right-wing protests](https://www.al-monitor.com/originals/2026/12/israel-vows-protect-media-after-attacks-right-wing-protests) — Al-Monitor｜中文：以色列誓言在右翼抗议活动发生袭击后保护媒体
-- [Israel's diplomatic renaissance: What the world expects from Eisenkot's government - opinion](https://www.jpost.com/opinion/article-918550) — The Jerusalem Post｜中文：以色列的外交复兴：世界对艾森科特政府的期望 - 观点
-- [Nepal minister to visit Syria, Israel amid protests over IDF killing of peacekeepers](https://www.haaretz.com/middle-east-news/syria/2026-12-18/ty-article/nepal-minister-to-visit-syria-israel-amid-protests-over-killing-of-peacekeepers/000001a2-884d-d329-a1a6-bbcf69e00000) — Haaretz｜中文：尼泊尔部长将访问叙利亚和以色列，抗议以色列国防军杀害维和人员
+- [Yair Tzaban, veteran Israeli socialist politician, dies at 96](https://www.haaretz.com/israel-news/israel-politics/2026-12-18/ty-article/.premium/yair-tzaban-veteran-israeli-socialit-politician-and-former-minister-dies-at-96/000001a2-8888-dbce-a3e2-fbec15c90000) — Haaretz｜中文：以色列资深社会主义政治家亚伊尔·查班 (Yair Tzaban) 去世，享年 96 岁
 
 ### 撒哈拉以南非洲
 
@@ -38,27 +38,27 @@
 
 ### 拉丁美洲
 
+- [Kremlin se pronuncia sobre nuevo ataque ucraniano al puente de Crimea](https://actualidad-rt.com/actualidad/643462-kremlin-pronuncia-nuevo-ataque-ucraniano?utm_source=rss&utm_medium=rss&utm_campaign=all) — RT en Español｜中文：克里姆林宫就乌克兰对克里米亚大桥的新袭击发表讲话
+- [Muere un hombre de 73 años tras ser atropellado por un camión de la basura en Madrid](https://elpais.com/espana/madrid/2026-12-18/muere-un-hombre-de-73-anos-tras-ser-atropellado-por-un-camion-de-la-basura-en-madrid.html) — El País｜中文：马德里一名73岁男子被垃圾车碾压身亡
 - [Un peatón inesperado: captan a una pequeña foca perdida en una carretera rusa (VIDEOS)](https://actualidad-rt.com/viral/643453-video-cria-foca-carretera-rescatada?utm_source=rss&utm_medium=rss&utm_campaign=all) — RT en Español｜中文：一个意想不到的行人：他们捕获了一只在俄罗斯公路上丢失的小海豹（视频）
-- [El diputado de Vox José María Sánchez oculta al Congreso que cobra del Parlamento Europeo](https://elpais.com/espana/2026-12-18/el-diputado-de-vox-jose-maria-sanchez-oculta-al-congreso-que-cobra-del-parlamento-europeo.html) — El País｜中文：Vox 议员何塞·玛丽亚·桑切斯 (José María Sánchez) 向国会隐瞒了他从欧洲议会收到的信息
-- [Putin aumenta el número de efectivos en las Fuerzas Armadas de Rusia](https://actualidad-rt.com/actualidad/643459-putin-aumenta-numero-efectivos-fuerzas?utm_source=rss&utm_medium=rss&utm_campaign=all) — RT en Español｜中文：普京增加俄罗斯武装部队兵力
 
 ### 南亚
 
+- [चीनी कंपनियां अफ़्रीकी युवाओं को वीडियो गेम खेलने के लिए पैसे क्यों दे रही हैं?](https://www.bbc.com/hindi/articles/cq8088pzd5ygo?at_medium=RSS&at_campaign=rss) — BBC हिंदी｜中文：为什么中国公司付钱给非洲年轻人玩电子游戏？
+- [Jharkhand Minister Deepak Birua, who was airlifted from Ranchi to Mumbai for treatment, dies at 58](https://indianexpress.com/article/india/jharkhand-minister-and-four-time-chaibasa-mla-deepak-birua-dies-at-58-in-mumbais-kokilaben-hospital-after-his-health-deteriorated-11011456/) — The Indian Express｜中文：贾坎德邦部长迪帕克·比鲁阿 (Deepak Birua) 从兰契空运到孟买接受治疗，去世，享年 58 岁
 - [WHO chief arrives in Congo to push for truce among rebels disrupting Ebola response](https://www.thehindu.com/news/international/who-chief-arrives-in-congo-to-push-for-truce-among-rebels-disrupting-ebola-response/article71830497.ece) — The Hindu｜中文：世卫组织总干事抵达刚果，推动扰乱埃博拉应对工作的叛乱分子停火
-- [14 migrants drown in shipwreck off Italy’s Lampedusa, 32 rescued](https://www.thehindu.com/news/international/14-migrants-drown-in-shipwreck-off-italys-lampedusa-32-rescued/article71830578.ece) — The Hindu｜中文：14名移民在意大利兰佩杜萨附近的海难中溺水身亡，32人获救
-- [Kerala men's rights activist held for 'sexually harassing' woman passenger](https://timesofindia.indiatimes.com/city/thiruvananthapuram/all-kerala-mens-association-president-arrested-for-sexually-harassing-woman-passenger-on-malabar-express-accused-blames-woman-cop-claims-he-was-framed-because-of-his-position/articleshow/136847476.cms) — Times of India｜中文：喀拉拉邦男权活动家因“性骚扰”女乘客而被捕
 
 ### 东南亚
 
 - [Can Hainan's Free Trade Port deliver lasting economic growth?](https://www.channelnewsasia.com/east-asia/hainan-island-china-free-trade-port-chocolate-cocoa-beans-6725371) — CNA (Channel NewsAsia)｜中文：海南自贸港能否带来经济持久增长？
 - [HIGHLIGHTS: Impeachment trial of Vice President Sara Duterte](https://www.rappler.com/philippines/vice-president-sara-duterte-impeachment-trial-updates-videos/) — Rappler｜中文：亮点：副总统萨拉·杜特尔特的弹劾审判
-- [[Rappler Investigates] Sara convicted, can’t run in ‘28, what next?](https://www.rappler.com/voices/newsletters/investigates-sara-duterte-convicted-what-next/) — Rappler｜中文：[Rappler 调查] 萨拉被定罪，无法参加 28 年竞选，接下来怎么办？
+- [China stocks lose their lustre as AI euphoria gives way to hard reality](https://www.bangkokpost.com/business/general/3374730/china-stocks-lose-their-lustre-as-ai-euphoria-gives-way-to-hard-reality) — Bangkok Post｜中文：随着人工智能的狂热被残酷的现实所取代，中国股市失去了光彩
 
 ### 俄罗斯与中亚
 
-- [Банк России сохранил ключевую ставку на уровне 14%](https://russiatoday.ru/business/news/1724747-cb-stavka-ekonomika?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском｜中文：俄罗斯央行将关键利率维持在14%
-- [Гуменник: из открытий сезона — можно попадать в призы, не прыгая четверные](https://russiatoday.ru/sport/news/1725218-gumennik-otkrytiya-sezona?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском｜中文：Gumennik：从本赛季的发现来看 - 无需四周跳即可获得奖项
-- [Трапиров: нежелание Мерца говорить о нацизме на Украине связано с геополитикой](https://russiatoday.ru/world/news/1725217-trapirov-nezhelanie-merc?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском｜中文：特拉皮罗夫：梅尔茨不愿谈论乌克兰的纳粹主义与地缘政治有关
+- [В ИКИ РАН предупредили о первой в декабре магнитной буре](https://russiatoday.ru/science/news/1725219-iki-ran-dekabr-magnitnaya-burya?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском｜中文：IKI RAS 警告 12 月将出现首次磁暴
+- [В ЦБ России рассказали о текущих проинфляционных рисках](https://russiatoday.ru/business/news/1724753-cb-rossiya-proinflyacionnye-riski?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском｜中文：俄罗斯央行谈到当前的通胀风险
+- [В ЦБ России высказались о дальнейших действиях по ключевой ставке](https://russiatoday.ru/business/news/1698487-cb-rossiya-deistviya-klyuchevaya-stavka?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском｜中文：俄罗斯央行谈到对关键利率采取进一步行动
 
 ### 东亚
 
@@ -68,15 +68,15 @@
 
 ### 欧洲
 
+- [Intérim en vue à la tête de l'ONU, qui peine à trouver son nouveau secrétaire général](https://www.france24.com/fr/am%C3%A9riques/20261218-interim-nations-unies-onu-successeur-antonio-guterres-impasse) — France 24 (FR)｜中文：联合国临时主席，正在努力寻找新秘书长
 - [Éthiopie : 22 femmes enlevées contre rançon](https://rtenfrancais.tv/news/141223-ethiopie-22-femmes-enlevees-) — RT Français｜中文：埃塞俄比亚：22名妇女被绑架勒索赎金
 - [Algérie : Alger demande une révision de son accord avec l’Union européenne](https://rtenfrancais.tv/afrique/141226-algerie-alger-demande-revision-accord-union-europeenne) — RT Français｜中文：阿尔及利亚：阿尔及尔要求审查其与欧盟的协议
-- [“美方不支持台湾地区领导人的想法和举动”？华盛顿：北京错误引述](https://www.dw.com/zh/美方不支持台湾地区领导人的想法和举动-？华盛顿：北京错误引述/a-80261224?maca=chi-rss-chi-all-1127-rdf) — 德国之声中文
 
 ### 北美
 
 - [Brent oil holds near $90 as Iranian tanker attacks spread beyond Strait of Hormuz](https://www.cnbc.com/2026/12/18/oil-prices-brent-wti-crude-iran-war.html) — CNBC World｜中文：由于伊朗油轮袭击蔓延到霍尔木兹海峡以外，布伦特原油价格维持在90美元附近
-- [Inside Colossal Biosciences’ Push to Revive Extinct Species](https://www.nytimes.com/2026/12/18/climate/colossal-biosciences-regulations-oversight.html) — New York Times World｜中文：巨大生物科学公司推动灭绝物种复兴的内幕
 - [As data centers boom in Brazil, some Brazilians worry about climate impacts](https://www.npr.org/2026/12/18/nx-s1-6071035/brazil-us-tech-data-centers-natural-gas) — NPR World｜中文：随着巴西数据中心的蓬勃发展，一些巴西人担心气候影响
+- [Japan Considers Nuclear-Powered Submarines in New Security Plans - Bloomberg](https://news.google.com/rss/articles/CBMitgFBVV95cUxNcEJrdW1WRGJUWG5GY3VKZDZlbEdWWlBXYmlESW9Udjh6dG0zVXoxVjNrb1owc21Tc3RYQVB6TnBrb01UWjFoQWhlSW1yZ2NXYkYtanA3MnBLVXdOMTFZbEJWN196UGhHSkFlRUpia09MZGJmeXVRbHh2ZUw3QVlDdzlxbzRDRGo4VEw4SERmcGMtWW1oUUp4SnFMdDVydy1DMUhqNlRUWWtZMUR0Q3ZNZmdHVzc1dw?oc=5) — Bloomberg（Google News 聚合）｜中文：日本考虑在新安全计划中部署核动力潜艇 - 彭博社
 
 ## 领域头条
 
@@ -127,9 +127,9 @@
 ## 专题
 
 - [爱泼斯坦事件](https://zuoleijiang.github.io/news/a/topics/custom-f37a1d0221.html) — 42 篇报道，20 个来源
-- [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 553 篇报道，53 个来源
+- [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 555 篇报道，53 个来源
 - [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 379 篇报道，58 个来源
-- [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 297 篇报道，42 个来源
-- [G20 峰会](https://zuoleijiang.github.io/news/a/topics/g20.html) — 156 篇报道，39 个来源
+- [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 299 篇报道，42 个来源
+- [G20 峰会](https://zuoleijiang.github.io/news/a/topics/g20.html) — 154 篇报道，39 个来源
 - [自动发现：G7](https://zuoleijiang.github.io/news/a/topics/auto-g7.html) — 5 篇报道，4 个来源
 - [自动发现：马克龙 × 联合国](https://zuoleijiang.github.io/news/a/topics/auto-macron-un.html) — 3 篇报道，3 个来源
