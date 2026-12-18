@@ -1,0 +1,378 @@
+{
+ "day": "2026-12-18",
+ "items": [
+  {
+   "source": "europepmc",
+   "external_id": "43193462",
+   "doi": "10.1021/acschembio.6c00756",
+   "title": "Activity-Based Probes Assisted Identification and Characterization of Caenorhabditis elegans Retaining β-Glucosidases Metabolizing Glucosylceramide.",
+   "abstract": "Human lysosomal β-glucosidase (hGBA1) degrades glucosylceramide (GlcCer) within the lysosomes. Its inherited deficiency causes Gaucher disease, a lysosomal storage disorder, and carriers of a mutant GBA1 allele have an increased risk for developing Parkinson's disease (GBA-PD). Activity-based probes (ABPs) for hGBA1 and related retaining glycosidases have previously been developed as powerful research tools. The nematode Caenorhabditis elegans (C. elegans) is a widely used model organism in fundamental research. Employing ABPs, we studied the occurrence of β-glucosidases in C. elegans, with particular emphasis on hGBA1 orthologues. Candidate genes identified in the C. elegans genome include gba-1, gba-2, gba-3, and gba-4. Labeling of β-glucosidases in C. elegans lysates with a biotin-tagged ABP recognizing hGBA1 allowed a streptavidin bead-mediated enrichment of labeled proteins and their subsequent identification by proteomics. Using this approach, GBA-3 was identified as a hGBA1-like enzyme with an apparent molecular mass of approximately 52 kDa. Recombinant expression of C. elegans gba-1, gba-2, gba-3, and gba-4 showed that only GBA-3 and GBA-4 can degrade 4-MU-β-D-Glc and NBD-GlcCer, displaying properties like those of hGBA1. In addition, candidate genes encoding orthologues of human nonlysosomal glucocerebrosidase (GBA2), also involved in human GlcCer metabolism, were identified. In conclusion, this study provides evidence for the presence of retaining β-glucosidases involved in GlcCer metabolism in C. elegans. The nematode may therefore serve as a useful research model organism for studying these enzymes and their biological functions.",
+   "journal": "ACS chemical biology",
+   "pub_date": "2026-12-16",
+   "pub_type": "Journal Article",
+   "authors": "Su Q, Bulterman MJ, Bila KO, Rietkerk JE, Boersma T, Boot RG, Vliet LV, Ferraz MJ, Florea BI, Overkleeft HS, Artola M, Aerts JMFG.",
+   "affiliation": "Department of Medical Biochemistry, Leiden Institute of Chemistry, Leiden University, P.O. Box 9502, Leiden2300 RA, The Netherlands.",
+   "url": "https://europepmc.org/article/MED/43193462",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.6545,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "用活性探针在秀丽隐杆线虫中鉴定出可降解葡萄糖神经酰胺的保留型β-葡萄糖苷酶GBA-3和GBA-4。",
+   "points": [
+    "生物素标记ABP富集后经蛋白质组学鉴定GBA-3为hGBA1样酶，约52 kDa",
+    "重组表达显示仅GBA-3与GBA-4可降解4-MU-β-D-Glc和NBD-GlcCer",
+    "还鉴定出人GBA2同源候选基因，线虫或可作为相关酶研究模型"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "43189093",
+   "doi": "10.1093/nar/gkag1182",
+   "title": "EMERGE: an interactive online database of quantitative morphological dynamics during Caenorhabditis elegans embryonic development with resolved cell lineage.",
+   "abstract": "During development, spatiotemporal dynamics of cell morphology and gene expression are intricately linked to cell fate specification and physiological function. However, systematically integrating quantitative cell morphology features with gene expression levels at single-cell resolution across an organismal body remains a significant challenge. Here, we present EMERGE (cEll Morphology and gene Expression for embRyoGEnesis; https://emergedb.com), a comprehensive interactive online database dedicated to Caenorhabditis elegans embryogenesis. On top of time-lapse cell morphologies from 37 embryos, EMERGE provides a quantitative, cell-resolved resource consisting of 12 three-dimensional (3D) cell morphology features, single-cell RNA sequencing data covering 20,222 genes, etc. The database offers spatial information spanning   550-cell-stage embryos, including cell morphology, volume, surface area, contact network, lineage, and fate, with gene expression levels superimposed on each cell. Through a user-friendly web interface, users can navigate and visualize 3D cell morphology with projected gene expression across development, searched either by cell name or through a guided lineage tree. They can also explore the cell-cell contacts of a target cell, which can be coupled with cellular expression of signaling molecules to deduce signaling events between neighboring cells. EMERGE is anticipated to serve as a superior paradigm facilitating systems-level investigations into underlying genetic and mechanical controls.",
+   "journal": "Nucleic acids research",
+   "pub_date": "2026-12-15",
+   "pub_type": "Journal Article",
+   "authors": "Ye P, Chen Y, Li Z, Xiu X, Yan H, Wang H, Guan G, Zhao Z.",
+   "affiliation": "Department of Biology, Hong Kong Baptist University, Hong Kong 999077, China.",
+   "url": "https://europepmc.org/article/MED/43189093",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "A3",
+   "score": 0.546,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "EMERGE数据库整合秀丽隐杆线虫胚胎发育的单细胞形态与基因表达数据，支持谱系解析的交互查询。",
+   "points": [
+    "基于37个胚胎延时形态，提供12项3D细胞形态特征与20222个基因单细胞RNA数据",
+    "覆盖至550细胞期，含形态、体积、表面积、接触网络、谱系与命运信息",
+    "可按细胞名或谱系树检索，并探索细胞间接触与信号分子表达"
+   ]
+  },
+  {
+   "source": "pubmed",
+   "external_id": "43050170",
+   "doi": "10.1007/978-1-0716-5699-0_30",
+   "title": "The Functional Assessment of LRRK2 in Caenorhabditis elegans Mechanosensory Neurons.",
+   "abstract": "The nematode Caenorhabditis elegans (C. elegans) is a powerful model organism to systematically analyze the functions of genes of interest in vivo. Especially, C. elegans nervous system is suitable for morphological and functional analyses of neuronal genes due to its optical transparency of the body and well-established anatomy, including neural connections. The C. elegans ortholog of Parkinson's disease-associated gene LRRK2, named lrk-1, has been shown to play a role in the regulation of axonal morphology in a subset of neurons. Here I describe the detailed methodologies for the assessment of LRK-1/LRRK2 function as well as the analysis of genetic interaction involving lrk-1/LRRK2 by performing live imaging of C. elegans mechanosensory neurons.",
+   "journal": "Methods in molecular biology (Clifton, N.J.)",
+   "pub_date": "2026-11-18",
+   "pub_type": "Journal Article",
+   "authors": "Kuwahara T",
+   "affiliation": "Department of Neuropathology, Graduate School of Medicine, The University of Tokyo,, Bunkyo-ku, Tokyo, 113-0033, Japan. kuwahara@m.u-tokyo.ac.jp.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43050170/",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.5285,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "介绍在秀丽隐杆线虫机械感觉神经元中活体成像评估LRK-1/LRRK2功能及遗传互作的方法。",
+   "points": [
+    "线虫透明且神经解剖明确，适合神经元基因的形态与功能分析",
+    "lrk-1为帕金森病相关LRRK2的线虫同源基因，参与部分神经元轴突形态调控",
+    "方法涵盖LRK-1功能评估与涉及lrk-1的遗传互作分析"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "43192919",
+   "doi": "10.2987/26-7319",
+   "title": "LABORATORY EVALUATION OF A COMMERCIAL FORMULATION OF NEMATODE, STEINERNEMA CARPOCAPSAE AGAINST CULEX QUINQUEFASCIATUS LARVAE.",
+   "abstract": "Entomopathogenic nematodes are potential biocontrol agents for controlling pest and vector mosquito larvae in integrated pest management. A commercial formulation of the nematode Steinernema carpocapsae was marketed to control agricultural larval pests and was evaluated as a larvicide against different stages of mosquito larvae. In the present study, we evaluated a commercial nematode product, S. carpocapsae against Culex quinquefasciatus in the laboratory. Results show significant dose- and time-dependent mortality, with high doses achieving >80% mortality after 96 h. Water depth (6-50 cm) in the testing devices did not significantly affect larval mortality. Fresh nematodes were more effective than aged ones in the laboratory test. This nematode species showed no significant effectiveness against the 1st and 2nd larval stages of Cx. quinquefasciatus.",
+   "journal": "Journal of the American Mosquito Control Association",
+   "pub_date": "2026-12-14",
+   "pub_type": "Journal Article",
+   "authors": "Tu WC, Farooq M, Xue RD.",
+   "affiliation": "",
+   "url": "https://europepmc.org/article/MED/43192919",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.4865,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "实验室评估显示商业制剂S. carpocapsae对致倦库蚊幼虫呈剂量与时间依赖性致死，高剂量96小时死亡率超80%。",
+   "points": [
+    "高剂量96小时后死亡率>80%，呈显著剂量与时间依赖性",
+    "水深6–50 cm对幼虫死亡率无显著影响",
+    "新鲜线虫效果优于老化线虫，对1、2龄幼虫无显著效果"
+   ]
+  },
+  {
+   "source": "pubmed",
+   "external_id": "43149146",
+   "doi": "10.1016/j.pestbp.2026.107395",
+   "title": "Identifying modulators of the nicotinic acetylcholine receptor EAT-2 for the control of plant parasitic nematodes.",
+   "abstract": "Pesticide development evaluates multiple factors aimed at establishing efficacy and safety profiles that achieve selectivity and reduce negative environmental impacts. In this regard we have proposed that EAT-2, a phylum selective nicotinic acetylcholine receptor, possesses qualities to act as a target with good efficacy and potential selectivity. This is based on the central role that this receptor plays in nematode pharyngeal function including activities that are important for key stages of the plant parasitic nematode life cycle. In this study, we used the model nematode Caenorhabditis elegans to initiate a medium throughput screen aimed at identifying chemicals that inhibit pharyngeal function through EAT-2. The in vivo screen identified 6 among 192 compounds as potential EAT-2 modulators. These compounds were from the chemical classes isoflavonoids, aminoacetonitrile derivatives and azabicyclo-heptane, represented by rotenone, analogues of monepantel and an analogue of epibatidine, respectively. To better define their mode of action, we tested one compound from each of these groups in vitro against recombinantly expressed EAT-2, co-expressed with the essential subunit EAT-18, in Xenopus laevis oocytes. These compounds showed micromolar antagonist potency at the recombinant receptor. Importantly, they inhibit the stylet thrusting behavior in the plant parasitic nematode Globodera rostochiensis, showing their potential to disrupt the parasitic lifecycle. These identified lead compounds have broad modes of action against sub-types of nicotinic acetylcholine receptors. However, the screening method used, and the compounds identified, validate approaches by which EAT-2 potencies can be refined to develop EAT-2 pharmacology for better nematicidal potential.",
+   "journal": "Pesticide biochemistry and physiology",
+   "pub_date": "2026-10-20",
+   "pub_type": "Journal Article",
+   "authors": "Nvenankeng HA, Sarkar D, Goodchild J, Harlow P, Holden-Dye L, O'Connor V",
+   "affiliation": "School of Biological Sciences, University of Southampton, Life Sciences Building 85, Southampton, SO17 1BJ, UK.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43149146/",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.4865,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "以秀丽隐杆线虫中通量筛选EAT-2调节剂，192个化合物中6个为候选，部分可抑制马铃薯金线虫口针伸缩。",
+   "points": [
+    "筛选出6个候选，属异黄酮、氨基乙腈衍生物和氮杂双环庚烷类",
+    "在爪蟾卵母细胞重组EAT-2/EAT-18上呈微摩尔级拮抗活性",
+    "候选化合物抑制马铃薯金线虫口针伸缩，具干扰寄生生活史潜力"
+   ]
+  },
+  {
+   "source": "pubmed",
+   "external_id": "43042976",
+   "doi": "10.1128/aem.01413-26",
+   "title": "Development and behavior of Steinernema hermaphroditum nematodes are impacted by a bacterial flavin monooxygenase.",
+   "abstract": "Beneficial animal-microbe symbioses occur across the tree of life, with observable impacts on animal development and behavior. The bacterial enzyme complex HpaBC hydroxylates aromatic compounds, which may effect host neurotransmitter-dependent phenotypes. The bacterium Xenorhabdus griffiniae, a beneficial intestinal symbiont of Steinernema hermaphroditum entomopathogenic nematodes, encodes HpaBC. Computational docking of X. griffiniae HpaB substrates showed energetically favorable docking for 4-hydroxyphenylacetate and tyrosine and some affinity for dopamine. We hypothesized that Xenorhabdus HpaBC may influence nematode host development or behavior through its potential action on tyrosine degradation or dopamine catabolism. In support of this idea, we demonstrate a negative correlation between X. griffiniae hpaBC expression and body length and egg-laying behavior in adult S. hermaphroditum nematodes. Moreover, hpaBC expression is necessary for X. griffiniae bacteria to colonize the nematode intestine in the infective juvenile stage. Taken together, these findings indicate that HpaBC may be a part of the metabolic crosstalk occurring between X. griffiniae and S. hermaphroditum at multiple stages of their shared life cycle. hpaBC orthologs are widely present across bacterial phyla, including in pathogens and mutualists of plants and animals. Our findings raise the possibility that HpaBC could be a conserved mechanism by which host-associated bacteria influence physiology and behavior.IMPORTANCEBeneficial animal-microbe interactions can shape development, physiology, and behavior in organisms across the tree of life, yet in many cases, the molecular mechanisms driving these interactions remain poorly understood. This study reveals that the bacterial metabolic enzyme complex HpaBC plays a role in the Steinernema-Xenorhabdus symbiosis, influencing nematode growth, reproduction, and host colonization. As hpaBC expression is conserved across many bacterial phyla, these findings highlight a potentially widespread mechanism for modulating animal physiology through microbial metabolism.",
+   "journal": "Applied and environmental microbiology",
+   "pub_date": "2026-11-17",
+   "pub_type": "Journal Article",
+   "authors": "Myers TG, Goodrich-Blair H, Heppert JK",
+   "affiliation": "Department of Microbiology, University of Tennessee-Knoxville, Knoxville, Tennessee, USA.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43042976/",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.4865,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "细菌HpaBC与线虫体长、产卵及肠道定殖相关，或为宿主-微生物代谢互作机制。",
+   "points": [
+    "X. griffiniae编码HpaBC，对接显示其偏好4-羟基苯乙酸和酪氨酸",
+    "hpaBC表达与成虫体长及产卵行为呈负相关",
+    "hpaBC为感染期幼虫肠道定殖所必需，同源物广泛存在"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "PPR1393645",
+   "doi": "10.64898/2026.12.11.773366",
+   "title": "<i>C. elegans</i> exploits bacterial osmoadaptation for its own protection.",
+   "abstract": "Animals adapt to osmotic stress by accumulating organic osmolytes, but the contribution of diet to these protective osmolyte pools remains poorly understood. Here, we show  Caenorhabditis elegans is substantially more resistant to osmotic stress when raised on  Escherichia coli K-12 strains than animals raised on the standard laboratory diet  E. coli OP50. Unlike OP50, K-12 strains accumulate betaine during osmotic stress, and loss of bacterial betaine accumulation abolishes this protection. The conserved transporter SNF-3 mediates dietary betaine uptake and is induced by hypertonic stress in osmoregulatory tissues. Although glycerol has long been considered the principal osmolyte in  C. elegans , dietary betaine suppresses hypertonic stress-induced expression of the glycerol biosynthetic gene  gpdh-1 and restores stress resistance even in animals deficient in glycerol synthesis. Betaine supplementation also suppresses protein aggregation during hypertonic stress, an effect not observed with glycerol supplementation. Reliance on OP50 as the standard laboratory diet may therefore have obscured the contribution of betaine to  C. elegans osmoadaptation. These findings illustrate how animals can exploit the stress-induced metabolic responses of organisms in their diet to supplement their own defenses.",
+   "journal": "bioRxiv",
+   "pub_date": "2026-12-15",
+   "pub_type": "Preprint",
+   "authors": "Kang W, Alkema MJ.",
+   "affiliation": "",
+   "url": "https://europepmc.org/article/PPR/PPR1393645",
+   "is_preprint": true,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "preprint",
+   "score": 0.45999999999999996,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "秀丽隐杆线虫可利用大肠杆菌K-12在渗透胁迫下积累的甜菜碱增强自身抗渗透能力。",
+   "points": [
+    "K-12菌株在渗透胁迫下积累甜菜碱，缺失该能力则保护作用消失",
+    "保守转运体SNF-3介导膳食甜菜碱摄取，高渗胁迫下在渗透调节组织诱导",
+    "甜菜碱抑制gpdh-1表达并抑制蛋白聚集，甘油补充无此效果"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "43194469",
+   "doi": "10.1111/bph.70768",
+   "title": "Erchen decoction rewires gut-microbiota-host signalling to counteract glucose-induced lipotoxicity in Caenorhabditis elegans.",
+   "abstract": "Background and purpose Obesity and related complications like diabetes mellitus have reached pandemic levels, largely driven by excessive dietary sugar intake. Erchen decoction (ECD), a classical traditional Chinese medicine formula, is considered to possess therapeutic potential against obesity and metabolic dysregulation, yet its precise mechanisms remain to be elucidated. This study aims to elucidate the anti-obesity effects and underlying mechanisms of ECD in Caenorhabditis elegans (C. elegans). Experimental approach We assessed the efficacy of ECD through lifespan and locomotor assays, while quantifying lipid accumulation via Nile Red staining and a dhs-3::GFP reporter. Oxidative stress and key defence pathways were monitored using specific GFP reporter strains or corresponding mutant strains. Intestinal barrier integrity was evaluated by Smurf assay. Gut microbiota composition was analysed by 16S rRNA gene sequencing, and the chemical profile of ECD was characterized using LC-MS analysis. Key results Our study identified that ECD treatment mitigated the adverse effects of high glucose on lifespan and locomotion in C. elegans. It also reduced lipid accumulation and oxidative stress, improved intestinal barrier integrity and modulated microbiota composition. Furthermore, we identified that these protective effects required intestinal p38 MAPK signalling and converged on AMPK (aak-2) and DAF-16/FOXO (daf-16) activation. Conclusion and implications Overall, this work demonstrated that ECD ameliorated glucose-induced lipotoxicity in C. elegans through a gut-mediated signalling pathway and the regulation of systemic immunity.",
+   "journal": "British journal of pharmacology",
+   "pub_date": "2026-12-15",
+   "pub_type": "Journal Article",
+   "authors": "Liu Q, Zhang J, Yan W, Zheng Y, Liao Y, Lin J, He W, Wang Z, Lin H, Dong Z, Xu S, Gao L.",
+   "affiliation": "The First Affiliated Hospital of Guangzhou University of Chinese Medicine, Guangzhou, China.",
+   "url": "https://europepmc.org/article/MED/43194469",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.44449999999999995,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "二陈汤经肠道菌群-宿主信号通路减轻高糖诱导的秀丽隐杆线虫脂毒性。",
+   "points": [
+    "高糖下二陈汤改善寿命与运动，减少脂质积累和氧化应激",
+    "改善肠道屏障完整性并调节菌群组成",
+    "保护作用依赖肠道p38 MAPK及AMPK、DAF-16激活"
+   ]
+  },
+  {
+   "source": "pubmed",
+   "external_id": "43202382",
+   "doi": "10.1242/jeb.252695",
+   "title": "Cultivation temperature shapes physiology and behavior in liquid-induced C. elegans dauers.",
+   "abstract": "The dauer larval stage of nematodes is a stress-resistant, non-feeding, and highly remodeled life form, providing a powerful model of phenotypic plasticity. Methods to induce dauer development vary widely in the C. elegans community, and standardized frameworks are needed to reduce variability and strengthen behavioral studies. Here, we examined the effects of parental and generational cultivation temperatures on the physiology and behavior of liquid-induced dauers to establish a robust experimental framework. Parental temperature had little impact, but cultivation at 25°C had detrimental effects. Compared to 20°C, 25°C liquid cultures yielded fewer dauers and impaired locomotion on solid surfaces (nictation, crawling), while swimming in liquid remained unaffected. Dauers retained a strong capacity to respond to acute heat shock, yet exhibited mild stress reporter activation at 25°C. Our findings show that cultivation temperature is a key determinant of dauer properties, enabling more reliable behavioral assays in liquid-induced dauers.",
+   "journal": "The Journal of experimental biology",
+   "pub_date": "2026-12-17",
+   "pub_type": "Journal Article",
+   "authors": "Roy C, Allah IF, Le TA, Bozan UK, Schoofs L, Temmerman L",
+   "affiliation": "Animal Physiology and Neurobiology, Department of Biology, University of Leuven (KU Leuven), Leuven, Belgium.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43202382/",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W2",
+   "tier": "unknown",
+   "score": 0.3605,
+   "priority": "W2-core",
+   "matched": {
+    "W2": []
+   },
+   "takeaway": "培养温度是液体诱导dauer线虫特性的关键决定因素，25°C培养有不利影响。",
+   "points": [
+    "亲代温度影响很小，但25°C培养产生更少dauer",
+    "25°C下固体表面运动受损，液体游泳不受影响",
+    "dauer仍保留急性热休克应答能力，25°C下应激报告基因轻度激活"
+   ]
+  },
+  {
+   "source": "pubmed",
+   "external_id": "43202583",
+   "doi": "10.1242/dmm.053118",
+   "title": "Dopamine abundance uncouples neurodegeneration and lifespan in a C. elegans model of Parkinson's disease.",
+   "abstract": "The neuropathology of Parkinson's disease is characterized by α-synuclein (α-syn) aggregation and dopaminergic (DAergic) neurodegeneration. While neuronal loss in C. elegans α-syn-induced neurodegeneration models is temporally age-dependent, prior research indicates it is uncoupled from the organismal aging process. Here we examined transgenic C. elegans expressing human A53T α-syn in DAergic neurons to determine the impact of localized DA metabolism on both neurodegeneration and organismal lifespan. Increasing endogenous DA levels through overexpression of tyrosine hydroxylase (CAT-2) exacerbated A53T-induced DAergic degeneration, whereas DA depletion via Δcat-2 mutation rescued neuronal survival. By mutating a DA-interaction motif within α-syn, neurodegeneration was rendered insensitive to DA manipulation, thus confirming a structural basis for in vivo toxicity. We identified a DA-α-syn interaction whereby neuronal stress induces physiological responses in C. elegans. Genetically, this interaction acts pleiotropically. We observe localized DAergic neurodegeneration via oxidative stress and organism-wide, TFEB/hlh-30-dependent proteostatic remodeling that extends lifespan. Modulating autophagy, without exacerbating DA-mediated oxidative stress, represents a promising strategy to preserve adaptive systemic remodeling while limiting targeted neuronal damage.",
+   "journal": "Disease models & mechanisms",
+   "pub_date": "2026-12-17",
+   "pub_type": "Journal Article",
+   "authors": "Willicott CW, Altman TJ, Kimble LC, Berkowitz LA, Caldwell GA, Caldwell KA",
+   "affiliation": "Department of Neurology, Center for Neurodegeneration and Experimental Therapeutics, Heersink School of Medicine, Nathan Shock Center of Excellence in the Basic Biology of Aging, University of Alabama at Birmingham, Birmingham, AL 35294, USA.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43202583/",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W2",
+   "tier": "unknown",
+   "score": 0.333375,
+   "priority": "W2-core",
+   "matched": {
+    "W2": []
+   },
+   "takeaway": "多巴胺丰度可解耦α-syn诱导的神经退行与寿命，二者机制不同。",
+   "points": [
+    "过表达CAT-2升高DA加重A53T诱导的DA能神经退行",
+    "Δcat-2突变耗竭DA可挽救神经元存活",
+    "DA-α-syn相互作用具多效性：局部氧化应激致退行，全身TFEB/hlh-30依赖重塑延长寿命"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "PPR1392361",
+   "doi": "10.64898/2026.12.01.770511",
+   "title": "A systematic meta-analysis of transposable element transcriptional signatures predicts aging in Caenorhabditis elegans",
+   "abstract": "Age-associated failure of genome regulation is widely proposed to derepress transposable elements (TEs), but whether TE transcripts rise uniformly across loci and tissues and whether they contain information about biological age remains unresolved. Here, we systematically reanalyzed publicly available Caenorhabditis elegans bulk and single-nucleus transcriptomes to define TE transcriptional dynamics across adult aging. Rather than a global unidirectional increase, we identified reproducible, bidirectional remodeling of TE transcripts that was strongly dependent on TE identity and tissue context. Cross-study meta-analysis yielded TE-WormAge, a robust locus-level signature that tracked chronological aging in independent cohorts. Integrated gene-TE co-expression networks connected aging-associated TE programs to translation and proteostasis, RNA surveillance, and neuronal functions, while perturbation of the phenylalanine tRNA synthetase fars-1 or the nonsense-mediated decay factor smg-2 partially recapitulated age-associated TE signatures. Single-nucleus analyses further resolved cell-specific and tissue-specific TE trajectories that are obscured in whole-animal measurements. Finally, a 24-locus TE transcriptomic clock predicted age with high accuracy in training data and generalized to independent cohorts, including detection of a reduced aging rate in long-lived daf-2 mutant animals. These findings reposition the repetitive genome from a uniformly derepressed consequence of aging to a structured, tissue-resolved molecular readout linked to conserved pathways of aging and establish TE transcripts as an underused source of biomarkers and candidate regulatory mechanisms.",
+   "journal": "bioRxiv",
+   "pub_date": "2026-12-14",
+   "pub_type": "Preprint",
+   "authors": "Bravo J, Curran SP.",
+   "affiliation": "",
+   "url": "https://europepmc.org/article/PPR/PPR1392361",
+   "is_preprint": true,
+   "cited_by": 0,
+   "domain": "W2",
+   "tier": "preprint",
+   "score": 0.31600000000000006,
+   "priority": "W2-core",
+   "matched": {
+    "W2": []
+   },
+   "takeaway": "转座子转录呈双向重塑，24位点TE转录时钟可预测线虫年龄。",
+   "points": [
+    "TE转录变化依赖TE身份与组织背景，非全局单向升高",
+    "TE-WormAge在独立队列中追踪实际年龄",
+    "TE程序关联翻译、蛋白稳态、RNA监视与神经元功能"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "PPR1393478",
+   "doi": "10.64898/2026.12.13.773767",
+   "title": "Single-molecule imaging of translating maternal mRNAs using ALFA-tag arrays in C. elegans embryos",
+   "abstract": "Recent advances in single-molecule imaging have enabled the visualization of translating mRNA molecules in situ using long epitope arrays. Repetitive arrays, however, can reduce mRNA levels, which complicates analyses of transcripts expressed from endogenous loci. Here, we design shorter ALFA-tag arrays (4x, 8x and 12x) and compare them to a 7xHA array knocked into the maternal mRNA zif-1 to detect translation sites in C. elegans embryos. ALFA-tag arrays detected translation sites with higher sensitivity and lower background than HA, with 8 repeats being sufficient for maximal detection with minimal effects on mRNA levels. In two-cell embryos, zif-1 translation was prominent in the anterior blastomere AB and largely silent in the posterior blastomere P₁, except for rare transcripts (<1%) that appeared to activate translation prematurely. Using live imaging and translation inhibitors, we estimated an elongation rate of 1.8 aa/sec and an initiation rate of one event per ~60 sec at peak translation. Consistent with reports in mammalian cells, translating zif-1 mRNAs were on average more extended than silent mRNAs. We conclude that short ALFA-tag arrays provide a means to measure ribosome density and translation kinetics of endogenous maternal mRNAs in individual blastomeres of living embryos.",
+   "journal": "bioRxiv",
+   "pub_date": "2026-12-15",
+   "pub_type": "Preprint",
+   "authors": "Geng Q, Yoshikawa T, Zeng W, Seydoux G.",
+   "affiliation": "",
+   "url": "https://europepmc.org/article/PPR/PPR1393478",
+   "is_preprint": true,
+   "cited_by": 0,
+   "domain": "W3",
+   "tier": "preprint",
+   "score": 0.7464096000000002,
+   "priority": "W3-core",
+   "matched": {
+    "W3": []
+   },
+   "takeaway": "短ALFA标签阵列可高灵敏检测线虫胚胎内源母源mRNA翻译位点。",
+   "points": [
+    "8次重复检测灵敏度最高且对mRNA水平影响最小",
+    "zif-1翻译在AB卵裂球显著、P1中基本沉默",
+    "估算延伸速率1.8 aa/s，起始约每60秒一次"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "43188827",
+   "doi": "10.1017/s0022149x26102715",
+   "title": "Novel molecular and morphological data suggest host-associated genetic structuring in Afrotropical &lt;i&gt;Rhabdias&lt;/i&gt; nematodes.",
+   "abstract": "Diversity and host associations of  Rhabdias  nematodes, lung parasites of amphibians and reptiles, remain poorly understood in the Afrotropical region. We investigated  Rhabdias  nematodes collected from frogs in Namibia using an integrative approach combining morphology with nuclear ribosomal (ITS) and mitochondrial cytochrome  c  oxidase subunit I (COI) sequence data generated using the nanopore sequencing method. Fifteen frogs representing four genera were examined, and  Rhabdias  were recovered from five individuals, including four  Hemisus marmoratus  and one  Xenopus poweri.  Morphological examination revealed several differences between worms from the two hosts. Gravid specimens from  H. marmoratus  were generally larger than  Rhabdias engelbrechti  from its original description, but showed broadly similar morphology of the buccal capsule, oesophagus, vulval position, tail, and eggs. Specimens from  X. poweri  were substantially smaller, lacked developed eggs, and were considered immature or subadult, limiting direct morphological comparison. Phylogenetic analyses of both markers placed the Namibian specimens close to  R. engelbrechti  described from  Phrynomantis bifasciatus  in South Africa, but specimens from  Hemisus  and  Xenopus  formed distinct host-associated genetic lineages. COI divergence among the  R.  cf.  engelbrechti  lineages was shallow, ranging from 1.5% to 2.4%, and all detected substitutions were synonymous. These results are consistent with host-associated population structuring rather than unequivocal species-level differentiation and may represent an early stage of host-associated divergence. The occurrence of  Rhabdias  in the strictly aquatic  Xenopus  further expands on the known ecological range of rhabdiasid hosts.",
+   "journal": "Journal of helminthology",
+   "pub_date": "2026-12-15",
+   "pub_type": "Journal Article",
+   "authors": "Benovics M, Jacobs FJ, du Preez LH.",
+   "affiliation": "South African Institute for Aquatic Biodiversity, South Africa.",
+   "url": "https://europepmc.org/article/MED/43188827",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W3",
+   "tier": "unknown",
+   "score": 0.29862,
+   "priority": "W3-core",
+   "matched": {
+    "W3": []
+   },
+   "takeaway": "纳米比亚Rhabdias线虫显示宿主相关遗传结构，或为分化早期。",
+   "points": [
+    "ITS与COI系统发育将样本置于R. engelbrechti附近",
+    "来自Hemisus与Xenopus的样本形成不同宿主相关谱系",
+    "COI分歧1.5%-2.4%且均为同义替换，支持种群结构"
+   ]
+  }
+ ],
+ "stats": {
+  "received": 705,
+  "kept": 65,
+  "selected": 13,
+  "dropped_no_anchor": 0,
+  "dropped_no_match": 640,
+  "dropped_admission": 0,
+  "dropped_insitu": 0
+ }
+}

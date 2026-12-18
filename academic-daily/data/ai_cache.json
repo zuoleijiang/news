@@ -1879,5 +1879,181 @@
   "model": "deepseek-chat",
   "prompt_version": "academic-daily-v2-batch",
   "ts": "2026-12-17T21:44:08Z"
+ },
+ "796d579a506d5e257e895085d1711ff26949ebf03ec30224f03592841aa0094c": {
+  "takeaway": "手针可经PERK/eIF2α通路改善PMOS小鼠子宫内膜胰岛素抵抗。",
+  "points": [
+   "DHEA、高脂饮食及AAV9子宫注射建立PMOS伴子宫内膜IR小鼠模型",
+   "手针30天降低体重、恢复动情周期、改善卵巢形态并纠正激素水平",
+   "手针抑制PERK/eIF2α通路标志物，上调IR标志物并恢复内质网结构"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T00:41:10Z"
+ },
+ "stable:5f1699a6a6fadb24b13a15ca6feb8b0a467af5564e4e43801b4fa8198c40b298": {
+  "takeaway": "手针可经PERK/eIF2α通路改善PMOS小鼠子宫内膜胰岛素抵抗。",
+  "points": [
+   "DHEA、高脂饮食及AAV9子宫注射建立PMOS伴子宫内膜IR小鼠模型",
+   "手针30天降低体重、恢复动情周期、改善卵巢形态并纠正激素水平",
+   "手针抑制PERK/eIF2α通路标志物，上调IR标志物并恢复内质网结构"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T00:41:10Z"
+ },
+ "24e59f92e509d26a9863b1715f91317ab2b38d3d012fe4b4dc353daa4d270bf1": {
+  "takeaway": "整合胎心HRV与新生儿EWAS，发现31个DMR相关基因。",
+  "points": [
+   "32周经腹心电提取HRV特征，与新生儿颊黏膜EWAS数据整合",
+   "31个基因位于DMR内，与四类HRV指标显著关联",
+   "关联见于出生时但2岁时未持续，可能反映队列流失"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T00:41:10Z"
+ },
+ "stable:1834f2bca8cf71976342df0f81e727f385ab9227e392143e8207886fc5164796": {
+  "takeaway": "整合胎心HRV与新生儿EWAS，发现31个DMR相关基因。",
+  "points": [
+   "32周经腹心电提取HRV特征，与新生儿颊黏膜EWAS数据整合",
+   "31个基因位于DMR内，与四类HRV指标显著关联",
+   "关联见于出生时但2岁时未持续，可能反映队列流失"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T00:41:10Z"
+ },
+ "9984dd566bc93e8cb2cc5a9e7c626bb4c535fbb4bf43dcf5bf54fcbf1ba57a5b": {
+  "takeaway": "长期真实PM2.5暴露致衰老小鼠肾脏代谢重塑与细胞应激。",
+  "points": [
+   "雄性小鼠暴露18个月，平均浓度13.9 µg/m³",
+   "血浆肌酐升高、肾小球与肾小管增大，无明显纤维化或炎症",
+   "多组学示脂代谢改变、翻译下调及线粒体超微结构异常"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T00:41:10Z"
+ },
+ "stable:92d4933f394aa8a70c931c7619e2c5e41c66b4964be2d7e7679524e8a7578a03": {
+  "takeaway": "长期真实PM2.5暴露致衰老小鼠肾脏代谢重塑与细胞应激。",
+  "points": [
+   "雄性小鼠暴露18个月，平均浓度13.9 µg/m³",
+   "血浆肌酐升高、肾小球与肾小管增大，无明显纤维化或炎症",
+   "多组学示脂代谢改变、翻译下调及线粒体超微结构异常"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T00:41:10Z"
+ },
+ "f3063edea0e2ce6af8e0dd8b327ca2b3c110e46249fe30b54bb8dcbdfaeec8f7": {
+  "takeaway": "EIF3H-金属硫蛋白翻译轴支持人始发态多能干细胞增殖。",
+  "points": [
+   "EIF3H敲低损害增殖、单细胞克隆形成及三胚层分化",
+   "转录组与翻译组整合显示金属硫蛋白mRNA翻译降低",
+   "MT1G过表达部分挽救增殖缺陷，但不挽救分化受损"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T00:41:10Z"
+ },
+ "stable:5953251554583806339c62b87c1ceff27df5481cce73308120e68a6dcdb6187d": {
+  "takeaway": "EIF3H-金属硫蛋白翻译轴支持人始发态多能干细胞增殖。",
+  "points": [
+   "EIF3H敲低损害增殖、单细胞克隆形成及三胚层分化",
+   "转录组与翻译组整合显示金属硫蛋白mRNA翻译降低",
+   "MT1G过表达部分挽救增殖缺陷，但不挽救分化受损"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T00:41:10Z"
+ },
+ "7765c788ec414454c7de7f3e1eaf7fc9a4bca6d33839bce6093a42bb340b3c52": {
+  "takeaway": "在玉米炭疽病菌中鉴定出新型victorivirus CgVv1。",
+  "points": [
+   "三个巴西分离株中检出，基因组核苷酸一致性96.3–97.0%",
+   "RdRp与参考序列氨基酸一致性最高57.85%，支持新种",
+   "AlphaFold2预测衣壳蛋白折叠类似Leishmania RNA virus 1"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T00:41:10Z"
+ },
+ "stable:985ff56393bcddc0efc8691bb300dd77329dae130ef6f9dbc57b6a9298ff65e2": {
+  "takeaway": "在玉米炭疽病菌中鉴定出新型victorivirus CgVv1。",
+  "points": [
+   "三个巴西分离株中检出，基因组核苷酸一致性96.3–97.0%",
+   "RdRp与参考序列氨基酸一致性最高57.85%，支持新种",
+   "AlphaFold2预测衣壳蛋白折叠类似Leishmania RNA virus 1"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T00:41:10Z"
+ },
+ "29ae7e312636138ae45c65b09acc75b7ed74f5913043dc786cccfbdafea972cd": {
+  "takeaway": "Lsm1-7复合体体内稳定，优先影响与序列长度相关的转录本。",
+  "points": [
+   "SILAC亲和纯化确认已知互作，并发现Lsm1与线粒体大核糖体亚基关联",
+   "代谢标记显示Lsm1-7复合体体内稳定，与Dcp2关联高度动态",
+   "Lsm1耗竭后mRNA水平变化与转录本长度呈负相关"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T00:41:10Z"
+ },
+ "stable:d5999e7533e267bef8b09f3d221ece7b7579e0cb8a58e73d5251ed49c845b624": {
+  "takeaway": "Lsm1-7复合体体内稳定，优先影响与序列长度相关的转录本。",
+  "points": [
+   "SILAC亲和纯化确认已知互作，并发现Lsm1与线粒体大核糖体亚基关联",
+   "代谢标记显示Lsm1-7复合体体内稳定，与Dcp2关联高度动态",
+   "Lsm1耗竭后mRNA水平变化与转录本长度呈负相关"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T00:41:10Z"
+ },
+ "438e35759fe1a67a34ab7a29f4d4a027c1bdea36a1789146bf617bc0a7d976d5": {
+  "takeaway": "新计算框架发现超短外显子，揭示RPS24复杂剪接。",
+  "points": [
+   "结合假基因屏蔽参考基因组与改良两遍STAR比对及插入特征流程",
+   "全基因组鉴定21个3-nt与5个2-nt高置信微外显子",
+   "RPS24含保守3-nt微外显子，具组织特异性且受SRSF1抑制"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T00:41:10Z"
+ },
+ "stable:943b7cca35bae5152a8c97365e85928102ae401535575a5b57573611730e931e": {
+  "takeaway": "新计算框架发现超短外显子，揭示RPS24复杂剪接。",
+  "points": [
+   "结合假基因屏蔽参考基因组与改良两遍STAR比对及插入特征流程",
+   "全基因组鉴定21个3-nt与5个2-nt高置信微外显子",
+   "RPS24含保守3-nt微外显子，具组织特异性且受SRSF1抑制"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T00:41:10Z"
+ },
+ "0cc5e552fe4ba4c4c96f04e7842c3d81ba2b0b6a39654eb5012d265dc2431d4c": {
+  "takeaway": "SNORA55经多位点碱基配对促进pre-rRNA假尿苷化与加工。",
+  "points": [
+   "5'与3'端引导环分别指导18S rRNA U36与U681假尿苷化",
+   "还与非假尿苷化依赖方式结合新生18S、5.8S和28S rRNA",
+   "促进核糖体生成、整体蛋白合成与细胞生长"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T00:41:10Z"
+ },
+ "stable:874c8aae99267e2d95b248bbd1f547703ed1c552b6d16400994a498c58905471": {
+  "takeaway": "SNORA55经多位点碱基配对促进pre-rRNA假尿苷化与加工。",
+  "points": [
+   "5'与3'端引导环分别指导18S rRNA U36与U681假尿苷化",
+   "还与非假尿苷化依赖方式结合新生18S、5.8S和28S rRNA",
+   "促进核糖体生成、整体蛋白合成与细胞生长"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-18T00:41:10Z"
  }
 }
