@@ -935,7 +935,7 @@ def render_event(ev: dict, members: list[dict], sources: dict, followed_id: int 
     return (_head(ev["title"],
                   canonical=f"https://zuoleijiang.github.io/news/a/events/{ev['id']}.html",
                   description=f"事件观察台事件页：{ev['title']}，包含多源报道矩阵、时间线、地点与社区讨论。") +
-            f'<a class="back" href="../index.html">← 返回热点榜</a> · <a class="back" href="../../archive.html">事件观察台归档</a>'
+            f'<a class="back" href="../index.html">← 返回热点榜</a> · <a class="back" href="../archive/index.html">事件观察台归档</a>'
             f'<div class="stats">{follow_html}</div>'
             f'<div id="action-status" class="stats" style="color:#0f766e"></div>'
             '<div class="nav-row"><span class="nav-label">事件栏目</span><div class="sec-tabs" id="event-tabs"></div></div>'
@@ -1213,7 +1213,7 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
         '<div id="action-status" class="stats" style="color:#0f766e"></div>',
         '<div class="nav-row"><span class="nav-label">跨项目入口</span><nav class="topnav" aria-label="跨项目入口">'
         '<a href="../b/weekly.html">科研周报</a>'
-        '<a href="../b/index.html">学术日报入口</a><a href="../archive.html">事件观察台归档</a></nav></div>',
+        '<a href="../b/index.html">学术日报入口</a><a href="archive/index.html">事件观察台归档</a></nav></div>',
         # 非事件页最上方：全事件地图
         _hot_map_svg(_all_map_events(), base="world.svg", events_prefix="events/",
                      heading="全球事件地图"),
@@ -1708,7 +1708,7 @@ def render_topic(tp: dict, events: list[dict], sources: dict) -> str:
     return (_head(f'{tp.get("name")} · 专题', "page-medium",
                   canonical=f'https://zuoleijiang.github.io/news/a/topics/{tp.get("id")}.html',
                   description=f'事件观察台专题：{tp.get("name")}，包含当前头条、相关事件、最新报道与出版方分布。')
-            + f'<a class="back" href="../index.html">← 返回热点榜</a> · <a class="back" href="../../archive.html">事件观察台归档</a>'
+            + f'<a class="back" href="../index.html">← 返回热点榜</a> · <a class="back" href="../archive/index.html">事件观察台归档</a>'
             + f'<header><h1>{esc(tp.get("name"))}</h1><div class="sub">{meta}</div>'
               f'<div class="stats">话题热度 {float(tp.get("heat") or 0):.2f}</div>{reason}'
               f'<div class="stats">{countries}</div>'
@@ -1792,7 +1792,7 @@ def _write_ai_artifacts(events, community, meta, follows, topics, regions, offic
         "> 独立项目，不与学术日报混杂。事件观察台以中文展示全球时政、科技、社会热点事件。", "",
         "## 入口", "",
         f"- [事件观察台首页]({base}/a/index.html)  ",
-        f"- [事件观察台归档]({base}/archive.html)  ",
+        f"- [事件观察台归档]({base}/a/archive/index.html)  ",
         f"- [今日归档]({base}/a/archive/{day}.html)  ",
         f"- [机器可读摘要]({base}/a/summary.md)  ",
         f"- [Sitemap]({base}/sitemap.xml)", "",
@@ -2036,7 +2036,7 @@ def render_follow(f: dict, articles: list, sources: dict) -> str:
     return (_head(f["title"], "page-medium",
                   canonical=f'https://zuoleijiang.github.io/news/a/follows/{f["id"]}.html',
                   description=f'事件观察台关注事件：{f["title"]}，包含跨语种报道时间线、媒体矩阵与 AI 分析。') +
-            f'<a class="back" href="../index.html">← 返回热点榜</a> · <a class="back" href="../../archive.html">事件观察台归档</a>'
+            f'<a class="back" href="../index.html">← 返回热点榜</a> · <a class="back" href="../archive/index.html">事件观察台归档</a>'
             f'<div class="stats">{refresh_html} {unfollow_html}</div>'
             f'<div id="action-status" class="stats" style="color:#0f766e"></div>'
             + status_html +

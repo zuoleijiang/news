@@ -19,8 +19,8 @@ def _today() -> str:
     return datetime.now(CN).strftime("%Y-%m-%d")
 
 
-def _footer_link(html: str, href: str) -> str:
-    link = f'<p style="font-size:13px;margin:16px 0"><a href="{href}">历史归档 →</a></p>'
+def _footer_link(html: str, href: str, label: str = "历史归档 →") -> str:
+    link = f'<p style="font-size:13px;margin:16px 0"><a href="{href}">{label}</a></p>'
     return html.replace("</body>", link + "</body>") if "</body>" in html else html + link
 
 
@@ -36,7 +36,7 @@ def publish_a() -> None:
     if world.exists():
         shutil.copy2(world, ROOT / "a" / "world.svg")
     idx = idx_path.read_text(encoding="utf-8")
-    (ROOT / "a" / "index.html").write_text(_footer_link(idx, "../archive.html"), encoding="utf-8")
+    (ROOT / "a" / "index.html").write_text(_footer_link(idx, "archive/index.html"), encoding="utf-8")
     # AI / 搜索引擎可读文件：A 目录内副本 + 站点根目录发现入口
     for name in ("llms.txt", "summary.md"):
         src = a_out / name
@@ -57,7 +57,7 @@ def publish_a() -> None:
     for p in sorted((a_out / "topics").glob("*.html")):
         dst = ROOT / "a" / "topics" / p.name
         dst.parent.mkdir(parents=True, exist_ok=True)
-        dst.write_text(_footer_link(p.read_text(encoding="utf-8"), "../../archive.html"), encoding="utf-8")
+        dst.write_text(_footer_link(p.read_text(encoding="utf-8"), "../archive/index.html"), encoding="utf-8")
 
     # 所有关注页（含已取消/历史页）都纳入发布，避免取消后旧按钮页残留
     for p in sorted((a_out / "follows").glob("*.html")):
@@ -72,8 +72,11 @@ def publish_a() -> None:
     arch = (idx.replace('href="events/', 'href="../events/')
                .replace('href="follows/', 'href="../follows/')
                .replace('href="topics/', 'href="../topics/')
-               .replace('href="world.svg"', 'href="../world.svg"'))
-    (arch_dir / f"{day}.html").write_text(_footer_link(arch, "../../archive.html"), encoding="utf-8")
+               .replace('href="world.svg"', 'href="../world.svg"')
+               .replace('href="archive/index.html"', 'href="index.html"')
+               .replace('href="../b/', 'href="../../b/'))
+    arch = arch.replace('</body>', '<div class="stats"><a class="back" href="../index.html">← 返回最新发布</a></div></body>')
+    (arch_dir / f"{day}.html").write_text(_footer_link(arch, "index.html", "归档目录 →"), encoding="utf-8")
     print("A published + archive", day)
 
 
@@ -85,7 +88,7 @@ def publish_b_daily() -> None:
     day = dated[-1].stem
     raw = dated[-1].read_text(encoding="utf-8")
     (ROOT / "b").mkdir(parents=True, exist_ok=True)
-    (ROOT / "b" / "latest.html").write_text(raw, encoding="utf-8")
+    (ROOT / "b" / "latest.html").write_text(_footer_link(raw, "archive/lilab/index.html"), encoding="utf-8")
     stats_src = b_out / "stats.html"
     if stats_src.exists():
         stats_raw = stats_src.read_text(encoding="utf-8")
@@ -112,7 +115,7 @@ def publish_b_celegans() -> None:
         return
     (ROOT / "b").mkdir(parents=True, exist_ok=True)
     raw = src.read_text(encoding="utf-8")
-    (ROOT / "b" / "celegans.html").write_text(raw, encoding="utf-8")
+    (ROOT / "b" / "celegans.html").write_text(_footer_link(raw, "archive/zhanglab/index.html"), encoding="utf-8")
     day = _today()
     arch_dir = ROOT / "b" / "archive" / "zhanglab"
     arch_dir.mkdir(parents=True, exist_ok=True)
