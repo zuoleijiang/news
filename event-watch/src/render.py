@@ -1538,11 +1538,11 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
         parts.append('<div class="empty">暂无历史关注。</div>')
     for fo in history_events:
         parts.append(
-            f'<div class="history-item" data-history-event="{esc(fo["id"])}">'
+            f'<div class="history-item" data-history-event="{esc(str(fo["id"]))}">'
             f'<div class="history-main"><a href="follows/{fo["id"]}.html">★ {esc(fo.get("title"), 150)}</a>'
             f'<div class="history-meta">已取消 · {esc(_fmt_local(fo.get("unfollowed_at")))}</div></div>'
             f'<button type="button" class="history-hide" data-history-hide="event" '
-            f'data-history-id="{esc(fo["id"])}">删除记录</button></div>')
+            f'data-history-id="{esc(str(fo["id"]))}">删除记录</button></div>')
     for ht in history_topics:
         parts.append(
             f'<div class="history-item" data-history-topic="{esc(ht.get("topic_id"))}">'
