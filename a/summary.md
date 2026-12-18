@@ -1,6 +1,6 @@
 # 事件观察台
 
-> 更新时间：2026-12-18 16:18（北京时间）｜文章 17532 · 事件 7589 · 来源 118 · 社区 200
+> 更新时间：2026-12-18 16:20（北京时间）｜文章 17532 · 事件 7589 · 来源 118 · 社区 200
 
 事件观察台是一个独立的全球热点观察项目：按标题相似度聚合多源新闻事件，并提供全事件地图、媒体/社区热点、全球头条、政治/经济/军事/外交领域头条、专题和关注事件流。
 
@@ -120,12 +120,12 @@
 - [习近平结束出席二十国集团领导人第二十一次峰会回到北京- 中国日报网 - China Daily](https://news.google.com/rss/articles/CBMigAFBVV95cUxONnRLUC1QQ1p1SEl6b0xRUjllQXJfbGtxR0h1cnlXbjJhY3plSDBCUENzd193eFVPSVVKOFlkcmw1TWxpM09iWS1UNVVWakVCNmxwV21CdzlYdWY0Y1p6b0IxRHFmd09FMGRSWkZydU1xd2lpX0llWHZpSm9YY2tMWQ?oc=5) — 中国日报网（Google News 聚合）
 - [Turkiye in talks with Indonesia over S-400 systems, says Erdogan](https://www.aljazeera.com/news/2026/12/16/erdogan-says-political-will-growing-for-turkiye-rejoining-f-35-programme?traffic_source=rss) — Al Jazeera｜中文：埃尔多安表示，土耳其正在与印度尼西亚就S-400系统进行谈判
 - [Erdogan says Turkey in talks with Indonesia, Russia over defenses that it aims to offload - Al Arabiya English](https://news.google.com/rss/articles/CBMi3wFBVV95cUxPSWNEeXlVbzBmUHVlamQyNXYybGltX0ZhMFBCb0U2VTQyVU02MnozU21iVnFkNHlPZ1I5MG5EeURFbVFiS0M5Y3R5eThFb1hxRVA5QVJHSHliMWtEZHNSTTV0Rkh5R3pjRGw2MVVPbVdQb09DMjZ6a1pWRWpUYkRCWHg0TEJ6S01mR1gxNFZqM2FWU3RueWRId0lNZG84MHNyaVY0X2E4azJZclZZYmthZFRBcm5tSk5MMUdCQy1GX0s1WDJScUNWcWNyUEIyamtyem1XN29GOW16OUoxalIw0gHkAUFVX3lxTE5BTFlMeHo3cWt3RDRjcVpGTy1PNFVQZ2V4aUtfWW5aVmZIZzE2ZWl1WUE4cHFESUxBckJEYmptd2JUWFlJbEJDd25jcWxRNjN1VVVKTHA2RllnNUxyYkx5d3VvdzZUaWhrVm1Mb1phWlRPaHJhTGhSQ1M5bjk0M1JaTGI0b1RMY0tQS1FtTllOWFRQSjFMaEtxcXB0UHBuZG5xR2pxS3JnV1ZKSHdMYjhaU292SkpEUUZnOXViby1zZXZKMXgtSU15aUIwdnhua3VuUWp1WEFWYVRpLWViV2N1OERyaQ?oc=5) — Al Arabiya English（Google News 聚合）｜中文：埃尔多安表示，土耳其正在与印度尼西亚和俄罗斯就其计划卸载的防御系统进行谈判 - 阿拉比亚电视台英文版
-- [Dhaka-Delhi in talks for Tarique Rahman’s India visit says Acting Foreign Minister Kobir](https://www.thehindu.com/news/international/dhaka-delhi-in-talks-for-tarique-rahmans-india-visit-says-acting-foreign-minister-kobir/article71828445.ece) — The Hindu
+- [Dhaka-Delhi in talks for Tarique Rahman’s India visit says Acting Foreign Minister Kobir](https://www.thehindu.com/news/international/dhaka-delhi-in-talks-for-tarique-rahmans-india-visit-says-acting-foreign-minister-kobir/article71828445.ece) — The Hindu｜中文：代理外交部长科比尔表示，达卡和德里正在就塔里克·拉赫曼访问印度进行会谈
 
 ## 专题
 
-- [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 385 篇报道，59 个来源
-- [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 537 篇报道，51 个来源
+- [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 384 篇报道，59 个来源
+- [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 536 篇报道，51 个来源
 - [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 290 篇报道，43 个来源
 - [G20 峰会](https://zuoleijiang.github.io/news/a/topics/g20.html) — 174 篇报道，42 个来源
 - [自动发现：G7](https://zuoleijiang.github.io/news/a/topics/auto-g7.html) — 5 篇报道，4 个来源
