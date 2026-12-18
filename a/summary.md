@@ -1,6 +1,6 @@
 # 事件观察台
 
-> 更新时间：2026-12-18 18:23（北京时间）｜文章 18487 · 事件 7968 · 来源 118 · 社区 200
+> 更新时间：2026-12-18 18:28（北京时间）｜文章 18519 · 事件 7980 · 来源 118 · 社区 200
 
 事件观察台是一个独立的全球热点观察项目：按标题相似度聚合多源新闻事件，并提供全事件地图、媒体/社区热点、全球头条、政治/经济/军事/外交领域头条、专题和关注事件流。
 
@@ -50,27 +50,27 @@
 
 ### 东南亚
 
+- [Can Hainan's Free Trade Port deliver lasting economic growth?](https://www.channelnewsasia.com/east-asia/hainan-island-china-free-trade-port-chocolate-cocoa-beans-6725371) — CNA (Channel NewsAsia)｜中文：海南自贸港能否带来经济持久增长？
 - [HIGHLIGHTS: Impeachment trial of Vice President Sara Duterte](https://www.rappler.com/philippines/vice-president-sara-duterte-impeachment-trial-updates-videos/) — Rappler｜中文：亮点：副总统萨拉·杜特尔特的弹劾审判
-- [North Korea says Japan readying to become 'war state' with nuclear-powered subs](https://www.channelnewsasia.com/east-asia/north-korea-japan-war-state-nuclear-6725266) — CNA (Channel NewsAsia)｜中文：朝鲜称日本准备成为拥有核动力潜艇的“战争国家”
 - [[Rappler Investigates] Sara convicted, can’t run in ‘28, what next?](https://www.rappler.com/voices/newsletters/investigates-sara-duterte-convicted-what-next/) — Rappler｜中文：[Rappler 调查] 萨拉被定罪，无法参加 28 年竞选，接下来怎么办？
 
 ### 俄罗斯与中亚
 
-- [Пострадавших в Луганске при необходимости переведут в федеральные медцентры](https://tass.ru/obschestvo/28431573) — ТАСС (TASS)｜中文：如有必要，卢甘斯克的伤者将被转移到联邦医疗中心。
-- [Синоптик Макарова не исключила, что весь снег в Москве растает к Новому году](https://tass.ru/obschestvo/28431559) — ТАСС (TASS)｜中文：预报员马卡洛娃不排除莫斯科的积雪将在新年前全部融化
-- [Захарова: Франция делает все, чтобы конфликт на Украине продолжался](https://tass.ru/politika/28431553) — ТАСС (TASS)｜中文：扎哈罗娃：法国正在尽一切努力确保乌克兰冲突继续下去
+- [В Луганске назвали тяжёлым состояние четверых после атаки ВСУ по маршрутке](https://russiatoday.ru/ussr/news/1725214-lugansk-marshrutka-ataka-sostoyanie?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском｜中文：在卢甘斯克，乌克兰武装部队袭击了一辆小巴，造成四人伤势严重
+- [Захарова назвала фантазией слова главы МО Норвегии о нападении России на НАТО](https://russiatoday.ru/world/news/1725215-zakharova-norvegiya-nato-rossiya?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском｜中文：扎哈罗娃称挪威国防部长关于俄罗斯袭击北约的言论纯属幻想
+- [Роскачество: домашний холодец хранится в холодильнике не более трёх суток](https://russiatoday.ru/russia/news/1725193-roskachestvo-holodec-polza?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском｜中文：Roskoshestvo：自制肉冻在冰箱中保存不超过三天
 
 ### 东亚
 
-- [Japan to OK defense overhaul that could advance nuclear-powered sub debate - Japan Wire by Kyodo News](https://news.google.com/rss/articles/CBMiWkFVX3lxTE5JQVVaNkFrQXFGR096Q3ZFOE45c2pXY1BkcHJ3OWkxajR2b3pZNFdiMFFIalowbTBXMnU3eVhDVFZSUTV1U05kVHp0Yk9aLXNxQng5Rmh4dUZhUQ?oc=5) — Kyodo News（Google News 聚合）｜中文：日本同意进行国防改革，这可能会推进核动力潜艇辩论 - Japan Wire by Kyodo News
+- [Japan overhauls defense strategy, plans spending surge, weighs nuclear subs - Japan Wire by Kyodo News](https://news.google.com/rss/articles/CBMiWkFVX3lxTE5JQVVaNkFrQXFGR096Q3ZFOE45c2pXY1BkcHJ3OWkxajR2b3pZNFdiMFFIalowbTBXMnU3eVhDVFZSUTV1U05kVHp0Yk9aLXNxQng5Rmh4dUZhUQ?oc=5) — Kyodo News（Google News 聚合）｜中文：日本彻底改革国防战略，计划大幅增加开支，权衡核潜艇 - Japan Wire by Kyodo News
 - [North Korea blasts Japan’s ‘conspiratorial way’ to build nuclear submarines](https://www.scmp.com/news/asia/east-asia/article/3378626/north-korea-blasts-japans-conspiratorial-way-build-nuclear-submarines) — South China Morning Post｜中文：朝鲜谴责日本以“阴谋方式”建造核潜艇
 - [Beijing wants to exclude some investment from EU rules targeting foreign subsidies: source](https://www.scmp.com/economy/global-economy/article/3378616/beijing-wants-exclude-some-investment-eu-rules-targeting-foreign-subsidies-source) — South China Morning Post｜中文：北京希望将部分投资排除在欧盟针对外国补贴的规则之外：消息人士
 
 ### 欧洲
 
-- [Arménie : le premier ministre Nikol Pachinian accuse l’opposition de vouloir saboter les efforts de paix avec l’Azerbaïdjan](https://www.lefigaro.fr/international/armenie-le-premier-ministre-nikol-pachinian-accuse-l-opposition-de-vouloir-saboter-les-efforts-de-paix-avec-l-azerbaidjan-20261218) — Le Figaro｜中文：亚美尼亚：总理尼科尔·帕希尼安指责反对派想要破坏与阿塞拜疆的和平努力
-- [El diputado de Vox José María Sánchez oculta al Congreso que cobra del Parlamento Europeo](https://elpais.com/espana/2026-12-18/el-diputado-de-vox-jose-maria-sanchez-oculta-al-congreso-que-cobra-del-parlamento-europeo.html) — El País｜中文：Vox 议员何塞·玛丽亚·桑切斯 (José María Sánchez) 向国会隐瞒了他从欧洲议会收到的信息
-- [Israël : Jean-Noël Barrot va rencontrer le nouveau chef de la diplomatie israélienne](https://www.france24.com/fr/moyen-orient/20261218-isra%C3%ABl-jean-no%C3%ABl-barrot-france-va-rencontrer-nouveau-chef-diplomatie-ya%C3%AFr-lapid-gadi-eisenkot) — France 24 (FR)｜中文：以色列：让-诺尔·巴罗将会见以色列外交新任负责人
+- [Éthiopie : 22 femmes enlevées contre rançon](https://rtenfrancais.tv/news/141223-ethiopie-22-femmes-enlevees-) — RT Français｜中文：埃塞俄比亚：22名妇女被绑架勒索赎金
+- [Algérie : Alger demande une révision de son accord avec l’Union européenne](https://rtenfrancais.tv/afrique/141226-algerie-alger-demande-revision-accord-union-europeenne) — RT Français｜中文：阿尔及利亚：阿尔及尔要求审查其与欧盟的协议
+- [“美方不支持台湾地区领导人的想法和举动”？华盛顿：北京错误引述](https://www.dw.com/zh/美方不支持台湾地区领导人的想法和举动-？华盛顿：北京错误引述/a-80261224?maca=chi-rss-chi-all-1127-rdf) — 德国之声中文
 
 ### 北美
 
@@ -127,9 +127,9 @@
 ## 专题
 
 - [爱泼斯坦事件](https://zuoleijiang.github.io/news/a/topics/custom-f37a1d0221.html) — 42 篇报道，20 个来源
-- [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 549 篇报道，53 个来源
+- [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 550 篇报道，53 个来源
 - [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 381 篇报道，58 个来源
-- [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 294 篇报道，42 个来源
+- [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 296 篇报道，42 个来源
 - [G20 峰会](https://zuoleijiang.github.io/news/a/topics/g20.html) — 156 篇报道，39 个来源
 - [自动发现：G7](https://zuoleijiang.github.io/news/a/topics/auto-g7.html) — 5 篇报道，4 个来源
 - [自动发现：马克龙 × 联合国](https://zuoleijiang.github.io/news/a/topics/auto-macron-un.html) — 3 篇报道，3 个来源
