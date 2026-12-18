@@ -1287,50 +1287,7 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
     ]
 
     # 左栏：媒体热点 + 社区热点
-    top_hot = sorted([e for e in events if (e.get("n_sources") or 0) >= 2],
-                     key=lambda e: e.get("heat") or 0, reverse=True)[:6]
-    left = ['<section class="home-col panel">', '<h2 id="hot">媒体 / 社区热点</h2>']
-    left.append('<h3>媒体热点 · 多源事件</h3>')
-    if top_hot:
-        for i, ev in enumerate(top_hot, 1):
-            src_sum = _event_source_summary(ev, sources)
-            src_line = f'来源：{esc(src_sum)} · ' if src_sum else ""
-            left.append(
-                f'<a class="ev" href="events/{esc(ev["id"])}.html">'
-                f'<div><span class="rank">{i}</span><span class="t">{esc(ev.get("title"), 150)}</span></div>'
-                f'{_zh_line(ev.get("title_zh"))}'
-                f'<div class="m">{src_line}{esc(dlabel.get(ev.get("domain") or "society", ev.get("domain") or ""))} · '
-                f'{ev.get("n_sources", 0)} 个出版方 · {ev.get("n_articles", 0)} 篇 · '
-                f'热度 {float(ev.get("heat") or 0):.2f}</div></a>')
-    else:
-        left.append('<div class="empty">暂无多源事件。</div>')
-    left.append('<h3>社区热点</h3>')
-    comm_evs = sorted([e for e in events if (e.get("community_heat") or 0) > 0],
-                      key=lambda e: e.get("community_heat") or 0, reverse=True)[:5]
-    if comm_evs:
-        for i, ev in enumerate(comm_evs, 1):
-            src_sum = _event_source_summary(ev, sources)
-            src_line = f'来源：{esc(src_sum)} · ' if src_sum else ""
-            left.append(
-                f'<a class="ev" href="events/{esc(ev["id"])}.html">'
-                f'<div><span class="rank">{i}</span><span class="t">{esc(ev.get("title"), 150)}</span></div>'
-                f'{_zh_line(ev.get("title_zh"))}'
-                f'<div class="m">{src_line}社区讨论 {float(ev.get("community_heat") or 0):.0f} · '
-                f'{ev.get("n_sources", 0)} 个出版方 · {ev.get("n_articles", 0)} 篇</div></a>')
-    elif community:
-        for i, c in enumerate(sorted(community, key=lambda x: (x.get("points") or 0) + 2 * (x.get("comments") or 0),
-                                     reverse=True)[:5], 1):
-            url = c.get("url") or f"https://news.ycombinator.com/item?id={c.get('id')}"
-            left.append(
-                f'<div class="ev"><div><span class="rank">{i}</span>'
-                f'<a class="t" href="{esc(url)}" target="_blank" rel="noopener">{esc(c.get("title"), 140)}</a></div>'
-                f'<div class="m">{c.get("points") or 0} 分 · {c.get("comments") or 0} 条讨论 · '
-                f'{esc(c.get("source") or "Hacker News")}</div></div>')
-    else:
-        left.append('<div class="empty">暂无社区热点。</div>')
-    left.append('</section>')
-
-    # 右栏：全球头条（按区域分小项展示；每条标媒体来源，外文标题自动附中文翻译）
+    # 媒体/社区热点与全球头条共用同一套中文翻译行 + 点击翻译兜底
     def _has_cjk(text: str) -> bool:
         return any("\u4e00" <= ch <= "\u9fff" for ch in (text or ""))
 
@@ -1341,6 +1298,57 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
         return (
             f'<div class="gtr-row"><div class="gtr" data-source-title="{esc(title)}">{label}</div>'
             f'<button type="button" class="tr-btn gtr-btn" data-global-translate>点击翻译</button></div>')
+
+    top_hot = sorted([e for e in events if (e.get("n_sources") or 0) >= 2],
+                     key=lambda e: e.get("heat") or 0, reverse=True)[:6]
+    left = ['<section class="home-col panel">', '<h2 id="hot">媒体 / 社区热点</h2>']
+    left.append('<h3>媒体热点 · 多源事件</h3>')
+    if top_hot:
+        for i, ev in enumerate(top_hot, 1):
+            src_sum = _event_source_summary(ev, sources)
+            src_line = f'来源：{esc(src_sum)} · ' if src_sum else ""
+            ev_title = ev.get("title") or ""
+            ev_zh = ev.get("title_zh") or ev.get("zh_title") or ev.get("zh_t") or ""
+            left.append(
+                f'<div class="ev" data-tr-skip="1"><div><span class="rank">{i}</span>'
+                f'<a class="t" href="events/{esc(ev["id"])}.html">{esc(ev_title, 150)}</a></div>'
+                f'{_gtr_html(ev_zh, ev_title)}'
+                f'<div class="m">{src_line}{esc(dlabel.get(ev.get("domain") or "society", ev.get("domain") or ""))} · '
+                f'{ev.get("n_sources", 0)} 个出版方 · {ev.get("n_articles", 0)} 篇 · '
+                f'热度 {float(ev.get("heat") or 0):.2f}</div></div>')
+    else:
+        left.append('<div class="empty">暂无多源事件。</div>')
+    left.append('<h3>社区热点</h3>')
+    comm_evs = sorted([e for e in events if (e.get("community_heat") or 0) > 0],
+                      key=lambda e: e.get("community_heat") or 0, reverse=True)[:5]
+    if comm_evs:
+        for i, ev in enumerate(comm_evs, 1):
+            src_sum = _event_source_summary(ev, sources)
+            src_line = f'来源：{esc(src_sum)} · ' if src_sum else ""
+            ev_title = ev.get("title") or ""
+            ev_zh = ev.get("title_zh") or ev.get("zh_title") or ev.get("zh_t") or ""
+            left.append(
+                f'<div class="ev" data-tr-skip="1"><div><span class="rank">{i}</span>'
+                f'<a class="t" href="events/{esc(ev["id"])}.html">{esc(ev_title, 150)}</a></div>'
+                f'{_gtr_html(ev_zh, ev_title)}'
+                f'<div class="m">{src_line}社区讨论 {float(ev.get("community_heat") or 0):.0f} · '
+                f'{ev.get("n_sources", 0)} 个出版方 · {ev.get("n_articles", 0)} 篇</div></div>')
+    elif community:
+        for i, c in enumerate(sorted(community, key=lambda x: (x.get("points") or 0) + 2 * (x.get("comments") or 0),
+                                     reverse=True)[:5], 1):
+            url = c.get("url") or f"https://news.ycombinator.com/item?id={c.get('id')}"
+            c_title = c.get("title") or ""
+            left.append(
+                f'<div class="ev" data-tr-skip="1"><div><span class="rank">{i}</span>'
+                f'<a class="t" href="{esc(url)}" target="_blank" rel="noopener">{esc(c_title, 140)}</a></div>'
+                f'{_gtr_html("", c_title)}'
+                f'<div class="m">{c.get("points") or 0} 分 · {c.get("comments") or 0} 条讨论 · '
+                f'{esc(c.get("source") or "Hacker News")}</div></div>')
+    else:
+        left.append('<div class="empty">暂无社区热点。</div>')
+    left.append('</section>')
+
+    # 右栏：全球头条（按区域分小项展示；每条标媒体来源，外文标题自动附中文翻译）
 
     def _global_item_html(it: dict) -> str:
         agg = '<span class="chip">聚合</span>' if it.get("aggregate") else ""
@@ -1983,9 +1991,13 @@ def write_all(events, community, meta, sources_by_id, follows=None, topics=None,
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "world.svg").write_text(_world_svg(), encoding="utf-8")
     domain_items = [it for items in (domains or {}).values() for it in items]
+    hot_items = sorted([e for e in events if (e.get("n_sources") or 0) >= 2],
+                       key=lambda e: e.get("heat") or 0, reverse=True)[:6]
+    hot_community = sorted([e for e in events if (e.get("community_heat") or 0) > 0],
+                           key=lambda e: e.get("community_heat") or 0, reverse=True)[:5]
     try:
         from .global_translate import attach_global_titles
-        attach_global_titles(official, regions, domain_items)
+        attach_global_titles(official, regions, hot_items + hot_community + domain_items)
     except Exception as e:  # noqa: BLE001
         print("global title translation failed:", e)
     (OUT / "index.html").write_text(
