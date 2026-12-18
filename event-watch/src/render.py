@@ -247,6 +247,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .topic-headline{display:flex;align-items:flex-start;gap:6px}
 .topic-headline a{flex:1 1 auto;min-width:0}
 .topic-headline .tr-btn{flex:0 0 auto;white-space:nowrap;margin-left:0}
+.gtr-row{display:flex;align-items:flex-start;gap:6px;flex-wrap:wrap;margin-top:3px}
+.gtr-row .gtr{flex:1 1 150px;min-width:0;margin-top:0}
+.gtr-row .gtr-btn{flex:0 0 auto;margin-left:0;font-size:12px;padding:3px 8px;white-space:nowrap}
 .topic-source{font-size:12px;line-height:1.5;color:var(--meta);margin-top:2px}
 .topic-source .src-name{font-weight:600}
 .domain-more{margin-top:6px;border-top:1px dashed #e2e8f0;padding-top:4px}
@@ -1112,14 +1115,17 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
         return any("\u4e00" <= ch <= "\u9fff" for ch in (text or ""))
 
     def _gtr_html(zh: str, title: str) -> str:
-        if zh:
-            return f'<div class="gtr">中文：{esc(zh)}</div>'
-        return ""
+        if _has_cjk(title):
+            return ""
+        label = f'中文：{esc(zh)}' if zh else '中文翻译暂缺，请点击“点击翻译”'
+        return (
+            f'<div class="gtr-row"><div class="gtr" data-source-title="{esc(title)}">{label}</div>'
+            f'<button type="button" class="tr-btn gtr-btn" data-global-translate>点击翻译</button></div>')
 
     def _global_item_html(it: dict) -> str:
         agg = '<span class="chip">聚合</span>' if it.get("aggregate") else ""
-        has_zh = bool(it.get("zh_t")) or _has_cjk(it.get("title") or "")
-        skip = ' data-tr-skip="1"' if has_zh else ""
+        non_cn = not _has_cjk(it.get("title") or "")
+        skip = ' data-tr-skip="1"' if non_cn else ""
         return (
             f'<div class="global-item"{skip}><div class="gt"><a href="{esc(it.get("url"))}" target="_blank" rel="noopener">'
             f'{esc(it.get("title"), 160)}</a></div>'
@@ -1205,8 +1211,8 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
             if not items:
                 parts.append('<div class="empty">暂无该领域头条。</div>')
             def _domain_item_html(it):
-                has_zh = bool(it.get("zh_t")) or _has_cjk(it.get("title") or "")
-                skip = ' data-tr-skip="1"' if has_zh else ""
+                non_cn = not _has_cjk(it.get("title") or "")
+                skip = ' data-tr-skip="1"' if non_cn else ""
                 return (
                     f'<div class="domain-item"{skip}><div class="gt">'
                     f'<a href="{esc(it.get("url"))}" target="_blank" rel="noopener">'
@@ -1452,6 +1458,31 @@ document.querySelectorAll('.topic-pane').forEach(function(x){x.classList.remove(
 b.classList.add('active');
 var pane=document.querySelector('.topic-pane[data-topic-pane="'+b.dataset.topicTab+'"]');
 if(pane)pane.classList.add('active');});});
+</script>""")
+    parts.append("""<script>
+(function(){
+  var LS='news_tr_cache_v1';
+  var cache={}; try{cache=JSON.parse(localStorage.getItem(LS)||'{}')||{};}catch(e){}
+  function save(){try{localStorage.setItem(LS,JSON.stringify(cache));}catch(e){}}
+  function bad(z){return !z || /INVALID SOURCE|QUOTA|MYMEMORY WARNING|NO QUERY SPECIFIED|LANGUAGE PAIR|'AUTO'/i.test(String(z));}
+  function titleOf(btn){var row=btn.closest('.gtr-row');var el=row&&row.querySelector('.gtr');return (el&&el.getAttribute('data-source-title'))||'';}
+  function apply(btn,z){var row=btn.closest('.gtr-row');var el=row&&row.querySelector('.gtr');if(el){el.textContent='中文：'+z;el.classList.remove('gtr-pending');}}
+  document.querySelectorAll('[data-global-translate]').forEach(function(btn){
+    var text=titleOf(btn); if(!text)return; var key='t:'+text;
+    if(cache[key]) apply(btn,cache[key]);
+    btn.addEventListener('click',function(){
+      if(btn.dataset.loading==='1')return;
+      btn.dataset.loading='1'; btn.disabled=true; btn.textContent='翻译中...';
+      fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text.slice(0,400))+'&langpair=autodetect|zh-CN',{cache:'no-store'})
+        .then(function(r){return r.json();}).then(function(j){
+          var z=j&&j.responseData&&j.responseData.translatedText;
+          if(bad(z)||(j&&j.quotaFinished)) throw new Error('translation error');
+          cache[key]=z; save(); apply(btn,z);
+          btn.dataset.loading=''; btn.disabled=false; btn.textContent='点击翻译';
+        }).catch(function(){ btn.dataset.loading=''; btn.disabled=false; btn.textContent='翻译失败，重试'; });
+    });
+  });
+})();
 </script>""")
     parts.append('<footer>项目 A · 事件观察台：广度=出版方去重×权重×48h衰减；讨论=社区帖 points+评论（独立于媒体，不进事实层）。领域由关键词分类。</footer>')
     parts.append(_action_ui_script() + '</body></html>')
