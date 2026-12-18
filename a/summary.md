@@ -1,6 +1,6 @@
 # 事件观察台
 
-> 更新时间：2026-12-18 17:54（北京时间）｜文章 18246 · 事件 7898 · 来源 118 · 社区 200
+> 更新时间：2026-12-18 18:04（北京时间）｜文章 18246 · 事件 7898 · 来源 118 · 社区 200
 
 事件观察台是一个独立的全球热点观察项目：按标题相似度聚合多源新闻事件，并提供全事件地图、媒体/社区热点、全球头条、政治/经济/军事/外交领域头条、专题和关注事件流。
 
@@ -126,9 +126,10 @@
 
 ## 专题
 
-- [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 544 篇报道，52 个来源
-- [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 385 篇报道，58 个来源
-- [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 301 篇报道，42 个来源
-- [G20 峰会](https://zuoleijiang.github.io/news/a/topics/g20.html) — 161 篇报道，41 个来源
+- [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 542 篇报道，52 个来源
+- [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 384 篇报道，58 个来源
+- [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 297 篇报道，42 个来源
+- [G20 峰会](https://zuoleijiang.github.io/news/a/topics/g20.html) — 158 篇报道，41 个来源
+- [爱泼斯坦事件](https://zuoleijiang.github.io/news/a/topics/custom-f37a1d0221.html) — 42 篇报道，20 个来源
 - [自动发现：G7](https://zuoleijiang.github.io/news/a/topics/auto-g7.html) — 5 篇报道，4 个来源
 - [自动发现：马克龙 × 联合国](https://zuoleijiang.github.io/news/a/topics/auto-macron-un.html) — 3 篇报道，3 个来源
