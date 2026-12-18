@@ -1,6 +1,6 @@
 # 事件观察台
 
-> 更新时间：2026-12-18 10:38（北京时间）｜文章 15859 · 事件 7462 · 来源 118 · 社区 200
+> 更新时间：2026-12-18 10:43（北京时间）｜文章 15879 · 事件 7466 · 来源 118 · 社区 200
 
 事件观察台是一个独立的全球热点观察项目：按标题相似度聚合多源新闻事件，并提供全事件地图、媒体/社区热点、全球头条、政治/经济/军事/外交领域头条、专题和关注事件流。
 
@@ -14,7 +14,7 @@
 
 ## 全球头条 · 中国官方发布
 
-- [【新思想引领新征程】我国不断提升农业综合产能和质量效益](https://www.chinanews.com.cn/gn/2026/12-18/10750782.shtml) — 中国新闻网（时政）
+- [王沪宁将访问越南、柬埔寨](https://www.chinanews.com.cn/gn/2026/12-18/10750852.shtml) — 中国新闻网（时政）
 - [生态环境部召开部常务会议](https://news.google.com/rss/articles/CBMidkFVX3lxTE1Jb0dwa0RxMHVPdmQ2LW0xa0dvdlhTazU3UkFWWnkyWVpLWU5rY21YaXVLRG9PU0tWUllVZTROVzN4cTlLY3JveTBMb1VNUDI5OXdsbDJIT1RveS1BbENHUEx6NmJpdHAwcnJ1djVaYnhsQmVOYmc?oc=5) — 中华人民共和国生态环境部（时政）
 - [习主席的外交故事：一本书，一座桥- 中国日报网](https://news.google.com/rss/articles/CBMigAFBVV95cUxPVU5sME9Kb3lUR1JxX1BQbDdrTkszOGNPSzM1QUFlYnh1d2JfUXM1bFNLSGxCU3lyV29RbHFBV19pc2lkcmJLck9vb2l1b2RHOUx5Zkt6WjhLUjRwR281bU1DeTVwMG9sZjFCQnFlMHpVVEZ3alJ4Y2kwQ3pGZGROSA?oc=5) — China Daily（时政）
 - [以高度政治责任感深化研究阐释 不断把学习贯彻习近平党建思想引向深入](https://news.google.com/rss/articles/CBMiakFVX3lxTE43VHU2UlJyZUpvWHZqVHh4VWVDSks2SWQ4eFBOR3pyUWg4bDFwQzA3LTlVQnY3TXA3OHc0SktmRldwRURXU0pKbHNFRDN6UG1lczNyOTJvNWIxMHE3WXBNeHRGTV9MUEhaNWc?oc=5) — 中国共产党新闻网（时政）
@@ -56,9 +56,9 @@
 
 ### 俄罗斯与中亚
 
+- [Единые учебники по обществознанию для 11-х классов появятся в 2027 году](https://russiatoday.ru/russia/news/1725053-novye-uchebniki-obshchestvoznanie-shkola?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском｜中文：面向11年级学生的统一社会学教科书将于2027年面世
 - [Эксперт Лутовинова объяснила, можно ли контролировать местоположение удалёнщика](https://russiatoday.ru/russia/news/1724657-ekspert-udalyonka-proverka-mesto?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском｜中文：专家卢托维诺娃（Lutovinova）解释了是否可以监控远程办公人员的位置。
 - [Фигурант дела о ДТП с шестью погибшими стал подозреваемым в другом преступлении](https://tass.ru/proisshestviya/28430209) — ТАСС (TASS)｜中文：造成六人死亡的交通事故案件的涉案人员成为另一桩犯罪的嫌疑人。
-- [Каждый третий опрошенный поддержал самозапрет на покупки на маркетплейсах](https://russiatoday.ru/russia/news/1725048-samozapret-pokupki-marketplejsy-rossiya?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском｜中文：三分之一的受访者支持自我禁止在电商平台上购物。
 
 ### 东亚
 
@@ -68,15 +68,15 @@
 
 ### 欧洲
 
+- [Analysis: Trump faces onslaught from Congress in preview of what's to come](https://www.bbc.co.uk/news/articles/c6n4kkwwvyl3o?at_medium=RSS&at_campaign=rss) — BBC World｜中文：分析：特朗普面临国会的猛烈攻势，预示着即将发生的事情
 - [In Cuba, solar power drive accelerates in face of US oil blockade - AFP.com](https://news.google.com/rss/articles/CBMihAFBVV95cUxQWkFxVllNUHg5WnBWVFV5RldGb19hTEtPRHI4b3o1cVlMOFBQWmZWeW9vbUpWdUtvb2s1ME5qWlV6VThkYWtBS2w3VUc5bndkNlhCczhOTlJuUWUwQkw3Vm9BQzFEQ3U4STR1Y2ZycndQNzBRM19OczV1RDFUZDFiV3FGZHY?oc=5) — AFP（Google News 聚合）｜中文：面对美国的石油封锁，古巴的太阳能发电发展加速——AFP.com
 - [Zelensky accuses Trump of 'taking Russia's side' after meeting EU chiefs](https://www.france24.com/en/europe/20261218-zelensky-accuses-trump-of-taking-russia-side-after-meeting-eu-chiefs) — France 24 (EN)｜中文：泽连斯基在与欧盟领导人会晤后指责特朗普“站在俄罗斯一边”
-- [Congress overrode Trump’s veto of Epstein transparency bill. Now what? - Reuters](https://news.google.com/rss/articles/CBMiuAFBVV95cUxNaGdqclZzcWZWejBhMjNzdU84U3dnQWxyMC1FSHp1Ym1TTnYwVDc2eWtrUFcwN2lBLXQ2eldMaFJMTDNFWU1BdTI0OUhwZElKeFp0UWpVcWRQaEUxZER6V0p0c1ZVV2pqRmJpaDdSWDlHbFFHNGhYaWI4Z21mM2ZWZmtUUUtZOFdzbU4xVFQtWmJIdGNwY1AxSjFGTGVEOTN3eERVamVZTGo2eEMzRVpNQWo5MnVnR3Nh?oc=5) — Reuters（Google News 聚合）｜中文：国会否决了特朗普对“爱泼斯坦透明法案”的否决。接下来会怎样？- 路透社
 
 ### 北美
 
+- [Washington ramps up high-level planning for possible military operation in Cuba: report](https://www.foxnews.com/world/washington-ramps-high-level-planning-possible-military-operation-cuba-report) — Fox News World｜中文：据报道，华盛顿正在加紧制定针对可能在古巴开展军事行动的高级别计划
 - [Japan core inflation surges to highest in a year as markets brace for BOJ decision](https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html) — CNBC World｜中文：随着市场为日本央行的决定做好准备，日本核心通胀率飙升至一年来的最高水平
 - [ExxonMobil invests $14.5 billion in Papua New Guinea as the country eyes Asian energy market](https://www.cnbc.com/2026/12/17/exxonmobil-papua-new-guinea-lng-asia.html) — CNBC World｜中文：埃克森美孚在巴布亚新几内亚投资145亿美元，该国正着眼于亚洲能源市场
-- [GOP-led Congress decisively overrides Trump’s veto on Epstein files bill - The Washington Post](https://news.google.com/rss/articles/CBMiswFBVV95cUxOVlc1YS15T1U5Z0w2dGZPaGg4cFpaWExtWmhuU3hqMzR2dzl1UnVwWTEzNThEZ3JPZHBjNHF0OGlYelNZbkdTYm1sV29CSDc4akpnUXlrLWFNelZ1dDZjUmhSN211LXlVS0NwLXVidDZDclZWNDBKalpMYi1WdEV4RndBV2w2MmxpenozMkYzOEpkUDcwZV9iYXlnc3c0ZHpPX2s2ZE56ZHVvZDI0WDVVcklNZw?oc=5) — The Washington Post（Google News 聚合）｜中文：共和党主导的国会果断否决特朗普对爱泼斯坦档案法案的否决——《华盛顿邮报》
 
 ## 领域头条
 
@@ -126,10 +126,10 @@
 
 ## 专题
 
-- [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 422 篇报道，59 个来源
+- [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 421 篇报道，59 个来源
 - [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 519 篇报道，49 个来源
-- [G20 峰会](https://zuoleijiang.github.io/news/a/topics/g20.html) — 229 篇报道，47 个来源
-- [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 314 篇报道，44 个来源
+- [G20 峰会](https://zuoleijiang.github.io/news/a/topics/g20.html) — 228 篇报道，47 个来源
+- [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 313 篇报道，44 个来源
 - [自动发现：联合国](https://zuoleijiang.github.io/news/a/topics/auto-un.html) — 387 篇报道，39 个来源
 
 ## 关注事件
