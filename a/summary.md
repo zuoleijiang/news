@@ -1,6 +1,6 @@
 # 事件观察台
 
-> 更新时间：2026-12-18 11:03（北京时间）｜文章 16010 · 事件 7512 · 来源 118 · 社区 200
+> 更新时间：2026-12-18 11:13（北京时间）｜文章 16151 · 事件 7574 · 来源 118 · 社区 200
 
 事件观察台是一个独立的全球热点观察项目：按标题相似度聚合多源新闻事件，并提供全事件地图、媒体/社区热点、全球头条、政治/经济/军事/外交领域头条、专题和关注事件流。
 
@@ -14,7 +14,7 @@
 
 ## 全球头条 · 中国官方发布
 
-- [王沪宁将访问越南、柬埔寨](https://www.chinanews.com.cn/gn/2026/12-18/10750852.shtml) — 中国新闻网（时政）
+- [把严明的规矩立起来（大家谈·身边的全面从严治党③）](https://www.chinanews.com.cn/ll/2026/12-18/10750829.shtml) — 中国新闻网（时政）
 - [生态环境部召开部常务会议](https://news.google.com/rss/articles/CBMidkFVX3lxTE1Jb0dwa0RxMHVPdmQ2LW0xa0dvdlhTazU3UkFWWnkyWVpLWU5rY21YaXVLRG9PU0tWUllVZTROVzN4cTlLY3JveTBMb1VNUDI5OXdsbDJIT1RveS1BbENHUEx6NmJpdHAwcnJ1djVaYnhsQmVOYmc?oc=5) — 中华人民共和国生态环境部（时政）
 - [习主席的外交故事：一本书，一座桥- 中国日报网](https://news.google.com/rss/articles/CBMigAFBVV95cUxPVU5sME9Kb3lUR1JxX1BQbDdrTkszOGNPSzM1QUFlYnh1d2JfUXM1bFNLSGxCU3lyV29RbHFBV19pc2lkcmJLck9vb2l1b2RHOUx5Zkt6WjhLUjRwR281bU1DeTVwMG9sZjFCQnFlMHpVVEZ3alJ4Y2kwQ3pGZGROSA?oc=5) — China Daily（时政）
 - [以高度政治责任感深化研究阐释 不断把学习贯彻习近平党建思想引向深入](https://news.google.com/rss/articles/CBMiakFVX3lxTE43VHU2UlJyZUpvWHZqVHh4VWVDSks2SWQ4eFBOR3pyUWg4bDFwQzA3LTlVQnY3TXA3OHc0SktmRldwRURXU0pKbHNFRDN6UG1lczNyOTJvNWIxMHE3WXBNeHRGTV9MUEhaNWc?oc=5) — 中国共产党新闻网（时政）
@@ -26,7 +26,7 @@
 
 ### 中东与北非
 
-- [مخالفات هواء جديدة تحاصر مجمّع "كولوسوس 2" التابع لماسك](https://rtarabic.com/technology/1864870-%D9%85%D8%AE%D8%A7%D9%84%D9%81%D8%A7%D8%AA-%D9%87%D9%88%D8%A7%D8%A1-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D8%AA%D8%AD%D8%A7%D8%B5%D8%B1-%D9%85%D8%AC%D9%85%D8%B9-%D9%83%D9%88%D9%84%D9%88%D8%B3%D9%88%D8%B3-2-%D8%A7%D9%84%D8%AA%D8%A7%D8%A8%D8%B9-%D9%84%D9%85%D8%A7%D8%B3%D9%83/) — RT Arabic｜中文：马斯克的 Colossus 2 综合体周围出现了新的空气不规则现象
+- [أربع طرق للوقاية من الإتفلونزا](https://rtarabic.com/health/1864811-%D8%A3%D8%B1%D8%A8%D8%B9-%D8%B7%D8%B1%D9%82-%D9%84%D9%84%D9%88%D9%82%D8%A7%D9%8A%D8%A9-%D9%85%D9%86-%D8%A7%D9%84%D8%A5%D8%AA%D9%81%D9%84%D9%88%D9%86%D8%B2%D8%A7/) — RT Arabic｜中文：预防流感的四种方法
 - [Argentinian court eases house arrest conditions for ex-President Kirchner](https://www.aljazeera.com/news/2026/12/18/argentinian-court-eases-house-arrest-conditions-for-ex-president-kirchner?traffic_source=rss) — Al Jazeera｜中文：阿根廷法院放宽前总统基什内尔的软禁条件
 - [House sinks $1.15 trillion NDAA for third time over Iran war, threatening Israel defense programs](https://www.jpost.com/american-politics/article-918615) — The Jerusalem Post｜中文：众议院因伊朗战争问题第三次否决1.15万亿美元的国防授权法案，威胁到以色列的国防计划
 
@@ -38,9 +38,9 @@
 
 ### 拉丁美洲
 
+- [¿Qué dice la nueva ley Epstein aprobada por el Congreso de EE.UU. y por qué Trump intentó bloquearla?](https://www.bbc.com/mundo/articles/c6jd770yndrmo?at_medium=RSS&at_campaign=rss) — BBC Mundo｜中文：美国国会批准的爱泼斯坦新法案有何规定？特朗普为何试图阻止？
 - [Las razones por las que Venezuela liderará el crecimiento económico en Sudamérica en 2026](https://actualidad-rt.com/actualidad/643376-razones-venezuela-liderarar-crecimiento-economico-suramerica?utm_source=rss&utm_medium=rss&utm_campaign=all) — RT en Español｜中文：委内瑞拉2026年引领南美洲经济增长的原因
 - [¿Por qué las exolunas podrían ser el nuevo lugar para buscar vida alienígena?](https://actualidad-rt.com/actualidad/643421-exolunas-nuevo-lugar-buscar-vida-alienigena?utm_source=rss&utm_medium=rss&utm_campaign=all) — RT en Español｜中文：为什么系外卫星可能是寻找外星生命的全新场所？
-- ["No los ves con la cabeza agachada": Comparten con RT detalles de la audiencia de Maduro y su esposa](https://actualidad-rt.com/actualidad/643425-ves-cabeza-agachada-comparten-rt?utm_source=rss&utm_medium=rss&utm_campaign=all) — RT en Español｜中文：“你不会看到他们低着头”：他们向RT透露了马杜罗及其妻子听证会的细节
 
 ### 南亚
 
@@ -50,21 +50,21 @@
 
 ### 东南亚
 
+- [LIVE UPDATES: Impeachment trial of Vice President Sara Duterte](https://www.rappler.com/philippines/vice-president-sara-duterte-impeachment-trial-updates-videos/) — Rappler｜中文：实时更新：对副总统莎拉·杜特尔特的弹劾审判
+- [Among Senate siblings, only Tulfo brothers voted alike in Sara Duterte trial](https://www.rappler.com/newsbreak/inside-track/how-senator-siblings-voted-sara-duterte-impeachment-trial/) — Rappler｜中文：在参议院兄弟姐妹中，只有图尔福兄弟在萨拉·杜特尔特审判中投票相同
 - [How the Sara Duterte camp took the guilty verdict](https://www.rappler.com/philippines/sara-duterte-camp-reaction-moves-impeachment-guilty-verdict/) — Rappler｜中文：萨拉·杜特尔特阵营如何做出有罪判决
-- [[Market Rider] Is the Philippines upskilling workers properly amid AI use?](https://www.rappler.com/business/market-rider-is-philippines-upskilling-workers-properly-amid-ai-use/) — Rappler｜中文：[Market Rider] 在人工智能应用的背景下，菲律宾是否正在妥善地提升劳动者的技能？
-- [Hong Kong finance elite snap up luxury homes after deal boom - The Straits Times](https://news.google.com/rss/articles/CBMinwFBVV95cUxPSHdWVnRyNnN2LWx4SzFyUm9CT3Fkc2NZLXFOYlpsNFVYX1NHa3RQVFJ5OG9oZDBGbEdNNW1RWEJJTXZPamdSOUNaeVB4ZXRybkNSdGtGVUN4YzdlWDNPVXBrYklmM21HUUs0dWZZQU1nbVp3UzRQeDBiRkptX3A4eGd4amg5V3RObzQza0gtMkpZaXVldTJHTlFaNTgyWUk?oc=5) — The Straits Times（Google News 聚合）｜中文：香港金融精英在交易热潮后抢购豪宅 - 海峡时报
 
 ### 俄罗斯与中亚
 
-- [Эксперт Матвиенко: спрос на ИИ-специалистов вырастет в промышленности и АПК](https://russiatoday.ru/russia/news/1724663-ekspert-ii-specialisty?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском｜中文：专家Matvienko：工业和农业对人工智能专家的需求将增长
-- [Украинская сторона направляет к Запорожью дополнительных операторов дронов](https://russiatoday.ru/ussr/news/1725059-perebroska-operatorov-dronov-zaporozhe?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском｜中文：乌克兰方面向扎波罗热增派无人机操作员
-- [В Приамурье пятерых осудили за незаконную добычу угля](https://tass.ru/proisshestviya/28430235) — ТАСС (TASS)｜中文：阿穆尔州五人因非法煤炭开采被定罪
+- [Детонация склада под Киевом уничтожила свыше 200 ракет и тонны взрывчатки](https://russiatoday.ru/ussr/news/1725058-vzryv-sklad-kiev-boepripasy?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском｜中文：基辅附近一座仓库的爆炸摧毁了 200 多枚导弹和数吨炸药
+- [Эксперт Смирнов: субсидии на детские кресла могут снизить нагрузку на таксистов](https://tass.ru/ekonomika/28430233) — ТАСС (TASS)｜中文：专家斯米尔诺夫：儿童座椅补贴可减轻出租车司机负担
+- [Более 50% опрошенных родителей считают безопасным зимнее катание с горок](https://tass.ru/obschestvo/28430259) — ТАСС (TASS)｜中文：超过 50% 的受访家长认为冬季滑梯安全
 
 ### 东亚
 
+- [More people leave US than arrive for first time in 72 years amid immigration crackdown](https://www.scmp.com/news/world/united-states-canada/article/3378555/more-people-leave-us-arrive-first-time-72-years-amid-immigration-crackdown) — South China Morning Post｜中文：移民镇压导致离开美国的人数超过抵达美国的人数，这是 72 年来首次
 - [North Korean hackers take record US$8 billion in crypto as AI fuels huge heists](https://www.scmp.com/week-asia/economics/article/3378540/north-korean-hackers-take-record-us8-billion-crypto-ai-fuels-huge-heists) — South China Morning Post｜中文：人工智能助长大规模抢劫，朝鲜黑客盗取创纪录的 80 亿美元加密货币
-- [(LEAD) S. Korea approves 2nd payment of US$7.6 bln for Texas energy project](https://en.yna.co.kr/view/AEN20261218006151320) — Yonhap News｜中文：(LEAD) 韩国批准德克萨斯州能源项目第二笔 76 亿美元付款
-- [삼성물산, 싱가포르서 1.9조원 규모 가스복합화력발전소 수주](https://www.chosun.com/economy/real_estate/2026/12/18/L5OR5QETIFE2JCKHBOA4PBFKDI/) — Chosun Ilbo｜中文：三星物产赢得新加坡燃气联合循环发电厂1.9万亿韩元订单
+- [Budget ministry, SK hynix join forces for carbon removal tech](https://en.yna.co.kr/view/AEN20261218006500320) — Yonhap News｜中文：预算部与SK海力士联手开发碳去除技术
 
 ### 欧洲
 
@@ -74,9 +74,9 @@
 
 ### 北美
 
+- [Japan raises rates to fresh 31-year high as core inflation surges to highest in a year](https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html) — CNBC World｜中文：日本加息至31年来新高，核心通胀飙升至一年来最高水平
+- [Massive pay-to-play scheme sold access to U.S. government secrets, feds allege - The Washington Post](https://news.google.com/rss/articles/CBMiygFBVV95cUxQcWs3aElEblpmMXRsenVneG1LZTVKVjZmMHVIVHFZRndyQ09JZV9IR1BnaU91LXZrcHdwT05wRVB2NzRldXFxbng3c1l2NmpoNHRVUjNVZTA0N2JXWjk0VGl6bWptWUQ1VWp4X01TMFVUa3ZmQkhSTThaX1BTOG1CODFlbFdBcW9tTExWSjgwUUlHNURsWDU2QU02V092YkF3TXFjVEM0SFlQSU5hbGtnMjJoVllMWFZaTUxkWnAxNXVzZVFPajE0Q1Rn?oc=5) — The Washington Post（Google News 聚合）｜中文：联邦政府称大规模付费游戏计划出售美国政府机密 - 《华盛顿邮报》
 - [How Congress voted on overriding Trump’s veto of Epstein bill - The Washington Post](https://news.google.com/rss/articles/CBMixAFBVV95cUxQNVlDU2RXcERiNFlnQTZwcnR1OEZiWTRFR0lxdENlaGtDMk9YZlVNUFMxbmttUFlWUU95MTZCZm9BNWZMdTVRMTh6d1dFX183OW9BR3VyY0Q4eVV2Tmd5Y2dBdF9OYUd1ekNqU1BjY2JEby1nUzBVRl9iY1JQc21qLTE2Ulltd3JqODRXOXgtVVI0V3NQSk5ueXlRMjZ5dXQxMzFybHNrdzVIQ3ZhdG5fQVY5VUloaGszY0kzaWlIQlotOVdF?oc=5) — The Washington Post（Google News 聚合）｜中文：国会如何投票推翻特朗普对爱泼斯坦法案的否决 - 华盛顿邮报
-- [Washington ramps up high-level planning for possible military operation in Cuba: report](https://www.foxnews.com/world/washington-ramps-high-level-planning-possible-military-operation-cuba-report) — Fox News World｜中文：据报道，华盛顿正在加紧制定针对可能在古巴开展军事行动的高级别计划
-- [Japan core inflation surges to highest in a year as markets brace for BOJ decision](https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html) — CNBC World｜中文：随着市场为日本央行的决定做好准备，日本核心通胀率飙升至一年来的最高水平
 
 ## 领域头条
 
@@ -88,8 +88,8 @@
 - [GOP-led Congress decisively overrides Trump’s veto on Epstein files bill - The Washington Post](https://news.google.com/rss/articles/CBMiswFBVV95cUxOVlc1YS15T1U5Z0w2dGZPaGg4cFpaWExtWmhuU3hqMzR2dzl1UnVwWTEzNThEZ3JPZHBjNHF0OGlYelNZbkdTYm1sV29CSDc4akpnUXlrLWFNelZ1dDZjUmhSN211LXlVS0NwLXVidDZDclZWNDBKalpMYi1WdEV4RndBV2w2MmxpenozMkYzOEpkUDcwZV9iYXlnc3c0ZHpPX2s2ZE56ZHVvZDI0WDVVcklNZw?oc=5) — The Washington Post（Google News 聚合）｜中文：共和党主导的国会果断否决特朗普对爱泼斯坦档案法案的否决——《华盛顿邮报》
 - [US Congress overrides Trump’s Epstein veto in show of bipartisan defiance](https://www.scmp.com/news/world/united-states-canada/article/3378527/us-congress-overrides-epstein-bill-veto-rebuke-trump) — South China Morning Post｜中文：美国国会否决特朗普对“爱泼斯坦法案”的否决，显示出两党共同的藐视态度
 - [Trump says he has 'nothing to hide' as US Congress overturns his Epstein files veto](https://timesofindia.indiatimes.com/world/us/trump-says-he-has-nothing-to-hide-as-us-congress-overturns-his-epstein-files-veto/articleshow/136836051.cms) — Times of India｜中文：特朗普表示他“没什么好隐瞒的”，此前美国国会推翻了他对爱泼斯坦档案的否决
-- [Kyiv slams Trump's Ukraine wartime election demands, dares 'dictator Putin' to go first](https://www.foxnews.com/world/kyiv-slams-trumps-ukraine-wartime-election-demands-dares-dictator-putin-go-first) — Fox News World｜中文：基辅抨击特朗普对乌克兰战时选举的要求，并向“独裁者普京”喊话，让他先行动
 - [Sara Duterte, Philippine Vice President, Is Convicted in Impeachment Vote](https://www.nytimes.com/2026/12/17/world/asia/philippines-sara-duterte-vice-president-impeachment-vote.html) — New York Times World｜中文：菲律宾副总统萨拉·杜特尔特在弹劾投票中被定罪
+- [Senate votes to oust Philippine VP Duterte](https://www.bangkokpost.com/world/3374171/senate-votes-to-oust-philippine-vp-duterte) — Bangkok Post｜中文：参议院投票罢免菲律宾副总统杜特尔特
 
 ### 经济
 
@@ -99,8 +99,8 @@
 - [Iran war live: Eight oil tankers hit in Hormuz in record single-day toll](https://www.aljazeera.com/news/liveblog/2026/12/18/iran-war-live-eight-oil-tankers-hit-in-hormuz-in-record-single-day-toll?traffic_source=rss) — Al Jazeera｜中文：伊朗战争直播：霍尔木兹海峡一天内有八艘油轮遇袭，创下单日遇袭艘数纪录
 - [Musk, SpaceX sued over claims Grok's advice pushed a man into gambling debt, suicide](https://www.channelnewsasia.com/business/musk-spacex-sued-over-claims-groks-advice-pushed-man-gambling-debt-suicide-6724091) — CNA (Channel NewsAsia)｜中文：马斯克、SpaceX因Grok的建议导致一名男子背上赌债并自杀而被起诉
 - [Oil prices rise as Middle East tanker attacks revive supply concerns](https://www.channelnewsasia.com/business/oil-prices-rise-middle-east-tanker-attacks-revive-supply-concerns-6721801) — CNA (Channel NewsAsia)｜中文：中东油轮遇袭令供应担忧再起，油价上涨
+- [海南自贸港封关一年见成效 “零关税”综合享惠货值同比增34.2%](https://www.chinanews.com.cn/cj/2026/12-18/10750866.shtml) — 中国新闻网
 - [European Central Bank raises rates by a quarter point to contain inflation intensified by Iran war - AP News](https://news.google.com/rss/articles/CBMioAFBVV95cUxQT1F4VnZfU0pCOUJNcnMxb2NmY0x2MkliZzdsSWEyajdDNlJ2NnZPdEpRbEd0Q01Dazdfb0REN3JhbTljSVJzV2lBeHJkaFoxT0xDNTdwTmpzcGdRSS1waWpVY2FYdlJHQXBOaDJPdmRxR3RfUUQ4NXlGMWZ2Nm1VNk5xNG1MLUdlRWZRWXAzeW5wMHVHWjM3enEySGxzN0tU?oc=5) — AP（Google News 聚合）｜中文：欧洲央行将利率上调25个基点，以遏制因伊朗战争而加剧的通胀——美联社新闻
-- [G20 leaders diverge from Trump, US and China discuss trade - The Jakarta Post](https://news.google.com/rss/articles/CBMiqAFBVV95cUxQVndqVERrTW9NZDFSaGgtRkMtOWt1QVFvZjVvLXZZdlFZMzhkcEhmdkdFZkk3X05zTDV3eVFva2oxZ2tuM3dRODItWHIyemE2ZkVjcVljbDYzQndlRElONlM5Z2xWdVlNUFR5YXBKYXJsaUF3Y2FKTkpGVlN3bmVjTVRqQUo2dE9pdGVTUlc2T2NCVjdybU5NdVR4ekRhRy1ZSzBLOWRnSDI?oc=5) — The Jakarta Post（Google News 聚合）｜中文：G20领导人与特朗普意见分歧，美国和中国讨论贸易问题——《雅加达邮报》
 
 ### 军事
 
@@ -126,11 +126,11 @@
 
 ## 专题
 
-- [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 419 篇报道，59 个来源
+- [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 418 篇报道，60 个来源
 - [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 519 篇报道，50 个来源
-- [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 314 篇报道，45 个来源
-- [G20 峰会](https://zuoleijiang.github.io/news/a/topics/g20.html) — 224 篇报道，47 个来源
-- [自动发现：联合国](https://zuoleijiang.github.io/news/a/topics/auto-un.html) — 387 篇报道，39 个来源
+- [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 312 篇报道，45 个来源
+- [G20 峰会](https://zuoleijiang.github.io/news/a/topics/g20.html) — 230 篇报道，46 个来源
+- [自动发现：联合国](https://zuoleijiang.github.io/news/a/topics/auto-un.html) — 386 篇报道，39 个来源
 
 ## 关注事件
 
