@@ -1495,21 +1495,22 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
                  '名称为规则或已缓存的 LLM 辅助结果，不代表已确认事实。</div>')
     parts.append('</div>')
 
-    # 个人关注事件流（关注事件 + 关注专题下的事件）
-    ev_by_id = {e["id"]: e for e in events}
-    followed_topics = [t for t in topics if t.get("followed")]
-    ft_events, seen_ft = [], set()
-    for tp in followed_topics:
-        for eid in tp.get("event_ids") or []:
-            if eid in ev_by_id and eid not in seen_ft:
-                seen_ft.add(eid)
-                ft_events.append(ev_by_id[eid])
-    ft_events.sort(key=lambda e: e.get("heat") or 0, reverse=True)
-    parts.append('<div class="section-head"><h2 id="follows">个人关注事件流</h2>'
-                 '<span class="sub">手动关注的事件与专题动态</span></div>')
+    # 关注事件与关注专题分开显示：专题只作为专题展示，不展开成事件列表
+    from .common import db as _follow_db
+    active_follow_topics = [t for t in topics if t.get("followed")]
+    try:
+        _known_topics = {t.get("id") for t in active_follow_topics}
+        for _r in _follow_db().execute(
+                "SELECT topic_id, name, created FROM followed_topics WHERE active != 0 ORDER BY id").fetchall():
+            if _r["topic_id"] not in _known_topics:
+                active_follow_topics.append({"id": _r["topic_id"], "name": _r["name"], "followed": True})
+    except Exception:  # noqa: BLE001
+        pass
+    parts.append('<div class="section-head"><h2 id="follows">关注的事件</h2>'
+                 '<span class="sub">单独关注的事件</span></div>')
     parts.append('<div class="stream-card">')
-    if not follows and not ft_events:
-        parts.append('<div class="empty">还没有关注事件。打开任意事件页，点击“关注此事件”即可。</div>')
+    if not follows:
+        parts.append('<div class="empty">还没有关注事件。打开任意事件页，点击“关注事件”即可。</div>')
     for fo in follows:
         src_sum = _follow_source_summary(fo.get("id"), sources)
         src_line = f'来源：{esc(src_sum)} · ' if src_sum else ""
@@ -1519,18 +1520,22 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
             f'{_zh_line(fo.get("title_zh"))}'
             f'<div class="m">{src_line}{fo.get("n_articles", 0)} 篇 · {fo.get("n_langs", 0)} 种语言 · '
             f'{fo.get("n_sources", 0)} 个来源 · 刷新 {esc(_fmt_local(fo.get("last_refresh")))}</div></a>')
-    if ft_events:
-        parts.append('<h3 style="margin:14px 0 4px;padding-top:6px;border-top:1px solid #e2e8f0">'
-                     '关注专题的新近事件</h3>')
-        for ev in ft_events[:8]:
-            src_sum = _event_source_summary(ev, sources)
-            src_line = f'来源：{esc(src_sum)} · ' if src_sum else ""
-            parts.append(
-                f'<a class="ev" href="events/{esc(ev["id"])}.html">'
-                f'<div><span class="rank">◆</span><span class="t">{esc(ev.get("title"), 150)}</span></div>'
-                f'{_zh_line(ev.get("title_zh"))}'
-                f'<div class="m">{src_line}{ev.get("n_sources", 0)} 个出版方 · {ev.get("n_articles", 0)} 篇 · '
-                f'热度 {float(ev.get("heat") or 0):.2f}</div></a>')
+    parts.append('</div>')
+
+    parts.append('<div class="section-head"><h2 id="followed-topics">关注的专题</h2>'
+                 '<span class="sub">专题关注单独展示，不展开为事件列表</span></div>')
+    parts.append('<div class="stream-card">')
+    if not active_follow_topics:
+        parts.append('<div class="empty">还没有关注专题。打开任意专题页，点击“关注专题”即可。</div>')
+    for tp in active_follow_topics:
+        tid = tp.get("id")
+        tname = tp.get("name") or tid
+        tmeta = (f'{tp.get("n_events", 0)} 个事件 · {tp.get("n_articles", 0)} 篇报道 · '
+                 f'{tp.get("n_sources", 0)} 个来源') if tp.get("n_events") is not None else "已关注专题"
+        parts.append(
+            f'<a class="ev" href="topics/{esc(tid)}.html">'
+            f'<div><span class="rank">◆</span><span class="t">{esc(tname, 150)}</span></div>'
+            f'<div class="m">{esc(tmeta)} · 已关注</div></a>')
     parts.append('</div>')
 
     # 历史关注：来自云端 inactive 记录；删除按钮只在浏览器 localStorage 隐藏，不动云端与归档
@@ -1547,10 +1552,11 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
     except Exception:  # noqa: BLE001
         pass
     parts.append('<div class="section-head"><h2 id="history">历史关注</h2>'
-                 '<span class="sub">已取消的事件与专题；删除仅隐藏本浏览器记录，不影响归档</span></div>')
-    parts.append('<div class="history-card" id="history-list">')
-    if not history_events and not history_topics:
-        parts.append('<div class="empty">暂无历史关注。</div>')
+                 '<span class="sub">已取消的事件与专题分别保留；删除仅隐藏本浏览器记录，不影响归档</span></div>')
+    parts.append('<h3>历史关注事件</h3>')
+    parts.append('<div class="history-card" id="history-events-list">')
+    if not history_events:
+        parts.append('<div class="empty">暂无历史关注事件。</div>')
     for fo in history_events:
         parts.append(
             f'<div class="history-item" data-history-event="{esc(str(fo["id"]))}">'
@@ -1558,6 +1564,11 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
             f'<div class="history-meta">已取消 · {esc(_fmt_local(fo.get("unfollowed_at")))}</div></div>'
             f'<button type="button" class="history-hide" data-history-hide="event" '
             f'data-history-id="{esc(str(fo["id"]))}">删除记录</button></div>')
+    parts.append('</div>')
+    parts.append('<h3>历史关注专题</h3>')
+    parts.append('<div class="history-card" id="history-topics-list">')
+    if not history_topics:
+        parts.append('<div class="empty">暂无历史关注专题。</div>')
     for ht in history_topics:
         parts.append(
             f'<div class="history-item" data-history-topic="{esc(ht.get("topic_id"))}">'
@@ -1579,10 +1590,13 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
     document.querySelectorAll('[data-history-topic]').forEach(function(el){
       if(hidden.topics.indexOf(el.getAttribute('data-history-topic'))>=0) el.style.display='none';
     });
-    var card=document.getElementById('history-list');
-    if(card && !Array.prototype.some.call(card.querySelectorAll('.history-item'),function(x){return x.style.display!=='none';})){
-      if(!card.querySelector('.empty')) card.insertAdjacentHTML('beforeend','<div class="empty">暂无历史关注（已在本浏览器隐藏）。</div>');
-    }
+    ['history-events-list','history-topics-list'].forEach(function(cid){
+      var card=document.getElementById(cid);
+      if(card && !Array.prototype.some.call(card.querySelectorAll('.history-item'),function(x){return x.style.display!=='none';})){
+        var msg=cid==='history-events-list'?'暂无历史关注事件（已在本浏览器隐藏）。':'暂无历史关注专题（已在本浏览器隐藏）。';
+        if(!card.querySelector('.empty')) card.insertAdjacentHTML('beforeend','<div class="empty">'+msg+'</div>');
+      }
+    });
   }
   document.querySelectorAll('[data-history-hide]').forEach(function(btn){
     btn.addEventListener('click',function(){
