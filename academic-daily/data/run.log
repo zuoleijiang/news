@@ -1642,3 +1642,7 @@
 [2026-12-18 01:53:51] lilab push-only: True
 [2026-12-18 01:53:52] feishu[zhang-test] push ok
 [2026-12-18 01:53:52] zhang push-only: True
+[2026-12-18 01:59:06] feishu[test] push ok
+[2026-12-18 01:59:06] lilab push-only: True
+[2026-12-18 01:59:06] zhang test feishu skipped: no new articles
+[2026-12-18 01:59:06] zhang push-only: False
