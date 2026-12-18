@@ -2144,11 +2144,11 @@ def render_follow(f: dict, articles: list, sources: dict) -> str:
 
     active = (f.get("active", 1) or 0) != 0
     unfollow = _github_unfollow_url(f["id"]) if active else ""
-    refresh = _github_refresh_url(f["id"]) if active else ""
+    refresh = _github_action_url("update-event", f.get("seed_event_id")) if active and f.get("seed_event_id") else ""
     refresh_html = (
-        f'<button class="follow-btn" data-action="refresh" data-id="{f["id"]}">事件更新</button>'
-        f'<span class="follow-note">一键抓取最新报道并重新分析；完成后页面自动刷新</span>'
-        + (f' <a class="follow-fallback" href="{esc(refresh)}" target="_blank" rel="noopener">无法直连？GitHub 提交</a>'
+        f'<button class="follow-btn" data-action="update-event" data-id="{esc(f.get("seed_event_id"))}">事件更新</button>'
+        f'<span class="follow-note">一次完成抓取、聚合和 AI 分析；完成后刷新查看</span>'
+        + (f' <a class="follow-fallback" href="{esc(refresh)}" target="_blank" rel="noopener">无需 Token：GitHub 提交</a>'
            if refresh else "")
         if refresh else ""
     )

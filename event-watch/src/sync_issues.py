@@ -99,12 +99,32 @@ def sync() -> int:
             if not mhex:
                 msg = "缺少事件 ID，无法更新。"
             else:
+                eid = mhex.group(0).lower()
+                row = conn.execute(
+                    "SELECT id, active FROM followed_events WHERE seed_event_id = ? AND active != 0",
+                    (eid,)).fetchone()
                 try:
-                    res = follow.update_event(conn, mhex.group(0).lower(), days=2)
-                    if res.get("ok"):
-                        msg = f"事件更新完成：新增抓取 {res.get('fetched', 0)} 篇报道，当前事件 {res.get('events', 0)} 个。"
+                    if row:
+                        # 关注中的事件：一次“事件更新”同时刷新关注聚合并重新生成 AI 分析
+                        added = follow.refresh(conn, row["id"], days=7, fetch_latest=True)
+                        ai_ok, ai_err = True, ""
+                        try:
+                            from . import analyze as analyze_mod
+                            analyze_mod.analyze_follow(conn, row["id"])
+                        except Exception as e:  # noqa: BLE001
+                            ai_ok, ai_err = False, str(e)
+                            log(f"update-event analyze failed #{row['id']}: {e}")
+                        if ai_ok:
+                            msg = f"事件更新完成：新增 {added} 篇关注报道，已重新生成 AI 分析。"
+                        else:
+                            msg = f"事件内容已更新：新增 {added} 篇报道，但 AI 分析生成失败（{ai_err[:80]}）。"
                     else:
-                        msg = f"事件更新失败：{res.get('error') or '未知错误'}"
+                        # 未关注事件：仍然可以独立更新内容，不需要关注记录
+                        res = follow.update_event(conn, eid, days=2)
+                        if res.get("ok"):
+                            msg = f"事件更新完成：新增抓取 {res.get('fetched', 0)} 篇报道，当前事件 {res.get('events', 0)} 个。"
+                        else:
+                            msg = f"事件更新失败：{res.get('error') or '未知错误'}"
                 except Exception as e:  # noqa: BLE001
                     msg = f"事件更新失败：{e}"
         elif low.startswith("[refresh]"):
