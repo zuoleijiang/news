@@ -243,6 +243,20 @@ def _select_push_items(selected: list) -> list:
     return priority[:15]
 
 
+def _latest_pub_items(selected: list) -> list:
+    """只选择当日（若源数据还没有当天日期，则取本批最新发布日期）的论文。"""
+    today = now_cn().strftime("%Y-%m-%d")
+    dated = []
+    for r in selected:
+        d = (r.get("pub_date") or "").strip()[:10]
+        if len(d) == 10 and d <= today:
+            dated.append((r, d))
+    if not dated:
+        return []
+    latest = max(d for _, d in dated)
+    return [r for r, d in dated if d == latest]
+
+
 def _push_seen_path():
     return ROOT / "data" / "push_seen.json"
 
@@ -410,6 +424,10 @@ def send_zhang(selected: list, stats: dict, day: str | None = None) -> bool:
             log("zhang test feishu skipped: empty webhook")
             return False
         scope = "zhang_test"
+        selected = _latest_pub_items(selected)
+        if not selected:
+            log("zhang test feishu skipped: no latest-date articles")
+            return False
         inc = _filter_incremental(selected, scope)
         if not inc:
             log("zhang test feishu skipped: no new articles")
@@ -432,6 +450,10 @@ def send_zhang(selected: list, stats: dict, day: str | None = None) -> bool:
         return False
     keyword = os.environ.get("AD_FEISHU_ZHANG_KEYWORD", "zhanglab学术日报").strip()
     scope = "zhang_stable"
+    selected = _latest_pub_items(selected)
+    if not selected:
+        log("zhang stable feishu skipped: no latest-date articles")
+        return False
     inc = _filter_incremental(selected, scope)
     if not inc:
         log("zhang stable feishu skipped: no new articles")
@@ -500,6 +522,10 @@ def send(selected: list, stats: dict, news_items: list | None = None) -> bool:
         if _target_mode() != "test" and not _daily_push_allowed("lilab_daily"):
             return False
         scope = "lilab_test" if _target_mode() == "test" else "lilab_stable"
+        selected = _latest_pub_items(selected)
+        if not selected:
+            log("lilab feishu skipped: no latest-date articles")
+            return False
         push_selected = _filter_incremental(selected, scope)
         if not push_selected:
             log("lilab feishu skipped: no new articles")

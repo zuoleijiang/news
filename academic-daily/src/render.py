@@ -380,6 +380,8 @@ def render(selected: list, stats: dict, *, day: str | None = None,
         ]
         for di, (dkey, dlabel) in enumerate(DOMAINS):
             items = [r for r in items_all if (r.get("domain") or DOMAINS[0][0]) == dkey]
+            items.sort(key=lambda r: ((r.get("pub_date") or "")[:10],
+                                      float(r.get("score") or 0)), reverse=True)
             out.append(f'<div class="dpane{" active" if di == 0 else ""}" data-group="{group}" data-d="{dkey}">')
             out.append(f'<h2>{dlabel}</h2>')
             if items:

@@ -6,7 +6,7 @@ import json
 import os
 import re
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from . import ai
 from .common import OUT, load_journals, log, now_cn
@@ -99,12 +99,12 @@ def main():
     for domain, terms, lim in (("W1", WORM_TERMS, 200), ("W2", STRESS_TERMS, 150), ("W3", TERMS_B1, 150)):
         for preprints in (False, True):
             try:
-                records += fetch_europepmc(days=5, limit=min(lim, 120) if preprints else lim,
+                records += fetch_europepmc(days=3, limit=min(lim, 120) if preprints else lim,
                                            terms=terms, domain=domain, preprints_only=preprints)
             except Exception as e:  # noqa: BLE001
                 log(f"celegans epmc {domain} failed: {e}")
         try:
-            records += fetch_pubmed(days=5, limit=80, terms=terms, domain=domain)
+            records += fetch_pubmed(days=3, limit=80, terms=terms, domain=domain)
         except Exception as e:  # noqa: BLE001
             log(f"celegans pubmed {domain} failed: {e}")
 
@@ -112,8 +112,15 @@ def main():
         "dropped_no_anchor", "dropped_no_match", "dropped_admission", "dropped_insitu")}, {
         "received": len(records), "kept": 0, "selected": 0,
         "dropped_no_anchor": 0, "dropped_no_match": 0, "dropped_admission": 0, "dropped_insitu": 0}
+    today = now_cn().strftime("%Y-%m-%d")
+    cutoff_3 = (now_cn() - timedelta(days=2)).strftime("%Y-%m-%d")
+
+    def _pub_in_window(rec):
+        d = (rec.get("pub_date") or "").strip()[:10]
+        return bool(re.match(r"^\d{4}-\d{2}-\d{2}$", d)) and cutoff_3 <= d <= today
+
     for domain in ("W1", "W2", "W3"):
-        drows = [r for r in records if r.get("domain") == domain]
+        drows = [r for r in records if r.get("domain") == domain and _pub_in_window(r)]
         if not drows:
             continue
         sel, st, det = _screen(drows, domain)
@@ -137,6 +144,12 @@ def main():
         picked.append(rec)
     selected = picked
     stats_all["selected"] = len(selected)
+    _worder = {"W1": 3, "W2": 2, "W3": 1}
+    selected.sort(key=lambda r: (
+        _worder.get(r.get("domain"), 0),
+        (r.get("pub_date") or "")[:10],
+        float(r.get("score") or 0),
+    ), reverse=True)
     details["selected"] = [_brief(r, r.get("domain") or "", r.get("priority") or "") for r in selected]
     try:
         ai.enrich(selected, limit=50)

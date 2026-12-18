@@ -2,12 +2,13 @@
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 import traceback
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from . import ai, push
-from .common import db, fingerprint, log
+from .common import db, fingerprint, log, now_cn
 from .fetch import (TERMS_B1, TERMS_B2, TERMS_B3, TERMS_B4, TERMS_B5, fetch_arxiv,
                    fetch_europepmc, fetch_pubmed)
 from .news import fetch_news
@@ -17,7 +18,7 @@ from .screen import _brief, persist, screen
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="学术日报（B3 冷冻电镜）")
-    ap.add_argument("--days", type=int, default=5, help="Europe PMC 回看天数")
+    ap.add_argument("--days", type=int, default=3, help="非休眠领域最多回看天数")
     ap.add_argument("--top", type=int, default=8, help="入选条数上限")
     ap.add_argument("--limit", type=int, default=300, help="Europe PMC 最多抓取条数")
     ap.add_argument("--no-arxiv", action="store_true", help="跳过 arXiv")
@@ -36,7 +37,7 @@ def main(argv=None) -> int:
                                ("B2", TERMS_B2, 180),
                                ("B4", TERMS_B4, 160),
                                ("B5", TERMS_B5, 600)):
-        days = 30 if domain == "B5" else args.days
+        days = 30 if domain == "B5" else min(args.days, 3)
         pre_lim = 300 if domain == "B5" else min(lim, 120)
         pub_lim = 300 if domain == "B5" else 120
         try:
@@ -63,8 +64,19 @@ def main(argv=None) -> int:
     details = {k: [] for k in ("received", "kept", "selected", "dropped_no_anchor",
                                "dropped_no_match", "dropped_admission", "dropped_insitu")}
     per_stats = {}
+    today = now_cn().strftime("%Y-%m-%d")
+    cutoff_b5 = (now_cn() - timedelta(days=29)).strftime("%Y-%m-%d")
+    cutoff_3 = (now_cn() - timedelta(days=2)).strftime("%Y-%m-%d")
+
+    def _pub_in_window(rec, cutoff):
+        d = (rec.get("pub_date") or "").strip()[:10]
+        if not re.match(r"^\d{4}-\d{2}-\d{2}$", d):
+            return False
+        return cutoff <= d <= today
+
     for domain in ("B1", "B2", "B3", "B4", "B5"):
-        drows = [r for r in records if r.get("domain") == domain]
+        cutoff = cutoff_b5 if domain == "B5" else cutoff_3
+        drows = [r for r in records if r.get("domain") == domain and _pub_in_window(r, cutoff)]
         if not drows:
             continue
         sel, st = screen(drows, domain=domain, top_n=1000 if domain == "B5" else args.top)
@@ -112,8 +124,15 @@ def main(argv=None) -> int:
             continue
         seen_ids.add(id(r))
         deduped.append(r)
-    deduped.sort(key=lambda r: (("B5", "B4", "B1", "B3", "B2").index(r.get("domain")) if r.get("domain") in ("B5", "B4", "B1", "B3", "B2") else 9,
-                                -float(r.get("score") or 0)))
+    # B5 展示 30 天、其它领域展示最近 3 天；每个领域都按发表日期从新到旧排序。
+    deduped = [r for r in deduped
+               if _pub_in_window(r, cutoff_b5 if r.get("domain") == "B5" else cutoff_3)]
+    _domain_order = {"B5": 5, "B4": 4, "B1": 3, "B3": 2, "B2": 1}
+    deduped.sort(key=lambda r: (
+        _domain_order.get(r.get("domain"), 0),
+        (r.get("pub_date") or "")[:10],
+        float(r.get("score") or 0),
+    ), reverse=True)
     stats["dropped_cross_domain_dup"] = len(selected) - len(deduped)
     selected = deduped
     stats["selected"] = len(selected)
