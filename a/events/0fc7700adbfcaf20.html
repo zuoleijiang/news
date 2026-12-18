@@ -479,7 +479,7 @@ render();})();</script><div id="gh-modal" class="gh-modal" hidden>
       var termsEl = document.getElementById('new-topic-terms');
       var name = (nameEl && nameEl.value || '').trim();
       var terms = (termsEl && termsEl.value || '').trim();
-      if (!name || !terms) { status('请填写专题名称和关键词', '#b45309'); return; }
+      if (!name) { status('请填写专题名称', '#b45309'); return; }
       issueTitle = '[topic-add] ' + name;
       issueBody = 'terms: ' + terms;
     } else {

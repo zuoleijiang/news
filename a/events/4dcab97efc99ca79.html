@@ -479,7 +479,7 @@ render();})();</script><div id="gh-modal" class="gh-modal" hidden>
       var termsEl = document.getElementById('new-topic-terms');
       var name = (nameEl && nameEl.value || '').trim();
       var terms = (termsEl && termsEl.value || '').trim();
-      if (!name || !terms) { status('请填写专题名称和关键词', '#b45309'); return; }
+      if (!name) { status('请填写专题名称', '#b45309'); return; }
       issueTitle = '[topic-add] ' + name;
       issueBody = 'terms: ' + terms;
     } else {
@@ -493,7 +493,7 @@ render();})();</script><div id="gh-modal" class="gh-modal" hidden>
     var orig = {action: action, text: btn.textContent, cls: btn.className};
     busy = true;
     btn.disabled = true;
-    var pendingMsg = {'follow':'正在提交关注…','unfollow':'正在提交取消关注…','follow-topic':'正在提交关注专题…','unfollow-topic':'正在提交取消关注专题…','topic-add':'正在创建专题…','topic-remove':'正在停用专题…','refresh':'正在提交事件更新…','update-event':'正在更新事件…'}[action] || '正在提交…';
+    var pendingMsg = {'follow':'正在提交关注…','unfollow':'正在提交取消关注…','follow-topic':'正在提交关注专题…','unfollow-topic':'正在提交取消关注专题…','topic-add':'正在创建专题…','topic-remove':'正在停用专题…','refresh':'正在提交事件更新…','update-event':'正在更新事件…','update-topic':'正在更新专题…'}[action] || '正在提交…';
     // 先给即时的关注状态反馈；若云端提交失败，catch 中回滚。
     if (action === 'follow-topic') {
       btn.dataset.action = 'unfollow-topic'; btn.textContent = '取消关注专题'; btn.className = 'follow-btn ghost topic-follow-btn';
@@ -506,6 +506,7 @@ render();})();</script><div id="gh-modal" class="gh-modal" hidden>
       else if (action === 'unfollow') btn.textContent = '已取消关注（处理中…）';
       else if (action === 'refresh') btn.textContent = '更新中…';
       else if (action === 'update-event') btn.textContent = '事件更新中…';
+      else if (action === 'update-topic') btn.textContent = '专题更新中…';
       else if (action === 'topic-remove') btn.textContent = '停用中…';
       status(pendingMsg);
     }
@@ -539,6 +540,7 @@ render();})();</script><div id="gh-modal" class="gh-modal" hidden>
         else if (action === 'unfollow') btn.textContent = '已取消关注（刷新查看）';
         else if (action === 'refresh') btn.textContent = '已更新（刷新查看）';
         else if (action === 'update-event') btn.textContent = '已更新（刷新查看）';
+        else if (action === 'update-topic') btn.textContent = '已更新（刷新查看）';
         else if (action === 'topic-remove') btn.textContent = '已停用（刷新查看）';
         else if (action === 'topic-add') btn.textContent = '已提交创建';
       }
@@ -568,7 +570,7 @@ render();})();</script><div id="gh-modal" class="gh-modal" hidden>
     var p = readPending();
     if (p && p.num && (Date.now() - (p.ts || 0)) < 600000) {
       var a = String(p.key || '').split('|')[0];
-      var names = {'follow':'关注事件','unfollow':'取消关注事件','follow-topic':'关注专题','unfollow-topic':'取消关注专题','update-event':'更新事件','refresh':'更新事件','topic-add':'创建专题','topic-remove':'停用专题'};
+      var names = {'follow':'关注事件','unfollow':'取消关注事件','follow-topic':'关注专题','unfollow-topic':'取消关注专题','update-event':'更新事件','update-topic':'更新专题','refresh':'更新事件','topic-add':'创建专题','topic-remove':'停用专题'};
       status('云端处理中：' + (names[a] || '关注操作') + '（issue #' + p.num + '）…完成后刷新查看', '#b45309');
     }
   })();
