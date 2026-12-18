@@ -1,0 +1,76 @@
+name: daily-b-push
+
+on:
+  schedule:
+    - cron: '30 0 * * *'
+    - cron: '45 0 * * *'
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+    inputs:
+      test_push:
+        description: 'true = use test channel'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-b-push-only
+  cancel-in-progress: false
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install push dependencies
+        run: pip install requests PyYAML
+      - name: Prepare env
+        run: |
+          cat > github.env <<EOF
+          GITHUB_USER=${{ github.repository_owner }}
+          GITHUB_REPO=${{ github.event.repository.name }}
+          GITHUB_TOKEN=${{ secrets.GITHUB_TOKEN }}
+          GITHUB_BRANCH=main
+          SITE_BASE=https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+          EOF
+      - name: Wait for daily JSON
+        run: |
+          DAY=$(TZ=Asia/Shanghai date +%F)
+          for i in $(seq 1 60); do
+            if [ -f "academic-daily/data/out/$DAY.json" ] && [ -f "academic-daily/data/out/celegans-$DAY.json" ]; then
+              echo "daily JSON ready for $DAY"
+              exit 0
+            fi
+            echo "waiting for daily JSON $DAY ($i/60)"
+            sleep 60
+            git fetch origin main
+            git reset --hard origin/main
+          done
+          echo "daily JSON still missing after wait"
+          exit 1
+      - name: Push B daily only
+        env:
+          AD_FEISHU_WEBHOOK: ${{ secrets.AD_FEISHU_WEBHOOK }}
+          AD_FEISHU_SECRET: ${{ secrets.AD_FEISHU_SECRET }}
+          AD_FEISHU_WEBHOOK_STABLE: ${{ secrets.AD_FEISHU_WEBHOOK_STABLE }}
+          AD_FEISHU_SECRET_STABLE: ${{ secrets.AD_FEISHU_SECRET_STABLE }}
+          AD_FEISHU_WEBHOOK_ZHANG_STABLE: ${{ secrets.AD_FEISHU_WEBHOOK_ZHANG_STABLE }}
+          AD_FEISHU_SECRET_ZHANG_STABLE: ${{ secrets.AD_FEISHU_SECRET_ZHANG_STABLE }}
+          AD_PUSH_TARGET: ${{ inputs.test_push == 'true' && 'test' || 'stable' }}
+          AD_ALLOW_STABLE_PUSH: "1"
+        run: |
+          cd academic-daily
+          python -m src.push_daily
+      - name: Commit push state
+        run: |
+          git config user.name "cloud-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "daily b push state"
+          git pull --rebase origin main || true
+          git push
