@@ -1,6 +1,6 @@
 # 事件观察台
 
-> 更新时间：2026-12-18 11:30（北京时间）｜文章 16217 · 事件 7576 · 来源 118 · 社区 200
+> 更新时间：2026-12-18 11:34（北京时间）｜文章 16243 · 事件 7574 · 来源 118 · 社区 200
 
 事件观察台是一个独立的全球热点观察项目：按标题相似度聚合多源新闻事件，并提供全事件地图、媒体/社区热点、全球头条、政治/经济/军事/外交领域头条、专题和关注事件流。
 
@@ -26,9 +26,9 @@
 
 ### 中东与北非
 
+- [رئيس "أنثروبيك" يقارن نموذج الذكاء الاصطناعي "كلود" بالكلاب الأليفة](https://rtarabic.com/technology/1865040-%D8%B1%D8%A6%D9%8A%D8%B3-%D8%A3%D9%86%D8%AB%D8%B1%D9%88%D8%A8%D9%8A%D9%83-%D9%8A%D9%82%D8%A7%D8%B1%D9%86-%D9%86%D9%85%D9%88%D8%B0%D8%AC-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%83%D9%84%D9%88%D8%AF-%D8%A8%D8%A7%D9%84%D9%83%D9%84%D8%A7%D8%A8-%D8%A7%D9%84%D8%A3%D9%84%D9%8A%D9%81%D8%A9/) — RT Arabic｜中文：Anthropic总裁将人工智能模型“克劳德”比作宠物狗
 - [After flydubai attack, transportation minister strips ministry of foreign flight security role](https://www.jpost.com/israel-news/article-918619) — The Jerusalem Post｜中文：迪拜航空袭击事件后，交通部长剥夺了外国航班安全部的职责
 - [Australia's Bondi Beach inquiry says attack may not have been preventable](https://www.jpost.com/diaspora/antisemitism/article-918622) — The Jerusalem Post｜中文：澳大利亚邦迪海滩调查称袭击可能无法预防
-- [Argentinian court eases house arrest conditions for ex-President Kirchner](https://www.aljazeera.com/news/2026/12/18/argentinian-court-eases-house-arrest-conditions-for-ex-president-kirchner?traffic_source=rss) — Al Jazeera｜中文：阿根廷法院放宽前总统基什内尔的软禁条件
 
 ### 撒哈拉以南非洲
 
@@ -56,9 +56,9 @@
 
 ### 俄罗斯与中亚
 
-- [В Хабаровском крае выросло число законодательных инициатив от муниципалитетов](https://tass.ru/obschestvo/28430283) — ТАСС (TASS)｜中文：哈巴罗夫斯克边疆区市政府的立法举措数量有所增加
-- [Декабрьские осадки начали восполнять многомесячный дефицит влаги в Москве](https://tass.ru/obschestvo/28430287) — ТАСС (TASS)｜中文：12月降水开始弥补莫斯科长达数月的水分不足
-- [В ГД объяснили, могут ли коллекторы взыскивать долги за ЖКХ](https://tass.ru/obschestvo/28430291) — ТАСС (TASS)｜中文：国家杜马解释追债人是否可以追收住房和公共服务债务
+- [The Economist выбрал Венгрию страной 2026 года](https://russiatoday.ru/world/news/1725061-vengriya-strana-goda-reformy?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском｜中文：《经济学人》选择匈牙利作为 2026 年国家
+- [Законодательная дума Хабаровского края в 2026 году приняла 82 закона](https://tass.ru/obschestvo/28430289) — ТАСС (TASS)｜中文：哈巴罗夫斯克边疆区立法杜马2026年通过82项法律
+- [Военные США заявили об ударе по катеру в Карибском море](https://tass.ru/mezhdunarodnaya-panorama/28430297) — ТАСС (TASS)｜中文：美军宣布袭击加勒比海一艘船只
 
 ### 东亚
 
@@ -127,10 +127,10 @@
 ## 专题
 
 - [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 415 篇报道，60 个来源
-- [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 521 篇报道，50 个来源
-- [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 312 篇报道，45 个来源
+- [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 522 篇报道，50 个来源
+- [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 311 篇报道，45 个来源
 - [G20 峰会](https://zuoleijiang.github.io/news/a/topics/g20.html) — 223 篇报道，46 个来源
-- [自动发现：联合国](https://zuoleijiang.github.io/news/a/topics/auto-un.html) — 386 篇报道，39 个来源
+- [自动发现：联合国](https://zuoleijiang.github.io/news/a/topics/auto-un.html) — 385 篇报道，39 个来源
 
 ## 关注事件
 
