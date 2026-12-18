@@ -227,8 +227,13 @@ def sync() -> int:
                     """INSERT INTO custom_topics(id,name,terms,active,created) VALUES(?,?,?,1,?)
                        ON CONFLICT(id) DO UPDATE SET name=excluded.name, terms=excluded.terms, active=1""",
                     (tid, name, json.dumps(terms, ensure_ascii=False), now))
+                # 创建手动专题时自动关注，便于立即出现在「关注的专题」
+                conn.execute(
+                    """INSERT INTO followed_topics(topic_id, name, active, created) VALUES(?,?,1,?)
+                       ON CONFLICT(topic_id) DO UPDATE SET name=excluded.name, active=1, unfollowed_at=NULL""",
+                    (tid, name, now))
                 conn.commit()
-                msg = f"已创建手动专题「{name}」（{len(terms)} 个关键词）{auto_note}。"
+                msg = f"已创建并关注手动专题「{name}」（{len(terms)} 个关键词）{auto_note}。"
         elif low.startswith("[topic-remove]"):
             m = re.search(r"\[topic-remove\]\s+([A-Za-z0-9_-]+)", title, re.I)
             tid = m.group(1) if m else ""

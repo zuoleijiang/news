@@ -99,7 +99,8 @@ def build_topics(conn, days: int = 2, limit: int = 10) -> list[dict]:
             elif any(_hit(t, text) for t in terms):
                 matched.append(a)
         if not matched:
-            continue
+            if tp.get("source") != "手动创建":
+                continue
         pubs = {}
         langs = Counter()
         cset = Counter()
@@ -111,7 +112,7 @@ def build_topics(conn, days: int = 2, limit: int = 10) -> list[dict]:
             langs[a.get("lang") or "?"] += 1
             for c in detect_countries((a.get("title") or "") + " " + (a.get("summary") or "")):
                 cset[c] += 1
-        last_ts = max((a.get("published") or "") for a in matched)
+        last_ts = max(((a.get("published") or "") for a in matched), default="")
         try:
             age_h = max(0.0, (now - datetime.fromisoformat(last_ts.replace("Z", "+00:00"))).total_seconds() / 3600)
         except Exception:  # noqa: BLE001
@@ -147,7 +148,11 @@ def build_topics(conn, days: int = 2, limit: int = 10) -> list[dict]:
             "articles": sorted(matched, key=lambda x: x.get("published") or "", reverse=True),
         })
     out.sort(key=lambda x: x["heat"], reverse=True)
-    return out[:limit]
+    # 手动创建和正在关注的专题始终保留，不被热度 Top N 截断
+    priority = [x for x in out if x.get("source") == "手动创建" or x.get("followed")]
+    pids = {x.get("id") for x in priority}
+    rest = [x for x in out if x.get("id") not in pids]
+    return priority + rest[:max(0, limit - len(priority))]
 
 
 def suggest_topic_terms(conn, name: str, seed_terms: list[str] | None = None) -> list[str]:
