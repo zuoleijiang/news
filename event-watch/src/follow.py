@@ -145,15 +145,17 @@ def add(conn, event_id: str) -> int | None:
     return fid
 
 
-def _fetch_latest_news(conn, fid: int, days: int = 3) -> int:
+def _fetch_latest_news(conn, fid: int, days: int = 3, title: str | None = None) -> int:
     """事件更新时刷新外部来源：抓取已配置媒体源 + Google News 针对事件标题的搜索。"""
     from .common import get, load_yaml, parse_dt, session
     from .fetch import fetch_media, parse_feed
     from .run import persist
 
-    f = conn.execute("SELECT title FROM followed_events WHERE id = ?", (fid,)).fetchone()
-    if not f:
-        return 0
+    if title is None:
+        f = conn.execute("SELECT title FROM followed_events WHERE id = ?", (fid,)).fetchone()
+        if not f:
+            return 0
+        title = f["title"]
     since = datetime.now(timezone.utc) - timedelta(days=days)
     media = []
     try:
@@ -164,7 +166,7 @@ def _fetch_latest_news(conn, fid: int, days: int = 3) -> int:
         log(f"targeted fetch_media failed: {e}")
     # Google News RSS search：补抓未在我们源列表中的媒体（标题直接作为查询）
     try:
-        q = re.sub(r"\s+", " ", f["title"] or "").strip()
+        q = re.sub(r"\s+", " ", title or "").strip()
         if q:
             url = ("https://news.google.com/rss/search?q=" + quote(q)
                    + "&hl=en-US&gl=US&ceid=US:en")
@@ -207,6 +209,22 @@ def _fetch_latest_news(conn, fid: int, days: int = 3) -> int:
         persist(media, [], conn)
     log(f"targeted fetch follow #{fid}: {len(media)} items")
     return len(media)
+
+
+def update_event(conn, event_id: str, days: int = 2) -> dict:
+    """独立更新事件：抓取最新报道并重建事件簇，不创建或修改关注状态。"""
+    ev = conn.execute("SELECT id, title FROM events WHERE id = ?", (event_id,)).fetchone()
+    if not ev:
+        return {"ok": False, "error": "事件不存在"}
+    fetched = _fetch_latest_news(conn, 0, days=min(max(days, 1), 2), title=ev["title"])
+    from .cluster import build_events
+    from .classify import classify_pending
+    events_n = build_events(days=min(max(days, 1), 2))
+    try:
+        classify_pending(conn)
+    except Exception as e:  # noqa: BLE001
+        log(f"update-event classify failed: {e}")
+    return {"ok": True, "fetched": fetched, "events": events_n, "event_id": event_id}
 
 
 def refresh(conn, fid: int, days: int = 7, max_cand: int = 30, batch: int = 8,

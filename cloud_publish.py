@@ -46,13 +46,17 @@ def publish_a() -> None:
         src = a_out / name
         if src.exists():
             shutil.copy2(src, ROOT / name)
-    for sub in ("events", "follows"):
-        for m in set(re.findall(rf'href="({sub}/[0-9a-fA-F]+\.html)"', idx)):
-            src = a_out / m
-            if src.exists():
-                dst = ROOT / "a" / m
-                dst.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(src, dst)
+    # 发布当前 out 中所有事件页（含已不再位于热点榜的关注/历史关注事件）
+    for p in sorted((a_out / "events").glob("*.html")):
+        dst = ROOT / "a" / "events" / p.name
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(p, dst)
+    for m in set(re.findall(r'href="(follows/[0-9a-fA-F]+\.html)"', idx)):
+        src = a_out / m
+        if src.exists():
+            dst = ROOT / "a" / m
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, dst)
     # 专题详情页（全部发布，链接到 topics/<id>.html）
     for p in sorted((a_out / "topics").glob("*.html")):
         dst = ROOT / "a" / "topics" / p.name

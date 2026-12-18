@@ -74,10 +74,12 @@ def build_topics(conn, days: int = 2, limit: int = 10) -> list[dict]:
         "SELECT * FROM articles WHERE published >= ?", (since,)).fetchall()]
     now = datetime.now(timezone.utc)
     try:
-        followed_ids = {r["topic_id"] for r in conn.execute(
-            "SELECT topic_id FROM followed_topics WHERE active != 0").fetchall()}
+        followed_rows = conn.execute(
+            "SELECT topic_id, active FROM followed_topics").fetchall()
+        followed_ids = {r["topic_id"] for r in followed_rows if (r["active"] or 0) != 0}
+        canceled_ids = {r["topic_id"] for r in followed_rows if (r["active"] or 0) == 0}
     except Exception:  # noqa: BLE001
-        followed_ids = set()
+        followed_ids, canceled_ids = set(), set()
     ea_map = defaultdict(set)
     try:
         for r in conn.execute("SELECT article_id, event_id FROM event_articles").fetchall():
@@ -138,6 +140,8 @@ def build_topics(conn, days: int = 2, limit: int = 10) -> list[dict]:
             "event_ids": sorted(event_ids),
             "n_events": len(event_ids),
             "followed": tp.get("id") in followed_ids,
+            "ever_followed": tp.get("id") in followed_ids or tp.get("id") in canceled_ids,
+            "follow_canceled": tp.get("id") in canceled_ids and tp.get("id") not in followed_ids,
             "source": tp.get("source") or "配置",
             "reason": tp.get("reason") or "",
             "articles": sorted(matched, key=lambda x: x.get("published") or "", reverse=True),

@@ -56,6 +56,14 @@ def load_for_render(conn, top: int = 25):
     for sql, params in queries:
         for r in conn.execute(sql, params).fetchall():
             seen[r["id"]] = dict(r)
+    # 关注/历史关注事件即使不在当前热点榜，也要生成/刷新其事件页
+    try:
+        for fr in conn.execute("SELECT seed_event_id FROM followed_events").fetchall():
+            r = conn.execute("SELECT * FROM events WHERE id = ?", (fr["seed_event_id"],)).fetchone()
+            if r:
+                seen[r["id"]] = dict(r)
+    except Exception:  # noqa: BLE001
+        pass
     events = []
     for d in seen.values():
         d["members"] = [dict(r) for r in conn.execute(

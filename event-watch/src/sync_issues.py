@@ -92,6 +92,21 @@ def sync() -> int:
             else:
                 follow.remove(conn, row["id"])
                 msg = f"已取消关注事件 #{row['id']}（历史内容保留，不再新增）。"
+        elif low.startswith("[update-event]"):
+            num = iss.get("number")
+            txt = title + " " + (iss.get("body") or "")
+            mhex = re.search(r"\b[0-9a-f]{16}\b", txt, re.I)
+            if not mhex:
+                msg = "缺少事件 ID，无法更新。"
+            else:
+                try:
+                    res = follow.update_event(conn, mhex.group(0).lower(), days=2)
+                    if res.get("ok"):
+                        msg = f"事件更新完成：新增抓取 {res.get('fetched', 0)} 篇报道，当前事件 {res.get('events', 0)} 个。"
+                    else:
+                        msg = f"事件更新失败：{res.get('error') or '未知错误'}"
+                except Exception as e:  # noqa: BLE001
+                    msg = f"事件更新失败：{e}"
         elif low.startswith("[refresh]"):
             num = iss.get("number")
             txt = title + " " + (iss.get("body") or "")

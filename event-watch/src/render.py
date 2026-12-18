@@ -255,6 +255,16 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .domain-more{margin-top:6px;border-top:1px dashed #e2e8f0;padding-top:4px}
 .domain-more summary{font-size:12px;color:#0f766e;padding:6px 0}
 .topic-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.follow-state{display:inline-flex;align-items:center;padding:6px 12px;border-radius:18px;background:#e2e8f0;color:#334155;font-size:13px;font-weight:600}
+.follow-cancelled{display:inline-flex;align-items:center;padding:6px 12px;border-radius:18px;background:#fff7ed;color:#b45309;font-size:13px;font-weight:600}
+.history-card{border:1px solid #e2e8f0;border-radius:12px;background:#fff;padding:4px 14px}
+.history-item{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed #e2e8f0}
+.history-item:last-child{border-bottom:0}
+.history-main{min-width:0}
+.history-main a{color:#1e293b;font-weight:600;overflow-wrap:anywhere}
+.history-meta{font-size:12px;color:var(--meta);margin-top:2px}
+.history-hide{flex:0 0 auto;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#64748b;font-size:12px;padding:5px 9px;cursor:pointer}
+.history-hide:hover{border-color:#b45309;color:#b45309}
 .map-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
 .legend-item{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .legend-dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:0 0 auto}
@@ -564,15 +574,23 @@ def _topic_follow_controls(tp: dict) -> str:
         return ""
     if tp.get("followed"):
         action, label, cls = "unfollow-topic", "取消关注专题", "follow-btn ghost"
+        state = '<span class="follow-state">已关注</span> '
+        fallback_label = "无需 Token：GitHub 提交"
+    elif tp.get("ever_followed") or tp.get("follow_canceled"):
+        action, label, cls = "follow-topic", "重新关注专题", "follow-btn"
+        state = '<span class="follow-cancelled">已取消</span> '
+        fallback_label = "无需 Token：GitHub 提交"
     else:
         action, label, cls = "follow-topic", "关注专题", "follow-btn"
+        state = ""
+        fallback_label = "无需 Token：GitHub 提交"
     btn = (
         f'<button class="{cls} topic-follow-btn" style="padding:2px 10px;font-size:12px" '
         f'data-action="{action}" data-id="{esc(tid)}">{label}</button>')
     url = _github_action_url(action, tid)
     fallback = (f' <a class="follow-fallback" href="{esc(url)}" target="_blank" rel="noopener">'
-                f'无需 Token：GitHub 提交</a>' if url else "")
-    return btn + fallback
+                f'{fallback_label}</a>' if url else "")
+    return state + btn + fallback
 
 
 def _topic_manage_controls(tp: dict) -> str:
@@ -684,7 +702,7 @@ def _action_ui_script() -> str:
     var orig = {{action: action, text: btn.textContent, cls: btn.className}};
     busy = true;
     btn.disabled = true;
-    var pendingMsg = {{'follow':'正在提交关注…','unfollow':'正在提交取消关注…','follow-topic':'正在提交关注专题…','unfollow-topic':'正在提交取消关注专题…','topic-add':'正在创建专题…','topic-remove':'正在停用专题…','refresh':'正在提交事件更新…'}}[action] || '正在提交…';
+    var pendingMsg = {{'follow':'正在提交关注…','unfollow':'正在提交取消关注…','follow-topic':'正在提交关注专题…','unfollow-topic':'正在提交取消关注专题…','topic-add':'正在创建专题…','topic-remove':'正在停用专题…','refresh':'正在提交事件更新…','update-event':'正在更新事件…'}}[action] || '正在提交…';
     // 先给即时的关注状态反馈；若云端提交失败，catch 中回滚。
     if (action === 'follow-topic') {{
       btn.dataset.action = 'unfollow-topic'; btn.textContent = '取消关注专题'; btn.className = 'follow-btn ghost topic-follow-btn';
@@ -696,6 +714,7 @@ def _action_ui_script() -> str:
       if (action === 'follow') btn.textContent = '已关注（处理中…）';
       else if (action === 'unfollow') btn.textContent = '已取消关注（处理中…）';
       else if (action === 'refresh') btn.textContent = '更新中…';
+      else if (action === 'update-event') btn.textContent = '事件更新中…';
       else if (action === 'topic-remove') btn.textContent = '停用中…';
       status(pendingMsg);
     }}
@@ -722,12 +741,13 @@ def _action_ui_script() -> str:
       if (action === 'follow-topic') {{
         btn.dataset.action = 'unfollow-topic'; btn.textContent = '取消关注专题'; btn.className = 'follow-btn ghost topic-follow-btn';
       }} else if (action === 'unfollow-topic') {{
-        btn.dataset.action = 'follow-topic'; btn.textContent = '关注专题'; btn.className = 'follow-btn topic-follow-btn';
+        btn.dataset.action = 'follow-topic'; btn.textContent = '重新关注专题'; btn.className = 'follow-btn topic-follow-btn';
       }} else {{
         btn.dataset.completed = '1';
         if (action === 'follow') btn.textContent = '已关注（刷新查看）';
         else if (action === 'unfollow') btn.textContent = '已取消关注（刷新查看）';
         else if (action === 'refresh') btn.textContent = '已更新（刷新查看）';
+        else if (action === 'update-event') btn.textContent = '已更新（刷新查看）';
         else if (action === 'topic-remove') btn.textContent = '已停用（刷新查看）';
         else if (action === 'topic-add') btn.textContent = '已提交创建';
       }}
@@ -842,7 +862,8 @@ def _timeline_groups(articles):
 
 
 def render_event(ev: dict, members: list[dict], sources: dict, followed_id: int | None = None,
-                 related: list | None = None, community_posts: list | None = None) -> str:
+                 related: list | None = None, community_posts: list | None = None,
+                 canceled: bool = False) -> str:
     occ = [c for c in (ev["countries"] or "").split(",") if c]
     media_codes = Counter(m["country"] for m in members if m["country"])
     mtypes = sorted({m["mtype"] for m in members})
@@ -882,19 +903,31 @@ def render_event(ev: dict, members: list[dict], sources: dict, followed_id: int 
         tags = []
     tag_html = "".join(f'<span class="chip">{esc(t)}</span>' for t in tags)
     follow_url = _github_issue_url(ev["id"], ev["title"])
+    update_url = _github_action_url("update-event", ev["id"])
+    update_html = (
+        f' <button class="follow-btn ghost update-btn" data-action="update-event" data-id="{esc(ev["id"])}">事件更新</button>'
+        + (f' <a class="follow-fallback" href="{esc(update_url)}" target="_blank" rel="noopener">'
+           f'无需 Token：GitHub 提交</a>' if update_url else ""))
     if followed_id:
         unfollow_url = _github_unfollow_url(followed_id)
         follow_html = (
-            f'<a class="follow-btn" href="follows/{followed_id}.html">已关注 · 查看关注页</a> '
+            f'<a class="follow-btn" href="follows/{followed_id}.html">已关注</a> '
             f'<button class="follow-btn ghost" data-action="unfollow" data-id="{followed_id}">取消关注</button>'
             + (f' <a class="follow-fallback" href="{esc(unfollow_url)}" target="_blank" rel="noopener">'
                f'无需 Token：GitHub 提交</a>' if unfollow_url else "")
             + f' <span class="follow-note">一键取消；历史内容保留</span>')
-    else:
+    elif canceled:
         follow_html = (
-            f'<button class="follow-btn" data-action="follow" data-id="{esc(ev["id"])}">★ 关注此事件</button>'
+            '<span class="follow-cancelled">已取消</span> '
+            f'<button class="follow-btn" data-action="follow" data-id="{esc(ev["id"])}">重新关注事件</button>'
             + (f' <a class="follow-fallback" href="{esc(follow_url)}" target="_blank" rel="noopener">'
                f'无需 Token：GitHub 提交</a>' if follow_url else ""))
+    else:
+        follow_html = (
+            f'<button class="follow-btn" data-action="follow" data-id="{esc(ev["id"])}">关注事件</button>'
+            + (f' <a class="follow-fallback" href="{esc(follow_url)}" target="_blank" rel="noopener">'
+               f'无需 Token：GitHub 提交</a>' if follow_url else ""))
+    follow_html += update_html
     net_html = ""
     if related:
         net_items = []
@@ -1485,6 +1518,71 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
                 f'热度 {float(ev.get("heat") or 0):.2f}</div></a>')
     parts.append('</div>')
 
+    # 历史关注：来自云端 inactive 记录；删除按钮只在浏览器 localStorage 隐藏，不动云端与归档
+    history_events, history_topics = [], []
+    try:
+        from .common import db as _hist_db
+        _hconn = _hist_db()
+        history_events = [dict(r) for r in _hconn.execute(
+            "SELECT id, title, unfollowed_at FROM followed_events WHERE active = 0 "
+            "ORDER BY COALESCE(unfollowed_at, '') DESC, id DESC").fetchall()]
+        history_topics = [dict(r) for r in _hconn.execute(
+            "SELECT topic_id, name, unfollowed_at FROM followed_topics WHERE active = 0 "
+            "ORDER BY COALESCE(unfollowed_at, '') DESC, topic_id DESC").fetchall()]
+    except Exception:  # noqa: BLE001
+        pass
+    parts.append('<div class="section-head"><h2 id="history">历史关注</h2>'
+                 '<span class="sub">已取消的事件与专题；删除仅隐藏本浏览器记录，不影响归档</span></div>')
+    parts.append('<div class="history-card" id="history-list">')
+    if not history_events and not history_topics:
+        parts.append('<div class="empty">暂无历史关注。</div>')
+    for fo in history_events:
+        parts.append(
+            f'<div class="history-item" data-history-event="{esc(fo["id"])}">'
+            f'<div class="history-main"><a href="follows/{fo["id"]}.html">★ {esc(fo.get("title"), 150)}</a>'
+            f'<div class="history-meta">已取消 · {esc(_fmt_local(fo.get("unfollowed_at")))}</div></div>'
+            f'<button type="button" class="history-hide" data-history-hide="event" '
+            f'data-history-id="{esc(fo["id"])}">删除记录</button></div>')
+    for ht in history_topics:
+        parts.append(
+            f'<div class="history-item" data-history-topic="{esc(ht.get("topic_id"))}">'
+            f'<div class="history-main"><a href="topics/{esc(ht.get("topic_id"))}.html">◆ {esc(ht.get("name"), 150)}</a>'
+            f'<div class="history-meta">已取消 · {esc(_fmt_local(ht.get("unfollowed_at")))}</div></div>'
+            f'<button type="button" class="history-hide" data-history-hide="topic" '
+            f'data-history-id="{esc(ht.get("topic_id"))}">删除记录</button></div>')
+    parts.append('</div>')
+    parts.append("""<script>
+(function(){
+  var KEY='eventwatch_hidden_history_v1';
+  var hidden={events:[],topics:[]};
+  try { var h=JSON.parse(localStorage.getItem(KEY)||'null'); if(h){hidden.events=h.events||[];hidden.topics=h.topics||[];} } catch(e) {}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(hidden));}catch(e){}}
+  function apply(){
+    document.querySelectorAll('[data-history-event]').forEach(function(el){
+      if(hidden.events.indexOf(el.getAttribute('data-history-event'))>=0) el.style.display='none';
+    });
+    document.querySelectorAll('[data-history-topic]').forEach(function(el){
+      if(hidden.topics.indexOf(el.getAttribute('data-history-topic'))>=0) el.style.display='none';
+    });
+    var card=document.getElementById('history-list');
+    if(card && !Array.prototype.some.call(card.querySelectorAll('.history-item'),function(x){return x.style.display!=='none';})){
+      if(!card.querySelector('.empty')) card.insertAdjacentHTML('beforeend','<div class="empty">暂无历史关注（已在本浏览器隐藏）。</div>');
+    }
+  }
+  document.querySelectorAll('[data-history-hide]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var kind=btn.getAttribute('data-history-hide'), id=btn.getAttribute('data-history-id');
+      var arr=kind==='event'?hidden.events:hidden.topics;
+      if(arr.indexOf(id)<0) arr.push(id);
+      save();
+      var row=btn.closest('.history-item'); if(row) row.remove();
+      apply();
+    });
+  });
+  apply();
+})();
+</script>""")
+
     # 低频内容：领域榜单、单源快讯、来源健康折叠到页面底部
     more = []
     for di, (d, label) in enumerate(DOMAIN_LABELS):
@@ -1847,10 +1945,12 @@ def write_all(events, community, meta, sources_by_id, follows=None, topics=None,
                      domains=domains, sources=sources_by_id), encoding="utf-8")
     from .common import db
     try:
-        fmap = {r["seed_event_id"]: r["id"] for r in db().execute(
-            "SELECT id, seed_event_id FROM followed_events WHERE active != 0").fetchall()}
+        follow_rows = db().execute(
+            "SELECT id, seed_event_id, active FROM followed_events").fetchall()
+        fmap = {r["seed_event_id"]: r["id"] for r in follow_rows if (r["active"] or 0) != 0}
+        cmap = {r["seed_event_id"] for r in follow_rows if (r["active"] or 0) == 0}
     except Exception:  # noqa: BLE001
-        fmap = {}
+        fmap, cmap = {}, set()
     anchor_cache = {e["id"]: entity_anchors(e.get("title") or "") for e in events}
     token_cache = {e["id"]: tokens(e.get("title") or "") for e in events}
     related_map = {}
@@ -1910,7 +2010,8 @@ def write_all(events, community, meta, sources_by_id, follows=None, topics=None,
         (EVENTS_OUT / f"{ev['id']}.html").write_text(
             render_event(ev, members, sources_by_id, followed_id=fmap.get(ev["id"]),
                          related=related_map.get(ev["id"], []),
-                         community_posts=comm_map.get(ev["id"], [])), encoding="utf-8")
+                         community_posts=comm_map.get(ev["id"], []),
+                         canceled=ev["id"] in cmap), encoding="utf-8")
     try:
         _write_ai_artifacts(events, community, meta, follows, topics, regions, official, domains)
     except Exception as e:  # noqa: BLE001
