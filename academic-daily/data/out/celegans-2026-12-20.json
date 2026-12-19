@@ -1,0 +1,121 @@
+{
+ "day": "2026-12-20",
+ "items": [
+  {
+   "source": "europepmc",
+   "external_id": "43212408",
+   "doi": "10.1002/pmic.70215",
+   "title": "LC-MS Profiling of prmt-1 and prmt-5 Knockout Caenorhabditis elegans Reveals PRMT-1 Substrates and Global Proteome Remodeling.",
+   "abstract": "Although protein arginine methylation regulates diverse biological processes, it remains understudied relative to other post-translational modifications (PTMs). Here, we analyzed Caenorhabditis elegans wildtype versus prmt-1 and prmt-5 null mutants using LC-MS proteomics to map PRMT methylation substrates and to quantify the effects of PRMT knockout on global protein abundance. High-pH strong cation exchange fractionation was used to enrich methylated peptides, and parallel analysis of whole cell lysates was used to measure global protein abundance. Quantitative methyl-proteomics identified 31 PRMT-1-dependent methyl-arginine peptides from 15 proteins with several arginine residues demonstrating dramatic decreases in both monomethyl- and asymmetric dimethyl-arginine abundance. Whole-proteome profiling revealed that prmt-1 knockout caused broad remodeling of the worm proteome with changes linked to DNA replication/cell-cycle programs, protein folding, and amino acid metabolism. Although prmt-5 knockout affected similar biological pathways to prmt-1 knockout, the effects on the C. elegans proteome were more modest. Together, these data connect PRMT-dependent methylation changes to proteome remodeling in a whole-animal model, support previous work suggesting that PRMT-1 is the dominant Type I PRMT in C. elegans, and provide a resource for studying how PRMT-1 and PRMT-5 shape protein regulation in vivo. All raw data have been deposited in the PRIDE database with accession number PXD074042.",
+   "journal": "Proteomics",
+   "pub_date": "2026-12-18",
+   "pub_type": "IM,Journal Article",
+   "authors": "Basirattalab A, Wallis DC, Hartel NG, Jalalifarahani M, Phillips CM, Graham NA.",
+   "affiliation": "Norris Comprehensive Cancer Center, University of Southern California, Los Angeles, California, USA.",
+   "url": "https://europepmc.org/article/MED/43212408",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.40249999999999997,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "LC-MS鉴定线虫PRMT-1依赖的甲基化底物，并揭示其敲除引起全蛋白组重塑。",
+   "points": [
+    "定量甲基化蛋白组鉴定15个蛋白的31条PRMT-1依赖甲基精氨酸肽",
+    "prmt-1敲除广泛重塑蛋白组，涉及DNA复制/细胞周期、蛋白折叠、氨基酸代谢",
+    "prmt-5敲除影响相似通路但蛋白组效应更温和；支持PRMT-1为线虫主要I型PRMT"
+   ]
+  },
+  {
+   "source": "pubmed",
+   "external_id": "43210309",
+   "doi": "10.1007/978-1-0716-5803-1_15",
+   "title": "Assessing Nematicidal Capabilities of Plant Beneficial Bacteria.",
+   "abstract": "Biological control using plant-beneficial bacteria provides a sustainable and environmentally friendly approach for managing plant-parasitic nematodes, particularly root-knot nematodes (RKNs). These bacteria can produce a wide range of metabolites and/or enzymes with nematicidal or nematode-suppressive activity. Here, we describe a standardized in vitro method for assessing the nematicide potential of bacterial isolates and bacterial-derived fractions. The protocol includes key steps for bacterial culturing, extraction of extracellular metabolites, and controlled bioassays using second-stage juveniles of RKNs. This method enables the rapid identification and quantification of nematicidal activities, providing a reliable preliminary screening tool prior to greenhouse or field validation. Overall, this approach contributes to the advancement of biological control strategies and facilitates the discovery of novel bacterial agents and bioactive molecules for sustainable management of plant-parasitic nematodes in agricultural systems.",
+   "journal": "Methods in molecular biology (Clifton, N.J.)",
+   "pub_date": "2026-12-18",
+   "pub_type": "Journal Article",
+   "authors": "Olmo R, Barbosa P, Vicente CSL, Menendez E",
+   "affiliation": "Unidad Asociada de Investigación en Interacción Planta-Microorganismo, USAL-CSIC (IRNASA), Salamanca, Spain. esthermenendez@usal.es.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43210309/",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.40249999999999997,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "提出评估植物有益细菌杀线虫潜力的标准化体外方法。",
+   "points": [
+    "流程含细菌培养、胞外代谢物提取及根结线虫二龄幼虫生物测定",
+    "可快速鉴定和定量杀线虫活性，作为温室或田间验证前的初步筛选工具",
+    "有助于发现新型细菌制剂与活性分子，推进植物寄生线虫生物防治"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "43211278",
+   "doi": "10.1016/j.intimp.2026.117841",
+   "title": "Bergapten targeting STAT3-mediated cellular senescence and inflammation attenuates muscle aging.",
+   "abstract": "Muscle aging involves cellular senescence and immune dysregulation, with few effective drug treatments available. Bergapten (BP), a natural compound in citrus plants, is known for its anti-inflammatory effects, but its effects on muscle aging remain unclear. The efficacy of BP was assessed using naturally aged Caenorhabditis elegans (C. elegans) and senescence-accelerated mouse prone 8 (SAMP8) mice. Candidate targets were identified through bioinformatics analysis, and molecular biology experiments were conducted to investigate the relevant pathways and mechanisms. BP attenuated age-related locomotor decline and body-wall myofilament disorganization in C. elegans, while improving grip strength and exercise endurance and alleviating muscle fiber atrophy in SAMP8 mice. Across the in vivo and in vitro models, BP lowered p53, p21, and p16 expression and reduced selected senescence-associated secretory phenotype (SASP)-related mediators, including IL-6, CXCL1, and MMP-3, while downregulating the muscle atrophy-related proteins muscle RING finger protein 1 (MuRF1) and muscle atrophy F-box protein (MAFbx). BP restored myosin heavy chain (MHC) expression and increased MHC-positive myotube length in vitro. Signal transducer and activator of transcription 3 (STAT3) was identified as a candidate target through integrated target screening and molecular simulations. A cellular thermal shift assay (CETSA) showed increased STAT3 thermal stability, while surface plasmon resonance (SPR) and microscale thermophoresis (MST) confirmed direct binding in vitro. BP also reduced STAT3 phosphorylation and nuclear translocation. More importantly, Colivelin, an activator of STAT3, attenuated the effects of BP on aging-related markers, SASP-associated gene expression, and myotube atrophy. Collectively, these findings demonstrate that BP attenuates skeletal muscle aging and directly binds STAT3, with protective effects involving modulation of STAT3 signaling, senescence-associated inflammation, and muscle atrophy.",
+   "journal": "International immunopharmacology",
+   "pub_date": "2026-12-18",
+   "pub_type": "IM,Journal Article",
+   "authors": "Zhang C, Wang M, Liu S, Zhao H, Yang X, Xie Z, Zhang X, Gao G.",
+   "affiliation": "Collaborative Innovation Center of Prevention and Treatment of Major Diseases by Chinese and Western Medicine, Henan Province, Henan University of Chinese Medicine, 450046, China. Electronic address: gaogai2014@163.com.",
+   "url": "https://europepmc.org/article/MED/43211278",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.3605,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "佛手柑素靶向STAT3，减轻细胞衰老与炎症，缓解肌肉衰老。",
+   "points": [
+    "在自然衰老线虫和SAMP8小鼠中改善运动能力、肌纤维萎缩与肌丝紊乱",
+    "降低p53、p21、p16及IL-6、CXCL1、MMP-3，下调MuRF1、MAFbx",
+    "CETSA、SPR、MST证实直接结合STAT3；STAT3激活剂Colivelin削弱其效应"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "PMC13877573",
+   "doi": "",
+   "title": "Molecular analysis of the virulence of the acne-associated Cutibacterium acnes strain using Caenorhabditis elegans",
+   "abstract": "",
+   "journal": "Frontiers in microbiology",
+   "pub_date": "2026-12-18",
+   "pub_type": "research-article,Journal Article",
+   "authors": "Kobo H, Tsuru A, Hamazaki Y, Tomida S, Kurauchi R, Sasaki H, Tanimoto Y, Kage-Nakadai E.",
+   "affiliation": "Graduate School of Human Life Science, Osaka Metropolitan University , ,",
+   "url": "https://europepmc.org/article/PMC/PMC13877573",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.27649999999999997,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "ai_error": "abstract too short"
+  }
+ ],
+ "stats": {
+  "received": 656,
+  "kept": 4,
+  "selected": 4,
+  "dropped_no_anchor": 0,
+  "dropped_no_match": 249,
+  "dropped_admission": 0,
+  "dropped_insitu": 0
+ }
+}

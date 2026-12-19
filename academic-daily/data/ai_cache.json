@@ -2473,5 +2473,357 @@
   "model": "deepseek-chat",
   "prompt_version": "academic-daily-v2-batch",
   "ts": "2026-12-18T21:31:41Z"
+ },
+ "84899a386c530b6d9ff1780ce8631dd910736400e72b3ec0d124ca1d5f8b9c8c": {
+  "takeaway": "乳酸依赖的eIF2A K486乳酰化支持肝癌应激适应性翻译与仑伐替尼耐药，T9219可靶向该通路。",
+  "points": [
+   "耐药模型乳酸代谢增强，ISR持续激活下仍维持部分蛋白合成",
+   "K486乳酰化增强eIF2A-eIF5B结合及eIF5B招募至40S，促进uORF依赖的LGR4翻译",
+   "AARS1介导该修饰；T9219结合AARS1、破坏其与eIF2A互作，增强仑伐替尼活性"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-19T20:53:53Z"
+ },
+ "stable:d45a4b11439f1c20384e275f67896dea7636cfe27aeb065cbae04396a8e8cea6": {
+  "takeaway": "乳酸依赖的eIF2A K486乳酰化支持肝癌应激适应性翻译与仑伐替尼耐药，T9219可靶向该通路。",
+  "points": [
+   "耐药模型乳酸代谢增强，ISR持续激活下仍维持部分蛋白合成",
+   "K486乳酰化增强eIF2A-eIF5B结合及eIF5B招募至40S，促进uORF依赖的LGR4翻译",
+   "AARS1介导该修饰；T9219结合AARS1、破坏其与eIF2A互作，增强仑伐替尼活性"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-19T20:53:53Z"
+ },
+ "22f02aa46b9fd05951a94b309c17a543be7fb14c1cb7454f00260fe1dd428c2f": {
+  "takeaway": "预设磨牙远中倾斜角可控制近中移动时的近中倾斜，上颌4°、下颌2°效果最佳。",
+  "points": [
+   "建立含牙、牙周膜、牙槽骨及矫治器的三维有限元模型",
+   "上颌4°、下颌2°时近中倾斜角分别为−0.007°和0.039°，基本实现整体移动",
+   "单牙与组牙移动的位移和倾斜角基本一致，但单牙移动需更强前磨牙支抗"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-19T20:53:53Z"
+ },
+ "stable:b192be46055f45814db7bd06a4078bb865a9eda0c89fa7b7c3dff58c1dac368a": {
+  "takeaway": "预设磨牙远中倾斜角可控制近中移动时的近中倾斜，上颌4°、下颌2°效果最佳。",
+  "points": [
+   "建立含牙、牙周膜、牙槽骨及矫治器的三维有限元模型",
+   "上颌4°、下颌2°时近中倾斜角分别为−0.007°和0.039°，基本实现整体移动",
+   "单牙与组牙移动的位移和倾斜角基本一致，但单牙移动需更强前磨牙支抗"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-19T20:53:53Z"
+ },
+ "3f190ea43086b2f2fc9eddf8a05ef81b1f87d5305a8e0cd4b8e4f72e8b16ecec": {
+  "takeaway": "DJ-1作为应激依赖的分子开关，调控基因毒性应激下miRNA网络的广度与组成。",
+  "points": [
+   "单纯照射对miRNA谱改变有限；DJ-1敲低仅改变34个miRNA，过表达则影响近半数可检测miRNA",
+   "DJ-1依赖的miRNA诱导优先调控核糖体功能、线粒体代谢、RNA加工和DNA损伤信号",
+   "前体与成熟miRNA解耦，提示DJ-1还影响加工、转运和稳定性等环节"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-19T20:53:53Z"
+ },
+ "stable:4d8631c58081e9ff11d6342f7f6145968a148e4ce869c8e31bc483e840c0f592": {
+  "takeaway": "DJ-1作为应激依赖的分子开关，调控基因毒性应激下miRNA网络的广度与组成。",
+  "points": [
+   "单纯照射对miRNA谱改变有限；DJ-1敲低仅改变34个miRNA，过表达则影响近半数可检测miRNA",
+   "DJ-1依赖的miRNA诱导优先调控核糖体功能、线粒体代谢、RNA加工和DNA损伤信号",
+   "前体与成熟miRNA解耦，提示DJ-1还影响加工、转运和稳定性等环节"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-19T20:53:53Z"
+ },
+ "f7e46558d9c75d9428211cf5d82983b64d90afee4b0f41c550ecf04b5dbd78b5": {
+  "takeaway": "定量蛋白质组学揭示结直肠癌转移相关的核仁重塑及RNA代谢蛋白失调。",
+  "points": [
+   "用Orbitrap Astral无标记定量蛋白质组学分析KM12和SW480/SW620转移模型",
+   "发现与转移趋向相关的核仁重塑及RNA代谢相关蛋白失调",
+   "正交验证关键候选，体内外功能缺失实验证实其促进CRC转移"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-19T20:53:53Z"
+ },
+ "stable:219ca2900cc0c23fd4cd0c2ffe22dfc172c2767e5d83bf4f8360c9a125b6e44d": {
+  "takeaway": "定量蛋白质组学揭示结直肠癌转移相关的核仁重塑及RNA代谢蛋白失调。",
+  "points": [
+   "用Orbitrap Astral无标记定量蛋白质组学分析KM12和SW480/SW620转移模型",
+   "发现与转移趋向相关的核仁重塑及RNA代谢相关蛋白失调",
+   "正交验证关键候选，体内外功能缺失实验证实其促进CRC转移"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-19T20:53:53Z"
+ },
+ "ee90a9a5c448448564d639a6832970856002da6456b0798558a5842bd0bd4647": {
+  "takeaway": "结构指导工程化噬菌体解聚酶Gp50靶向耐药鲍曼不动杆菌K3型荚膜，获得稳定高效候选。",
+  "points": [
+   "Gp50具K3型CPS解聚酶活性；去除不稳定N端结构域得Gp50-RC，耐受性提升",
+   "Gp50-RC促进补体依赖清除、抑制运动性并使耐药株重新敏感",
+   "构建N端融合蛋白提高效力，优化冻干制剂并验证多途径体内疗效与生物安全"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-19T20:53:53Z"
+ },
+ "stable:917282facac7ccbf5817db0bd1b729efd6f105c3880a9413709f9079b783da30": {
+  "takeaway": "结构指导工程化噬菌体解聚酶Gp50靶向耐药鲍曼不动杆菌K3型荚膜，获得稳定高效候选。",
+  "points": [
+   "Gp50具K3型CPS解聚酶活性；去除不稳定N端结构域得Gp50-RC，耐受性提升",
+   "Gp50-RC促进补体依赖清除、抑制运动性并使耐药株重新敏感",
+   "构建N端融合蛋白提高效力，优化冻干制剂并验证多途径体内疗效与生物安全"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-19T20:53:53Z"
+ },
+ "9ecbba82d8636bb2300b9d8461550c24f06ef8c72ea2da09bc33d0d06df21f49": {
+  "takeaway": "PP2A-B56γ/COX-2/CAV1轴关联HBx相关MASLD中MAM胆固醇分布与PGE2驱动巨噬细胞极化。",
+  "points": [
+   "PP2A-B56γ与COX-2互作，Ser584参与，其活性与COX-2磷酸化降低相关",
+   "HBx表达伴MAM处COX-2增多、CAV1减少、胆固醇分布改变及PGE2释放增加",
+   "PGE2-EP4信号关联NF-κB与NLRP3激活及M1样极化；抑制COX-2或PP2A减轻脂质蓄积和炎症"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-19T20:53:53Z"
+ },
+ "stable:7e453b591c7b7a734781fd9f025c6f32c29493039cec477888de356f9c72408a": {
+  "takeaway": "PP2A-B56γ/COX-2/CAV1轴关联HBx相关MASLD中MAM胆固醇分布与PGE2驱动巨噬细胞极化。",
+  "points": [
+   "PP2A-B56γ与COX-2互作，Ser584参与，其活性与COX-2磷酸化降低相关",
+   "HBx表达伴MAM处COX-2增多、CAV1减少、胆固醇分布改变及PGE2释放增加",
+   "PGE2-EP4信号关联NF-κB与NLRP3激活及M1样极化；抑制COX-2或PP2A减轻脂质蓄积和炎症"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-19T20:53:53Z"
+ },
+ "232028db5712b24293471ca7c2c6aa74ea62784c118ed7f1180bfc78fb5d285a": {
+  "takeaway": "原位接种的肿瘤细胞数量塑造肿瘤微环境，影响缺氧、坏死、血管和免疫浸润。",
+  "points": [
+   "4T1模型中不同接种细胞数早期生长和总体大小相近，但微环境明显分化",
+   "高密度肿瘤HIF-1α染色和坏死增加、巨噬细胞募集增多；低密度肿瘤增殖高、坏死少、PDGFRβ染色高",
+   "所有条件下数天内即发生系统播散，但集落回收和体外扩增差异无统计学意义"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-19T20:53:53Z"
+ },
+ "stable:996bcf1bf1de61bb4ae78ada6c72ffc81b35ce4922e5daaab40be6d03373b6dd": {
+  "takeaway": "原位接种的肿瘤细胞数量塑造肿瘤微环境，影响缺氧、坏死、血管和免疫浸润。",
+  "points": [
+   "4T1模型中不同接种细胞数早期生长和总体大小相近，但微环境明显分化",
+   "高密度肿瘤HIF-1α染色和坏死增加、巨噬细胞募集增多；低密度肿瘤增殖高、坏死少、PDGFRβ染色高",
+   "所有条件下数天内即发生系统播散，但集落回收和体外扩增差异无统计学意义"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-19T20:53:53Z"
+ },
+ "8eee7016b6c39d933ecadeef3f1fb6afb7705914f63451888fffb26c16ba0b61": {
+  "takeaway": "circRNA互作组图谱鉴定宿主因子DHX30和NEK7分别正向和负向调控IRES依赖的蛋白产出。",
+  "points": [
+   "聚类6000余个微小核糖核酸病毒5′UTR，测定74个IRES的核糖体负载，部分优于CVB3达2.4倍",
+   "适配体捕获加质谱鉴定数百个共享、细胞类型特异和IRES特异的结合蛋白",
+   "DHX30为正向调控因子、NEK7为负向；优化IRES联合DHX30-RBD递送和NEK7敲低使产出提高至4.4倍"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-19T20:53:53Z"
+ },
+ "stable:d4753f9df7f04a1af76985a2d0c2541bc7cfbecda8f5548c8472e3e3540c815b": {
+  "takeaway": "circRNA互作组图谱鉴定宿主因子DHX30和NEK7分别正向和负向调控IRES依赖的蛋白产出。",
+  "points": [
+   "聚类6000余个微小核糖核酸病毒5′UTR，测定74个IRES的核糖体负载，部分优于CVB3达2.4倍",
+   "适配体捕获加质谱鉴定数百个共享、细胞类型特异和IRES特异的结合蛋白",
+   "DHX30为正向调控因子、NEK7为负向；优化IRES联合DHX30-RBD递送和NEK7敲低使产出提高至4.4倍"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-19T20:53:53Z"
+ },
+ "0c9f67a3f0a002aa537b6d4fab011c81f5d42fcfb4b796561c920373e24b72c5": {
+  "takeaway": "长读长测序解析濒危龙脑香科植物D. littoralis的叶绿体基因组、系统发育及生物合成基因簇。",
+  "points": [
+   "叶绿体基因组153,775 bp，GC含量37%，含LSC、SSC和两个IR区",
+   "编码111个基因：78个蛋白编码、29个tRNA、4个rRNA",
+   "系统发育树显示其与同属物种构成单系群；鉴定55个BGC相关基因"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-19T20:53:53Z"
+ },
+ "stable:59668a6ff5529f09e1eed28fd9cd8ea2a19d2ea2636ae7e5267bf5eb773842cc": {
+  "takeaway": "长读长测序解析濒危龙脑香科植物D. littoralis的叶绿体基因组、系统发育及生物合成基因簇。",
+  "points": [
+   "叶绿体基因组153,775 bp，GC含量37%，含LSC、SSC和两个IR区",
+   "编码111个基因：78个蛋白编码、29个tRNA、4个rRNA",
+   "系统发育树显示其与同属物种构成单系群；鉴定55个BGC相关基因"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-19T20:53:53Z"
+ },
+ "0396068d8b3d7440695fcf25fd74864d4c259966dc18aa07d8119d39ee0a5c01": {
+  "takeaway": "海七鳃鳗性腺单细胞转录组揭示生殖细胞发育与性别分化中富集表达的基因程序。",
+  "points": [
+   "用FACS分选和PIPseq分析幼虫及变态后性腺细胞转录组",
+   "原始生殖细胞富集细胞命运决定、脂多糖应答、蛋白折叠及RNA剪接调控相关基因",
+   "雌性通路富集精卵结合、卵壳形成、多精受精阻止等基因；雄性通路富集细胞周期、DNA复制修复、核糖体组装和翻译等"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-19T20:53:53Z"
+ },
+ "stable:86489e7e4817958d8adfa55aee62d8f11926225c91d442c25cda05e4b31ade93": {
+  "takeaway": "海七鳃鳗性腺单细胞转录组揭示生殖细胞发育与性别分化中富集表达的基因程序。",
+  "points": [
+   "用FACS分选和PIPseq分析幼虫及变态后性腺细胞转录组",
+   "原始生殖细胞富集细胞命运决定、脂多糖应答、蛋白折叠及RNA剪接调控相关基因",
+   "雌性通路富集精卵结合、卵壳形成、多精受精阻止等基因；雄性通路富集细胞周期、DNA复制修复、核糖体组装和翻译等"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-19T20:53:53Z"
+ },
+ "0896bdb1afbd5320583feccac2529fd5aa3026e6962ade73bbbedb44ce5382d8": {
+  "takeaway": "HCV宿主内IRES异质性通过基因内上位效应和群体水平效应影响翻译效率。",
+  "points": [
+   "自然IRES突变呈背景依赖效应，组合突变表型无法由单突变预测，提示基因内上位效应",
+   "双顺反子报告系统与全长病毒RNA中部分变体表现不同",
+   "重建的1a群体大致重现优势单倍型活性，而3a群体翻译效率显著高于其优势序列"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-19T20:53:53Z"
+ },
+ "stable:bf70df4089924aa5be1d90e0703629037e780d1754f526f2b31dd7c55fa088f6": {
+  "takeaway": "HCV宿主内IRES异质性通过基因内上位效应和群体水平效应影响翻译效率。",
+  "points": [
+   "自然IRES突变呈背景依赖效应，组合突变表型无法由单突变预测，提示基因内上位效应",
+   "双顺反子报告系统与全长病毒RNA中部分变体表现不同",
+   "重建的1a群体大致重现优势单倍型活性，而3a群体翻译效率显著高于其优势序列"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-19T20:53:53Z"
+ },
+ "03e60675fa756d443448ec574533c515517ecffc3e6986a3565a901dfd88279e": {
+  "takeaway": "BRIX1通过LIN28B稳定USF2 mRNA并增强fascin-1转录，抑制线粒体自噬而促肾纤维化。",
+  "points": [
+   "BRIX1、LIN28B、USF2在临床样本和实验模型中高表达",
+   "BRIX1与LIN28B互作稳定USF2 mRNA，增强fascin-1转录，抑制线粒体自噬",
+   "敲低BRIX1或LIN28B触发线粒体自噬并减轻纤维化；过表达USF2或fascin-1可逆转保护作用"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-19T20:53:53Z"
+ },
+ "stable:715794beb5562e7a478a324f14d8905295095d92c9c9bbebe294025518c18960": {
+  "takeaway": "BRIX1通过LIN28B稳定USF2 mRNA并增强fascin-1转录，抑制线粒体自噬而促肾纤维化。",
+  "points": [
+   "BRIX1、LIN28B、USF2在临床样本和实验模型中高表达",
+   "BRIX1与LIN28B互作稳定USF2 mRNA，增强fascin-1转录，抑制线粒体自噬",
+   "敲低BRIX1或LIN28B触发线粒体自噬并减轻纤维化；过表达USF2或fascin-1可逆转保护作用"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-19T20:53:53Z"
+ },
+ "87e96f3079b28fe7165bd2d2781b822975a57a0dad8f411260091b9defd0c5c4": {
+  "takeaway": "VirMolAnalyte v2.0以片段级证据和LLM辅助提升虚拟13C NMR数据库筛选的可解释性。",
+  "points": [
+   "三阶段流程：蒙特卡洛碳贡献分析、高贡献片段提取与约束归属、可选跨候选片段融合",
+   "基准测试显示连通子图掩蔽比化学位移容差和随机掩蔽更有效检索有化学意义的片段",
+   "集成上下文约束LLM助手生成候选评估、片段解读和实验建议；橄榄新分离代谢物应用显示片段证据可补充多维NMR、质谱和晶体学分析"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-19T20:53:53Z"
+ },
+ "stable:8b62991e8ff518f07815e1451201b1b44d32e5b353aed993492fcfd4a32b124c": {
+  "takeaway": "VirMolAnalyte v2.0以片段级证据和LLM辅助提升虚拟13C NMR数据库筛选的可解释性。",
+  "points": [
+   "三阶段流程：蒙特卡洛碳贡献分析、高贡献片段提取与约束归属、可选跨候选片段融合",
+   "基准测试显示连通子图掩蔽比化学位移容差和随机掩蔽更有效检索有化学意义的片段",
+   "集成上下文约束LLM助手生成候选评估、片段解读和实验建议；橄榄新分离代谢物应用显示片段证据可补充多维NMR、质谱和晶体学分析"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-19T20:53:53Z"
+ },
+ "16a601aa6542e47e3e2ebdde5f055858d6eab4d2e23417a84fbed72f9543bd3a": {
+  "takeaway": "LC-MS鉴定线虫PRMT-1依赖的甲基化底物，并揭示其敲除引起全蛋白组重塑。",
+  "points": [
+   "定量甲基化蛋白组鉴定15个蛋白的31条PRMT-1依赖甲基精氨酸肽",
+   "prmt-1敲除广泛重塑蛋白组，涉及DNA复制/细胞周期、蛋白折叠、氨基酸代谢",
+   "prmt-5敲除影响相似通路但蛋白组效应更温和；支持PRMT-1为线虫主要I型PRMT"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-19T20:56:23Z"
+ },
+ "stable:51392116d24a993f1befc6e09053e42b9e2b39400e8ff99cab43eb5235c4b778": {
+  "takeaway": "LC-MS鉴定线虫PRMT-1依赖的甲基化底物，并揭示其敲除引起全蛋白组重塑。",
+  "points": [
+   "定量甲基化蛋白组鉴定15个蛋白的31条PRMT-1依赖甲基精氨酸肽",
+   "prmt-1敲除广泛重塑蛋白组，涉及DNA复制/细胞周期、蛋白折叠、氨基酸代谢",
+   "prmt-5敲除影响相似通路但蛋白组效应更温和；支持PRMT-1为线虫主要I型PRMT"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-19T20:56:23Z"
+ },
+ "5c5a547bd76b0ab2f302e75c09a03cb4f96ffccdd339f888d42868d1f7d946f6": {
+  "takeaway": "提出评估植物有益细菌杀线虫潜力的标准化体外方法。",
+  "points": [
+   "流程含细菌培养、胞外代谢物提取及根结线虫二龄幼虫生物测定",
+   "可快速鉴定和定量杀线虫活性，作为温室或田间验证前的初步筛选工具",
+   "有助于发现新型细菌制剂与活性分子，推进植物寄生线虫生物防治"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-19T20:56:23Z"
+ },
+ "stable:e32e2084974fa74f1941fab3adeac595b41883c4e84c672221382e1fc1dc6409": {
+  "takeaway": "提出评估植物有益细菌杀线虫潜力的标准化体外方法。",
+  "points": [
+   "流程含细菌培养、胞外代谢物提取及根结线虫二龄幼虫生物测定",
+   "可快速鉴定和定量杀线虫活性，作为温室或田间验证前的初步筛选工具",
+   "有助于发现新型细菌制剂与活性分子，推进植物寄生线虫生物防治"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-19T20:56:23Z"
+ },
+ "922a09fd157193b2b261a36ebeee17d06ba6313f41a7c98c5a39996cd3229e5a": {
+  "takeaway": "佛手柑素靶向STAT3，减轻细胞衰老与炎症，缓解肌肉衰老。",
+  "points": [
+   "在自然衰老线虫和SAMP8小鼠中改善运动能力、肌纤维萎缩与肌丝紊乱",
+   "降低p53、p21、p16及IL-6、CXCL1、MMP-3，下调MuRF1、MAFbx",
+   "CETSA、SPR、MST证实直接结合STAT3；STAT3激活剂Colivelin削弱其效应"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-19T20:56:23Z"
+ },
+ "stable:ed303e079d5583a2721ee8056963b5770bb78a256432cbbc9e7d4cae5b95ade4": {
+  "takeaway": "佛手柑素靶向STAT3，减轻细胞衰老与炎症，缓解肌肉衰老。",
+  "points": [
+   "在自然衰老线虫和SAMP8小鼠中改善运动能力、肌纤维萎缩与肌丝紊乱",
+   "降低p53、p21、p16及IL-6、CXCL1、MMP-3，下调MuRF1、MAFbx",
+   "CETSA、SPR、MST证实直接结合STAT3；STAT3激活剂Colivelin削弱其效应"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-19T20:56:23Z"
  }
 }

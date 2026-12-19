@@ -1701,3 +1701,38 @@
 [2026-12-19 05:58:15] lilab push-only: False
 [2026-12-19 05:58:15] feishu zhang_daily skipped: already pushed today
 [2026-12-19 05:58:15] zhang push-only: False
+[2026-12-19 20:48:18] run start days=5 top=8 ai=True
+[2026-12-19 20:48:24] europepmc[B3]: 147 records (days=3)
+[2026-12-19 20:48:30] europepmc[B3]: 38 records (days=3)
+[2026-12-19 20:48:31] pubmed[B3]: 115 records
+[2026-12-19 20:49:24] europepmc[B1]: 158 records (days=3)
+[2026-12-19 20:49:26] europepmc[B1]: 20 records (days=3)
+[2026-12-19 20:49:27] pubmed[B1]: 119 records
+[2026-12-19 20:49:35] europepmc[B2]: 14 records (days=3)
+[2026-12-19 20:49:37] europepmc[B2]: 1 records (days=3)
+[2026-12-19 20:49:38] pubmed[B2]: 64 records
+[2026-12-19 20:51:06] europepmc[B4]: 200 records (days=3)
+[2026-12-19 20:51:07] europepmc[B4]: 6 records (days=3)
+[2026-12-19 20:51:08] pubmed[B4]: 120 records
+[2026-12-19 20:53:31] europepmc[B5]: 294 records (days=30)
+[2026-12-19 20:53:43] europepmc[B5]: 16 records (days=30)
+[2026-12-19 20:53:44] pubmed[B5]: 88 records
+[2026-12-19 20:53:46] arxiv: 300 records
+[2026-12-19 20:53:47] ai enrich: selected=20 cap=20 cache_hits=7 pending=13 batch=25 max_calls=2
+[2026-12-19 20:53:53] ai enrich done: ok=20 cache_hits=7 api_calls=1 pending=13 cache_entries=251
+[2026-12-19 20:53:53] ai digest: 20/20
+[2026-12-19 20:53:57] news fetched: 21 matched, returning 18
+[2026-12-19 20:53:57] run done {'received': 1660, 'kept': 22, 'selected': 20, 'dropped_no_anchor': 39, 'dropped_no_match': 322, 'dropped_admission': 27, 'dropped_insitu': 0, 'dropped_cross_domain_dup': 2} ai=20
+[2026-12-19 20:54:00] europepmc[W1]: 52 records (days=3)
+[2026-12-19 20:54:00] europepmc[W1]: 4 records (days=3)
+[2026-12-19 20:54:01] pubmed[W1]: 80 records
+[2026-12-19 20:55:06] europepmc[W2]: 200 records (days=3)
+[2026-12-19 20:55:23] europepmc[W2]: 43 records (days=3)
+[2026-12-19 20:55:24] pubmed[W2]: 78 records
+[2026-12-19 20:56:10] europepmc[W3]: 158 records (days=3)
+[2026-12-19 20:56:20] europepmc[W3]: 20 records (days=3)
+[2026-12-19 20:56:21] pubmed[W3]: 79 records
+[2026-12-19 20:56:22] ai enrich: selected=4 cap=4 cache_hits=0 pending=3 batch=25 max_calls=2
+[2026-12-19 20:56:23] ai enrich done: ok=3 cache_hits=0 api_calls=1 pending=3 cache_entries=257
+[2026-12-19 20:56:27] weekly candidates: 311
+[2026-12-19 20:56:27] weekly domestic pool: fresh=130 added=116 total=562
