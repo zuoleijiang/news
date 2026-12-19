@@ -2134,7 +2134,7 @@ def write_all(events, community, meta, sources_by_id, follows=None, topics=None,
         for c, ct, ca in comm_tokens:
             best, shared = 0.0, 0
             for t in en_toks:
-                if not t:
+                if not ct or not t:
                     continue
                 sim = 0.5 * jaccard(ct, t) + 0.5 * (len(ct & t) / min(len(ct), len(t)))
                 best = max(best, sim)
