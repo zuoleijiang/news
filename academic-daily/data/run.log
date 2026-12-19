@@ -1685,3 +1685,7 @@
 [2026-12-18 21:31:41] ai enrich done: ok=4 cache_hits=2 api_calls=1 pending=2 cache_entries=225
 [2026-12-18 21:31:45] weekly candidates: 371
 [2026-12-18 21:31:45] weekly domestic pool: fresh=137 added=120 total=446
+[2026-12-19 01:56:28] feishu[stable] push ok
+[2026-12-19 01:56:28] lilab push-only: True
+[2026-12-19 01:56:29] feishu[zhang-stable] push ok
+[2026-12-19 01:56:29] zhang push-only: True
