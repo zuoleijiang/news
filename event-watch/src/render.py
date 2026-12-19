@@ -1354,7 +1354,9 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
                 f'<a class="t" href="events/{esc(ev["id"])}.html">{esc(ev_title, 150)}</a></div>'
                 f'{_gtr_html(ev_zh, ev_title)}'
                 f'<div class="m">{src_line}社区讨论分 {float(ev.get("community_heat") or 0):.0f} · '
-                f'{ev.get("n_sources", 0)} 个出版方 · {ev.get("n_articles", 0)} 篇</div></div>')
+                f'{ev.get("n_sources", 0)} 个出版方 · {ev.get("n_articles", 0)} 篇'
+                + "".join(f' <span class="src-tag">{esc(x)}</span>' for x in (ev.get("community_sources") or "").split(",") if x.strip())
+                + '</div></div>')
     elif community:
         for i, c in enumerate(sorted(community, key=lambda x: (x.get("points") or 0) + 2 * (x.get("comments") or 0),
                                      reverse=True)[:5], 1):

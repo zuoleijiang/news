@@ -245,6 +245,49 @@ def fetch_community() -> list[dict]:
         except Exception as e:  # noqa: BLE001
             log(f"community lemmy/{instance} fail: {e}")
 
+    # Bluesky：公共搜索 API
+    try:
+        from urllib.parse import quote as _q
+        bs_queries = (commcfg.get("bluesky") or {}).get("queries") or ["news", "worldnews", "technology"]
+        bs_limit = int((commcfg.get("bluesky") or {}).get("limit", 20))
+        for q in bs_queries:
+            try:
+                r = get(s, f"https://public.api.bsky.app/xrpc/app.bsky.feed.searchPosts?q={_q(q)}&limit={bs_limit}&sort=top", tries=1, timeout=(5, 15))
+                for p in (r.json() or {}).get("posts", [])[:bs_limit]:
+                    rec = p.get("record") or {}
+                    text = re.sub(r"\s+", " ", rec.get("text") or "").strip()
+                    if not text:
+                        continue
+                    author = (p.get("author") or {}).get("handle") or ""
+                    uri = p.get("uri") or ""
+                    url = p.get("url") or (f"https://bsky.app/profile/{author}/post/{uri.rsplit('/', 1)[-1]}" if author and uri else "")
+                    if not url:
+                        continue
+                    langs = rec.get("langs") or []
+                    add({"id": "bsky_" + str(uri.rsplit('/', 1)[-1] or fingerprint(text)), "title": text[:220],
+                         "url": url, "points": int(p.get("likeCount") or 0) + int(p.get("repostCount") or 0),
+                         "comments": int(p.get("replyCount") or 0), "created": rec.get("createdAt") or "",
+                         "source": f"Bluesky @{author}" if author else "Bluesky", "source_id": "bluesky",
+                         "lang": langs[0] if langs else ""})
+            except Exception as e:  # noqa: BLE001
+                log(f"community bluesky/{q} fail: {e}")
+    except Exception as e:  # noqa: BLE001
+        log(f"community bluesky fail: {e}")
+
+    # V2EX：中文技术与产品社区
+    try:
+        r = get(s, "https://www.v2ex.com/api/topics/hot.json", tries=1, timeout=(5, 15))
+        for t in (r.json() or [])[:30]:
+            title = (t.get("title") or "").strip()
+            if not title:
+                continue
+            created = datetime.fromtimestamp(float(t.get("created") or 0), timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            add({"id": "v2ex_" + str(t.get("id") or fingerprint(title)), "title": title,
+                 "url": t.get("url") or "", "points": 0, "comments": int(t.get("replies") or 0),
+                 "created": created, "source": "V2EX", "source_id": "v2ex", "lang": "zh"})
+    except Exception as e:  # noqa: BLE001
+        log(f"community v2ex fail: {e}")
+
     # 来源内归一化：同一平台内按 log1p(raw) / log1p(max_raw) 映射到 0–100
     import math
     by_src = {}

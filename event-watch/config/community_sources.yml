@@ -17,3 +17,14 @@ lemmy:
   instances:
     - lemmy.world
   limit: 30
+
+bluesky:
+  queries:
+    - news
+    - worldnews
+    - technology
+  limit: 20
+
+v2ex:
+  enabled: true
+  limit: 30

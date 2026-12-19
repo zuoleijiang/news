@@ -343,8 +343,9 @@ def build_events(days: int = 2, sim_threshold: float = 0.30) -> int:
         domain = classify_domain(text_all)
 
         # 社区热度：只匹配 HN 等社区条目本身，按 points + 评论加权，同一时间衰减
-        en_toks = [tokens(m["title"]) for m in members if m["lang"] == "en"]
+        en_toks = [tokens(m["title"]) for m in members if m.get("title")]
         ch = 0.0
+        comm_sources = set()
         if en_toks and comm:
             for c in comm:
                 ct = tokens(c["title"])
@@ -360,12 +361,14 @@ def build_events(days: int = 2, sim_threshold: float = 0.30) -> int:
                     except Exception:  # noqa: BLE001
                         cage = 0.0
                     ch += pts * 0.5 ** (cage / 48.0)
+                    comm_sources.add(c.get("source") or c.get("source_id") or "")
 
         events.append({
             "id": eid, "title": rep["title"], "n_sources": n_sources, "n_articles": len(members),
             "n_reposts": n_reposts,
             "heat": heat, "countries": ",".join(countries), "domain": domain,
             "community_heat": round(ch, 2),
+            "community_sources": ",".join(sorted(x for x in comm_sources if x)),
             "first_ts": min(m["published"] for m in members),
             "last_ts": last_ts,
             "members": members, "repost_map": repost_map,
@@ -375,11 +378,11 @@ def build_events(days: int = 2, sim_threshold: float = 0.30) -> int:
     events.sort(key=lambda e: (e["n_sources"] >= 2, e["heat"]), reverse=True)
     for ev in events:
         conn.execute("""INSERT OR REPLACE INTO events
-            (id,title,n_sources,n_articles,heat,countries,first_ts,last_ts,built,domain,community_heat,n_reposts)
-            VALUES (?,?,?,?,?,?,?,?,datetime('now'),?,?,?)""",
+            (id,title,n_sources,n_articles,heat,countries,first_ts,last_ts,built,domain,community_heat,n_reposts,community_sources)
+            VALUES (?,?,?,?,?,?,?,?,datetime('now'),?,?,?,?)""",
             (ev["id"], ev["title"], ev["n_sources"], ev["n_articles"], ev["heat"],
              ev["countries"], ev["first_ts"], ev["last_ts"], ev["domain"], ev["community_heat"],
-             ev.get("n_reposts", 0)))
+             ev.get("n_reposts", 0), ev.get("community_sources", "")))
         for m in ev["members"]:
             conn.execute("INSERT OR IGNORE INTO event_articles VALUES (?,?)", (ev["id"], m["id"]))
             if m["id"] in ev.get("repost_map", {}):
