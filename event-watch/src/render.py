@@ -1939,9 +1939,9 @@ def render_topic(tp: dict, events: list[dict], sources: dict) -> str:
             + _local_map_html(occ, mcodes, "相关事件发生地与媒体点阵")
             + brief_html + top_html + ev_html
             + '<h2>出版方分布</h2><div>'
-            + "".join(f'<span class="chip">{esc(k)} {v}</span>' for k, v in pcounts.most_common(12))
+            + "".join(f'<span class="chip">{esc(str(k))} {v}</span>' for k, v in pcounts.most_common(12))
             + '</div><h2>语言分布</h2><div>'
-            + "".join(f'<span class="chip">{esc(k)} {v}</span>' for k, v in lcounts.most_common())
+            + "".join(f'<span class="chip">{esc(str(k))} {v}</span>' for k, v in lcounts.most_common())
             + '</div>' + art_html
             + '<footer>项目 A · 事件观察台 · 专题为关键词/实体聚合层，点击事件/报道查看原文。</footer>'
             + _action_ui_script() + '</body></html>')
