@@ -9,7 +9,6 @@ reddit:
 
 mastodon:
   instances:
-    - mastodon.social
     - fosstodon.org
   limit: 20
 
@@ -19,6 +18,7 @@ lemmy:
   limit: 30
 
 bluesky:
+  enabled: false
   queries:
     - news
     - worldnews

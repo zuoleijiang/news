@@ -248,7 +248,8 @@ def fetch_community() -> list[dict]:
     # Bluesky：公共搜索 API
     try:
         from urllib.parse import quote as _q
-        bs_queries = (commcfg.get("bluesky") or {}).get("queries") or ["news", "worldnews", "technology"]
+        bs_cfg = commcfg.get("bluesky") or {}
+        bs_queries = (bs_cfg.get("queries") or ["news", "worldnews", "technology"]) if bs_cfg.get("enabled", True) else []
         bs_limit = int((commcfg.get("bluesky") or {}).get("limit", 20))
         for q in bs_queries:
             try:
