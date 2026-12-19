@@ -643,3 +643,17 @@
 [2026-12-19 01:38:21] classify: {'total': 7499, 'cached': 0, 'classified': 0, 'rule_kept': 7499, 'todo': 7499}
 [2026-12-19 01:39:07] done: {'articles': 20763, 'events': 7499, 'sources': 118, 'community': 200}
 [2026-12-19 01:39:07] event-watch Feishu push disabled: project A is independent
+[2026-12-19 01:41:49] feed fail indianexpress: GET failed https://indianexpress.com/section/india/feed/: HTTP 403
+[2026-12-19 01:41:49] media fetched: 3176 from 118 sources
+[2026-12-19 01:41:51] community reddit/worldnews fail: GET failed https://www.reddit.com/r/worldnews/hot.json?limit=20&raw_json=1: HTTP 403
+[2026-12-19 01:41:53] community reddit/news fail: GET failed https://www.reddit.com/r/news/hot.json?limit=20&raw_json=1: HTTP 403
+[2026-12-19 01:41:54] community reddit/geopolitics fail: GET failed https://www.reddit.com/r/geopolitics/hot.json?limit=20&raw_json=1: HTTP 403
+[2026-12-19 01:41:56] community reddit/technology fail: GET failed https://www.reddit.com/r/technology/hot.json?limit=20&raw_json=1: HTTP 403
+[2026-12-19 01:41:58] community mastodon/mastodon.social fail: GET failed https://mastodon.social/api/v1/timelines/public?limit=20: HTTP 422
+[2026-12-19 01:41:59] community fetched: 174 from 4 sources
+[2026-12-19 01:41:59] cluster input: 8726 articles
+[2026-12-19 01:41:59] noise dropped: 163, kept: 8442
+[2026-12-19 01:42:53] events built: 7498
+[2026-12-19 01:42:56] classify: {'total': 7498, 'cached': 0, 'classified': 0, 'rule_kept': 7498, 'todo': 7498}
+[2026-12-19 01:43:39] done: {'articles': 20791, 'events': 7498, 'sources': 118, 'community': 200}
+[2026-12-19 01:43:39] event-watch Feishu push disabled: project A is independent
