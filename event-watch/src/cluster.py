@@ -353,7 +353,7 @@ def build_events(days: int = 2, sim_threshold: float = 0.30) -> int:
                 best = max((0.5 * jaccard(ct, t) + 0.5 * _overlap(ct, t) for t in en_toks), default=0.0)
                 shared = max((len(ct & t) for t in en_toks), default=0)
                 if best >= 0.5 or (best >= 0.35 and shared >= 3):
-                    pts = float(c.get("points") or 0) + 2.0 * float(c.get("comments") or 0)
+                    pts = float(c.get("discussion_score") or 0) or (float(c.get("points") or 0) + 2.0 * float(c.get("comments") or 0))
                     try:
                         cdt = datetime.fromisoformat((c.get("created") or "").replace("Z", "+00:00"))
                         cage = max(0.0, (now - cdt).total_seconds() / 3600.0)

@@ -153,6 +153,13 @@ def db() -> sqlite3.Connection:
         conn.execute("ALTER TABLE events ADD COLUMN domain TEXT")
     if "community_heat" not in cols:
         conn.execute("ALTER TABLE events ADD COLUMN community_heat REAL DEFAULT 0")
+    ccols = {r[1] for r in conn.execute("PRAGMA table_info(community)")}
+    if "source_id" not in ccols:
+        conn.execute("ALTER TABLE community ADD COLUMN source_id TEXT")
+    if "lang" not in ccols:
+        conn.execute("ALTER TABLE community ADD COLUMN lang TEXT")
+    if "discussion_score" not in ccols:
+        conn.execute("ALTER TABLE community ADD COLUMN discussion_score REAL DEFAULT 0")
     if "tags" not in cols:
         conn.execute("ALTER TABLE events ADD COLUMN tags TEXT")
     fcols = {r[1] for r in conn.execute("PRAGMA table_info(followed_events)")}

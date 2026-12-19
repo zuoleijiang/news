@@ -112,12 +112,23 @@ def fetch_media(days: int = 2, source_ids: set | None = None, conn=None) -> list
 
 
 def fetch_community() -> list[dict]:
+    """聚合社区讨论：HN + Lobsters + Reddit + Mastodon + Lemmy。
+
+    原始 points/comments 保留用于展示；discussion_score 按来源内对数归一化到 0–100，
+    避免不同平台原始分数直接相加造成偏差。
+    """
     cfg = load_yaml("sources.yml") or {}
     s = session()
     out = []
+    def add(item):
+        item.setdefault("source_id", "")
+        item.setdefault("lang", "")
+        item.setdefault("discussion_score", 0)
+        out.append(item)
+
     for c in cfg.get("community") or []:
         try:
-            r = get(s, c["url"])
+            r = get(s, c["url"], timeout=(5, 15))
             hits = r.json().get("hits", [])
         except Exception as e:  # noqa: BLE001
             log(f"community fail {c['id']}: {e}")
@@ -126,28 +137,107 @@ def fetch_community() -> list[dict]:
             title = (h.get("title") or "").strip()
             if not title:
                 continue
-            out.append({"id": str(h.get("objectID")), "title": title, "url": h.get("url") or "",
-                        "points": int(h.get("points") or 0), "comments": int(h.get("num_comments") or 0),
-                        "created": h.get("created_at") or "", "source": c["name"]})
-    # 第二个英文社区样本：Lobsters（技术社区）；失败不影响 HN
+            add({"id": str(h.get("objectID")), "title": title, "url": h.get("url") or "",
+                 "points": int(h.get("points") or 0), "comments": int(h.get("num_comments") or 0),
+                 "created": h.get("created_at") or "", "source": c["name"],
+                 "source_id": c.get("id") or "hn", "lang": c.get("lang") or "en"})
+
+    # Lobsters
     try:
         r = get(s, "https://lobste.rs/hottest.json", tries=1, timeout=(5, 12))
-        arr = r.json()
-        for h in (arr or [])[:40]:
+        for h in (r.json() or [])[:40]:
             title = (h.get("title") or "").strip()
             if not title:
                 continue
             sid = str(h.get("short_id") or h.get("short_id_url") or h.get("url") or title)
-            out.append({
-                "id": "lob_" + sid,
-                "title": title,
-                "url": h.get("url") or h.get("short_id_url") or "",
-                "points": int(h.get("score") or 0),
-                "comments": int(h.get("comment_count") or 0),
-                "created": h.get("created_at") or "",
-                "source": "Lobsters",
-            })
+            add({"id": "lob_" + sid, "title": title,
+                 "url": h.get("url") or h.get("short_id_url") or "",
+                 "points": int(h.get("score") or 0), "comments": int(h.get("comment_count") or 0),
+                 "created": h.get("created_at") or "", "source": "Lobsters",
+                 "source_id": "lobsters", "lang": "en"})
     except Exception as e:  # noqa: BLE001
         log(f"community lobsters fail: {e}")
-    log(f"community fetched: {len(out)}")
-    return out
+
+    # Reddit：公开 JSON，单社区失败不影响其他来源
+    for sub in ("worldnews", "news", "geopolitics", "technology"):
+        try:
+            url = f"https://www.reddit.com/r/{sub}/hot.json?limit=20&raw_json=1"
+            r = get(s, url, tries=1, timeout=(5, 15))
+            children = ((r.json() or {}).get("data") or {}).get("children") or []
+            for ch in children[:20]:
+                d = ch.get("data") or {}
+                title = (d.get("title") or "").strip()
+                if not title or d.get("stickied"):
+                    continue
+                created = datetime.fromtimestamp(float(d.get("created_utc") or 0), timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                link = d.get("url") or ""
+                if not link or link.startswith("/"): link = "https://www.reddit.com" + (d.get("permalink") or "")
+                add({"id": "reddit_" + str(d.get("id") or fingerprint(title)), "title": title,
+                     "url": link, "points": int(d.get("score") or 0), "comments": int(d.get("num_comments") or 0),
+                     "created": created, "source": f"Reddit r/{sub}", "source_id": "reddit", "lang": "en"})
+        except Exception as e:  # noqa: BLE001
+            log(f"community reddit/{sub} fail: {e}")
+
+    # Mastodon：公共时间线（多实例，HTML 转纯文本）
+    import html as _html
+    for host in ("mastodon.social", "fosstodon.org"):
+        try:
+            r = get(s, f"https://{host}/api/v1/timelines/public?limit=20", tries=1, timeout=(5, 15))
+            for st in (r.json() or [])[:20]:
+                title = _clean(_html.unescape(st.get("content") or ""))
+                if not title:
+                    continue
+                title = title[:220]
+                acct = (st.get("account") or {}).get("acct") or host
+                add({"id": f"masto_{host}_{st.get('id')}", "title": title,
+                     "url": st.get("url") or st.get("uri") or "",
+                     "points": int(st.get("favourites_count") or 0) + int(st.get("reblogs_count") or 0),
+                     "comments": int(st.get("replies_count") or 0), "created": st.get("created_at") or "",
+                     "source": f"Mastodon @{acct}", "source_id": "mastodon",
+                     "lang": st.get("language") or ""})
+        except Exception as e:  # noqa: BLE001
+            log(f"community mastodon/{host} fail: {e}")
+
+    # Lemmy：公共帖子列表
+    try:
+        r = get(s, "https://lemmy.world/api/v3/post/list?sort=Hot&limit=30", tries=1, timeout=(5, 15))
+        data = r.json() or {}
+        posts = data.get("posts") if isinstance(data, dict) else data
+        for p in (posts or [])[:30]:
+            post = p.get("post") or p
+            counts = p.get("counts") or {}
+            title = (post.get("name") or post.get("title") or "").strip()
+            if not title:
+                continue
+            community = (p.get("community") or {}).get("name") or ""
+            link = post.get("url") or post.get("ap_id") or ""
+            add({"id": "lemmy_" + str(post.get("id") or fingerprint(title)), "title": title,
+                 "url": link, "points": int(counts.get("score") or post.get("score") or 0),
+                 "comments": int(counts.get("comments") or 0), "created": post.get("published") or "",
+                 "source": f"Lemmy {community}".strip(), "source_id": "lemmy", "lang": "en"})
+    except Exception as e:  # noqa: BLE001
+        log(f"community lemmy fail: {e}")
+
+    # 来源内归一化：同一平台内按 log1p(raw) / log1p(max_raw) 映射到 0–100
+    import math
+    by_src = {}
+    for x in out:
+        raw = float(x.get("points") or 0) + 2.0 * float(x.get("comments") or 0)
+        x["_raw"] = raw
+        by_src.setdefault(x.get("source_id"), []).append(x)
+    for sid, rows in by_src.items():
+        mx = max((r["_raw"] for r in rows), default=0.0)
+        for r in rows:
+            r["discussion_score"] = round(100.0 * math.log1p(r["_raw"]) / math.log1p(mx), 2) if mx > 0 else 0.0
+            r.pop("_raw", None)
+    # 同一平台内同标题只留一条
+    seen = set()
+    uniq = []
+    for x in out:
+        key = (x.get("source_id"), re.sub(r"\W+", "", x.get("title", "").lower())[:80])
+        if key in seen:
+            continue
+        seen.add(key)
+        uniq.append(x)
+    log(f"community fetched: {len(uniq)} from {len({x.get('source_id') for x in uniq})} sources")
+    return uniq

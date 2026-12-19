@@ -1545,6 +1545,8 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
                      f'{tp.get("n_sources", 0)} 个出版方 · {tp.get("n_langs", 0)} 种语言 · '
                      f'热度 {tp.get("heat", 0):.2f}')
         source_line = (f'{esc(ctry)} · ' if ctry else "") + esc(tp.get("source") or "配置")
+        if tp.get("last_ts"):
+            source_line += f' · 最后更新 {esc(_fmt_local(tp.get("last_ts")))}'
         return (
             f'<div class="ev topic-card"><div><span class="rank">◆</span>'
             f'<a class="t" href="topics/{esc(tp.get("id"))}.html">{esc(tp.get("name"))}</a></div>'
@@ -1609,7 +1611,7 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
             f'<div><span class="rank">★</span><span class="t">{esc(fo["title"], 150)}</span></div>'
             f'{_zh_line(fo.get("title_zh"))}'
             f'<div class="m">{src_line}{fo.get("n_articles", 0)} 篇 · {fo.get("n_langs", 0)} 种语言 · '
-            f'{fo.get("n_sources", 0)} 个来源 · 刷新 {esc(_fmt_local(fo.get("last_refresh")))}</div></a>')
+            f'{fo.get("n_sources", 0)} 个来源 · 最后更新 {esc(_fmt_local(fo.get("last_refresh")))}</div></a>')
     parts.append('</div>')
 
     parts.append('<div class="section-head"><h2 id="followed-topics">关注的专题</h2>'
@@ -1622,6 +1624,8 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
         tname = tp.get("name") or tid
         tmeta = (f'{tp.get("n_events", 0)} 个事件 · {tp.get("n_articles", 0)} 篇报道 · '
                  f'{tp.get("n_sources", 0)} 个来源') if tp.get("n_events") is not None else "已关注专题"
+        if tp.get("last_ts"):
+            tmeta += f' · 最后更新 {_fmt_local(tp.get("last_ts"))}'
         parts.append(
             f'<a class="ev" href="topics/{esc(tid)}.html">'
             f'<div><span class="rank">◆</span><span class="t">{esc(tname, 150)}</span></div>'
@@ -1927,7 +1931,9 @@ def render_topic(tp: dict, events: list[dict], sources: dict) -> str:
                   description=f'事件观察台专题：{tp.get("name")}，包含当前头条、相关事件、最新报道与出版方分布。')
             + f'<a class="back" href="../index.html">← 返回热点榜</a> · <a class="back" href="../archive/index.html">事件观察台归档</a>'
             + f'<header><h1>{esc(tp.get("name"))}</h1><div class="sub">{meta}</div>'
-              f'<div class="stats">话题热度 {float(tp.get("heat") or 0):.2f}</div>{reason}'
+              f'<div class="stats">话题热度 {float(tp.get("heat") or 0):.2f}'
+              + (f' · 最后更新 {esc(_fmt_local(tp.get("last_ts")))}（北京时间）' if tp.get("last_ts") else '')
+              + f'</div>{reason}'
               f'<div class="stats">{countries}</div>'
               f'<div class="stats topic-actions" style="margin-top:8px">{_topic_follow_controls(tp)}{_topic_update_controls(tp)}{_topic_manage_controls(tp)}</div></header>'
             + _local_map_html(occ, mcodes, "相关事件发生地与媒体点阵")
@@ -2267,7 +2273,7 @@ def render_follow(f: dict, articles: list, sources: dict) -> str:
             f'<header><h1>{esc(f["title"])}</h1>'
             f'<div class="sub">{len(articles)} 篇报道 · {src_count} 个独立来源 · {len(lang_counts)} 种语言</div>'
             f'<div class="stats">发生地：{occ_chips or "未识别"}｜关注于 {esc(_fmt_local(f.get("created")))}（北京时间） · '
-            f'最近刷新 {esc(_fmt_local(f.get("last_refresh")))}（北京时间）</div></header>'
+            f'最后更新 {esc(_fmt_local(f.get("last_refresh")))}（北京时间）</div></header>'
             + _local_map_html(occ, mcodes, "事件发生地与媒体点阵")
             + ai_html +
             f'<h2>语言分布</h2><div>{lang_chips or "无"}</div>'

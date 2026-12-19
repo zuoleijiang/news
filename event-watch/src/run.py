@@ -41,8 +41,10 @@ def persist(media: list[dict], community: list[dict], conn) -> None:
              m["published_iso"], m["lang"], m["country"], m["mtype"], m["weight"]))
     for c in community:
         conn.execute("""INSERT OR REPLACE INTO community
-            (id,title,url,points,comments,created,source) VALUES (?,?,?,?,?,?,?)""",
-            (c["id"], c["title"], c["url"], c["points"], c["comments"], c["created"], c["source"]))
+            (id,title,url,points,comments,created,source,source_id,lang,discussion_score)
+            VALUES (?,?,?,?,?,?,?,?,?,?)""",
+            (c["id"], c["title"], c["url"], c["points"], c["comments"], c["created"], c["source"],
+             c.get("source_id") or "", c.get("lang") or "", float(c.get("discussion_score") or 0)))
     conn.commit()
 
 
