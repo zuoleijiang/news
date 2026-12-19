@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import concurrent.futures as cf
+import os
 import re
+import requests
 from datetime import datetime, timedelta, timezone
 
 from lxml import etree
@@ -158,11 +160,28 @@ def fetch_community() -> list[dict]:
     except Exception as e:  # noqa: BLE001
         log(f"community lobsters fail: {e}")
 
-    # Reddit：公开 JSON，单社区失败不影响其他来源
+    # Reddit：优先 OAuth client_credentials；未配置时回退公开 JSON（可能 403）
+    reddit_token = ""
+    rid, rsec = os.environ.get("REDDIT_CLIENT_ID"), os.environ.get("REDDIT_CLIENT_SECRET")
+    if rid and rsec:
+        try:
+            tr = requests.post("https://www.reddit.com/api/v1/access_token", auth=(rid, rsec),
+                               data={"grant_type": "client_credentials"},
+                               headers={"User-Agent": "event-watch/1.0"}, timeout=15)
+            reddit_token = (tr.json() or {}).get("access_token") or ""
+        except Exception as e:  # noqa: BLE001
+            log(f"community reddit oauth fail: {e}")
     for sub in ("worldnews", "news", "geopolitics", "technology"):
         try:
-            url = f"https://www.reddit.com/r/{sub}/hot.json?limit=20&raw_json=1"
-            r = get(s, url, tries=1, timeout=(5, 15))
+            if reddit_token:
+                r = requests.get(f"https://oauth.reddit.com/r/{sub}/hot?limit=20&raw_json=1",
+                                 headers={"Authorization": f"bearer {reddit_token}", "User-Agent": "event-watch/1.0"},
+                                 timeout=15)
+            else:
+                r = get(s, f"https://www.reddit.com/r/{sub}/hot.json?limit=20&raw_json=1", tries=1, timeout=(5, 15))
+            if r.status_code == 429:
+                log(f"community reddit/{sub} rate limited")
+                continue
             children = ((r.json() or {}).get("data") or {}).get("children") or []
             for ch in children[:20]:
                 d = ch.get("data") or {}
