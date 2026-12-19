@@ -674,3 +674,11 @@
 [2026-12-19 01:52:52] classify: {'total': 7489, 'cached': 0, 'classified': 0, 'rule_kept': 7489, 'todo': 7489}
 [2026-12-19 01:53:23] done: {'articles': 20819, 'events': 7489, 'sources': 118, 'community': 200}
 [2026-12-19 01:53:23] event-watch Feishu push disabled: project A is independent
+[2026-12-19 02:58:57] media fetched: 3203 from 118 sources
+[2026-12-19 02:58:58] community fetched: 184 from 5 sources
+[2026-12-19 02:58:59] cluster input: 8618 articles
+[2026-12-19 02:58:59] noise dropped: 163, kept: 8342
+[2026-12-19 03:00:41] events built: 7428
+[2026-12-19 03:00:43] classify: {'total': 7428, 'cached': 0, 'classified': 0, 'rule_kept': 7428, 'todo': 7428}
+[2026-12-19 03:01:28] done: {'articles': 21187, 'events': 7428, 'sources': 118, 'community': 200}
+[2026-12-19 03:01:28] event-watch Feishu push disabled: project A is independent
