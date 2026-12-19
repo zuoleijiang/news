@@ -2,6 +2,7 @@ name: daily-b-push
 
 on:
   schedule:
+    - cron: '0 19 * * *'
     - cron: '30 0 * * *'
     - cron: '45 0 * * *'
     - cron: '0 1 * * *'
@@ -38,21 +39,27 @@ jobs:
           GITHUB_BRANCH=main
           SITE_BASE=https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
           EOF
-      - name: Wait for daily JSON
+      - name: Wait for daily JSON and 08:30 window
         run: |
           DAY=$(TZ=Asia/Shanghai date +%F)
-          for i in $(seq 1 60); do
+          for i in $(seq 1 330); do
             if [ -f "academic-daily/data/out/$DAY.json" ] && [ -f "academic-daily/data/out/celegans-$DAY.json" ]; then
               echo "daily JSON ready for $DAY"
-              exit 0
+              break
             fi
-            echo "waiting for daily JSON $DAY ($i/60)"
+            echo "waiting for daily JSON $DAY ($i/330)"
             sleep 60
             git fetch origin main
             git reset --hard origin/main
           done
-          echo "daily JSON still missing after wait"
-          exit 1
+          if [ ! -f "academic-daily/data/out/$DAY.json" ] || [ ! -f "academic-daily/data/out/celegans-$DAY.json" ]; then
+            echo "daily JSON still missing after wait"
+            exit 1
+          fi
+          while [ "$(TZ=Asia/Shanghai date +%H%M)" -lt 0830 ]; do
+            echo "waiting for 08:30 window..."
+            sleep 30
+          done
       - name: Push B daily only
         env:
           AD_FEISHU_WEBHOOK: ${{ secrets.AD_FEISHU_WEBHOOK }}
