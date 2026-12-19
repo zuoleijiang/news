@@ -657,3 +657,20 @@
 [2026-12-19 01:42:56] classify: {'total': 7498, 'cached': 0, 'classified': 0, 'rule_kept': 7498, 'todo': 7498}
 [2026-12-19 01:43:39] done: {'articles': 20791, 'events': 7498, 'sources': 118, 'community': 200}
 [2026-12-19 01:43:39] event-watch Feishu push disabled: project A is independent
+[2026-12-19 01:50:03] feed fail indianexpress: GET failed https://indianexpress.com/section/india/feed/: HTTP 403
+[2026-12-19 01:50:03] media fetched: 3165 from 118 sources
+[2026-12-19 01:50:06] community reddit/worldnews fail: GET failed https://www.reddit.com/r/worldnews/hot.json?limit=20&raw_json=1: HTTP 403
+[2026-12-19 01:50:07] community reddit/news fail: GET failed https://www.reddit.com/r/news/hot.json?limit=20&raw_json=1: HTTP 403
+[2026-12-19 01:50:09] community reddit/geopolitics fail: GET failed https://www.reddit.com/r/geopolitics/hot.json?limit=20&raw_json=1: HTTP 403
+[2026-12-19 01:50:10] community reddit/technology fail: GET failed https://www.reddit.com/r/technology/hot.json?limit=20&raw_json=1: HTTP 403
+[2026-12-19 01:50:12] community mastodon/mastodon.social fail: GET failed https://mastodon.social/api/v1/timelines/public?limit=20: HTTP 422
+[2026-12-19 01:50:15] community bluesky/news fail: GET failed https://public.api.bsky.app/xrpc/app.bsky.feed.searchPosts?q=news&limit=20&sort=top: HTTP 403
+[2026-12-19 01:50:16] community bluesky/worldnews fail: GET failed https://public.api.bsky.app/xrpc/app.bsky.feed.searchPosts?q=worldnews&limit=20&sort=top: HTTP 403
+[2026-12-19 01:50:18] community bluesky/technology fail: GET failed https://public.api.bsky.app/xrpc/app.bsky.feed.searchPosts?q=technology&limit=20&sort=top: HTTP 403
+[2026-12-19 01:50:18] community fetched: 183 from 5 sources
+[2026-12-19 01:50:18] cluster input: 8715 articles
+[2026-12-19 01:50:18] noise dropped: 164, kept: 8430
+[2026-12-19 01:52:48] events built: 7489
+[2026-12-19 01:52:52] classify: {'total': 7489, 'cached': 0, 'classified': 0, 'rule_kept': 7489, 'todo': 7489}
+[2026-12-19 01:53:23] done: {'articles': 20819, 'events': 7489, 'sources': 118, 'community': 200}
+[2026-12-19 01:53:23] event-watch Feishu push disabled: project A is independent

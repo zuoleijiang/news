@@ -1,6 +1,6 @@
 # 事件观察台
 
-> 更新时间：2026-12-19 09:43（北京时间）｜文章 20791 · 事件 7498 · 来源 118 · 社区 200
+> 更新时间：2026-12-19 09:53（北京时间）｜文章 20819 · 事件 7489 · 来源 118 · 社区 200
 
 事件观察台是一个独立的全球热点观察项目：按标题相似度聚合多源新闻事件，并提供全事件地图、媒体/社区热点、全球头条、政治/经济/军事/外交领域头条、专题和关注事件流。
 
@@ -56,21 +56,21 @@
 
 ### 俄罗斯与中亚
 
+- [Четыре партии Германии выдвинули Айгнер на пост президента](https://tass.ru/mezhdunarodnaya-panorama/28433791) — ТАСС (TASS)｜中文：德国四个政党提名艾格纳为总统
 - [В "Авито" выяснили, какую часть зарплаты откладывают опрошенные россияне](https://tass.ru/obschestvo/28434397) — ТАСС (TASS)｜中文：阿维托发现了接受调查的俄罗斯人将工资的哪一部分留作了使用
 - [МВД: запрет звонить в банк или полицию — повод сразу положить трубку](https://russiatoday.ru/russia/news/1725630-moshenniki-mvd-priznaki?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском｜中文：内政部：禁止打电话给银行或警察是立即挂断电话的理由
-- [Во Владивостоке в доме залило кипятком квартиры на нескольких этажах](https://tass.ru/proisshestviya/28434395) — ТАСС (TASS)｜中文：在符拉迪沃斯托克，几层公寓被沸水淹没
 
 ### 东亚
 
+- [France deploys 70,000 police to prevent repeat of October riots](https://www.scmp.com/news/world/europe/article/3378688/france-deploys-70000-police-prevent-repeat-october-riots) — South China Morning Post｜中文：法国部署7万名警察防止10月骚乱重演
 - [(Yonhap Interview) BOK deputy governor says relocation could undermine central bank credibility](https://en.yna.co.kr/view/AEN20261218011400320) — Yonhap News｜中文：（韩联社采访）韩国央行副行长称搬迁可能会损害央行信誉
 - [(3rd LD) Lee says will discuss with Trump what S. Korea can do more for economy, security](https://en.yna.co.kr/view/AEN20261219000653315) — Yonhap News｜中文：（第三LD）李说将与特朗普讨论韩国可以为经济、安全做更多的事情
-- [澳洲參議員重申挺台立場不變 曾批一中政策無法反映現實](https://www.cna.com.tw/news/aipl/202612180338.aspx) — 中央社 CNA
 
 ### 欧洲
 
 - ['Spirit just fell out of my body' - Rihanna details crawling on floor as gunfire hit LA home in new testimony](https://www.bbc.co.uk/news/articles/cm8686wjj5z7o?at_medium=RSS&at_campaign=rss) — BBC World｜中文：“精神刚刚从我的身体里掉下来”——蕾哈娜在新证词中详细描述了当枪声袭击洛杉矶家时她在地板上爬行的情况
-- [DOJ lawyer who defended Trump policies wins Senate confirmation for judgeship - Reuters](https://news.google.com/rss/articles/CBMixAFBVV95cUxNSXFickZUTWJoek8yT0RXVVJWZHZ4aFRYMnkwemhYU29KOHZNRWxCMjR6V19UZ21FemNLWVhMQjh0U1JPX19URlgyZEZjZHVlSXRYaVQ4Rm80cGZja1FMT0FPLTlJd1FycXNLWUNoOGxmMlFOX3pLdWJBOExNLTlLZTd6YXAwbVpLX3lGOWhYaDYwTVdyN0VlNjJkSmw5d09KOFREc1loQUF0WGhYbVBJR3c4U1V4U2VoNjlpUTliRzBZQUI4?oc=5) — Reuters（Google News 聚合）｜中文：为特朗普政策辩护的司法部律师获得参议院法官任命 - 路透中文网
 - [En Côte d’Ivoire, la justice invalide la réélection de Tidjane Thiam à la tête du PDCI-RDA](https://www.france24.com/fr/%C3%A9missions/journal-de-l-afrique/20261218-en-c%C3%B4te-d-ivoire-la-justice-invalide-la-r%C3%A9%C3%A9lection-de-tidjane-thiam-%C3%A0-la-t%C3%AAte-du-pdci-rda) — France 24 (FR)｜中文：在科特迪瓦，正义宣告 Tidjane Thiam 再次当选 PDCI-RDA 主席无效
+- [EE UU golpea al sector financiero cubano con 11 sanciones en medio de la tensión por una posible intervención en la isla](https://elpais.com/us/2026-12-18/ee-uu-golpea-al-sector-financiero-cubano-con-11-sanciones-en-medio-de-la-tension-por-una-posible-intervencion-en-la-isla.html) — El País｜中文：由于可能干预古巴，美国对古巴金融业实施 11 项制裁
 
 ### 北美
 
@@ -93,9 +93,9 @@
 
 ### 经济
 
+- [(2nd LD) Trump says he may meet Kim Jong-un next year, calls trade with S. Korea 'unfair'](https://en.yna.co.kr/view/AEN20261219001352315) — Yonhap News｜中文：（第二LD）特朗普表示他可能明年会见金正恩，称与韩国的贸易“不公平”
 - [Iran's economy is under siege, but resisting collapse - Reuters](https://news.google.com/rss/articles/CBMiowFBVV95cUxPaHJCZkhaOTl3eGE0YVoyX0ZwLXhqd1UzaTcyblJnaFdiRFpuZVNkbEczRGtoWlNkaW1hS1JWMlk5aS1heDBpR3NtdHNPMEZSMllWZkt6MGg2UThrZkRWUk9zOGgxNDNncVJUVEFDUFk5YWoxXzZDcE5FdV9xaHlWdGU2YnQyMmt0a0lIT1VTMVlmMHRwRXBLU0UzRkRKY1NGRmpv?oc=5) — Reuters（Google News 聚合）｜中文：伊朗经济陷入围困，但并未崩溃 - 路透中文网
 - [US agrees to extend Trump tariff refunds for smaller importers - Reuters](https://news.google.com/rss/articles/CBMirAFBVV95cUxOMmF1Z0hQQWZDRDFhckhhMDNtX0VpSUNnbHJzUGllWG5MLTBNT21pRGFaZmtVVHQwdFNObkVua3E3a016UVZPd3ZHR1JBMEtLWXNYbk9kWTBHcUFKR2E5cEtmakMxblhHcWg5RzEtc0R6TGZrNlpuLWNGY2F6TkVDMEZUNlhuNEZSQnl6aHlUMkdyaHNJRnJOYW1QUUpRNENHcVRrV3N4LUF1VTd5?oc=5) — Reuters（Google News 聚合）｜中文：美国同意延长特朗普对小型进口商的关税退款 - 路透中文网
-- [(2nd LD) Trump says he may meet Kim Jong-un next year, calls trade with S. Korea 'unfair'](https://en.yna.co.kr/view/AEN20261219001352315) — Yonhap News｜中文：（第二LD）特朗普表示他可能明年会见金正恩，称与韩国的贸易“不公平”
 - [U.S. Commerce Secretary says chip-tracking requirement in the works](https://www.thehindu.com/news/international/us-commerce-secretary-says-chip-tracking-requirement-in-the-works/article71829981.ece) — The Hindu｜中文：美国商务部长表示芯片追踪要求正在制定中
 - [Japan warned to ‘stop crossing the line’ after it signs Taiwan economic pact](https://www.scmp.com/news/china/diplomacy/article/3378506/japan-warned-stop-crossing-line-after-it-signs-taiwan-economic-pact) — South China Morning Post｜中文：日本签署台湾经济协议后警告“停止越线”
 - [Four oil tankers hit mines, explode in Strait of Hormuz – Iran says](https://punchng.com/four-oil-tankers-hit-mines-explode-in-strait-of-hormuz-iran-says/?utm_source=rss.punchng.com&utm_medium=web) — Punch (Nigeria)｜中文：伊朗称四艘油轮在霍尔木兹海峡触雷并爆炸
@@ -127,9 +127,9 @@
 ## 专题
 
 - [爱泼斯坦事件](https://zuoleijiang.github.io/news/a/topics/custom-f37a1d0221.html) — 51 篇报道，23 个来源
-- [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 363 篇报道，54 个来源
-- [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 484 篇报道，49 个来源
-- [自动发现：联合国](https://zuoleijiang.github.io/news/a/topics/auto-un.html) — 365 篇报道，41 个来源
+- [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 362 篇报道，54 个来源
+- [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 483 篇报道，49 个来源
+- [自动发现：联合国](https://zuoleijiang.github.io/news/a/topics/auto-un.html) — 364 篇报道，41 个来源
 - [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 239 篇报道，40 个来源
 - [G20 峰会](https://zuoleijiang.github.io/news/a/topics/g20.html) — 87 篇报道，32 个来源
 - [自动发现：马克龙](https://zuoleijiang.github.io/news/a/topics/auto-macron.html) — 16 篇报道，9 个来源
