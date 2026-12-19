@@ -196,7 +196,7 @@ def analyze_follow(conn, fid: int, sources: dict | None = None) -> dict:
                 rec["date"] = str(item.get("date") or "")[:10]
             validated[section].append(rec)
 
-    validated["timeline"].sort(key=lambda x: x.get("date") or "")
+    validated["timeline"].sort(key=lambda x: x.get("date") or "", reverse=True)
 
     po = raw.get("public_opinion") or {}
     if isinstance(po, dict):

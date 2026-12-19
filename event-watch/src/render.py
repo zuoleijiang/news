@@ -903,7 +903,7 @@ def _timeline_groups(articles):
     ids = {a.get("id") for a in articles if a.get("id")}
     rep_counts = Counter()
     kept = []
-    for a in sorted(articles, key=lambda x: x.get("published") or ""):
+    for a in sorted(articles, key=lambda x: x.get("published") or "", reverse=True):
         root = a.get("repost_root")
         if a.get("is_repost") and root and root in ids:
             rep_counts[root] += 1
@@ -1028,7 +1028,7 @@ def render_event(ev: dict, members: list[dict], sources: dict, followed_id: int 
             f'<div class="stats">发生地：{country_chips or "未识别"} {tag_html}</div></header>'
             + _local_map_html(occ, mcodes)
             + f'<h2 id="matrix">媒体报道矩阵</h2>{matrix or "<div class=empty>无</div>"}'
-            f'<h2 id="timeline">时间线（北京时间）</h2><ul class="tl">{"".join(tl)}</ul>'
+            f'<h2 id="timeline">时间线（北京时间 · 新→旧）</h2><ul class="tl">{"".join(tl)}</ul>'
             + comm_html + net_html +
             f'<details id="reports" style="margin-top:18px"><summary>全部报道（{len(reports)} 篇）</summary>'
             f'<ul class="reports">{"".join(reports)}</ul></details>'
@@ -2278,7 +2278,7 @@ def render_follow(f: dict, articles: list, sources: dict) -> str:
             + ai_html +
             f'<h2>语言分布</h2><div>{lang_chips or "无"}</div>'
             f'<h2>媒体报道矩阵（跨语种）</h2>{matrix or "<div class=empty>无</div>"}'
-            f'<h2>时间线（北京时间）</h2><ul class="tl">{"".join(tl)}</ul>'
+            f'<h2>时间线（北京时间 · 新→旧）</h2><ul class="tl">{"".join(tl)}</ul>'
             f'<h2>全部报道</h2><ul class="reports">{"".join(reports)}</ul>'
             f'<footer>关注事件 · 跨语种聚合：关键词扩展召回 + LLM 边界判定；结果可能有误，以原文为准。</footer>'
             + _action_ui_script() + '</body></html>')
