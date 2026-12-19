@@ -1,5 +1,6 @@
 # 社区来源配置：调整列表即可，无需修改代码
 reddit:
+  enabled: false
   subreddits:
     - worldnews
     - news

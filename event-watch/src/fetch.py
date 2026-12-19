@@ -121,8 +121,9 @@ def fetch_community() -> list[dict]:
     """
     cfg = load_yaml("sources.yml") or {}
     commcfg = load_yaml("community_sources.yml") or {}
-    reddit_subs = (commcfg.get("reddit") or {}).get("subreddits") or ["worldnews", "news", "geopolitics", "technology"]
-    reddit_limit = int((commcfg.get("reddit") or {}).get("limit", 20))
+    reddit_cfg = commcfg.get("reddit") or {}
+    reddit_subs = (reddit_cfg.get("subreddits") or ["worldnews", "news", "geopolitics", "technology"]) if reddit_cfg.get("enabled", True) else []
+    reddit_limit = int(reddit_cfg.get("limit", 20))
     masto_hosts = (commcfg.get("mastodon") or {}).get("instances") or ["mastodon.social", "fosstodon.org"]
     masto_limit = int((commcfg.get("mastodon") or {}).get("limit", 20))
     lemmy_instances = (commcfg.get("lemmy") or {}).get("instances") or ["lemmy.world"]
