@@ -682,3 +682,15 @@
 [2026-12-19 03:00:43] classify: {'total': 7428, 'cached': 0, 'classified': 0, 'rule_kept': 7428, 'todo': 7428}
 [2026-12-19 03:01:28] done: {'articles': 21187, 'events': 7428, 'sources': 118, 'community': 200}
 [2026-12-19 03:01:28] event-watch Feishu push disabled: project A is independent
+[2026-12-19 03:46:24] feed fail asahi_ja: GET failed https://www.asahi.com/rss/asahi/newsheadlines.rdf: HTTP 403
+[2026-12-19 03:46:25] feed fail nhk_ja: GET failed https://www3.nhk.or.jp/rss/news/cat0.xml: HTTP 403
+[2026-12-19 03:46:28] feed fail bangkokpost: GET failed https://www.bangkokpost.com/rss/data/most-recent.xml: HTTP 451
+[2026-12-19 03:46:29] feed fail allafrica: GET failed https://allafrica.com/tools/headlines/rdf/latest/headlines.rdf: HTTPSConnectionPool(host='allafrica.com', port=443): Max retries exceeded with url: /tools/headlines/rdf/latest/headlines.rdf (Caused by NewConnectionError("HTTPSConnection(host='allafrica.com', port=443): Failed to establish a new connection: [Errno 111] Connection refused"))
+[2026-12-19 03:46:29] media fetched: 3105 from 118 sources
+[2026-12-19 03:46:30] community fetched: 198 from 6 sources
+[2026-12-19 03:46:30] cluster input: 8556 articles
+[2026-12-19 03:46:30] noise dropped: 161, kept: 8279
+[2026-12-19 03:48:15] events built: 7363
+[2026-12-19 03:48:17] classify: {'total': 7363, 'cached': 0, 'classified': 0, 'rule_kept': 7363, 'todo': 7363}
+[2026-12-19 03:49:01] done: {'articles': 21399, 'events': 7363, 'sources': 118, 'community': 200}
+[2026-12-19 03:49:01] event-watch Feishu push disabled: project A is independent
