@@ -1,0 +1,19 @@
+# 社区来源配置：调整列表即可，无需修改代码
+reddit:
+  subreddits:
+    - worldnews
+    - news
+    - geopolitics
+    - technology
+  limit: 20
+
+mastodon:
+  instances:
+    - mastodon.social
+    - fosstodon.org
+  limit: 20
+
+lemmy:
+  instances:
+    - lemmy.world
+  limit: 30

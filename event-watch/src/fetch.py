@@ -120,6 +120,13 @@ def fetch_community() -> list[dict]:
     避免不同平台原始分数直接相加造成偏差。
     """
     cfg = load_yaml("sources.yml") or {}
+    commcfg = load_yaml("community_sources.yml") or {}
+    reddit_subs = (commcfg.get("reddit") or {}).get("subreddits") or ["worldnews", "news", "geopolitics", "technology"]
+    reddit_limit = int((commcfg.get("reddit") or {}).get("limit", 20))
+    masto_hosts = (commcfg.get("mastodon") or {}).get("instances") or ["mastodon.social", "fosstodon.org"]
+    masto_limit = int((commcfg.get("mastodon") or {}).get("limit", 20))
+    lemmy_instances = (commcfg.get("lemmy") or {}).get("instances") or ["lemmy.world"]
+    lemmy_limit = int((commcfg.get("lemmy") or {}).get("limit", 30))
     s = session()
     out = []
     def add(item):
@@ -171,19 +178,19 @@ def fetch_community() -> list[dict]:
             reddit_token = (tr.json() or {}).get("access_token") or ""
         except Exception as e:  # noqa: BLE001
             log(f"community reddit oauth fail: {e}")
-    for sub in ("worldnews", "news", "geopolitics", "technology"):
+    for sub in reddit_subs:
         try:
             if reddit_token:
-                r = requests.get(f"https://oauth.reddit.com/r/{sub}/hot?limit=20&raw_json=1",
+                r = requests.get(f"https://oauth.reddit.com/r/{sub}/hot?limit={reddit_limit}&raw_json=1",
                                  headers={"Authorization": f"bearer {reddit_token}", "User-Agent": "event-watch/1.0"},
                                  timeout=15)
             else:
-                r = get(s, f"https://www.reddit.com/r/{sub}/hot.json?limit=20&raw_json=1", tries=1, timeout=(5, 15))
+                r = get(s, f"https://www.reddit.com/r/{sub}/hot.json?limit={reddit_limit}&raw_json=1", tries=1, timeout=(5, 15))
             if r.status_code == 429:
                 log(f"community reddit/{sub} rate limited")
                 continue
             children = ((r.json() or {}).get("data") or {}).get("children") or []
-            for ch in children[:20]:
+            for ch in children[:reddit_limit]:
                 d = ch.get("data") or {}
                 title = (d.get("title") or "").strip()
                 if not title or d.get("stickied"):
@@ -199,10 +206,10 @@ def fetch_community() -> list[dict]:
 
     # Mastodon：公共时间线（多实例，HTML 转纯文本）
     import html as _html
-    for host in ("mastodon.social", "fosstodon.org"):
+    for host in masto_hosts:
         try:
-            r = get(s, f"https://{host}/api/v1/timelines/public?limit=20", tries=1, timeout=(5, 15))
-            for st in (r.json() or [])[:20]:
+            r = get(s, f"https://{host}/api/v1/timelines/public?limit={masto_limit}", tries=1, timeout=(5, 15))
+            for st in (r.json() or [])[:masto_limit]:
                 title = _clean(_html.unescape(st.get("content") or ""))
                 if not title:
                     continue
@@ -217,25 +224,26 @@ def fetch_community() -> list[dict]:
         except Exception as e:  # noqa: BLE001
             log(f"community mastodon/{host} fail: {e}")
 
-    # Lemmy：公共帖子列表
-    try:
-        r = get(s, "https://lemmy.world/api/v3/post/list?sort=Hot&limit=30", tries=1, timeout=(5, 15))
-        data = r.json() or {}
-        posts = data.get("posts") if isinstance(data, dict) else data
-        for p in (posts or [])[:30]:
-            post = p.get("post") or p
-            counts = p.get("counts") or {}
-            title = (post.get("name") or post.get("title") or "").strip()
-            if not title:
-                continue
-            community = (p.get("community") or {}).get("name") or ""
-            link = post.get("url") or post.get("ap_id") or ""
-            add({"id": "lemmy_" + str(post.get("id") or fingerprint(title)), "title": title,
-                 "url": link, "points": int(counts.get("score") or post.get("score") or 0),
-                 "comments": int(counts.get("comments") or 0), "created": post.get("published") or "",
-                 "source": f"Lemmy {community}".strip(), "source_id": "lemmy", "lang": "en"})
-    except Exception as e:  # noqa: BLE001
-        log(f"community lemmy fail: {e}")
+    # Lemmy：公共帖子列表（配置化实例）
+    for instance in lemmy_instances:
+        try:
+            r = get(s, f"https://{instance}/api/v3/post/list?sort=Hot&limit={lemmy_limit}", tries=1, timeout=(5, 15))
+            data = r.json() or {}
+            posts = data.get("posts") if isinstance(data, dict) else data
+            for p in (posts or [])[:lemmy_limit]:
+                post = p.get("post") or p
+                counts = p.get("counts") or {}
+                title = (post.get("name") or post.get("title") or "").strip()
+                if not title:
+                    continue
+                community = (p.get("community") or {}).get("name") or ""
+                link = post.get("url") or post.get("ap_id") or ""
+                add({"id": "lemmy_" + str(post.get("id") or fingerprint(title)), "title": title,
+                     "url": link, "points": int(counts.get("score") or post.get("score") or 0),
+                     "comments": int(counts.get("comments") or 0), "created": post.get("published") or "",
+                     "source": f"Lemmy {community}".strip(), "source_id": "lemmy", "lang": "en"})
+        except Exception as e:  # noqa: BLE001
+            log(f"community lemmy/{instance} fail: {e}")
 
     # 来源内归一化：同一平台内按 log1p(raw) / log1p(max_raw) 映射到 0–100
     import math
