@@ -1342,21 +1342,34 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
     comm_evs = sorted([e for e in events if (e.get("community_heat") or 0) > 0 and e.get("id") not in top_hot_ids],
                       key=lambda e: e.get("community_heat") or 0, reverse=True)[:5]
     left.append('<div class="hot-section hot-community"><h3><span class="hot-badge community">社区</span>社区热点</h3>'
-                '<div class="hot-desc">按 Hacker News / Lobsters 的讨论分与评论量排序；仅代表社区讨论，不等于事实。</div>')
+                '<div class="hot-desc">按 HN / Lobsters / Mastodon / Lemmy / V2EX 的归一化讨论分排序；仅代表社区讨论，不等于事实。</div>')
     if comm_evs:
         for i, ev in enumerate(comm_evs, 1):
             src_sum = _event_source_summary(ev, sources)
             src_line = f'来源：{esc(src_sum)} · ' if src_sum else ""
             ev_title = ev.get("title") or ""
             ev_zh = ev.get("title_zh") or ev.get("zh_title") or ev.get("zh_t") or ""
+            try:
+                c_items = json.loads(ev.get("community_items") or "[]")
+            except Exception:  # noqa: BLE001
+                c_items = []
+            c_detail = ""
+            if c_items:
+                rid = f"comm-src-{ev.get('id')}"
+                rows = "".join(
+                    f'<a class="ev-link" href="{esc(it.get("url") or "")}" target="_blank" rel="noopener">{esc(it.get("title") or "", 140)}</a>'
+                    f'<div class="stats">{esc(it.get("source") or it.get("source_id") or "社区")} · 原始分数 {it.get("points", 0)} · 评论 {it.get("comments", 0)} · 归一化讨论分 {float(it.get("score") or 0):.0f}</div>'
+                    for it in c_items[:12] if it.get("url"))
+                c_detail = (f' <button type="button" class="region-more-btn" data-region-more="{rid}" data-modal-title="社区来源详情">来源详情 {len(c_items)}</button>'
+                            f'<div class="region-more-data" id="{rid}" hidden>{rows}</div>')
             left.append(
                 f'<div class="ev" data-tr-skip="1"><div><span class="rank">{i}</span>'
                 f'<a class="t" href="events/{esc(ev["id"])}.html">{esc(ev_title, 150)}</a></div>'
                 f'{_gtr_html(ev_zh, ev_title)}'
                 f'<div class="m">{src_line}社区讨论分 {float(ev.get("community_heat") or 0):.0f} · '
                 f'{ev.get("n_sources", 0)} 个出版方 · {ev.get("n_articles", 0)} 篇'
-                + "".join(f' <span class="src-tag">{esc({"hn":"HN","lobsters":"Lobsters","reddit":"Reddit","mastodon":"Mastodon","lemmy":"Lemmy","v2ex":"V2EX","bluesky":"Bluesky"}.get(x.strip().lower(), x.strip()))}</span>' for x in (ev.get("community_sources") or "").split(",") if x.strip())
-                + '</div></div>')
+                + "".join(f' <span class="src-tag">{esc({"hn":"HN","lobsters":"Lobsters","reddit":"Reddit","mastodon":"Mastodon","lemmy":"Lemmy","v2ex":"V2EX","bluesky":"Bluesky","devto":"dev.to"}.get(x.strip().lower(), x.strip()))}</span>' for x in (ev.get("community_sources") or "").split(",") if x.strip())
+                + c_detail + '</div></div>')
     elif community:
         for i, c in enumerate(sorted(community, key=lambda x: (x.get("points") or 0) + 2 * (x.get("comments") or 0),
                                      reverse=True)[:5], 1):
@@ -1479,7 +1492,7 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
     source=src;
     var grp=btn.closest('.global-group');
     var badge=grp?grp.querySelector('.region-badge'):null;
-    title.textContent=(badge?badge.textContent:'')+' · 全部头条';
+    title.textContent=btn.getAttribute('data-modal-title') || ((badge?badge.textContent:'')+' · 全部头条');
     modal.hidden=false;
   }
   document.querySelectorAll('[data-region-more]').forEach(function(btn){

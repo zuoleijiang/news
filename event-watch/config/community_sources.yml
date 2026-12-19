@@ -29,3 +29,7 @@ bluesky:
 v2ex:
   enabled: true
   limit: 30
+
+devto:
+  enabled: true
+  limit: 20

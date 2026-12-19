@@ -1,6 +1,7 @@
 """聚类与事件构建：同语言标题相似度 + 时间窗 + 来源去重。"""
 from __future__ import annotations
 
+import json
 import re
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
@@ -346,6 +347,7 @@ def build_events(days: int = 2, sim_threshold: float = 0.30) -> int:
         en_toks = [tokens(m["title"]) for m in members if m.get("title")]
         ch = 0.0
         comm_sources = set()
+        comm_items = []
         if en_toks and comm:
             for c in comm:
                 ct = tokens(c["title"])
@@ -362,13 +364,19 @@ def build_events(days: int = 2, sim_threshold: float = 0.30) -> int:
                         cage = 0.0
                     ch += pts * 0.5 ** (cage / 48.0)
                     comm_sources.add(c.get("source_id") or c.get("source") or "")
+                    comm_items.append({"id": c.get("id"), "title": c.get("title"), "url": c.get("url"),
+                                       "source": c.get("source"), "source_id": c.get("source_id"),
+                                       "points": c.get("points"), "comments": c.get("comments"),
+                                       "created": c.get("created"), "score": c.get("discussion_score")})
 
+        comm_items.sort(key=lambda x: float(x.get("score") or 0), reverse=True)
         events.append({
             "id": eid, "title": rep["title"], "n_sources": n_sources, "n_articles": len(members),
             "n_reposts": n_reposts,
             "heat": heat, "countries": ",".join(countries), "domain": domain,
             "community_heat": round(ch, 2),
             "community_sources": ",".join(sorted(x for x in comm_sources if x)),
+            "community_items": json.dumps(comm_items[:12], ensure_ascii=False),
             "first_ts": min(m["published"] for m in members),
             "last_ts": last_ts,
             "members": members, "repost_map": repost_map,
@@ -378,11 +386,11 @@ def build_events(days: int = 2, sim_threshold: float = 0.30) -> int:
     events.sort(key=lambda e: (e["n_sources"] >= 2, e["heat"]), reverse=True)
     for ev in events:
         conn.execute("""INSERT OR REPLACE INTO events
-            (id,title,n_sources,n_articles,heat,countries,first_ts,last_ts,built,domain,community_heat,n_reposts,community_sources)
-            VALUES (?,?,?,?,?,?,?,?,datetime('now'),?,?,?,?)""",
+            (id,title,n_sources,n_articles,heat,countries,first_ts,last_ts,built,domain,community_heat,n_reposts,community_sources,community_items)
+            VALUES (?,?,?,?,?,?,?,?,datetime('now'),?,?,?,?,?)""",
             (ev["id"], ev["title"], ev["n_sources"], ev["n_articles"], ev["heat"],
              ev["countries"], ev["first_ts"], ev["last_ts"], ev["domain"], ev["community_heat"],
-             ev.get("n_reposts", 0), ev.get("community_sources", "")))
+             ev.get("n_reposts", 0), ev.get("community_sources", ""), ev.get("community_items", "[]")))
         for m in ev["members"]:
             conn.execute("INSERT OR IGNORE INTO event_articles VALUES (?,?)", (ev["id"], m["id"]))
             if m["id"] in ev.get("repost_map", {}):

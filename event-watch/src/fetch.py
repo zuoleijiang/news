@@ -131,6 +131,10 @@ def fetch_community() -> list[dict]:
     s = session()
     out = []
     def add(item):
+        title = (item.get("title") or "").strip()
+        if len(title) < 8 or re.search(r"\b(giveaway|promo code|hiring|we'?re hiring|advertisement|sponsored|nsfw|onlyfans)\b", title, re.I):
+            return
+        item["title"] = title
         item.setdefault("source_id", "")
         item.setdefault("lang", "")
         item.setdefault("discussion_score", 0)
@@ -289,6 +293,23 @@ def fetch_community() -> list[dict]:
                  "created": created, "source": "V2EX", "source_id": "v2ex", "lang": "zh"})
     except Exception as e:  # noqa: BLE001
         log(f"community v2ex fail: {e}")
+
+    # dev.to：开发者社区
+    if (commcfg.get("devto") or {}).get("enabled", True):
+        try:
+            dev_limit = int((commcfg.get("devto") or {}).get("limit", 20))
+            r = get(s, f"https://dev.to/api/articles?top=1&per_page={dev_limit}", tries=1, timeout=(5, 15))
+            for a in (r.json() or [])[:dev_limit]:
+                title = (a.get("title") or "").strip()
+                url = a.get("url") or a.get("canonical_url") or ""
+                if not title or not url:
+                    continue
+                add({"id": "devto_" + str(a.get("id") or fingerprint(title)), "title": title,
+                     "url": url, "points": int(a.get("positive_reactions_count") or a.get("public_reactions_count") or 0),
+                     "comments": int(a.get("comments_count") or 0), "created": a.get("published_at") or "",
+                     "source": "dev.to", "source_id": "devto", "lang": "en"})
+        except Exception as e:  # noqa: BLE001
+            log(f"community devto fail: {e}")
 
     # 来源内归一化：同一平台内按 log1p(raw) / log1p(max_raw) 映射到 0–100
     import math

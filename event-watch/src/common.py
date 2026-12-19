@@ -155,6 +155,8 @@ def db() -> sqlite3.Connection:
         conn.execute("ALTER TABLE events ADD COLUMN community_heat REAL DEFAULT 0")
     if "community_sources" not in cols:
         conn.execute("ALTER TABLE events ADD COLUMN community_sources TEXT")
+    if "community_items" not in cols:
+        conn.execute("ALTER TABLE events ADD COLUMN community_items TEXT")
     ccols = {r[1] for r in conn.execute("PRAGMA table_info(community)")}
     if "source_id" not in ccols:
         conn.execute("ALTER TABLE community ADD COLUMN source_id TEXT")
