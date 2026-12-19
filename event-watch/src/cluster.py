@@ -361,7 +361,7 @@ def build_events(days: int = 2, sim_threshold: float = 0.30) -> int:
                     except Exception:  # noqa: BLE001
                         cage = 0.0
                     ch += pts * 0.5 ** (cage / 48.0)
-                    comm_sources.add(c.get("source") or c.get("source_id") or "")
+                    comm_sources.add(c.get("source_id") or c.get("source") or "")
 
         events.append({
             "id": eid, "title": rep["title"], "n_sources": n_sources, "n_articles": len(members),
