@@ -703,3 +703,13 @@
 [2026-12-19 21:38:53] classify: {'total': 6792, 'cached': 0, 'classified': 0, 'rule_kept': 6792, 'todo': 6792}
 [2026-12-19 21:39:39] done: {'articles': 23036, 'events': 6792, 'sources': 118, 'community': 200}
 [2026-12-19 21:39:39] event-watch Feishu push disabled: project A is independent
+[2026-12-20 21:53:17] feed fail indianexpress: GET failed https://indianexpress.com/section/india/feed/: HTTP 403
+[2026-12-20 21:54:01] feed fail nyt_zh: GET failed https://cn.nytimes.com/rss/: HTTPSConnectionPool(host='cn.nytimes.com', port=443): Read timed out. (read timeout=25)
+[2026-12-20 21:54:01] media fetched: 2371 from 118 sources
+[2026-12-20 21:54:03] community fetched: 200 from 6 sources
+[2026-12-20 21:54:03] cluster input: 4380 articles
+[2026-12-20 21:54:03] noise dropped: 69, kept: 4287
+[2026-12-20 21:55:32] events built: 3821
+[2026-12-20 21:55:34] classify: {'total': 3821, 'cached': 0, 'classified': 0, 'rule_kept': 3821, 'todo': 3821}
+[2026-12-20 21:56:16] done: {'articles': 24869, 'events': 3821, 'sources': 118, 'community': 200}
+[2026-12-20 21:56:16] event-watch Feishu push disabled: project A is independent

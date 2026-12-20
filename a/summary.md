@@ -1,6 +1,6 @@
 # 事件观察台
 
-> 更新时间：2026-12-20 05:40（北京时间）｜文章 23036 · 事件 6792 · 来源 118 · 社区 200
+> 更新时间：2026-12-21 05:56（北京时间）｜文章 24869 · 事件 3821 · 来源 118 · 社区 200
 
 事件观察台是一个独立的全球热点观察项目：按标题相似度聚合多源新闻事件，并提供全事件地图、媒体/社区热点、全球头条、政治/经济/军事/外交领域头条、专题和关注事件流。
 
@@ -14,121 +14,122 @@
 
 ## 全球头条 · 中国官方发布
 
-- [孟加拉国安全部队与前总理哈西娜支持者冲突致5死](https://news.google.com/rss/articles/CBMif0FVX3lxTE42VEhORl9mWHl0dWl6N1dLR0lsRFJScnZxUXlKNDlZX29EV2tqbEpGeGdtclNtc0pEZGMyMkxKc3dpdTJieU5JVUFjNl9ZYTM0QU5tdXBrcTVHVTQzNlluLVJJYzBnem9XVzA2MUtuVkY2aGdtTG1hQmxCbjRqekE?oc=5) — 新华网（时政）
-- [持续筑牢农业农村发展基础](https://www.chinanews.com.cn/gn/2026/12-19/10751804.shtml) — 中国新闻网（时政）
-- [【讲习所·中国与世界】直面世界经济增长之困习近平主席开出中国良方- 中国日报网](https://news.google.com/rss/articles/CBMigAFBVV95cUxQdWJLUmYwYi1BVXQxdk9rZU1oRmJKY01wTkppNXBaaXRlZ1RNVE53YURZdkNOSmRLY053XzEyTHVmLW5ES2hwa2VuaWxVQVJqS3VHRFVuWU5hR05OaER1eFZ0WTk1Mm9HSmh2RHFFQ19NeVBSTjJlbFVJYVcxY1VpNw?oc=5) — China Daily（时政）
-- [直面世界经济增长之困 习近平主席开出中国良方](https://news.google.com/rss/articles/CBMickFVX3lxTE1nb0F5dXlSc2QwU1dSd2tWTGVIZ1g1Y2tCOHp4ZkhiWHNRX0xVNWs2dVg1Mktuc3pmQm05bFRyLXlrR1FNUmUtajdqOEV0aDR2OENlR293M3BwUlh2bUxGZjRQV3NPR1dFNVpqNV9SV0k0QQ?oc=5) — 人民网（时政）
-- [国际奥委会发布生理女性筛查指南](https://news.google.com/rss/articles/CBMifEFVX3lxTE1kMjIwRzlGcFhyQTJ3OTR2WFVBcGpBSExkQlg0ck5xQ21kcmhDOU9XV0Z1YnRuWEo5M1IxY3NJWnktVTNVWENGVGVhS0FpNkZvUWtnb196b2V6N0Y2Y2tZa2pjNkluYnc3NmdQQ0VrRDZhRVdZR3hEcVVuVXg?oc=5) — 中国日报网（国际）
-- [优势互补产业协同 助力区域协调发展](https://news.google.com/rss/articles/CBMie0FVX3lxTE94SDJmdW5Oamw4czl4RnlrOTU0WnhxYUQyeWJ6R1diTGdraDIzeXgyLTlaUjdYeWV4YkZjZ2hONm04SkUzVTkwVWF1dUIwV0FMOUFaaTZqeF81bTh5TWQ4emtrMThTdjVCM19LMmdtbVdfOERQNG5rUFlEbw?oc=5) — 央视网（经济）
-- [Science names AI-driven math revolution 2026 Breakthrough of the Year](https://news.cgtn.com/news/2026-12-18/Science-names-AI-driven-math-revolution-2026-Breakthrough-of-the-Year-1SY49Rk9nFu/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=World) — CGTN（科技）
-- [人民子弟兵持续奋战在抗震救灾一线](https://news.google.com/rss/articles/CBMifkFVX3lxTFA4Ny1TcjhBRjkyNTRFaE5tYkpMWUZjWHhwazJ2LU5LX0dUVEJ1SjZWT3RJME5rZS04M3p0UUtQaEp0VjRYalgzM2hFandxMnVXc0pNYi1YZlFDaGo3cDlXQk0xLVNsR0JCUGtzdXNJeldaQUxaQjkyS0hzQ3F6QQ?oc=5) — 军事频道（军事）
-- [2026年人民军队年终盘点 海陆空高光时刻全回顾](https://www.chinanews.com.cn/gn/2026/12-19/10751707.shtml) — 中国新闻网·国内（军事）
+- [巴基斯坦外交部：4名巴公民在伊朗遇袭身亡](https://news.google.com/rss/articles/CBMif0FVX3lxTE14S1Z5bkUxQV9sa1o2TWpiNzhfRXpPVG5CVEZmdExFVXM2eTRhcEd1UXkyMVNzemEya1ZWenhiSUFfUkYyMWo0eEJ4a2tSTTZRWk9PeW8xanFYUEV0aFljd0dIYW52X2xxX3FYc3B0RlZCdnE2X3E4RWlCU2dOakk?oc=5) — 新华网（时政）
+- [王毅会见吉尔吉斯斯坦外长库鲁巴耶夫](https://www.chinanews.com.cn/gn/2026/12-20/10752135.shtml) — 中国新闻网（时政）
+- [【讲习所·中国与世界】习近平：推动经济持续向新向优向好发展- 中国日报网](https://news.google.com/rss/articles/CBMigAFBVV95cUxNeHY5bU5wemd3eC1oSGRXcWVlVTZQeVNxdEMzYzBrTEdHUGhhVmlKZS10NGF1aDlBZDlyUkh0NDNwX0t3S1VUa2Z3WXNLWGN0ZlR6U1RFTkxoeERoYW00bF9EWFE1SkdWRWxGSHg0Z2NieF9sNUx4QU0zelYtQTh4ZA?oc=5) — China Daily（时政）
+- [不只“翻白眼”上博八大山人大展开幕](https://news.google.com/rss/articles/CBMifEFVX3lxTE1sb2VWT0t4bkxPZjFaMlVXalYtNGFzaXA3WU9zNFVnZFZ5eGh6Zi1EQXFkd0UwM3NrZzRkQnA5eW4tSlpsbFZGdV91blhUYnIxOEd0d2NVbFlEcjdOQ2RfYmtwVHYwQ3ZPUlBJQXZ4LVZpV2hZMGRQREs4bkQ?oc=5) — 中国日报网（时政）
+- [中国为推动包容性全球发展贡献重要力量（国际论坛）](https://news.google.com/rss/articles/CBMieEFVX3lxTE5MdlpVbEpGS0ZaT2JRZS1TSzNxcXVHeVZacXpIcmRYNjc4SWJwWkVIYTV5ZU1TdWxRcjFFRjFJVHlKUFBYcXJleDVLaVNRVnpwaUYzbUNBZDF2ZExuNncxeFI2R1pWcnVxT1JMT3Y2djU2dVozZGxtYw?oc=5) — 央视网（国际）
+- [商务部全国绿色消费试点官宣，山东这三地入选](https://news.google.com/rss/articles/CBMiakFVX3lxTFAyZUNkOXNRYTZYTkxVazVJX0pxVUNyMC1XZ2lYNFR1MlFzRV9CcnVCbkRfXy1UNHpibHhpSlNld25VVElLU3VqZ0dFQWl6Sl90TXJrUWJPa1U2bXd0cy1Ca2J0SW1KMzFrMmc?oc=5) — 人民网（经济）
+- [Japan's security overhaul draws fire at home and abroad](https://news.cgtn.com/news/2026-12-19/Japan-s-security-overhaul-draws-fire-at-home-and-abroad-1T0cBDYdNnO/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=World) — CGTN（科技）
+- [空军歼击机“三剑客”升级“四剑客”](https://news.google.com/rss/articles/CBMifkFVX3lxTE5CQkVSdkZBTFFvWDJVZjBjdS1pZUpsWnNNSXpteGdIWmlvSTFGdHVOZmY1a2pXRGg4cUV0QTgyb01STXVkVmExMU53a0hQYk1yLWI3Qi1OR0tpRDFJQmNjWUdldHRFbWtUTmxNOHlqX2t5SDJnZWVKdUlSaFV1Zw?oc=5) — 军事频道（军事）
+- [美参议院拒绝推进国防授权法案](https://news.google.com/rss/articles/CBMif0FVX3lxTE5VQ0c3QzRoUld3eThHZHJDNDM5TnVuTXVJOGptMU9CSjJSWEJuaXR5YVV4bFB4eHBVa2tsVzBrU2dQTV9tallNMGVrY21DQ3ZoRkpHanZncGNjT3J4V1g1aE1fSmlrTFZZdWktQkdfUDY2cUFlOHpsbGNrdlVJbUU?oc=5) — 新华网（军事）
 
 ### 中东与北非
 
-- [متظاهرون يشعلون النيران ويغلقون طريقا سريعا رئيسيا في تل أبيب](https://rtarabic.com/videoclub/1865640-%D9%85%D8%AA%D8%B8%D8%A7%D9%87%D8%B1%D9%88%D9%86-%D9%8A%D8%B4%D8%B9%D9%84%D9%88%D9%86-%D8%A7%D9%84%D9%86%D9%8A%D8%B1%D8%A7%D9%86-%D9%88%D9%8A%D8%BA%D9%84%D9%82%D9%88%D9%86-%D8%B7%D8%B1%D9%8A%D9%82%D8%A7-%D8%B3%D8%B1%D9%8A%D8%B9%D8%A7-%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A7-%D9%81%D9%8A-%D8%AA%D9%84-%D8%A3%D8%A8%D9%8A%D8%A8/) — RT Arabic｜中文：示威者放火并封锁特拉维夫的一条主要高速公路
-- [‘Massacre them all’: French pupils from Jewish schools sent to help Israeli army during Gaza genocide](https://www.middleeasteye.net/news/massacre-them-all-we-want-videos-french-pupils-jewish-schools-sent-help-israeli-army-during) — Middle East Eye｜中文：“屠杀他们所有人”：犹太学校的法国学生在加沙种族灭绝期间被派去帮助以色列军队
-- [Three survivors rescued after US boat strike in Pacific](https://www.aljazeera.com/news/2026/12/19/three-survivors-rescued-after-us-boat-strike-in-pacific?traffic_source=rss) — Al Jazeera｜中文：美军在太平洋袭击船只后三名幸存者获救
+- [لوبان: حتى لو سلمنا كل الأسلحة الفرنسية إلى أوكرانيا فلن تنتهي هذه الحرب عسكريا](https://rtarabic.com/world/1865879-%D9%84%D9%88%D8%A8%D8%A7%D9%86-%D8%AD%D8%AA%D9%89-%D9%84%D9%88-%D8%B3%D9%84%D9%85%D9%86%D8%A7-%D9%83%D9%84-%D8%A7%D9%84%D8%A3%D8%B3%D9%84%D8%AD%D8%A9-%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9-%D8%A5%D9%84%D9%89-%D8%A3%D9%88%D9%83%D8%B1%D8%A7%D9%86%D9%8A%D8%A7-%D9%81%D9%84%D9%86-%D8%AA%D9%86%D8%AA%D9%87%D9%8A-%D9%87%D8%B0%D9%87-%D8%A7%D9%84%D8%AD%D8%B1%D8%A8-%D8%B9%D8%B3%D9%83%D8%B1%D9%8A%D8%A7/) — RT Arabic｜中文：勒庞：即使我们将法国所有武器交给乌克兰，这场战争也不会在军事上结束
+- [France talks friendship and sanctions relief as Israel continues killing Palestinians in Gaza](https://www.middleeasteye.net/news/france-talks-friendship-and-sanctions-relief-israel-continues-killing-palestinians-gaza) — Middle East Eye｜中文：以色列继续在加沙杀害巴勒斯坦人，法国谈论友谊和解除制裁
+- [Jerusalem’s Latin Patriarch leads pre-Christmas Mass in Gaza amid war](https://www.aljazeera.com/video/newsfeed/2026/12/20/jerusalems-latin-patriarch-leads-pre-christmas-mass-in-gaza-amid-war?traffic_source=rss) — Al Jazeera｜中文：耶路撒冷的拉丁宗主教在战争期间在加沙主持圣诞节前弥撒
 
 ### 撒哈拉以南非洲
 
-- [Lagos warns petrol stations against overcharging, under-dispensing fuel](https://punchng.com/lagos-warns-petrol-stations-against-overcharging-under-dispensing-fuel/?utm_source=rss.punchng.com&utm_medium=web) — Punch (Nigeria)｜中文：拉各斯警告加油站不要过度收费和加油不足
-- [Nigerian taxi driver jailed nine years for cocaine dealing in UK](https://punchng.com/nigerian-taxi-driver-jailed-nine-years-for-cocaine-dealing-in-uk/?utm_source=rss.punchng.com&utm_medium=web) — Punch (Nigeria)｜中文：尼日利亚出租车司机因在英国交易可卡因被判入狱九年
-- [2027: Kogi EastAPC leaders rally support for Tinubu](https://punchng.com/2027-kogi-eastapc-leaders-rally-support-for-tinubu/?utm_source=rss.punchng.com&utm_medium=web) — Punch (Nigeria)｜中文：2027 年：Kogi EastAPC 领导人为 Tinubu 争取支持
+- [2027: Oyo NDP candidate plans robotic cameras, security centres to tackle crime](https://punchng.com/2027-oyo-ndp-candidate-plans-robotic-cameras-security-centres-to-tackle-crime/?utm_source=rss.punchng.com&utm_medium=web) — Punch (Nigeria)｜中文：2027 年：Oyo 新民主党候选人计划使用机器人摄像头和安全中心来打击犯罪
+- [Father, son surrender over British groom’s murder at Pakistan wedding](https://punchng.com/father-son-surrender-over-british-grooms-murder-at-pakistan-wedding/?utm_source=rss.punchng.com&utm_medium=web) — Punch (Nigeria)｜中文：英国新郎在巴基斯坦婚礼上被杀，父子投降
+- [US Senate passes chip export restrictions in wake of Nvidia scandal](https://punchng.com/us-senate-passes-chip-export-restrictions-in-wake-of-nvidia-scandal/?utm_source=rss.punchng.com&utm_medium=web) — Punch (Nigeria)｜中文：英伟达丑闻后美国参议院通过芯片出口限制
 
 ### 拉丁美洲
 
-- [FC Barcelona - Real Sociedad en directo, el partido de LaLiga en vivo | La Real no logra reaccionar tras el gol de Cancelo](https://elpais.com/deportes/futbol/2026-12-19/fc-barcelona-real-sociedad-en-directo-el-partido-de-laliga-en-vivo.html) — El País｜中文：巴塞罗那足球俱乐部 - 皇家社会直播，西甲比赛直播 |坎塞洛进球后皇家社会足球俱乐部没有做出反应
-- [Abuchean a Vance en pleno discurso y esta es su contundente respuesta (VIDEO)](https://actualidad-rt.com/actualidad/643690-abuchean-vance-pleno-discurso-contundente?utm_source=rss&utm_medium=rss&utm_campaign=all) — RT en Español｜中文：他们在万斯演讲中发出嘘声，这是他强有力的回应（视频）
-- [Manifestaciones dispersas y más de 600 detenidos en la jornada “de insurrección” en Francia](https://elpais.com/internacional/2026-12-19/manifestaciones-dispersas-y-mas-de-600-detenidos-en-la-jornada-de-insurreccion-en-francia.html) — El País｜中文：法国“暴乱”当天示威活动分散，600多人被捕
+- ["Décadas después, todos se enteran": Zajárova responde a quienes niegan la filtración Macron-Burnham](https://actualidad-rt.com/actualidad/643813-tonteria-zajarova-rechaza-excusas-veracidad?utm_source=rss&utm_medium=rss&utm_campaign=all) — RT en Español｜中文：“几十年后，每个人都知道了”：扎哈罗娃回应那些否认马克龙-伯纳姆泄密事件的人
+- [Reuters revela una crisis ambiental en México por el auge de la producción de tequila](https://actualidad-rt.com/actualidad/643756-reuters-revela-crisis-ambiental-mexico?utm_source=rss&utm_medium=rss&utm_campaign=all) — RT en Español｜中文：路透社揭露墨西哥因龙舌兰酒产量增加而陷入环境危机
+- [Deportivo - Real Madrid en directo | Bellingham sentencia el partido con el tercer tanto del Madrid en A Coruña](https://elpais.com/deportes/futbol/2026-12-20/deportivo-real-madrid-en-directo-el-partido-de-laliga-en-vivo.html) — El País｜中文：拉科鲁尼亚 - 皇家马德里直播 |贝林汉姆在拉科鲁尼亚以皇马的第三个进球结束了比赛
 
 ### 南亚
 
-- [Madison Huang tries to steady the ship after her dad’s scandal](https://timesofindia.indiatimes.com/world/us/madison-huang-tries-to-steady-the-ship-after-her-dads-scandal/articleshow/136884978.cms) — Times of India｜中文：黄麦迪逊 (Madison Huang) 在父亲丑闻曝光后试图稳住局面
-- [Can’t claim maintenance after brief live-in, says Supreme Court](https://timesofindia.indiatimes.com/india/cant-claim-maintenance-after-brief-live-in-says-supreme-court/articleshow/136884975.cms) — Times of India｜中文：最高法院表示，短暂居住后不能要求赡养费
-- [PM Modi taps Avengers Doomsday buzz to pitch govt report card](https://timesofindia.indiatimes.com/india/pm-modi-taps-avengers-doomsday-buzz-to-pitch-govt-report-card/articleshow/136884973.cms) — Times of India｜中文：莫迪总理利用复仇者联盟世界末日的嗡嗡声来推销政府成绩单
+- [Canadian man kept working after two crashes as a teen; judge awards C$476k](https://timesofindia.indiatimes.com/world/canada/a-canadian-man-injured-in-two-road-accidents-as-a-teenager-kept-doing-physically-demanding-work-in-his-familys-concrete-business-a-judge-has-now-awarded-him-c476726-66-including-c250000-for-future-earnings-loss/articleshow/136873430.cms) — Times of India｜中文：加拿大男子青少年时期遭遇两次车祸后仍继续工作；法官判给 47.6 万加元
+- [Psychology: Why staying home with children can be harder than an office job](https://timesofindia.indiatimes.com/life-style/parenting/moments/psychology-says-staying-home-with-children-can-be-harder-than-going-to-the-office-behind-the-endless-meals-tantrums-and-demands-is-a-mothers-invisible-workload-that-leaves-her-physically-exhausted-and-emotionally-drained/articleshow/136898628.cms) — Times of India｜中文：心理学：为什么呆在家里带孩子比在办公室工作更困难
+- [Mum lost son in crash; his teammate returns his school jacket 26 years later](https://timesofindia.indiatimes.com/world/us/a-colorado-mother-lost-her-son-in-a-car-crash-26-years-ago-his-old-high-school-varsity-jacket-turned-up-on-facebook-marketplace-and-the-teammate-he-once-protected-from-bullies-bought-it-and-made-sure-it-came-home-to-her/articleshow/136891665.cms) — Times of India｜中文：妈妈在车祸中失去了儿子； 26 年后，他的队友归还了他的校服
 
 ### 东南亚
 
-- [Hamas accuses Eisenkot of 'blatant disregard' for Gaza ceasefire](https://www.bangkokpost.com/world/3375329/hamas-accuses-eisenkot-of-blatant-disregard-for-gaza-ceasefire) — Bangkok Post｜中文：哈马斯指责艾森科特“公然无视”加沙停火
-- [Army colonel in hospital drug fraud case reinstated](https://www.bangkokpost.com/thailand/general/3375324/army-colonel-in-hospital-drug-fraud-case-reinstated) — Bangkok Post｜中文：医院药品诈骗案陆军上校复职
-- [HIGHLIGHTS: Impeachment trial of Vice President Sara Duterte](https://www.rappler.com/philippines/vice-president-sara-duterte-impeachment-trial-updates-videos/) — Rappler｜中文：亮点：副总统萨拉·杜特尔特的弹劾审判
+- [Eurostar reports data security incident involving supplier app](https://www.channelnewsasia.com/business/eurostar-reports-data-security-incident-involving-supplier-app-6728351) — CNA (Channel NewsAsia)｜中文：欧洲之星报告涉及供应商应用程序的数据安全事件
+- [Unrealistic budget assumptions risk blowing up fuel subsidy bill next year - The Jakarta Post](https://news.google.com/rss/articles/CBMiwwFBVV95cUxPbGhodWhxUmVEdlA5NmpqYzE1NG5IZXVUbGxvcVFXamtaMVF5MFhfM1B2b3NVN1JMazJrdGNuS2RWTHpqc2Z3RjRvMzJTcnVLTEZiTzI1Y0RoUnFKeDRzN3dhaktkM0NHNV8yV0ViNXB2eXd1OEtsS0hRSTd6cFRONDBETF9mWG1vQzBfTXVqNHlGTV9rRzFoRTRlNVZQVFlrNEdzSEkzd1liNmp1OEhET24xNU16UDRPV1g1NEN2aDBtcGc?oc=5) — The Jakarta Post（Google News 聚合）｜中文：不切实际的预算假设可能会导致明年的燃料补贴费用大幅上涨 - 雅加达邮报
+- [Ukraine has again attacked Crimea bridge, says Russia](https://www.bangkokpost.com/world/3375730/ukraine-has-again-attacked-crimea-bridge-says-russia) — Bangkok Post｜中文：俄罗斯称乌克兰再次袭击克里米亚大桥
 
 ### 俄罗斯与中亚
 
-- [Дмитриев сообщил, что находится в Ватикане](https://russiatoday.ru/world/news/1725974-dmitriev-vizit-vatikan?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском｜中文：德米特里耶夫说他在梵蒂冈
-- [В Тель-Авиве при разгоне сторонников Нетаньяху пострадали шесть полицейских](https://tass.ru/mezhdunarodnaya-panorama/28435849) — ТАСС (TASS)｜中文：特拉维夫镇压内塔尼亚胡支持者期间，六名警察受伤
-- [Путин поблагодарил сотрудников органов безопасности за работу в зоне СВО](https://russiatoday.ru/ussr/news/1725973-putin-specsluzhby-svo?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском｜中文：普京感谢安全官员在北部军区所做的工作
+- [Российский стрелок-сапёр уничтожил двух боевиков ВСУ в лесополосе](https://russiatoday.ru/ussr/news/1726302-strelok-minchenko-unichtozhil-boevikov?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском｜中文：俄罗斯工兵射手在森林地带打死两名乌克兰武装部队武装分子
+- [Маск объяснил, почему SpaceX перенесла запуск Starship на 21 декабря](https://tass.ru/kosmos/28437113) — ТАСС (TASS)｜中文：马斯克解释为何 SpaceX 将 Starship 发射推迟至 12 月 21 日
+- [Украинские войска восемь раз за сутки обстреляли населённые пункты ДНР](https://russiatoday.ru/ussr/news/1726313-vsu-obstrelyali-dnr-sutki?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском｜中文：乌克兰军队在24小时内对民主共和国人口稠密地区进行了八次炮击
 
 ### 东亚
 
-- [Hong Kong is back. But it’s a reinvention, not a return](https://www.scmp.com/opinion/hong-kong-opinion/article/3378372/hong-kong-back-its-reinvention-not-return) — South China Morning Post｜中文：香港回来了。但这是一次重塑，而不是回归
-- [US believes Russia was behind Serbia explosives factory blast, report says](https://www.scmp.com/news/world/europe/article/3378730/us-believes-russia-was-behind-serbia-explosives-factory-blast-report-says) — South China Morning Post｜中文：报告称美国认为俄罗斯是塞尔维亚爆炸工厂爆炸的幕后黑手
-- [Romania accuses Russia over Black Sea drone attacks on 3 ships](https://www.scmp.com/news/world/europe/article/3378728/romania-accuses-russia-over-black-sea-drone-attacks-3-ships) — South China Morning Post｜中文：罗马尼亚指责俄罗斯黑海无人机袭击三艘船只
+- [러트닉 美 상무장관에 초당적 비판… 일각선 사임 요구도](https://www.chosun.com/international/international_general/2026/12/21/GE2GCOBUGVQTKMTBMYZDKZJZGA/) — Chosun Ilbo｜中文：两党批评美国商务部长鲁特尼克...有些人甚至要求他辞职
+- [2026 has exposed America as a giant with feet of clay](https://www.scmp.com/opinion/world-opinion/article/3378517/2026-has-exposed-america-giant-feet-clay) — South China Morning Post｜中文：2026年暴露了美国是一个泥足巨人
+- [UK PM Burnham says briefings against King Charles over House of Lords abolition must stop](https://www.scmp.com/news/world/europe/article/3378777/uk-pm-burnham-says-briefings-against-king-charles-over-house-lords-abolition-must-stop) — South China Morning Post｜中文：英国首相伯纳姆表示必须停止针对查尔斯国王废除上议院的简报
 
 ### 欧洲
 
-- [Israël : plusieurs milliers de partisans de Benjamin Netanyahu manifestent contre Gadi Eisenkot](https://www.france24.com/fr/moyen-orient/20261219-isra%C3%ABl-plusieurs-milliers-de-partisans-de-benjamin-netanyahu-manifestent-contre-gadi-eisenkot) — France 24 (FR)｜中文：以色列：本杰明·内塔尼亚胡的数千名支持者示威反对加迪·艾森科特
-- [Nigeria faces widespread electricity outage](https://www.france24.com/en/nigeria-faces-widespread-electricity-outage) — France 24 (EN)｜中文：尼日利亚面临大范围停电
-- [Netanyahu urges protesters in Tel Aviv to fight new Israeli government 'everywhere'](https://www.france24.com/en/middle-east/20261219-netanyahu-urges-protesters-in-tel-aviv-to-fight-new-israeli-government-everywhere) — France 24 (EN)｜中文：内塔尼亚胡敦促特拉维夫的抗议者“到处”与以色列新政府作斗争
+- [Al menos 4 personas muertas en un nuevo ataque a una supuesta narcolancha en el Caribe](https://elpais.com/us/2026-12-20/al-menos-4-personas-muertas-en-un-nuevo-ataque-a-una-supuesta-narcolancha-en-el-caribe.html) — El País｜中文：加勒比海一艘涉嫌贩毒船发生新袭击 至少 4 人死亡
+- [Liban : des tirs contre des partisans du Hezbollah à Beyrouth font deux morts](https://rtenfrancais.tv/news/141291-liban-mort-tirs-partisans-hezbollah) — RT Français｜中文：黎巴嫩：贝鲁特针对真主党支持者的枪击事件造成两人死亡
+- [Tens of thousands of Hezbollah supporters stage mass protest in central Beirut](https://www.bbc.co.uk/news/articles/cq3dd9xlz8x9o?at_medium=RSS&at_campaign=rss) — BBC World｜中文：数万名真主党支持者在贝鲁特市中心举行大规模抗议
 
 ### 北美
 
-- [France, Besieged by Protests and Fiscal Crisis, Gets an Election-Year Budget](https://www.nytimes.com/2026/12/19/world/europe/france-budget-protests-crisis.html) — New York Times World｜中文：饱受抗议和财政危机困扰的法国获得选举年预算
-- [Poland Says Russia Paid Teenagers to Deface Monuments With Incendiary Graffiti](https://www.nytimes.com/2026/12/19/world/europe/poland-russia-ukraine-sabotage.html) — New York Times World｜中文：波兰称俄罗斯付钱青少年用燃烧性涂鸦破坏纪念碑
-- [Romanian president blames Russia for Black Sea drone strikes, warns of wider war against Europe](https://www.foxnews.com/world/romanian-president-blames-russia-black-sea-drone-strikes-warns-wider-war-europe) — Fox News World｜中文：罗马尼亚总统指责俄罗斯对黑海无人机袭击负责，警告对欧洲发动更广泛的战争
+- [SNL brings in a ringer to lampoon Lutnick’s Senate testimony - The Washington Post](https://news.google.com/rss/articles/CBMiuwFBVV95cUxNa0hOMnNqR1UyUjlKTWI4dXBCWGNZbUtUeHBKSHVJSHVtTzdzUzFZelEyV0ttdmpRRGUtTGQ4VWNrZWtjMWZhQkQzYmpIcXFOOUVIWXEtSEdyb05GdGxZR1FfbDBxUnFNQWxYdDZYVGVRZTNRT2VtdFJNdzlmVlRwakxmYUg0Y0F2UGlVbDhkdWhRSnM1Ti1sdGdtMXEtYWZxZXpxUUJ0Z1VsSmtiN0dxVURnVmJtTFhsR1hN?oc=5) — The Washington Post（Google News 聚合）｜中文：《周六夜现场》讽刺卢特尼克在参议院的证词 - 《华盛顿邮报》
+- [Senate passes resolution honoring WNBA champs after objections from Ted Cruz - The Washington Post](https://news.google.com/rss/articles/CBMiwAFBVV95cUxNVXFGWG54MzAwSDVtaFpVWFdsSXkwWERyY1d6Zm84Y01uSURERDJUR2VhMnIzYnVpejFMRWZIbEdMUVJ1ODFCbThRVjVKYUkyRGtXV0dlaldxcW5hUklYNS1hdktvRTEwWFdLUnFFS1h1Z1c2Nzdhb09ZYnhNTnlndlpqSjNWQWFQTkFDSVpSdnVRVWNycExITGhnazB6b3JaUTRfZGRCYUpHVy1Gem1yRlVyQ2xGSW5IQ1BWWS1heTI?oc=5) — The Washington Post（Google News 聚合）｜中文：在特德·克鲁兹反对后，参议院通过了表彰 WNBA 冠军的决议 - 《华盛顿邮报》
+- [A Deadly Virus Nears a Megacity](https://www.nytimes.com/2026/12/20/world/ebola-congo-kinshasa-hezbollah.html) — New York Times World｜中文：致命病毒逼近大城市
 
 ## 领域头条
 
 ### 政治
 
-- [Defying Trump, Republican Congress quickly overrides his Epstein veto - Reuters](https://news.google.com/rss/articles/CBMirwFBVV95cUxOMWZGTFVXMjliT1ZYVjkwcWNxZk9jbkJJN0llVzNVWURUTFBRcEI4d1lPcW9Ba1UzZmJXWVhfUnhLeWVqUl82YUF6RUFRUHVha0FGazZsSGUxUlNfb0Y1X3B5VE1QajNDdy1aN2hSTWxabVNZY2JRZWFTWDBDVlZIdEVITV9GMjJoVFJ1Z3J3VlJGU1o4YnVPVG5WcThqSVNES1hPTUhUWlp2bkQzMFln?oc=5) — Reuters（Google News 聚合）｜中文：共和党国会不顾特朗普的反对，迅速推翻了爱泼斯坦的否决 - 路透中文网
-- [After Congress defied Trump, what happens now with the Epstein files? - The Guardian](https://news.google.com/rss/articles/CBMisgFBVV95cUxNM050emdiUk9xa1lGb3JrWi1lcndMNWJLT0FETzhoQVgtcEJXOWxWX3ZfVWtyaW9xR2d2MTZRYloxWGt4dDhXYk8xdW1XSEV4TklvTXZBdExIcEhUbTNYWDRRTUVEUFdOZ1FDTWJFRHRtdTlEZ0xENldlOVFYY0xjWklOVnpwVC10R1F3b003bVNwczlDbnBheTVNNXBPSmFJRGFYcWhYYjlTNlphWTZrbHRB?oc=5) — The Guardian（Google News 聚合）
-- [GOP-led Congress decisively overrides Trump’s veto on Epstein files bill - The Washington Post](https://news.google.com/rss/articles/CBMiswFBVV95cUxOVlc1YS15T1U5Z0w2dGZPaGg4cFpaWExtWmhuU3hqMzR2dzl1UnVwWTEzNThEZ3JPZHBjNHF0OGlYelNZbkdTYm1sV29CSDc4akpnUXlrLWFNelZ1dDZjUmhSN211LXlVS0NwLXVidDZDclZWNDBKalpMYi1WdEV4RndBV2w2MmxpenozMkYzOEpkUDcwZV9iYXlnc3c0ZHpPX2s2ZE56ZHVvZDI0WDVVcklNZw?oc=5) — The Washington Post（Google News 聚合）｜中文：共和党主导的国会果断否决特朗普对爱泼斯坦档案法案的否决——《华盛顿邮报》
-- [Trump says he has 'nothing to hide' as US Congress overturns his Epstein files veto](https://timesofindia.indiatimes.com/world/us/trump-says-he-has-nothing-to-hide-as-us-congress-overturns-his-epstein-files-veto/articleshow/136836051.cms) — Times of India｜中文：特朗普表示他“没什么好隐瞒的”，此前美国国会推翻了他对爱泼斯坦档案的否决
-- [Nepal, Syria demand independent UN probe of Israeli strike that killed four peacekeepers](https://www.france24.com/en/middle-east/20261219-nepal-syria-demand-independent-un-probe-of-israeli-strike-that-killed-four-peacekeepers) — France 24 (EN)
-- [Sara Duterte, Philippine Vice President, Is Convicted in Impeachment Vote](https://www.nytimes.com/2026/12/17/world/asia/philippines-sara-duterte-vice-president-impeachment-vote.html) — New York Times World｜中文：菲律宾副总统萨拉·杜特尔特在弹劾投票中被定罪
+- [Ukraine hits Crimea bridge to Russia with fresh strike](https://www.thehindu.com/news/international/ukraine-hits-crimea-bridge-to-russia-with-fresh-strike/article71831963.ece) — The Hindu
+- [US Senate passes export-control legislation amid Nvidia concerns - Reuters](https://news.google.com/rss/articles/CBMiuAFBVV95cUxONG93STZKakpfLXJJbVdVZTJUYnRCbXQ2WnUzQTFnSjVITnhqLVNFYWRyejBxQnVTNnl2cDJMRl9DT0x1SEE2djRVVFVRZldMa2VXQlRrS0VSY3hFN0Z4cW53YXdNa0Faazl2dWFCUHFkWE9FS2NaYXkzc1QtR2JMZnlZZ2lkaWhTS09uOHA4R1BjQ1RscFZyRzlVZlF2aWlSQTdaaHVQUlgta0lhOWpFYlFVMFBxVnoz?oc=5) — Reuters（Google News 聚合）
+- [Senate passes chip export control bill in wake of Nvidia controversy - The Washington Post](https://news.google.com/rss/articles/CBMitAFBVV95cUxNSUFpS0l1SmV2b0laMEEtV0VYRjBieTBQcEllckFPWHBPc3ZXcVE5eXFZRzVtZFh3TURyLTY1UGtVQWRJZzVZQzlFdktYRGtIbHFCcmc4MUlQTlktSkZUWGJrUUhaWGs5S0llbjJLWUlFbms5RndWeWNDVk1uV2MyZVoyZFlVQktmdEExNlpmRXFadC1mamRuS3BydjUyaDJrMDMtc2x4LTI3RE9JaWY0ZXk2MUg?oc=5) — The Washington Post（Google News 聚合）
+- [Senate approves AI chip export control bills amid Nvidia scandal, sends to House](https://www.cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html) — CNBC World
 - [Six killed in Bangladesh as supporters of former PM Hasina clash with security forces - Reuters](https://news.google.com/rss/articles/CBMitgFBVV95cUxNLUNKdElEQjY3djFic25tOWhrblB1cVlGMFpYbDhFYmlyR043SXN0ZTN6VXdKUTcwelpDSnI0TGpHWlFYVGlObEhzTW5EUFVXc211WWxzX1NzdjRyWEpjLUJpVEpDSDVVTVA0ZW4tRUJyZk42cWJuRHJRWVFfM200OUIxZTJYRklESE1aTUNUZzQ4WUwtZmNTeHJ0cEpzd3pGb1hDekI5VnlIV0NZdGtoU1lidmJBdw?oc=5) — Reuters（Google News 聚合）
-- [US State Dept. takes some systems offline after 'potential security incident,' amid slew of hacks](https://www.jpost.com/international/article-918631) — The Jerusalem Post
+- [Bangladesh deploys security personnel after 8 killed in clashes between Hasina’s supporters, police - Dawn](https://news.google.com/rss/articles/CBMiSEFVX3lxTE5ZV0g0a1FwN0lJNHVFQ3U2cHpVUzVBUDF1X2hHc2xIT3Zvd3M0OTZiVGhWN2NZQV80bU5CdUgxMGltQTFMQ0V5cw?oc=5) — Dawn（Google News 聚合）
+- [Bangladesh deploys thousands of security personnel after protest deaths](https://www.france24.com/en/bangladesh-deploys-thousands-of-security-personnel-after-protest-deaths) — France 24 (EN)
+- [Hezbollah supporters rally in Beirut in biggest anti-government protest in weeks - AP News](https://news.google.com/rss/articles/CBMilgFBVV95cUxPbW5FSHpVZTY2M2hjVWc5elFhanpqeDd2WEtmQncwR1VKSzEtVzlOV1IzTXJxTjNxQ05RSUxYU3FxTzRTa2xoWWFCZ1RyTEluTzBkXzFhZkVJOG43b2VsMDA2YWNEYWtxTXJjZmxlczVrSERoQWhLYlg5ZkM3MnJyVXJIblB1ZWl2UjF5SWpLYVhaLUJFTWc?oc=5) — AP（Google News 聚合）
 
 ### 经济
 
+- [Yemen’s Houthis attack gas firm in Saudi port of Jeddah - The Straits Times](https://news.google.com/rss/articles/CBMiqAFBVV95cUxNMG1jdEFGcjUtZ203dE9yWHhtUXFUemlCVEpSVnhUOUhaY1BJLUxLZU14bGdPLUhHbDFyR2JVeEtZbVdIOVhkT2ZwdVBqRFVST19XaUZ1a3dEMi16ZFNVMVB0VnBOMHpEQ29BMDc3Rlo3SkZTOTdDbUFsVFRjQTZVM3gxX0k2WXE3bmhnRnc0OFp0R1lweHExbzY2emhWcXV1TEI0ekVTVFU?oc=5) — The Straits Times（Google News 聚合）
+- [(2nd LD) Trump says he may meet Kim Jong-un next year, calls trade with S. Korea 'unfair'](https://en.yna.co.kr/view/AEN20261219001352315) — Yonhap News｜中文：（第二LD）特朗普表示他可能明年会见金正恩，称与韩国的贸易“不公平”
+- [【讲习所·中国与世界】习近平：推动经济持续向新向优向好发展 - 军网](https://news.google.com/rss/articles/CBMiUkFVX3lxTE9GeHhhdEV3RFJmVjZqRk1HRjU2SHVRR21JaHVxMV9xSzNHNnY1VkIydEZBeXpJYUJNU3ZPanp2UmR1SWYxcjFXMlBLYXNDdkdINlE?oc=5) — 中国军网（Google News 聚合）
+- [Who is Iran’s new oil minister, Hamid Bovard?](https://www.aljazeera.com/news/2026/12/20/who-is-irans-new-oil-minister-hamid-bovard?traffic_source=rss) — Al Jazeera
 - [【讲习所·中国与世界】直面世界经济增长之困习近平主席开出中国良方- 中国日报网 - China Daily](https://news.google.com/rss/articles/CBMigAFBVV95cUxQdWJLUmYwYi1BVXQxdk9rZU1oRmJKY01wTkppNXBaaXRlZ1RNVE53YURZdkNOSmRLY053XzEyTHVmLW5ES2hwa2VuaWxVQVJqS3VHRFVuWU5hR05OaER1eFZ0WTk1Mm9HSmh2RHFFQ19NeVBSTjJlbFVJYVcxY1VpNw?oc=5) — 中国日报网（Google News 聚合）
 - [解读中央经济工作会议：进出口增长如何延续？ - 军网](https://news.google.com/rss/articles/CBMiUkFVX3lxTE1RelZGZWwyYW5HR0hFVHJEM2h6NHdDNlBBaWlxQlJUTHVBODNpdi1QTnN3Zl9uYnB2SXk2TnhlTlRnNHVJT1ZSLVhZc1hlMkNzdHc?oc=5) — 中国军网（Google News 聚合）
-- [Iran says 2 oil tankers catch fire after hitting naval mines in Strait of Hormuz - Dawn](https://news.google.com/rss/articles/CBMitAFBVV95cUxPWkNNaGVSM3lzR0l3LVpkaWdEY2xrU21yZjcwSHBMa3E5bk51RDBHTTQ4VEdBMFd0WWt0WHF4dEJla0UydmZLaWxMbnJreUhjN0c5d3JPSUZLRmR2RDQyU09qOVN1dXhIeExUZUZCMXdNRzdHUGdhZGdjWUhtVTduRk53OThIQThwTGhUS0ZLR1FQODVRWW9rVDAzWENPekEzQk1oaDlaczl6Y3c1aWtPRnotaGs?oc=5) — Dawn（Google News 聚合）
-- [Iran's economy is under siege, but resisting collapse - Reuters](https://news.google.com/rss/articles/CBMiowFBVV95cUxPaHJCZkhaOTl3eGE0YVoyX0ZwLXhqd1UzaTcyblJnaFdiRFpuZVNkbEczRGtoWlNkaW1hS1JWMlk5aS1heDBpR3NtdHNPMEZSMllWZkt6MGg2UThrZkRWUk9zOGgxNDNncVJUVEFDUFk5YWoxXzZDcE5FdV9xaHlWdGU2YnQyMmt0a0lIT1VTMVlmMHRwRXBLU0UzRkRKY1NGRmpv?oc=5) — Reuters（Google News 聚合）｜中文：伊朗经济陷入围困，但并未崩溃 - 路透中文网
-- [In Cuba, solar power drive accelerates in face of US oil blockade - AFP.com](https://news.google.com/rss/articles/CBMihAFBVV95cUxQWkFxVllNUHg5WnBWVFV5RldGb19hTEtPRHI4b3o1cVlMOFBQWmZWeW9vbUpWdUtvb2s1ME5qWlV6VThkYWtBS2w3VUc5bndkNlhCczhOTlJuUWUwQkw3Vm9BQzFEQ3U4STR1Y2ZycndQNzBRM19OczV1RDFUZDFiV3FGZHY?oc=5) — AFP（Google News 聚合）｜中文：面对美国的石油封锁，古巴的太阳能发电发展加速——AFP.com
-- [US agrees to extend Trump tariff refunds for smaller importers - Reuters](https://news.google.com/rss/articles/CBMirAFBVV95cUxOMmF1Z0hQQWZDRDFhckhhMDNtX0VpSUNnbHJzUGllWG5MLTBNT21pRGFaZmtVVHQwdFNObkVua3E3a016UVZPd3ZHR1JBMEtLWXNYbk9kWTBHcUFKR2E5cEtmakMxblhHcWg5RzEtc0R6TGZrNlpuLWNGY2F6TkVDMEZUNlhuNEZSQnl6aHlUMkdyaHNJRnJOYW1QUUpRNENHcVRrV3N4LUF1VTd5?oc=5) — Reuters（Google News 聚合）｜中文：美国同意延长特朗普对小型进口商的关税退款 - 路透中文网
-- [(2nd LD) Trump says he may meet Kim Jong-un next year, calls trade with S. Korea 'unfair'](https://en.yna.co.kr/view/AEN20261219001352315) — Yonhap News｜中文：（第二LD）特朗普表示他可能明年会见金正恩，称与韩国的贸易“不公平”
-- [工业经济平稳增长 高端制造支撑明显 - 中国日报网](https://news.google.com/rss/articles/CBMie0FVX3lxTFA2S0trWUxvc1oyYkpYa2Mzdm1NT0Z1a2RhZDZUR09HUkJBa3FrWE9lSHlKNTRvUTdKdFhtUmRnYlRxT1l4X1U1RkpRT2xENXduRGhUY0NjMXkwNTZnWU4zeEhTbzRNNmdvbTNfRVFIU3BxalFmcTlaNVJBUQ?oc=5) — 中国日报网（Google News 聚合）
+- [今年我国能源生产总量达52亿吨标准煤 - 中国日报网](https://news.google.com/rss/articles/CBMie0FVX3lxTE1mbTV6RzlKSUZsWU1ZZzVkdFAyMFRFZjl5OHBQNkZZUm5DX3hGMTVkYUlKb3ZxXzA3bndNa2trdzUyQjBVejE1RUhqdnlmd1dUTkIzVjFNZnNJel9QTWVUXzJCR2xLVXNHbEs4YkFBVkRKZmFzTFNpY2l2UQ?oc=5) — 中国日报网（Google News 聚合）
+- [Ukraine secures $3.15 billion from Canada for 2027 budget, Zelenskiy says - Reuters](https://news.google.com/rss/articles/CBMiuAFBVV95cUxPREdqeWlsRi1XbGVkQTIxMlpNSGM0eFV5ZU9BbTdTakJZVnVsa093RDlBSFZETkdJRnQtSWpPajhFMXlIa1ExeVVOVDZGaUUxQnItWV92ZVMwcjhYWXNqeXVRUG1jNE1HSUR2SDZSTHhEZ2FjV09neWhBWWh5ajVPeGZwcnh2ZkRBei1GUTVLbE1LcENHV0d2NGROMUNpWTlkTHYyRkE0VHE3SFA2ZElLLUNOZWF5Unha?oc=5) — Reuters（Google News 聚合）
 
 ### 军事
 
-- [Romanian president blames Russia for drone strikes on ships in the Black Sea - Reuters](https://news.google.com/rss/articles/CBMipwFBVV95cUxNTEc5V3ZSNFNWRWNaNlp3a3hvZ1BmSEJqQnhBMVZkeFd5ekd4a2RsSDZiaXdfTEt1bnlTZE84SXJXRmlsS1d6aGp4ei15Ukswd3lKS2p5SW1wdFZvN3g1YlBjN0tLRnZNNnpHWkxScnFOMXNwYk5LT2d3ZzI2SkFSV185cFlVTDNOZWpreHFyUnpCVUdwUHB1Q1BKbzU3dURxZ0hidFpIdw?oc=5) — Reuters（Google News 聚合）｜中文：罗马尼亚总统指责俄罗斯对黑海船只进行无人机袭击 - 路透中文网
-- [Trump threatens to pull US troops from South Korea over trade and military costs](https://www.foxnews.com/world/trump-threatens-pull-us-troops-south-korea-trade-military-costs) — Fox News World
-- [Three Black Sea ships struck by drones, Romania says - Reuters](https://news.google.com/rss/articles/CBMijwFBVV95cUxQZWhfUGFaU2Fzc1VCZTJNamp1dUlUNWJFVG12OEdJaHZQdkNSN1Y1aWs5OXcxZGt3NlJyWkpYQzM4YzdVc29vRk5kQTB2REZsN0hlRWFwTmNWWG04Z1NZempzUkxCT29lV1ZSN1ZHYjR4SjBJc1gxMGxtYkVEaHNLdVotQlFfWFYwNkhzUHNsTQ?oc=5) — Reuters（Google News 聚合）｜中文：罗马尼亚称三艘黑海船只遭无人机袭击 - 路透中文网
-- [Drones hit three ships off Romania, leaving one captain missing](https://www.aljazeera.com/news/2026/12/18/drones-hit-three-ships-off-romania-leaving-one-captain-missing?traffic_source=rss) — Al Jazeera｜中文：无人机击中罗马尼亚附近的三艘船，导致一名船长失踪
+- [Romanian president blames Russia for drone attacks on 3 ships in Black Sea - AP News](https://news.google.com/rss/articles/CBMioAFBVV95cUxNbU1ldGJCSEctbDRfaUo2VEIwcFVpRUFMMVNha0p4ZnhWaU9HRElpdWZoWVN6cDEzaVVYdDhtQzFXektYRmIwUm9TZDdWSXBZNlQ2LW5MZWpiLWlfaFNKQUlIUHFjeFVsdS1lSFVDQWYydmMwdVRTOHhNTHJ5MUxUUWFRN0xTMW5sOG9KNzRtRFNxdmlkSFY3Wm4yU2M0XzlG?oc=5) — AP（Google News 聚合）
+- [Ukraine war briefing: Romania has ‘no doubt’ Russia is responsible for drone attacks in Black Sea - The Guardian](https://news.google.com/rss/articles/CBMi1wFBVV95cUxNa1otVVZfaHV2cVpHdjNlRm1OVHh4TGZMd1VPNDFBMDhVV2NsOEp6cUlsQTBTSGtOeUdCV1Q3MUk3eDdFaG1UQnF3NEM4X0M5S09HY1RYdlZWeWtianpJUkp1WHZOR1YxT1VlZUQ5ZW1BUHRLZ21lYzI5VUhSaGlGX1NKaXdKemxfd3UzWVl1Y0x2U0ZPUmtYR3JCbkc4STROOFJZdndic0oxQ25vX0RSNXpOZmw5emNFTkpjVVNfSlcyTDFZdVRiLUVNR2hGVGhQUGhMSV9CTQ?oc=5) — The Guardian（Google News 聚合）
+- [Yemen's Houthis hit Saudi gas company with drone - Reuters](https://news.google.com/rss/articles/CBMiuAFBVV95cUxQWFN0V21fMG9ITE55eXQ5MEZGSWgwU19ERHFMT3dlVFdQSWFEZVlPMDBPT2dsYnV4MFpGQmhacVpZMFE0X1FESXJwbG9kd1NRZlZlMlZrS0lUSHVwNnoxamNRdGIta2J0akFfMnB3WHk4anBkNkJCSGJYdkRiUDBBVW5ET0Q2bkFPVVFEVURmWTJpeERGVUhlWEQtS3RNTXdaRkwxSmlGUm1oZFJjWWh6ZU5OSTVZSXYz?oc=5) — Reuters（Google News 聚合）
 - [Trump says he'll meet next year with Kim Jong Un while threatening to pull troops from South Korea - AP News](https://news.google.com/rss/articles/CBMikwFBVV95cUxOa1FWc1Y0Uk5HRU5pdU91UUtzWW03RWxGeDJUdTNDVF9pSHlqclMwNnZMVzYzWmFUak1PWi1XTlNMV1hMYnZrRjJoSUxGVWVIMzM2S3RVNzlXam5zOEhrMzBoMlowZFlueDBzc2R1X25BVmI5LUVHenpNdGdBRVczdjJuU3d4M05PNXBfbXJxMnFYS3c?oc=5) — AP（Google News 聚合）｜中文：特朗普表示他将于明年与金正恩会面，同时威胁要从韩国撤军 - 美联社新闻
-- [China issues first rules for joint military training with foreign forces](https://www.scmp.com/news/china/military/article/3378715/china-issues-first-rules-joint-military-training-foreign-forces) — South China Morning Post
-- [Xi signs order on regulating Chinese-foreign joint military training](https://news.cgtn.com/news/2026-12-18/Xi-signs-order-on-regulating-Chinese-foreign-joint-military-training-1SYMVxyBDSU/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=China) — CGTN China
-- [发布《军队卫生条例》 - 人民网](https://news.google.com/rss/articles/CBMib0FVX3lxTE5lam1Qckg2UkE3U3RpREZwZnBPLUJUejFjVTdnNVBNRHdXMzg2YThZcXR6ajE4dF9uS1pSaWJoLWVmUnV4NFpNSXN0SHQ0ZUI5ZWFGR3Nic251SFlfdHFYLWJzQ2pkTUdoZ004VUl6WQ?oc=5) — 人民网（Google News 聚合）
+- [Trump threatens to pull US troops from South Korea over trade and military costs](https://www.foxnews.com/world/trump-threatens-pull-us-troops-south-korea-trade-military-costs) — Fox News World
+- [Sudan army drone strike on displacement camp kills 13: Rights group](https://www.thehindu.com/news/international/sudan-army-drone-strike-on-displacement-camp-kills-13-rights-group/article71837698.ece) — The Hindu
+- [Drone strikes kill dozens in Sudan displacement camp, UN says](https://www.france24.com/en/africa/20261220-drone-strikes-kill-dozens-in-sudan-displacement-camp-un-says) — France 24 (EN)｜中文：联合国称无人机袭击苏丹流离失所者营地数十人死亡
+- [美媒：美国国防授权法案未在参议院通过 - 中国日报网](https://news.google.com/rss/articles/CBMifEFVX3lxTE1TNm5xUVBEMF8tckk4MUlvTjE0V0lPcF90OTlvSjJuanpoOW44YjVuSkZaQjFabXBxWWxCTjNPb25ncnRsNmpYRVNDaEhsSnRKQVYxRlZ1WTJyN2lDTjdiRXVsWU1ObDFFR2VzdUxFVm5McXVMZ3k2SzFBRFc?oc=5) — 中国日报网（Google News 聚合）
 
 ### 外交
 
-- [Nepal minister to visit Syria, Israel amid protests over peacekeeper deaths - Reuters](https://news.google.com/rss/articles/CBMixAFBVV95cUxQR29QcnA0d3hGeEF4eWRRQndWWlhNRnlPUXI0QzM4cTUyQzdEc0c3czkzcTItV0g5QndTV0J2dmJHaUNiekNBLURjdFpSeElqdnB0UGh2dXNIQURBM2RCc0pzaEpwX21IbDZPa2ctZjNlbzhsYmVXNXJVeXNhMExFdnVjdjBzeG5jTVlkZ1AzRlRnVUlLRXZRSHZyUGNmUGJ3QUxKQUdoM3BJOWRPbzJOUzdtWDJXckhzR1lxSmJZRE9xSTdR?oc=5) — Reuters（Google News 聚合）｜中文：尼泊尔部长将访问叙利亚和以色列，抗议维和人员死亡 - 路透中文网
-- ['Our Taiwan policy unchanged': US rejects China's 'inaccurate' account of Trump-Xi talks](https://timesofindia.indiatimes.com/world/us/our-taiwan-policy-unchanged-us-rejects-chinas-inaccurate-account-of-trump-xi-talks/articleshow/136837091.cms) — Times of India｜中文：“我们的台湾政策未变”：美国驳斥中国对特朗普与习近平会谈的“不准确”描述
-- [Politico: Зеленский сменил тактику общения с Трампом после саммита G20](https://russiatoday.ru/world/news/1725139-zelenskii-taktika-tramp?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском｜中文：Politico：G20峰会后泽伦斯基改变了与特朗普的沟通策略
 - [王毅出席世界人工智能合作组织理事会全体会议 - 中华人民共和国外交部](https://news.google.com/rss/articles/CBMibkFVX3lxTE0weGxBNEhSdkNfNVhURThHSzRHeXFBb3pxRXF4Q3lMay1kUll0RF8xSXBzd0pyUjJxMDZWakVnalJCYUNycF9rU0lsMmg4YUp1WDk1VGg5WFJ5d0Z0TFlRaU1ndVpSTTF4MV91OVdB?oc=5) — 中国政府网（Google News 聚合）
-- [西窗 | G20峰会闭幕，中国如何用务实行动回答全球治理之问？ - China Daily](https://news.google.com/rss/articles/CBMif0FVX3lxTE5zX3RWeHV2MVVvSWpLaWtYd0pvSkNXU1U3YkhvdWo1ZktRM0JmeV9WN01ES2tPWk5kWUpjcU93NWZnWG5qQldLak1VWjNfSjV0YU9mTWZQOEQxNzVqTEYxaHplSFhydW9nU3Q0RjRTb0N0b3NUUlhSLUVUemtkU1k?oc=5) — 中国日报网（Google News 聚合）
-- [王毅同塔吉克斯坦外长穆赫里丁会谈 - 人民网](https://news.google.com/rss/articles/CBMib0FVX3lxTE16QnVOeG5NNkw3ck1kV0ExZWc2dkNlOGV0NUdGN0JBRWtOX3k2QkF1VFZsWEZ1WnVsdXZfYVZtSWZYTkJTbS03eHpkQURVUko3UE5kcFF1YVpXSERhU20wYWtiNUUyczdRY1I0OXZ4SQ?oc=5) — 人民网（Google News 聚合）
-- [Eight nations call for end to attacks on commercial shipping after talks in Berlin - Reuters](https://news.google.com/rss/articles/CBMipgFBVV95cUxPd0tkWDgwcWFjV29qMDIyclZCM0RhQWt4MEZuV2lRZGxrOUp5YmlwYndPVWswaV9lUGl3Njc2U3NCTUZENTVvdXdad1FkQzYtZ1BITWhuLUZHd01FOWx6VFZTQ1BxYjkxSVlQazA4VERORExLNE01T0t6M0NhSnVCcUtVQ0I4a1BVYW5KS2tZSFNRWElreGhKRnoyeU1tV21RTjlhWDRR?oc=5) — Reuters（Google News 聚合）
-- [At least 35 Thais recruited in Russia's war with Ukraine, Foreign Minister says](https://www.thehindu.com/news/international/at-least-35-thais-recruited-in-russias-war-with-ukraine-foreign-minister-says/article71832217.ece) — The Hindu｜中文：外交部长称至少有35名泰国人被招募参加俄罗斯与乌克兰的战争
+- [Nepal's foreign minister calls for 'full accountability' for peacekeepers' killing](https://www.middleeasteye.net/live-blog/live-blog-update/nepals-foreign-minister-calls-full-accountability-peacekeepers-killing) — Middle East Eye
+- [Россия и Венесуэла ведут переговоры о возобновлении прямых авиарейсов](https://tass.ru/politika/28437111) — ТАСС (TASS)｜中文：俄罗斯与委内瑞拉正在就恢复直航进行谈判
+- [Путин соберет коллег по СНГ на предновогодний неформальный саммит](https://tass.ru/politika/28437083) — ТАСС (TASS)
+- [Lula confirms Audo Faleiro as Brazil's next foreign minister - Reuters](https://news.google.com/rss/articles/CBMiqwFBVV95cUxOQWlnckZYWmtVeWk1UVVDMjRLZWZrRzgzdnhFVkV2R2Q0dGxNNzFueVBwNkZVd3JXQTZSNkhVWkVJdldHYk1kMHdYcmVHVjZWWkZpTjZGalBycVNrVy1IWG9ZX1F2aHhMYVBUWjVPM0tTTndRVVBMT0xPZEtqNTNxMlVRLU5aSTg2d1g2aGtVRUNSRHlvcmxHXzdlbmZCd2x1WjFhdFRPOXg5bnM?oc=5) — Reuters（Google News 聚合）
+- [Animal health regulator refused to visit salmon farms where 2.6m fish died - The Guardian](https://news.google.com/rss/articles/CBMiwwFBVV95cUxNVkUzRmd0UnRsbWwyd3RlS3VNb21mNDVYVGVtYWdrVXdTeXhpN2hZcC0zMnNGU2szbUo1c05aQThRTlFqbmRXYWx3NUhnWFF6QzdueV9FOU1COGsxQ1RVTnRIYl9kYy0yUUw5YXlkQ2tzVy1EUTFzcUdPcjk4WW5XNmh4Q3ZWcktUN29YTFVrOERkckduVW5VUVFsOFdBQy1VTXF5UVpaMC1XNk5XU1dYeEJRV3ZtT1B3OUJUWERLNFpLSDg?oc=5) — The Guardian（Google News 聚合）
+- [Cuba ‘ready for dialogue’, ambassador to UN says](https://www.aljazeera.com/news/2026/12/20/cuba-ready-for-dialogue-ambassador-to-un-says?traffic_source=rss) — Al Jazeera
+- [WHO chief calls for ceasefire during visit to Ebola-hit eastern DRC](https://www.aljazeera.com/video/newsfeed/2026/12/20/who-chief-calls-for-ceasefire-during-visit-to-ebola-hit-eastern-drc?traffic_source=rss) — Al Jazeera
 
 ## 专题
 
-- [爱泼斯坦事件](https://zuoleijiang.github.io/news/a/topics/custom-f37a1d0221.html) — 38 篇报道，20 个来源
-- [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 467 篇报道，44 个来源
-- [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 311 篇报道，48 个来源
-- [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 210 篇报道，34 个来源
-- [G20 峰会](https://zuoleijiang.github.io/news/a/topics/g20.html) — 60 篇报道，18 个来源
-- [自动发现：马克龙 × 联合国](https://zuoleijiang.github.io/news/a/topics/auto-macron-un.html) — 3 篇报道，2 个来源
+- [爱泼斯坦事件](https://zuoleijiang.github.io/news/a/topics/custom-f37a1d0221.html) — 9 篇报道，9 个来源
+- [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 392 篇报道，40 个来源
+- [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 197 篇报道，39 个来源
+- [自动发现：联合国](https://zuoleijiang.github.io/news/a/topics/auto-un.html) — 253 篇报道，32 个来源
+- [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 124 篇报道，29 个来源
+- [G20 峰会](https://zuoleijiang.github.io/news/a/topics/g20.html) — 32 篇报道，12 个来源
+- [自动发现：马克龙](https://zuoleijiang.github.io/news/a/topics/auto-macron.html) — 22 篇报道，9 个来源
