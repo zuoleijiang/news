@@ -2825,5 +2825,159 @@
   "model": "deepseek-chat",
   "prompt_version": "academic-daily-v2-batch",
   "ts": "2026-12-19T20:56:23Z"
+ },
+ "9675e105f561d96ed8ec96742ffd5974f6256440ede0bce910045c69ba739929": {
+  "takeaway": "NSUN2通过m5C-YBX1稳定IARS2 mRNA，维持线粒体稳态，促进胶质母细胞瘤替莫唑胺耐药。",
+  "points": [
+   "耐药及复发GBM中NSUN2与m5C水平升高，耐药性依赖其甲基转移酶活性",
+   "IARS2为下游靶点，沉默后破坏线粒体稳态并增强TMZ敏感性",
+   "AAV抑制NSUN2可增强TMZ疗效并延长原位移植瘤生存"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-20T21:00:02Z"
+ },
+ "stable:a8922bd0b27d419c4e46d5e6e686e451dfb941f81fd6f70aa279a6fee03057fa": {
+  "takeaway": "NSUN2通过m5C-YBX1稳定IARS2 mRNA，维持线粒体稳态，促进胶质母细胞瘤替莫唑胺耐药。",
+  "points": [
+   "耐药及复发GBM中NSUN2与m5C水平升高，耐药性依赖其甲基转移酶活性",
+   "IARS2为下游靶点，沉默后破坏线粒体稳态并增强TMZ敏感性",
+   "AAV抑制NSUN2可增强TMZ疗效并延长原位移植瘤生存"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-20T21:00:02Z"
+ },
+ "c82b31eeba23c16967be7e8b75c1525dc30bfe45274080616879bc20f6acf2f7": {
+  "takeaway": "HA修饰PLGA纳米粒递送黄芪甲苷，保护视网膜神经节细胞并降低眼压。",
+  "points": [
+   "HA修饰提示增强细胞摄取，改善AS溶解度与生物利用度",
+   "体外可清除ROS、恢复线粒体膜电位并抑制炎症与凋亡",
+   "大鼠青光眼模型局部给药降低IOP、保护视网膜且无毒性"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-20T21:00:02Z"
+ },
+ "stable:990c59400c64706248fd6d1d8e28f346260299bf7d832f041075aa9349a73006": {
+  "takeaway": "HA修饰PLGA纳米粒递送黄芪甲苷，保护视网膜神经节细胞并降低眼压。",
+  "points": [
+   "HA修饰提示增强细胞摄取，改善AS溶解度与生物利用度",
+   "体外可清除ROS、恢复线粒体膜电位并抑制炎症与凋亡",
+   "大鼠青光眼模型局部给药降低IOP、保护视网膜且无毒性"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-20T21:00:02Z"
+ },
+ "dbac442f217199a392eff8b2edb7d7e4869d25eda392eb80f0cfeb4b3855a9e2": {
+  "takeaway": "建立大肠杆菌辅助的ABE工作流，实现蓝细菌RBS可编程多样化与通路平衡。",
+  "points": [
+   "在两种聚球藻中建立TadA-8e/nCas9碱基编辑系统",
+   "体内RBS多样化多样性有限，改用大肠杆菌辅助建库后转入蓝细菌",
+   "双sgRNA策略覆盖全部256种AG型变体，用于四氢嘧啶通路优化"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-20T21:00:02Z"
+ },
+ "stable:6cca2c5f943df0fad58af469eb9776e7ba52bc8de11a0b314658fddd238352cb": {
+  "takeaway": "建立大肠杆菌辅助的ABE工作流，实现蓝细菌RBS可编程多样化与通路平衡。",
+  "points": [
+   "在两种聚球藻中建立TadA-8e/nCas9碱基编辑系统",
+   "体内RBS多样化多样性有限，改用大肠杆菌辅助建库后转入蓝细菌",
+   "双sgRNA策略覆盖全部256种AG型变体，用于四氢嘧啶通路优化"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-20T21:00:02Z"
+ },
+ "79feef7cb9f4254b4bde93e311497bc374a7d28941af3ade7f01b775be2ffb9e": {
+  "takeaway": "滞育与非滞育蟋蟀胚胎蛋白质组在产卵后早期即出现分化。",
+  "points": [
+   "定量1909个蛋白特征，D1-D2种间变化差异最大",
+   "T. emma核糖体/翻译相关蛋白在D3达峰后下降，T. occipitalis上升更缓",
+   "D8仍不同，但T. emma D5-D8质心最接近T. occipitalis D3"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-20T21:00:02Z"
+ },
+ "stable:9433a05b59e8aa88a4dc2396b114b1143607e92652d36cc4e6d1c8000e8d8f13": {
+  "takeaway": "滞育与非滞育蟋蟀胚胎蛋白质组在产卵后早期即出现分化。",
+  "points": [
+   "定量1909个蛋白特征，D1-D2种间变化差异最大",
+   "T. emma核糖体/翻译相关蛋白在D3达峰后下降，T. occipitalis上升更缓",
+   "D8仍不同，但T. emma D5-D8质心最接近T. occipitalis D3"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-20T21:00:02Z"
+ },
+ "fca0b3ecb8d1ae488c90f4aac19dcf82e04d4edcc495fdbe2e71787a8aac1ed7": {
+  "takeaway": "DcPLV以母系偏倚垂直传播，增强CLas获取，并引起转录组与适应度变化。",
+  "points": [
+   "双亲感染时垂直传播率达90.51%，可经植物介导水平传播",
+   "唾液腺载量最高，中肠可能为复制部位",
+   "感染后14、21天CLas获取显著增强，723个基因差异表达"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-20T21:00:02Z"
+ },
+ "stable:eb5af302be6a87b7bc046662bc0c7949061c11661b04be0840d4a4bfe71513e4": {
+  "takeaway": "DcPLV以母系偏倚垂直传播，增强CLas获取，并引起转录组与适应度变化。",
+  "points": [
+   "双亲感染时垂直传播率达90.51%，可经植物介导水平传播",
+   "唾液腺载量最高，中肠可能为复制部位",
+   "感染后14、21天CLas获取显著增强，723个基因差异表达"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-20T21:00:02Z"
+ },
+ "6a3012888aa8ba7b14ec5b3fea2096419b04aa9f8844bb4c895cfe802bc5270d": {
+  "takeaway": "工程化氧化葡糖杆菌全细胞催化5-HMF高效转化为FDCA。",
+  "points": [
+   "引入C. basilensis hmfH补足HMFCA氧化活性，无信号肽时摩尔产率超90%",
+   "共表达hmfT使HMFCA积累降低31.2%，培养基优化提高菌密度2.0-2.2倍",
+   "补料分批转化19.8 g/L 5-HMF得24.5 g/L FDCA，分离产率79.5%"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-20T21:00:02Z"
+ },
+ "stable:59c146bbe8378b67f6a1a87b5e04280d31d1bf8e7c2d7558331c14e30f650913": {
+  "takeaway": "工程化氧化葡糖杆菌全细胞催化5-HMF高效转化为FDCA。",
+  "points": [
+   "引入C. basilensis hmfH补足HMFCA氧化活性，无信号肽时摩尔产率超90%",
+   "共表达hmfT使HMFCA积累降低31.2%，培养基优化提高菌密度2.0-2.2倍",
+   "补料分批转化19.8 g/L 5-HMF得24.5 g/L FDCA，分离产率79.5%"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-20T21:00:02Z"
+ },
+ "7d63c4dabc6ac8b631c35810418cfcb8ca250f752d1bf6e2e59f5bb9c432c6a0": {
+  "takeaway": "隧道纳米管在乳腺细胞转化早期传递信号，经BMP通路传播癌前线索。",
+  "points": [
+   "转化早期TNT增多变长，优先连接转化供体与非转化受体细胞",
+   "受体细胞蛋白质组与转录组数日内改变，BMPR1b表达升高",
+   "受体细胞获得锚定非依赖生长，提示癌前进展"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-20T21:00:02Z"
+ },
+ "stable:33a5cb2c8e0ea42f00a9779c98b779507b1f5d3eb25b0bd7a73cc1fe3302ab34": {
+  "takeaway": "隧道纳米管在乳腺细胞转化早期传递信号，经BMP通路传播癌前线索。",
+  "points": [
+   "转化早期TNT增多变长，优先连接转化供体与非转化受体细胞",
+   "受体细胞蛋白质组与转录组数日内改变，BMPR1b表达升高",
+   "受体细胞获得锚定非依赖生长，提示癌前进展"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-20T21:00:02Z"
  }
 }

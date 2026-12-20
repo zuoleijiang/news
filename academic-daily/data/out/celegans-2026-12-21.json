@@ -1,0 +1,13 @@
+{
+ "day": "2026-12-21",
+ "items": [],
+ "stats": {
+  "received": 553,
+  "kept": 0,
+  "selected": 0,
+  "dropped_no_anchor": 0,
+  "dropped_no_match": 61,
+  "dropped_admission": 0,
+  "dropped_insitu": 0
+ }
+}

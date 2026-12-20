@@ -1,0 +1,618 @@
+{
+ "day": "2026-12-21",
+ "stats": {
+  "received": 1442,
+  "kept": 16,
+  "selected": 14,
+  "dropped_no_anchor": 5,
+  "dropped_no_match": 263,
+  "dropped_admission": 10,
+  "dropped_insitu": 0,
+  "dropped_cross_domain_dup": 2
+ },
+ "items": [
+  {
+   "source": "europepmc",
+   "external_id": "43197619",
+   "doi": "10.1073/pnas.2617054123",
+   "title": "The role of ribosome hibernation factors on physiology and bioproduction: Beyond ribosomal dormancy.",
+   "abstract": "Ribosome hibernation factors (RHF) reversibly inactivate ribosomes under stress to promote survival, but their regulation and physiological role during active growth remain poorly understood. We found that RHF are expressed during growth, not just at stationary phase, with expression levels dependent on growth rate and nutrient quality. RHF promoter activity was transient in rich media but sustained in poor carbon sources, linking hibernation to nutrient limitation. Growth profiling in many carbon sources showed that Δ rmf  strain exhibited fitness benefits, whereas Δ raiA  mutants displayed condition-dependent effects, indicating distinct regulatory roles. We also analyzed data from bioproduction showing that RHF expression is affected by protein identity, displaying an increased expression in hard to express proteins. Furthermore, RHF expression is elevated during industrially relevant fed batch cultivation and during nutrient starvation in scale-down experiments. Motivated by the apparent constraint in bioproduction from RHF expression, we showed that the deletion of  raiA  or  rmf  in  Escherichia coli  increased translational capacity, improving heterologous protein yields up to twofold and metabolite production up to 62%. Transcriptomic analysis of Δ raiA  revealed a metabolic shift from stress-responsive to growth-promoting programs, with RpoS downregulation and CRP-cAMP activation that redirect resources from stress responses to translation. Extending this approach, RHF inactivation enhanced protein production in  Pseudomonas  putida and  Saccharomyces cerevisiae , demonstrating conservation of this constraint across domains. These findings identify ribosome hibernation as a constraint on the proteome budget available for heterologous expression and establish RHF deletion as a strategy to enhance microbial biosynthesis.",
+   "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+   "pub_date": "2026-12-16",
+   "pub_type": "Journal Article",
+   "authors": "Díaz-Ramírez J, Miranda-Neri A, Díaz-Méndez R, Rosas-Santiago P, Utrilla J.",
+   "affiliation": "Programa de Biología Sintética, Centro de Ciencias Genómicas, Universidad Nacional Autónoma de México, Cuernavaca, Morelos 62210, México.",
+   "url": "https://europepmc.org/article/MED/43197619",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "B5",
+   "ok": true,
+   "priority": "B5-core",
+   "signals": [
+    "strong-ribosome-hibernation"
+   ],
+   "n_hits": 5,
+   "tier": "unknown",
+   "score": 0.17639999999999997,
+   "takeaway": "核糖体休眠因子在生长中表达并受营养限制调控，其缺失可提升异源蛋白与代谢物产量。",
+   "points": [
+    "RHF在生长期即表达，水平依赖生长速率与营养质量",
+    "Δrmf具适应优势，ΔraiA效应依条件而异，调控角色不同",
+    "缺失raiA或rmf提高翻译能力，蛋白产量至多2倍、代谢物62%"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "43173222",
+   "doi": "10.1038/s41467-026-80062-1",
+   "title": "Cold-induced structural remodeling of the translation machinery in a thermophilic eukaryote.",
+   "abstract": "Translation is a complex process during which ribosomes iteratively cycle through differentially populated functional states and interact with multiple translation factors. How this process is fine-tuned to life at high temperatures in thermophilic organisms remains enigmatic. Here, we used cellular cryo-electron tomography to quantitatively assess the translation process in the thermophilic eukaryote Chaetomium thermophilum, natively growing at 50-55 °C. Comparison to published data demonstrated that the overall distribution of translation states in C. thermophilum was comparable to mesophilic organisms, indicating deep conservation of the translation mechanism across a vast range of physiological temperatures. When exposed to cold temperatures, we observed re-equilibration in the relative abundance of translation states and elevated levels of the translation-promoting factor eIF5A on ribosomes. Under extended periods of cold stress, this was accompanied by a strong enrichment of eEF2-bound hibernating ribosomes, reflecting partial shutdown of translational activity. Collectively, this study provides a molecular resolution quantitative view on translation in a thermophilic eukaryote and how it is remodeled in response to cold stress at the single-cell level.",
+   "journal": "Nature communications",
+   "pub_date": "2026-12-11",
+   "pub_type": "Research Support, Non-U.S. Gov't,research-article,Journal Article",
+   "authors": "Kopetschke S, Filbeck S, Kotan I, Luzarowski M, Kramer G, Anders S, Pfeffer S.",
+   "affiliation": "Center for Molecular Biology of Heidelberg University (ZMBH), Universität Heidelberg, Heidelberg, Germany. s.pfeffer@zmbh.uni-heidelberg.de.",
+   "url": "https://europepmc.org/article/MED/43173222",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "B5",
+   "ok": true,
+   "priority": "B5-core",
+   "signals": [
+    "strong-ribosome-hibernation"
+   ],
+   "n_hits": 0,
+   "tier": "A3",
+   "score": 0.1584,
+   "takeaway": "嗜热真核生物冷胁迫下翻译状态重新平衡，eIF5A升高并富集eEF2结合的休眠核糖体。",
+   "points": [
+    "用细胞冷冻电子断层定量评估50-55°C生长的嗜热真菌翻译过程",
+    "整体翻译状态分布与中温生物相当，显示翻译机制深度保守",
+    "冷胁迫下eIF5A升高，长期冷胁迫富集eEF2结合休眠核糖体"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "43161387",
+   "doi": "10.1038/s41477-026-02470-x",
+   "title": "Conservation and evolution of the ribosome across the photosynthetic lineage.",
+   "abstract": "Regulated biogenesis of photosynthetic proteins by chloroplast ribosomes is central to plant development and environmental adaptation. Here we describe changes to the ribosome that occurred during the evolution of chloroplasts from cyanobacteria in the photosynthetic lineage from structural, proteomic and bioinformatic analyses. We identify that the ribosome region associated with translation initiation comprising bS1, bS21 and bS23 is structurally conserved between cyanobacteria and chloroplasts and distinct from other bacterial lineages. The structures suggest roles for the cyanobacterial ribosomal protein bS24, the chloroplast ribosomal protein cL38 that is conserved among land plants and algae, and ribosomal proteins unique to land plant chloroplasts (cL37, cS22 and bTHXc). We identify variation among land plant lineages that remodels the peptide exit tunnel, the gain and loss of rRNA modification sites across the photosynthetic lineage, and partially conserved modes of hibernation factor binding in cyanobacteria and chloroplasts. Collectively, these findings revise the evolutionary history of the chloroplast ribosome, revealing features that were inherited from cyanobacteria, emerged following endosymbiosis, and arose during land plant evolution.",
+   "journal": "Nature plants",
+   "pub_date": "2026-12-09",
+   "pub_type": "research-article,Journal Article",
+   "authors": "Pearce D, Turner NN, Tasker-Brown W, van Dorst S, Pramanick I, Vogirala VK, Griffith AT, Galiberti G, Curson ARJ, Michel B, Richardson J, Rehman S, Saalbach G, Waltz F, Lea-Smith DJ, Engel BD, Webster MW.",
+   "affiliation": "Department of Biochemistry and Metabolism, John Innes Centre, Norwich Research Park, Norwich, UK. michael.webster@jic.ac.uk.",
+   "url": "https://europepmc.org/article/MED/43161387",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "B5",
+   "ok": true,
+   "priority": "B5-core",
+   "signals": [
+    "strong-ribosome-hibernation"
+   ],
+   "n_hits": 2,
+   "tier": "A3",
+   "score": 0.216,
+   "takeaway": "光合谱系核糖体演化显示蓝细菌与叶绿体共有及新获特征。",
+   "points": [
+    "bS1、bS21、bS23起始区在蓝细菌与叶绿体间保守，区别于其他细菌",
+    "鉴定bS24、cL38及陆生植物特有cL37、cS22、bTHXc的潜在作用",
+    "陆生植物谱系变异重塑肽出口通道，rRNA修饰位点增减，休眠因子结合模式部分保守"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "PPR1389158",
+   "doi": "10.64898/2026.12.05.771587",
+   "title": "Predicting the structure of proteins on the ribosome with RiBoltz2",
+   "abstract": "The ribosome binds hundreds of proteins that regulate its function, yet the structural basis of many of these interactions remains inaccessible. Some ribosome-associated proteins are intrinsically disordered and many bind to the ribosome only transiently, frustrating both experimental imaging and computational prediction. The sheer size of the ribosome further complicates efforts to predict structures. Here we present RiBoltz2, a pipeline built on the Boltz-2 architecture that predicts the structures of proteins bound to the ribosome in under five minutes on a single Nvidia A100 GPU. RiBoltz2 simplifies the prediction task by folding a protein against a scaffold carved from a reference ribosome structure, rather than a complete ribosome. We predict structures of ribosome complexes containing several previously intractable proteins: the E3 ubiquitin ligase Hel2, the endonuclease Cue2, and the enigmatic eIF2A. These predictions reveal potential structural explanations for Hel2 collision sensing, the two functional modes of Cue2, and suggest a role for eIF2A as a 40S hibernation factor. Furthermore, we identify previously unknown ribosome binding proteins in E. coli and experimentally verify that YigA, one of the hits from the screen, associates with ribosomes on sucrose gradients. RiBoltz2 can be generalized to other megadalton-scale complexes, including those responsible for chromatin remodeling, transcription, splicing, and proteolysis.",
+   "journal": "bioRxiv",
+   "pub_date": "2026-12-08",
+   "pub_type": "Preprint",
+   "authors": "Ouyang JR, Green R, Buskirk AR.",
+   "affiliation": "",
+   "url": "https://europepmc.org/article/PPR/PPR1389158",
+   "is_preprint": true,
+   "cited_by": 0,
+   "domain": "B5",
+   "ok": true,
+   "priority": "B5-core",
+   "signals": [
+    "strong-ribosome-hibernation"
+   ],
+   "n_hits": 2,
+   "tier": "preprint",
+   "score": 0.14400000000000002,
+   "takeaway": "RiBoltz2可在单GPU五分钟内预测核糖体结合蛋白结构。",
+   "points": [
+    "以参考核糖体切出的支架折叠蛋白，简化预测任务",
+    "预测Hel2、Cue2、eIF2A结构，提示eIF2A或为40S休眠因子",
+    "在大肠杆菌筛出未知结合蛋白并实验验证YigA结合核糖体"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "43149575",
+   "doi": "10.1038/s41467-026-79971-y",
+   "title": "Hibernation factors are prone to structural divergence and spontaneous loss in bacterial species.",
+   "abstract": "Proteins known as ribosome hibernation factors enable bacteria to survive in growth-limiting environments by preventing the degradation of their inactive ribosomes until conditions improve. Because many hibernation factors, initially identified in Escherichia coli, have homologs across diverse bacteria, they have been assumed to be broadly conserved. Here, we revise the actual conservation of hibernation factors across bacterial species and reveal two previously unappreciated aspects of their evolutionary diversity. First, we show that these proteins are frequently lost, with over 10% of representative bacteria lacking all currently known hibernation factors. This loss is particularly common among organisms with small genomes, including most intracellular parasites and endosymbiotic bacteria. Second, we show that many proteins annotated as long HPF/RaiA in fact have an alternative domain architecture, in which the N-terminal domain of HPF/RaiA is fused to fragments of other stress-response proteins. These alternative factors appear to remain functionally silent in stationary phase but are activated in a condition-specific manner by stresses such as hypoxia. Overall, our work reveals that hibernation factors are either completely absent or structurally modified in a substantial number of bacteria, and identifies organisms that must rely on alternative mechanisms due to the lack of all currently known hibernation factors.",
+   "journal": "Nature communications",
+   "pub_date": "2026-12-07",
+   "pub_type": "research-article,Journal Article",
+   "authors": "Chan LI, Omae K, Brown CR, Amikura K, Helena-Bueno K, Ekemezie CL, Clark J, Nishide K, Palmowski P, Porter A, Mullappillil A, Basle A, Suzuki S, Melnikov SV.",
+   "affiliation": "School of Medicine, Newcastle University, Newcastle upon Tyne, UK. sergey.melnikov@ncl.ac.uk.",
+   "url": "https://europepmc.org/article/MED/43149575",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "B5",
+   "ok": true,
+   "priority": "B5-core",
+   "signals": [
+    "strong-ribosome-hibernation"
+   ],
+   "n_hits": 4,
+   "tier": "A3",
+   "score": 0.2736,
+   "takeaway": "休眠因子在细菌中常丢失或结构分化，并非普遍保守。",
+   "points": [
+    "超10%代表性细菌缺失全部已知休眠因子，小基因组菌尤甚",
+    "许多注释为长HPF/RaiA的蛋白实为N端结构域与其他应激蛋白片段融合",
+    "这类替代因子在稳定期沉默，缺氧等特定胁迫下被激活"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "PPR1386055",
+   "doi": "10.64898/2026.12.02.770794",
+   "title": "Structural basis for intersubunit rotation in hibernating bacterial ribosomes",
+   "abstract": "ABSTRACT   It is well established that for protein synthesis to occur in living cells, ribosomes must continuously cycle between non-rotated and rotated conformations, which allows them to bind translation factors in an ordered manner and move along mRNA. However, little is known about ribosome conformations during stress and starvation, when ribosomes dissociate from mRNAs and associate with hibernation factor proteins to initiate the process of ribosome storage, known as ribosome hibernation. Here, we address this using single-particle cryo-EM of native complexes of hibernating ribosomes isolated from stationary-phase bacterial cells. We show that ribosomes bound to the hibernation factors HPF and RaiA retain the ability to adopt rotated conformations and are preferentially rotated in the human pathogen  Acinetobacter baumannii , non-rotated in  Ralstonia pickettii , and split between defined non-rotated and rotated states in  Escherichia coli . Yet in all these species, hibernating ribosomes adopt a continuum of conformational states that differ in intersubunit rotation (up to ∼12°) and head swiveling (up to ∼6.5°), thereby exhibiting conformations compatible with the binding of ribosome recycling factors. Furthermore, we show that during head swiveling, the hibernation factors HPF/RaiA remain attached to the body of the small subunit, keeping its decoding center inaccessible to aminoglycoside antibiotics. Overall, our work improves our understanding of how a key molecular machine of the cell, the ribosome, engages with hibernation factor proteins, and suggests how these ubiquitous proteins can protect ribosomes while keeping them accessible to recycling factors, thereby allowing cells to recover rapidly once starvation and stress subside.",
+   "journal": "bioRxiv",
+   "pub_date": "2026-12-04",
+   "pub_type": "Preprint",
+   "authors": "Chan LI, Helena-Bueno K, Snyder SE, Brotherton H, Lawn R, Demo G, Djuranovic S, Melnikov SV.",
+   "affiliation": "",
+   "url": "https://europepmc.org/article/PPR/PPR1386055",
+   "is_preprint": true,
+   "cited_by": 0,
+   "domain": "B5",
+   "ok": true,
+   "priority": "B5-core",
+   "signals": [
+    "strong-ribosome-hibernation"
+   ],
+   "n_hits": 4,
+   "tier": "preprint",
+   "score": 0.18240000000000003,
+   "takeaway": "休眠核糖体仍可采取旋转构象，HPF/RaiA结合不阻碍回收因子结合。",
+   "points": [
+    "HPF/RaiA结合核糖体保留旋转能力，各物种偏好旋转或非旋转态不同",
+    "休眠核糖体呈亚基旋转至约12°、头部摆动至约6.5°的连续构象谱",
+    "头部摆动时HPF/RaiA仍附着小亚基体部，使解码中心不可及氨基糖苷类"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "PPR1378833",
+   "doi": "10.21203/rs.3.rs-11788507/v1",
+   "title": "Translation-like proteins in bacterial dormancy and ribosome hibernation",
+   "abstract": "Abstract    Translation factors are among the most conserved proteins in nature. Yet nearly half of studied bacterial species also carry catalytically dead paralogs of two such factors, elongation factor EF-G and release factor aeRF1. These paralogs, known as EF-G2 and Balon, have a debated biological activity. Here, we summarise emerging evidence that they help bacteria store inactive ribosomes during hibernation, enabling them to survive starvation and other hostile conditions.",
+   "journal": "Research Square",
+   "pub_date": "2026-11-26",
+   "pub_type": "Preprint",
+   "authors": "Elzen A, Melnikov SV.",
+   "affiliation": "",
+   "url": "https://europepmc.org/article/PPR/PPR1378833",
+   "is_preprint": true,
+   "cited_by": 0,
+   "domain": "B5",
+   "ok": true,
+   "priority": "B5-core",
+   "signals": [
+    "strong-ribosome-hibernation"
+   ],
+   "n_hits": 3,
+   "tier": "preprint",
+   "score": 0.16320000000000004,
+   "takeaway": "EF-G2与Balon等失活翻译因子旁系同源物可能参与细菌休眠期核糖体储存。",
+   "points": [
+    "近半数研究细菌携带EF-G与aeRF1的催化失活旁系同源物",
+    "EF-G2和Balon的生物学活性此前存在争议",
+    "新证据提示其帮助细菌在休眠中储存失活核糖体以耐受饥饿"
+   ]
+  },
+  {
+   "source": "pubmed",
+   "external_id": "43216121",
+   "doi": "10.1016/j.celrep.2026.118526",
+   "title": "NSUN2-mediated m5C methylation enhances IARS2 mRNA stability through YBX1 to promote temozolomide resistance in glioblastoma.",
+   "abstract": "Glioblastoma (GBM) frequently develops resistance to temozolomide (TMZ), contributing to tumor recurrence, yet its underlying mechanisms remain incompletely understood. Here, we find the RNA 5-methylcytosine (m5C) writer NOP2/Sun RNA methyltransferase 2 (NSUN2) as a regulator of TMZ resistance in experimental GBM models. NSUN2 and m5C levels are elevated in TMZ-resistant and recurrent GBM. NSUN2 promotes TMZ resistance and invasiveness in a methyltransferase activity-dependent manner. We find isoleucyl-tRNA synthetase 2 (IARS2) as a key downstream target of NSUN2-mediated m5C regulation. IARS2 silencing disrupts mitochondrial homeostasis, enhances TMZ sensitivity, and attenuates NSUN2-associated resistance. Mechanistically, NSUN2-mediated m5C modification promotes Y-box-binding protein 1 (YBX1)-dependent stabilization of IARS2 mRNA, thereby maintaining mitochondrial homeostasis under TMZ-induced stress. In orthotopic xenografts, adeno-associated virus-mediated NSUN2 inhibition enhances TMZ efficacy and prolongs survival. Together, these findings support the NSUN2-YBX1-IARS2 axis as a mechanism underlying TMZ resistance and highlight NSUN2 as a potential therapeutic target in GBM.",
+   "journal": "Cell reports",
+   "pub_date": "2026-12-19",
+   "pub_type": "Journal Article",
+   "authors": "Zhou J, Xiao X, Yu W, Zhang Y, Hu J, Li W, Tan X, He Z, Du J, Liu Z, Ye L",
+   "affiliation": "Guangdong Provincial Key Laboratory of Infection Immunity and Inflammation, Department of Immunology, School of Pharmacy, School of Basic Medical Sciences, International Cancer Center, Shenzhen University Medical School, Shenzhen University, Shenzhen, Guangdong 518055, China. Electronic address: liangyeszu@163.com.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43216121/",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "B4",
+   "ok": true,
+   "priority": "B4-core",
+   "signals": [],
+   "n_hits": 2,
+   "tier": "A3",
+   "score": 0.5399999999999999,
+   "takeaway": "NSUN2通过m5C-YBX1稳定IARS2 mRNA，维持线粒体稳态，促进胶质母细胞瘤替莫唑胺耐药。",
+   "points": [
+    "耐药及复发GBM中NSUN2与m5C水平升高，耐药性依赖其甲基转移酶活性",
+    "IARS2为下游靶点，沉默后破坏线粒体稳态并增强TMZ敏感性",
+    "AAV抑制NSUN2可增强TMZ疗效并延长原位移植瘤生存"
+   ]
+  },
+  {
+   "source": "pubmed",
+   "external_id": "43216624",
+   "doi": "10.1016/j.ijpharm.2026.127810",
+   "title": "Targeted nanotherapeutic delivery of astragaloside IV preserves mitochondrial integrity and protects retinal ganglion cells in glaucoma.",
+   "abstract": "Glaucoma is a leading cause of irreversible blindness characterized by the progressive apoptosis of retinal ganglion cells (RGCs) and pathologically elevated intraocular pressure (IOP). While Astragaloside IV (AS) exerts potent neuroprotective, anti-inflammatory, and anti-oxidative effects, its clinical translation is severely hindered by poor aqueous solubility, rapid preocular clearance, and low bioavailability. To overcome these pharmacokinetic barriers, we engineered a hyaluronic acid (HA)-decorated poly (lactic-co-glycolic acid) (PLGA) nanoplatform for the targeted ocular delivery of AS (HA@AS-NPs). Exploiting the intrinsic bioadhesive and receptor-targeting properties of HA, fluorescence-based evaluation of C6-labeled formulations suggested enhanced cellular uptake behavior following HA modification. In vitro, the nanotherapeutic robustly neutralized reactive oxygen species (ROS), restored mitochondrial membrane potential and ultrastructure, and suppressed both the secretion of inflammatory cytokines (IL-1β and IL-18) and apoptosis under CoCl2-induced oxidative stress. In vivo, topical administration of HA@AS-NPs in a magnetic bead-induced rat model of glaucoma effectively lowered IOP, and preserved retinal architecture by preventing RGC degeneration without inducing retinal toxicity. Collectively, this HA-functionalized nanoplatform amplifies the multi-target therapeutic efficacy of AS, offering a highly translatable, sustained-release strategy for comprehensive neuroprotection and IOP management in glaucoma.",
+   "journal": "International journal of pharmaceutics",
+   "pub_date": "2026-12-19",
+   "pub_type": "Journal Article",
+   "authors": "Zhao K, He Q, Huai Y, Li W, Liu Y, Zou L, Hu Y, Zhang Y",
+   "affiliation": "School of Preclinical Medicine, Chengdu University, Chengdu, Sichuan, China. Electronic address: zyanTCM@126.com.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43216624/",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "B4",
+   "ok": true,
+   "priority": "B4-core",
+   "signals": [],
+   "n_hits": 3,
+   "tier": "unknown",
+   "score": 0.357,
+   "takeaway": "HA修饰PLGA纳米粒递送黄芪甲苷，保护视网膜神经节细胞并降低眼压。",
+   "points": [
+    "HA修饰提示增强细胞摄取，改善AS溶解度与生物利用度",
+    "体外可清除ROS、恢复线粒体膜电位并抑制炎症与凋亡",
+    "大鼠青光眼模型局部给药降低IOP、保护视网膜且无毒性"
+   ]
+  },
+  {
+   "source": "pubmed",
+   "external_id": "43215237",
+   "doi": "10.1021/acssynbio.6c00504",
+   "title": "Adenine Base Editing Enables Programmable RBS Diversification for Pathway Balancing in Cyanobacteria.",
+   "abstract": "Cyanobacteria are promising platforms for sustainable bioproduction, but balancing the expression of multiple pathway genes remains challenging. Here, we developed an adenine base editing (ABE)-enabled workflow for programmable ribosome binding site (RBS) diversification and pathway balancing. We first established ABE systems based on TadA-8e and nCas9 in Synechococcus elongatus PCC 7942 and UTEX 2973, enabling efficient A-to-G editing and demonstrating their utility for targeted gene modification. We further explored direct in vivo RBS diversification in PCC 7942, but the resulting library exhibited limited sequence diversity and a biased variant distribution. Alternatively, we developed an Escherichia coli-assisted workflow for RBS library generation, followed by transfer into the cyanobacterial host for functional characterization. The resulting library contained 247 of the 256 theoretical AG-only RBS variants, covering 96% of the accessible sequence space. Transfer of the library into S. elongatus PCC 7942 revealed substantial host-dependent filtering of RBS diversity. We then applied the library to the heterologous ectoine biosynthetic pathway and identified an RBS configuration that maintained wild-type-like growth under non-stress conditions while retaining salt tolerance, despite producing substantially less ectoine than a constitutively overexpressed pathway. Further optimization using a dual-sgRNA strategy expanded the library to all 256 theoretical AG-only variants and improved library uniformity, with sequence diversity largely maintained after transfer into cyanobacteria. Together, these results establish an E. coli-assisted ABE workflow for programmable RBS diversification and demonstrate its utility for exploring multigene expression space and balancing pathway activity with cellular fitness in cyanobacteria.",
+   "journal": "ACS synthetic biology",
+   "pub_date": "2026-12-19",
+   "pub_type": "Journal Article",
+   "authors": "Dong Z, Zhu X, Zhu L, Wang Y, Chen L, Sun T, Zhang W",
+   "affiliation": "Center for Biosafety Research and Strategy, Tianjin University, Tianjin300072, China.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43215237/",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "B4",
+   "ok": true,
+   "priority": "B4-core",
+   "signals": [],
+   "n_hits": 2,
+   "tier": "unknown",
+   "score": 0.31499999999999995,
+   "takeaway": "建立大肠杆菌辅助的ABE工作流，实现蓝细菌RBS可编程多样化与通路平衡。",
+   "points": [
+    "在两种聚球藻中建立TadA-8e/nCas9碱基编辑系统",
+    "体内RBS多样化多样性有限，改用大肠杆菌辅助建库后转入蓝细菌",
+    "双sgRNA策略覆盖全部256种AG型变体，用于四氢嘧啶通路优化"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "PPR1398238",
+   "doi": "10.64898/2026.12.12.773616",
+   "title": "Embryonic proteome trajectories diverge early between a diapausing and a non-diapausing <i>Teleogryllus</i> cricket",
+   "abstract": "Teleogryllus emma undergoes embryonic diapause, whereas its congener  Teleogryllus occipitalis develops directly under laboratory conditions. To determine when their embryonic proteomes diverge, we quantified 1,909 orthogroup-level protein features in whole eggs sampled daily for eight days after oviposition (D1-D8; three pools of five eggs per species and day). The median absolute difference between species in adjacent-day abundance change was greatest at D1-D2 (3.28 log₂ units), followed by D3-D4 (2.22) and D4-D5 (1.98). The species-by-time interaction was significant for 1,827 features (Benjamini-Hochberg-adjusted P < 0.05). A profile enriched in ribosome- and translation-associated proteins peaked at D3 and then declined in  T. emma , while it rose more gradually in  T. occipitalis . The proteomes remained distinct at D8, yet each  T. emma D5-D8 centroid was closest to  T. occipitalis D3 across all quantified features. Mean egg width and projected area were higher on D7-D8 than on D1-D6 in  T. emma and on D5-D8 than on D1-D4 in  T. occipitalis . The early peak of the ribosome-enriched profile in  T. emma may be part of diapause preparation, while the later resemblance raises the possibility that developmental slowing or arrest preserves some features of an earlier proteome. Because whole-egg extracts include yolk and diapause was not verified in the sampled cohorts, these interpretations remain provisional.",
+   "journal": "bioRxiv",
+   "pub_date": "2026-12-19",
+   "pub_type": "Preprint",
+   "authors": "Pan H, Takeda N, Murata K, Kataoka K, Suzuki T.",
+   "affiliation": "",
+   "url": "https://europepmc.org/article/PPR/PPR1398238",
+   "is_preprint": true,
+   "cited_by": 0,
+   "domain": "B1",
+   "b1_rank_flags": {
+    "direct_struct": false,
+    "high_res": false,
+    "new_factor": false,
+    "mechanism": false,
+    "struct_limited": false
+   },
+   "ok": true,
+   "priority": "B1-core",
+   "signals": [],
+   "n_hits": 1,
+   "structural": false,
+   "species": [],
+   "tier": "preprint",
+   "score": 0.33696000000000004,
+   "takeaway": "滞育与非滞育蟋蟀胚胎蛋白质组在产卵后早期即出现分化。",
+   "points": [
+    "定量1909个蛋白特征，D1-D2种间变化差异最大",
+    "T. emma核糖体/翻译相关蛋白在D3达峰后下降，T. occipitalis上升更缓",
+    "D8仍不同，但T. emma D5-D8质心最接近T. occipitalis D3"
+   ]
+  },
+  {
+   "source": "pubmed",
+   "external_id": "43216736",
+   "doi": "10.1016/j.jip.2026.108827",
+   "title": "Physiological characteristics of Diaphorina citri picorna-like virus in the Asian citrus psyllid.",
+   "abstract": "The Asian citrus psyllid is the primary vector of Candidatus Liberibacter asiaticus (CLas), the causal agent of citrus Huanglongbing (HLB). Insect viruses are increasingly recognized as key modulators of vector biology and promising tools for pest management. Here, we comprehensively characterized the physiological properties of the Diaphorina citri picorna-like virus (DcPLV), an insect virus that is widely detectable across geographically distinct psyllid populations. By establishing DcPLV-monoinfected and DcPLV-free laboratory colonies, we systematically investigated viral transmission routes, host physiological traits, and transcriptomic responses upon infection. DcPLV exhibited efficient vertical transmission with a maternal bias, reaching 90.51% when both parents were infected, and could be horizontally transmitted via plant-mediated routes without replicating in Murraya exotica. The viral distribution displayed tissue tropism, with the highest loads detected in salivary glands and high loads in the midgut, where viral replication most likely occures. Notably, DcPLV infection significantly enhanced CLas acquisition at 14 and 21 days post-exposure. Transcriptomic profiling revealed 723 differentially expressed genes (DEGs), with coordinated upregulation of oxidative phosphorylation and peroxisome-related genes, downregulation of ribosomal and TCA cycle components, and activation of PI3K-AKT, autophagy, and Toll immune pathways. Our findings indicate that DcPLV infection is associated increasing CLas accumulation and may potentially influence vector competence for HLB, although this possibility requires confirmation by transmission experiments. DcPLV infection also imposes modest fitness costs. Together, these results suggest a complex tripartite interaction that may provide useful context for future research on HLB risk assessment and management.",
+   "journal": "Journal of invertebrate pathology",
+   "pub_date": "2026-12-19",
+   "pub_type": "Journal Article",
+   "authors": "Ren X, Du D, Wang Y, Cao M, Yi L, Huang A",
+   "affiliation": "College of Life Science, National Navel Orange Engineering Research Center, Gannan Normal University, Ganzhou, Jiangxi 341000, China. Electronic address: huangaijun@gnnu.edu.cn.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43216736/",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "B1",
+   "b1_rank_flags": {
+    "direct_struct": false,
+    "high_res": false,
+    "new_factor": false,
+    "mechanism": true,
+    "struct_limited": false
+   },
+   "ok": true,
+   "priority": "B1-core",
+   "signals": [],
+   "n_hits": 1,
+   "structural": false,
+   "species": [
+    "植物"
+   ],
+   "tier": "unknown",
+   "score": 0.3184272,
+   "takeaway": "DcPLV以母系偏倚垂直传播，增强CLas获取，并引起转录组与适应度变化。",
+   "points": [
+    "双亲感染时垂直传播率达90.51%，可经植物介导水平传播",
+    "唾液腺载量最高，中肠可能为复制部位",
+    "感染后14、21天CLas获取显著增强，723个基因差异表达"
+   ]
+  },
+  {
+   "source": "pubmed",
+   "external_id": "43216729",
+   "doi": "10.1016/j.biortech.2026.136512",
+   "title": "Engineering Gluconobacter oxydans for whole-cell transformation of 5-(hydroxymethyl)furfural to 2,5-furandicarboxylic acid.",
+   "abstract": "2,5-Furandicarboxylic acid (FDCA) is a valuable biobased chemical building block that can replace terephthalic acid in polyester synthesis. This study evaluates Gluconobacter oxydans DSM 50049 as a whole-cell biocatalyst for FDCA production from 5-hydroxymethylfurfural (5-HMF). The bacterium natively catalyses two of the three oxidation steps from 5-HMF to FDCA but lacks detectable activity for oxidation of the intermediate 5-hydroxymethyl-2-furancarboxylic acid (HMFCA). To supply the missing activity and complete the pathway, the HMF/furfural oxidoreductase gene hmfH from Cupriavidus basilensis HMF14 was cloned into pBBR1MCS-2 under a constitutive promoter and synthetic ribosome binding site, either without or with predicted periplasmic-targeting sequences. The recombinant G. oxydans expressing HmfH without a signal peptide produced FDCA from 7.5 mg ml-1 (59.4 mM) 5-HMF at a molar yield exceeding 90% at 30 °C. Co-expression of the putative HMFCA transporter gene (hmfT) from Pseudomonas umsongensis GO16 with hmfH reduced HMFCA accumulation by 31.2%, while growth medium optimization increased the cell density of recombinant strains by 2.0- to 2.2-fold. Controlled fed-batch biotransformation using the HmfT-HmfH strain converted a cumulative 19.8 ± 0.39 g L-1 (157.2 mM) 5-HMF into 24.5 ± 0.98 g L-1 (157.2 mM) FDCA, corresponding to an apparent molar yield of approximately 100% based on the quantified furan compounds. Pure FDCA was recovered from the reaction medium by acid precipitation and drying, at 79.5% isolated yield, with no impurities detected by HPLC or 1H NMR. These results establish a promising whole-cell platform for FDCA production that could be further improved through integrated biocatalyst and process engineering.",
+   "journal": "Bioresource technology",
+   "pub_date": "2026-12-19",
+   "pub_type": "Journal Article",
+   "authors": "Ismail M, Peña-Carranza L, Pandey AK, Orimaco R, Narancic T, Sayed M, Abouhmad A, Hatti-Kaul R",
+   "affiliation": "Division of Biotechnology and Applied Microbiology, Department of Process and Life Science Engineering, Lund University, SE-221 00 Lund, Sweden. Electronic address: rajni.hatti-kaul@ple.lth.se.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43216729/",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "B1",
+   "b1_rank_flags": {
+    "direct_struct": false,
+    "high_res": false,
+    "new_factor": false,
+    "mechanism": true,
+    "struct_limited": false
+   },
+   "ok": true,
+   "priority": "B1-core",
+   "signals": [],
+   "n_hits": 1,
+   "structural": false,
+   "species": [
+    "原核"
+   ],
+   "tier": "unknown",
+   "score": 0.3184272,
+   "takeaway": "工程化氧化葡糖杆菌全细胞催化5-HMF高效转化为FDCA。",
+   "points": [
+    "引入C. basilensis hmfH补足HMFCA氧化活性，无信号肽时摩尔产率超90%",
+    "共表达hmfT使HMFCA积累降低31.2%，培养基优化提高菌密度2.0-2.2倍",
+    "补料分批转化19.8 g/L 5-HMF得24.5 g/L FDCA，分离产率79.5%"
+   ]
+  },
+  {
+   "source": "pubmed",
+   "external_id": "43216614",
+   "doi": "10.1016/j.canlet.2026.219053",
+   "title": "Tunneling nanotubes propagate preneoplastic cues involving BMP signaling.",
+   "abstract": "Tunneling nanotubes (TNTs) are thin, actin-rich structures that facilitate long-distance intercellular communication through the transfer of molecules and organelles. While their role in cancer progression is well-established, their involvement in the earliest stages of tumor initiation remains unexplored. Using normal human mammary primary cells, a model of early luminal breast transformation, and mammary organoids, we demonstrate that TNTs become increasingly abundant and elongated during the initial phases of luminal breast cell transformation. Notably, these structures preferentially connect transformed donor cells to non-transformed acceptor cells, establishing an horizontal communication network, favoring the direction of transfer from transformed to non transformed cells. Unbiased proteomics and single-cell RNA sequencing analyses, coupled with (correlative) super-resolution microscopy reveal that, through this network, transformed cells transfer key molecular signals to non-transformed acceptor cells, inducing changes of their proteome and transcriptome landscapes within days. Further analyses of acceptor cells reveal dysregulation of the BMP pathway, including increased expression of the Bone Morphogenetic Protein receptor type 1b (BMPR1b), together with functional phenotypic alterations such as the acquisition of anchorage-independent growth, a hallmark of preneoplastic progression. Our findings highlight how TNT-mediated transfer initiates a cascade of molecular and phenotypic changes in acceptor cells, involving the BMP pathway and effectively propagating preneoplastic cues. By elucidating these early events, our findings provide new mechanistic insights into the onset of epithelial transformation in luminal breast cancer, identify the BMP pathway as a key mediator of this process, and advance our understanding of how preneoplastic states emerge and disseminate.",
+   "journal": "Cancer letters",
+   "pub_date": "2026-12-19",
+   "pub_type": "Journal Article",
+   "authors": "Martin CC, Nguyen TT, Geistlich K, Bertin A, Guyot B, Delay E, Dalverny C, Boissard A, Henry C, Guillonneau F, Tonon L, Lefort S, Pécheur EI, Maguer-Satta V",
+   "affiliation": "CNRS UMR5286, Centre de Recherche en Cancérologie de Lyon, 69008 Lyon, France; Inserm U1052, Centre de Recherche en Cancérologie de Lyon, 69008 Lyon, France; Université Claude Bernard Lyon 1, Lyon, France; Centre Léon Bérard, 69008 Lyon, France. Electronic address: veronique.maguer-satta@lyon.unicancer.fr.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43216614/",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "B2",
+   "ok": true,
+   "priority": "B2-novelty",
+   "signals": [
+    "evidence:we demonstrate"
+   ],
+   "n_hits": 1,
+   "tier": "unknown",
+   "score": 0.34125,
+   "takeaway": "隧道纳米管在乳腺细胞转化早期传递信号，经BMP通路传播癌前线索。",
+   "points": [
+    "转化早期TNT增多变长，优先连接转化供体与非转化受体细胞",
+    "受体细胞蛋白质组与转录组数日内改变，BMPR1b表达升高",
+    "受体细胞获得锚定非依赖生长，提示癌前进展"
+   ]
+  }
+ ],
+ "news": [
+  {
+   "title": "ESA shakes up space strategy as rivalries heat up",
+   "url": "https://newatlas.com/space-systems/esa-vote-modernize-space-strategy/",
+   "summary": "To avoid becoming a spacefaring backwater, ESA has decided to make a course correction toward greater relevance and competitiveness by unanimously adopting a new resolution to develop European human spaceflight and other advanced capabilities. Continue Reading Category: Space Systems , Engineering Tags: ESA , Rocket , Moon",
+   "published": "Sat, 19 Dec 2026 12:03:00 GMT",
+   "source": "New Atlas",
+   "integrity": false,
+   "published_iso": "2026-12-19T12:03:00Z"
+  },
+  {
+   "title": "Weekend reads: AI audits of scientific studies ‘alarming, but not a surprise’; Nature retracts gene-editing paper linked to girl’s death; heart journal to reverse retraction",
+   "url": "https://retractionwatch.com/2026/12/19/weekend-reads-ai-audits-of-scientific-studies-alarming-but-not-a-surprise-nature-retracts-gene-editing-paper-linked-to-girls-death-heart-journal-to-reverse-retraction/",
+   "summary": "If your week flew by — we know ours did — catch up here with what you might have missed. The week at Retraction Watch featured: Hundreds of duplicated values found in Nature paper on DNA repair ‘Mind-boggling’: Author appears to have peer reviewed his own paper Journal editors launch ‘soft strike,’ citing lack of &#8230; Continue reading Weekend reads: AI audits of scientific studies &#8216;alarmi…",
+   "published": "Sat, 19 Dec 2026 11:00:00 +0000",
+   "source": "Retraction Watch",
+   "integrity": true,
+   "published_iso": "2026-12-19T11:00:00Z"
+  },
+  {
+   "title": "Heart researcher who won retraction reversal continues legal fight against university",
+   "url": "https://retractionwatch.com/2026/12/18/norman-wang-journal-american-heart-association-dei-affirmative-action-retraction-reversal/",
+   "summary": "A University of Pittsburgh researcher who fought to have his retraction overturned — and prevailed — says the nearly 7-year legal battle to clear his name is far from over. The university stripped cardiologist Norman Wang of his role as a fellowship director and restricted his teaching roles following backlash from a 2020 article he &#8230; Continue reading Heart researcher who won retraction reve…",
+   "published": "Fri, 18 Dec 2026 21:22:21 +0000",
+   "source": "Retraction Watch",
+   "integrity": true,
+   "published_iso": "2026-12-18T21:22:21Z"
+  },
+  {
+   "title": "FDA proposes streamlined clinical-trials paperwork, new quality rules",
+   "url": "https://endpoints.news/fda-proposes-streamlined-clinical-trials-paperwork-new-quality-rules/",
+   "summary": "The FDA wants to scrap some paperwork requirements and add new quality management rules for clinical trial sponsors, according to a proposed policy change released Friday. The major overhaul of clinical trial regulations would be ...",
+   "published": "Fri, 18 Dec 2026 18:31:34 +0000",
+   "source": "Endpoints News",
+   "integrity": false,
+   "published_iso": "2026-12-18T18:31:34Z"
+  },
+  {
+   "title": "STAT+: FDA proposes rule to speed up clinical trials, names participants in pilot program",
+   "url": "https://www.statnews.com/2026/12/18/fda-proposes-rule-to-speed-up-clinical-trials/?utm_campaign=rss",
+   "summary": "FDA officials announced a proposed rule on Friday to speed up clinical trials and named nine companies that will participate in a related pilot program.",
+   "published": "Fri, 18 Dec 2026 17:21:39 +0000",
+   "source": "STAT News",
+   "integrity": false,
+   "published_iso": "2026-12-18T17:21:39Z"
+  },
+  {
+   "title": "The Hidden Cost of Idle Qubits",
+   "url": "https://www.eetimes.com/the-hidden-cost-of-idle-qubits/",
+   "summary": "Idle qubit errors and slow measurement can erase gate-fidelity gains; design quantum hardware around full error-correction cycles. The post The Hidden Cost of Idle Qubits appeared first on EE Times .",
+   "published": "Fri, 18 Dec 2026 16:44:45 +0000",
+   "source": "EE Times",
+   "integrity": false,
+   "published_iso": "2026-12-18T16:44:45Z"
+  },
+  {
+   "title": "Enveda CEO on Anthropic partnership, using AI in IND filing",
+   "url": "https://endpoints.news/enveda-ceo-on-anthropic-partnership-using-ai-in-ind-filing/",
+   "summary": "A biotech is doing something rare in the secretive world of drug development: admitting it used artificial intelligence to help write a key part of the FDA regulatory submission required to launch a clinical trial. ...",
+   "published": "Fri, 18 Dec 2026 11:00:02 +0000",
+   "source": "Endpoints News",
+   "integrity": false,
+   "published_iso": "2026-12-18T11:00:02Z"
+  },
+  {
+   "title": "In Hawaiʻi, a dire shortage of clinical trials leaves some cancer patients with few options",
+   "url": "https://www.statnews.com/2026/12/18/cancer-care-hawaii-rural-patients-clinical-trials/?utm_campaign=rss",
+   "summary": "For cancer patients in Hawaiʻi, a dire lack of clinical trials is compounded by a severe physician shortage. A new center for early-phase research aims to bring relief.",
+   "published": "Fri, 18 Dec 2026 09:30:00 +0000",
+   "source": "STAT News",
+   "integrity": false,
+   "published_iso": "2026-12-18T09:30:00Z"
+  },
+  {
+   "title": "Author Correction: Mitofusin 2 tethers endoplasmic reticulum to mitochondria",
+   "url": "https://www.nature.com/articles/s41586-026-11216-w",
+   "summary": "",
+   "published": "2026-12-18",
+   "source": "Nature (News)",
+   "integrity": true,
+   "published_iso": "2026-12-18T00:00:00Z"
+  },
+  {
+   "title": "Author Correction: Fractional high-Chern insulator in twisted rhombohedral graphene",
+   "url": "https://www.nature.com/articles/s41586-026-11410-w",
+   "summary": "",
+   "published": "2026-12-18",
+   "source": "Nature (News)",
+   "integrity": true,
+   "published_iso": "2026-12-18T00:00:00Z"
+  },
+  {
+   "title": "European research funding under threat as ‘runner up’ schemes face budget cuts",
+   "url": "https://www.nature.com/articles/d41586-026-03912-4",
+   "summary": "",
+   "published": "2026-12-18",
+   "source": "Nature (News)",
+   "integrity": false,
+   "published_iso": "2026-12-18T00:00:00Z"
+  },
+  {
+   "title": "Speed up retractions — or slow down publication",
+   "url": "https://www.nature.com/articles/d41586-026-04144-2",
+   "summary": "",
+   "published": "2026-12-18",
+   "source": "Nature (News)",
+   "integrity": true,
+   "published_iso": "2026-12-18T00:00:00Z"
+  },
+  {
+   "title": "Science retracts high-profile paper from Sabatini lab after MIT investigation",
+   "url": "https://retractionwatch.com/2026/12/17/science-retraction-gregory-wyant-david-sabatini-mit-whitehead-ribophagy/",
+   "summary": "Science has retracted a 2018 paper from the former lab of David Sabatini, a prominent physician-scientist previously at MIT and the Whitehead Institute who resigned in 2021 amid allegations of sexual harassment, and won a $6 million defamation case against his accuser. The retraction comes after a three-year investigation by the institutions. The study found &#8230; Continue reading Science retrac…",
+   "published": "Thu, 17 Dec 2026 19:00:00 +0000",
+   "source": "Retraction Watch",
+   "integrity": true,
+   "published_iso": "2026-12-17T19:00:00Z"
+  },
+  {
+   "title": "Gene-editing animal study retracted following death of child",
+   "url": "https://www.nature.com/articles/d41586-026-04134-4",
+   "summary": "",
+   "published": "2026-12-17",
+   "source": "Nature (News)",
+   "integrity": true,
+   "published_iso": "2026-12-17T00:00:00Z"
+  },
+  {
+   "title": "Pneumococcal Gene Discoveries Reveal New Ways to Increase Antibiotic Sensitivity and Effectiveness",
+   "url": "https://www.genengnews.com/topics/infectious-diseases/pneumococcal-gene-discoveries-reveal-new-ways-to-increase-antibiotic-sensitivity-and-effectiveness/",
+   "summary": "Using CRISPRi-seq technology, researchers studied how different variants of pneumococcus respond to antibiotics, revealing shared weak spots that could guide the development of treatments to make these bacteria more sensitive to existing drugs. The post Pneumococcal Gene Discoveries Reveal New Ways to Increase Antibiotic Sensitivity and Effectiveness appeared first on GEN - Genetic Engineering and…",
+   "published": "Wed, 16 Dec 2026 20:47:03 +0000",
+   "source": "GEN",
+   "integrity": false,
+   "published_iso": "2026-12-16T20:47:03Z"
+  },
+  {
+   "title": "An ‘erosion of science’? Editor resigned after journal published paper authored by river",
+   "url": "https://retractionwatch.com/2026/12/16/editor-resigned-after-journal-published-paper-authored-by-river/",
+   "summary": "H-index, or H2O-index? A 2023 paper in PLOS Water lists a river in Australia as its first author. When Constantino Carlos Reyes-Aldasoro found this out a few months ago, he resigned from his position on the editorial of PLOS ONE, a related publication. “This is an erosion of science,” he told Retraction Watch in an &#8230; Continue reading An ‘erosion of science’? Editor resigned after journal pub…",
+   "published": "Wed, 16 Dec 2026 13:00:00 +0000",
+   "source": "Retraction Watch",
+   "integrity": true,
+   "published_iso": "2026-12-16T13:00:00Z"
+  },
+  {
+   "title": "Author Correction: Phonon Hall viscosity and the intrinsic thermal Hall effect of α-RuCl 3",
+   "url": "https://www.nature.com/articles/s41586-026-11526-z",
+   "summary": "",
+   "published": "2026-12-16",
+   "source": "Nature (News)",
+   "integrity": true,
+   "published_iso": "2026-12-16T00:00:00Z"
+  },
+  {
+   "title": "Daily briefing: What’s holding back CRISPR?",
+   "url": "https://www.nature.com/articles/d41586-026-04159-9",
+   "summary": "",
+   "published": "2026-12-16",
+   "source": "Nature (News)",
+   "integrity": false,
+   "published_iso": "2026-12-16T00:00:00Z"
+  }
+ ]
+}
