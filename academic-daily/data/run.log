@@ -1799,3 +1799,7 @@
 [2026-12-21 06:21:20] lilab push-only: False
 [2026-12-21 06:21:20] zhang stable feishu skipped: no latest-date articles
 [2026-12-21 06:21:20] zhang push-only: False
+[2026-12-21 06:59:42] feishu lilab_daily skipped: already pushed today
+[2026-12-21 06:59:42] lilab push-only: False
+[2026-12-21 06:59:42] zhang stable feishu skipped: no latest-date articles
+[2026-12-21 06:59:42] zhang push-only: False
