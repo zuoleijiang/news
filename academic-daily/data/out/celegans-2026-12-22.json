@@ -1,0 +1,70 @@
+{
+ "day": "2026-12-22",
+ "items": [
+  {
+   "source": "pubmed",
+   "external_id": "43220030",
+   "doi": "10.1039/d6fo03042d",
+   "title": "A defined Clostridium consortium attenuates high-fat diet-induced obesity associated with gut microbiome and metabolome remodeling.",
+   "abstract": "The gut microbiota is a key regulator of host metabolism and an attractive therapeutic target for obesity. While conventional probiotics such as Lactobacillus and Bifidobacterium have been extensively studied, the probiotic potential of Clostridium species remains relatively underexplored. Here, we evaluated the anti-obesity effects of a defined Clostridium consortium (CC) using both Caenorhabditis elegans (C. elegans) and a high-fat diet (HFD)-induced obesity mouse model. In C. elegans, lifespan, intestinal colonization, and lipid accumulation were assessed following treatment with Clostridium spp. Based on these screening results, a consortium comprising Clostridium butyricum and Clostridium sporogenes was selected for validation in HFD-fed mice. Metabolic outcomes, host gene expression, gut microbiota composition, and fecal metabolite profiles were subsequently analyzed. Clostridium spp. significantly extended lifespan and reduced lipid accumulation in C. elegans, with intestinal colonization confirmed by transmission electron microscopy. In HFD-fed mice, CC supplementation attenuated obesity-associated phenotypes, including excessive body weight gain, gonadal fat accumulation, and dyslipidemia. CC also modulated hepatic genes involved in lipid and cholesterol metabolism, including Acc, Ppara, and Hmgcr, and partially restored intestinal Muc2 expression. Furthermore, 16S rRNA gene sequencing and untargeted metabolomic analyses revealed that CC partially reversed HFD-induced alterations in gut microbial community structure and fecal metabolite profiles. Taken together, these findings demonstrate that a defined Clostridium consortium attenuates HFD-induced obesity and associated metabolic disturbances in association with gut microbiome and metabolome remodeling, highlighting its potential as a next-generation probiotic strategy and microbiota-targeted innovative functional foods for attenuating obesity and related metabolic disorders.",
+   "journal": "Food & function",
+   "pub_date": "2026-12-21",
+   "pub_type": "Journal Article",
+   "authors": "Son SH, Kang A, Choi Y, Seo E, Lee DJ, Kim Y",
+   "affiliation": "Department of Agricultural Biotechnology and Research Institute of Agriculture and Life Science, Seoul National University, Seoul 08826, Korea. ykeys2584@snu.ac.kr.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43220030/",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.40249999999999997,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "由丁酸梭菌与生孢梭菌组成的复合菌群可减轻高脂饮食诱导的小鼠肥胖，并重塑肠道菌群与代谢物。",
+   "points": [
+    "在秀丽隐杆线虫中，梭菌属延长寿命、减少脂质积累，并定植于肠道。",
+    "小鼠中，复合菌群减轻体重增加、性腺脂肪堆积和血脂异常。",
+    "复合菌群调节肝脏脂质与胆固醇代谢基因，并部分恢复肠道Muc2表达。"
+   ]
+  },
+  {
+   "source": "pubmed",
+   "external_id": "43219237",
+   "doi": "10.1021/acs.jafc.6c13774",
+   "title": "pH-Responsive Sodium Alginate/Chitosan Beads Based on a Combined \"Energy Trap\" and \"Kill\" Strategy for Precise and Sustainable Control of Root-Knot Nematodes.",
+   "abstract": "Owing to the hidden nature of root-knot nematodes, conventional chemical control faces challenges. Targeting the energy-limited J2 stage, we developed a multicross-linked bead (MeSA+AVM@SA-CS/CMCS) based on sodium alginate, chitosan, and carboxymethyl chitosan, combining host-locating disruption with killing. The Ca2+-mediated \"egg-box\" structure and electrostatic network endowed pH-responsive release (compact at low pH, swelling at high pH) and UV protection, ensuring stability under acidic conditions. Bioactivity studies revealed an \"energy trap\" mechanism: sustained MeSA release disrupted host location, lured nematodes into excessive movement, and depleted lipid reserves, weakening infectivity. The beads achieved >97% J2 mortality within 24 h and >90% egg hatching inhibition. Pot trials showed 96.00% control efficacy, superior to commercial granules (40.33%), while alleviating AVM phytotoxicity and promoting growth. Safety assessments indicated >90% seed germination and reduced zebrafish toxicity. This dual-action strategy offers a sustainable platform for precise pest management, providing new insights into behavioral interference-based precision delivery.",
+   "journal": "Journal of agricultural and food chemistry",
+   "pub_date": "2026-12-21",
+   "pub_type": "Journal Article",
+   "authors": "Zhou Y, Li Y, Wang S, Li D, Hu Z, Sun RF",
+   "affiliation": "School of Life and Health Sciences, Hainan University, Haikou, Hainan570228, China.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43219237/",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.3605,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "pH响应型海藻酸钠/壳聚糖微球结合“能量陷阱”与“杀灭”策略，可精准、可持续地防控根结线虫。",
+   "points": [
+    "微球在低pH下致密、高pH下溶胀，并具紫外防护，酸性条件下稳定。",
+    "持续释放MeSA干扰线虫定位，使其过度运动、耗竭脂质，削弱侵染力。",
+    "24小时内J2死亡率>97%，卵孵化抑制>90%，盆栽防效96.00%。"
+   ]
+  }
+ ],
+ "stats": {
+  "received": 532,
+  "kept": 2,
+  "selected": 2,
+  "dropped_no_anchor": 0,
+  "dropped_no_match": 82,
+  "dropped_admission": 0,
+  "dropped_insitu": 0
+ }
+}

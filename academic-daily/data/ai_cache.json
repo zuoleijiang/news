@@ -2979,5 +2979,181 @@
   "model": "deepseek-chat",
   "prompt_version": "academic-daily-v2-batch",
   "ts": "2026-12-20T21:00:02Z"
+ },
+ "063089a4d6d9768c6ac499f626bd97de2daa2301dbf17e6729633529d5bf3d45": {
+  "takeaway": "ZmXCP2正调控玉米耐旱性，其上游受ZmbHLHR1抑制，并与ZmFRKH-1互作。",
+  "points": [
+   "zmxcp2突变体更耐旱敏感，过表达株耐旱性显著增强",
+   "ZmXCP2与ZmFRKH-1互作，后者负调控耐旱性",
+   "ZmbHLHR1结合ZmXCP2启动子G-box抑制其转录"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-21T23:58:51Z"
+ },
+ "stable:daca89f703abb468a71d3f807ca303a9c641734045015cd8f9abc3944a23ef9f": {
+  "takeaway": "ZmXCP2正调控玉米耐旱性，其上游受ZmbHLHR1抑制，并与ZmFRKH-1互作。",
+  "points": [
+   "zmxcp2突变体更耐旱敏感，过表达株耐旱性显著增强",
+   "ZmXCP2与ZmFRKH-1互作，后者负调控耐旱性",
+   "ZmbHLHR1结合ZmXCP2启动子G-box抑制其转录"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-21T23:58:51Z"
+ },
+ "7fb11bd2f3be2ef3ca019f23cddc8b91f8856482e0efa4a58f838d7a7abec15a": {
+  "takeaway": "miR-1185-1-3p海绵对PLK1/LGALS8的抑制具情境依赖且非互逆。",
+  "points": [
+   "海绵稳定下调PLK1与LGALS8，PLK1抑制在胶质瘤系较普遍",
+   "CHRDL1增强PLK1下调，ZNF215减弱LGALS8下调",
+   "海绵抑制缺氧、EMT、糖酵解等致癌特征，HCC827中失效"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-21T23:58:51Z"
+ },
+ "stable:c29394cf1e4c6560eff722943aa9d8a5b7adab738c91a503af6cfae0d871af80": {
+  "takeaway": "miR-1185-1-3p海绵对PLK1/LGALS8的抑制具情境依赖且非互逆。",
+  "points": [
+   "海绵稳定下调PLK1与LGALS8，PLK1抑制在胶质瘤系较普遍",
+   "CHRDL1增强PLK1下调，ZNF215减弱LGALS8下调",
+   "海绵抑制缺氧、EMT、糖酵解等致癌特征，HCC827中失效"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-21T23:58:51Z"
+ },
+ "e0080696bb7371fee2d38b746ff80603f784bf338b8db94b0908979fe680b2b7": {
+  "takeaway": "钙调磷酸酶通过Yak1、翻译起始及亚基结构域调控隐球菌耐热与毒力。",
+  "points": [
+   "Yak1突变是钙调磷酸酶失活的主要遗传抑制机制",
+   "TurboID揭示热应激下钙调磷酸酶新的亚细胞互作",
+   "磷酸化组、RNA-seq与Ribo-seq显示其控制翻译起始"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-21T23:58:51Z"
+ },
+ "stable:b196476a8cda7d709001400810f130da96af57961a9b3c8b322e037f8dced947": {
+  "takeaway": "钙调磷酸酶通过Yak1、翻译起始及亚基结构域调控隐球菌耐热与毒力。",
+  "points": [
+   "Yak1突变是钙调磷酸酶失活的主要遗传抑制机制",
+   "TurboID揭示热应激下钙调磷酸酶新的亚细胞互作",
+   "磷酸化组、RNA-seq与Ribo-seq显示其控制翻译起始"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-21T23:58:51Z"
+ },
+ "ca95539c6efdf9d53b92c82df51c0bb9739aa1e87396978f59cceb04a1dae8e0": {
+  "takeaway": "哺乳动物miRNA假尿苷化极罕见，仅小鼠miR-3068-5p被鉴定。",
+  "points": [
+   "亚硫酸氢盐测序检测<30 nt小RNA假尿苷化",
+   "tRF中检出预期Ψ位点，部分呈组织特异性",
+   "miRNA假尿苷化罕见，仅小鼠miR-3068-5p被修饰"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-21T23:58:51Z"
+ },
+ "stable:33dbc7426e45b47b66b1b8d0e60c21b8efb048e7e2452bf50d41b593e9ff446e": {
+  "takeaway": "哺乳动物miRNA假尿苷化极罕见，仅小鼠miR-3068-5p被鉴定。",
+  "points": [
+   "亚硫酸氢盐测序检测<30 nt小RNA假尿苷化",
+   "tRF中检出预期Ψ位点，部分呈组织特异性",
+   "miRNA假尿苷化罕见，仅小鼠miR-3068-5p被修饰"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-21T23:58:51Z"
+ },
+ "a25d6527f4e399dbfb2a6a46876b392eddc5826af6b379d731a40225173894a8": {
+  "takeaway": "丁酸钠减轻山梨醇所致粪便含水量升高，伴结肠Slc26a3表达恢复。",
+  "points": [
+   "丁酸钠显著降低山梨醇相关粪便含水量升高，丙酸钠不显著",
+   "独立队列中重复该效应，粪便干重不变",
+   "伴随结肠Slc26a3表达恢复及盲肠代谢物改变"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-21T23:58:51Z"
+ },
+ "stable:2f46a5fc8fd7a3de9d2226bda93adb99c4508cc32c6ae50a9eecd6f1bb8896a8": {
+  "takeaway": "丁酸钠减轻山梨醇所致粪便含水量升高，伴结肠Slc26a3表达恢复。",
+  "points": [
+   "丁酸钠显著降低山梨醇相关粪便含水量升高，丙酸钠不显著",
+   "独立队列中重复该效应，粪便干重不变",
+   "伴随结肠Slc26a3表达恢复及盲肠代谢物改变"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-21T23:58:51Z"
+ },
+ "120d216750fc23c9052ae5255c31da488a234f7bcaa59db808999f238d78ad6b": {
+  "takeaway": "真头喙类昆虫共生菌丰度多呈雌性偏高，而出现率少受性别影响。",
+  "points": [
+   "16种中14种雌性总细菌丰度显著更高，常经体型校正仍存在",
+   "联合模型中丰度性别关联多于出现率，且多为雌性偏高",
+   "118个丰度响应中57个雌偏、3个雄偏"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-21T23:58:51Z"
+ },
+ "stable:75bf9bc3c9ea557732b8037b13ef83b87fa7829a1e77d0c3239c155c4d28728a": {
+  "takeaway": "真头喙类昆虫共生菌丰度多呈雌性偏高，而出现率少受性别影响。",
+  "points": [
+   "16种中14种雌性总细菌丰度显著更高，常经体型校正仍存在",
+   "联合模型中丰度性别关联多于出现率，且多为雌性偏高",
+   "118个丰度响应中57个雌偏、3个雄偏"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-21T23:58:51Z"
+ },
+ "0aa1f50576aaeb3051bc79984a4fefdf16065710caba93387006b69d38e86414": {
+  "takeaway": "由丁酸梭菌与生孢梭菌组成的复合菌群可减轻高脂饮食诱导的小鼠肥胖，并重塑肠道菌群与代谢物。",
+  "points": [
+   "在秀丽隐杆线虫中，梭菌属延长寿命、减少脂质积累，并定植于肠道。",
+   "小鼠中，复合菌群减轻体重增加、性腺脂肪堆积和血脂异常。",
+   "复合菌群调节肝脏脂质与胆固醇代谢基因，并部分恢复肠道Muc2表达。"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-21T23:59:06Z"
+ },
+ "stable:3fc569b9dd7a3c7908a448a6256b94701ba888ef0adb0591a1d15d25cda7d9e6": {
+  "takeaway": "由丁酸梭菌与生孢梭菌组成的复合菌群可减轻高脂饮食诱导的小鼠肥胖，并重塑肠道菌群与代谢物。",
+  "points": [
+   "在秀丽隐杆线虫中，梭菌属延长寿命、减少脂质积累，并定植于肠道。",
+   "小鼠中，复合菌群减轻体重增加、性腺脂肪堆积和血脂异常。",
+   "复合菌群调节肝脏脂质与胆固醇代谢基因，并部分恢复肠道Muc2表达。"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-21T23:59:06Z"
+ },
+ "db39143c124ab95b31c7c3bd8e0da65c2acb8a5926cfb281882fe231278edec9": {
+  "takeaway": "pH响应型海藻酸钠/壳聚糖微球结合“能量陷阱”与“杀灭”策略，可精准、可持续地防控根结线虫。",
+  "points": [
+   "微球在低pH下致密、高pH下溶胀，并具紫外防护，酸性条件下稳定。",
+   "持续释放MeSA干扰线虫定位，使其过度运动、耗竭脂质，削弱侵染力。",
+   "24小时内J2死亡率>97%，卵孵化抑制>90%，盆栽防效96.00%。"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-21T23:59:06Z"
+ },
+ "stable:95c5cdffb10a64775f6c9835c546b39de9e78322301ce7bcc0fb00b0b3713f3b": {
+  "takeaway": "pH响应型海藻酸钠/壳聚糖微球结合“能量陷阱”与“杀灭”策略，可精准、可持续地防控根结线虫。",
+  "points": [
+   "微球在低pH下致密、高pH下溶胀，并具紫外防护，酸性条件下稳定。",
+   "持续释放MeSA干扰线虫定位，使其过度运动、耗竭脂质，削弱侵染力。",
+   "24小时内J2死亡率>97%，卵孵化抑制>90%，盆栽防效96.00%。"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-21T23:59:06Z"
  }
 }
