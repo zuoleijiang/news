@@ -71,7 +71,16 @@ def _refresh_from_events(conn, days: int = 2, limit: int = 6) -> list[dict]:
         ns = int(r.get("n_sources") or 0); na = int(r.get("n_articles") or 0)
         ch = float(r.get("community_heat") or 0)
         reason = f"{ns} 个独立出版方 · {na} 篇报道" + (f" · 社区讨论 {ch:.0f}" if ch > 0 else "")
-        out.append({"id": "auto-" + str(r["id"]), "name": title[:120], "anchors": [], "terms": [],
+        display_name = title
+        if title and not any("\u4e00" <= c <= "\u9fff" for c in title):
+            try:
+                from .global_translate import _translate as _title_zh
+                translated = _title_zh(title)
+                if translated:
+                    display_name = translated
+            except Exception:  # noqa: BLE001
+                pass
+        out.append({"id": "auto-" + str(r["id"]), "name": display_name[:120], "anchors": [], "terms": [],
                     "score": float(r.get("heat") or 0) + 0.05 * ch, "reason": reason})
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     try:
