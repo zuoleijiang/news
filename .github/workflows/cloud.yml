@@ -10,7 +10,7 @@ on:
   schedule:
     - cron: '0 18 * * *'
     - cron: '0 19 * * *'
-    - cron: '30 18 * * *'
+    - cron: '0 12 * * *'
     - cron: '30 0 * * 1'
     - cron: '0 1,7,13 * * *'
   workflow_dispatch:
@@ -131,7 +131,7 @@ jobs:
           git push
 
   daily-a:
-    if: (github.event_name == 'schedule' && github.event.schedule == '30 18 * * *') || (github.event_name == 'workflow_dispatch' && inputs.job == 'a')
+    if: (github.event_name == 'schedule' && github.event.schedule == '0 12 * * *') || (github.event_name == 'workflow_dispatch' && inputs.job == 'a')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
