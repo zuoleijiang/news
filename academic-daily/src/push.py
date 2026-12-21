@@ -15,6 +15,7 @@ import hashlib
 import hmac
 import json
 import os
+import re
 import time
 from datetime import datetime, timedelta
 
@@ -257,6 +258,25 @@ def _latest_pub_items(selected: list) -> list:
     return [r for r, d in dated if d == latest]
 
 
+_RIBOSOME_DIRECT_RE = re.compile(
+    r"\bribosom\w*\b|\brrna\b|\bribosomal[- ]protein\w*\b|\br[- ]protein\w*\b|"
+    r"\bpolysom\w*\b|\bmonosom\w*\b|\bmitoribosom\w*\b|\bchlororibosom\w*\b|"
+    r"\b(?:70|80|55|28|18|16|23|5)s\b|\braia\b|\byfia\b|\bhpf\b|\brmf\b|"
+    r"\bstm1\b|\bbalon\b|\betta\b",
+    re.I,
+)
+
+
+def _direct_ribosome_items(selected: list) -> list:
+    """稳定版只保留标题直接涉及核糖体/核糖体亚基或 B5 核糖体休眠的条目。"""
+    out = []
+    for r in selected:
+        title = r.get("title") or ""
+        if r.get("domain") == "B5" or _RIBOSOME_DIRECT_RE.search(title):
+            out.append(r)
+    return out
+
+
 def _push_seen_path():
     return ROOT / "data" / "push_seen.json"
 
@@ -454,6 +474,10 @@ def send_zhang(selected: list, stats: dict, day: str | None = None) -> bool:
     if not selected:
         log("zhang stable feishu skipped: no latest-date articles")
         return False
+    selected = _direct_ribosome_items(selected)
+    if not selected:
+        log("zhang stable feishu skipped: no direct ribosome articles")
+        return False
     inc = _filter_incremental(selected, scope)
     if not inc:
         log("zhang stable feishu skipped: no new articles")
@@ -526,6 +550,11 @@ def send(selected: list, stats: dict, news_items: list | None = None) -> bool:
         if not selected:
             log("lilab feishu skipped: no latest-date articles")
             return False
+        if scope == "lilab_stable":
+            selected = _direct_ribosome_items(selected)
+            if not selected:
+                log("lilab stable feishu skipped: no direct ribosome articles")
+                return False
         push_selected = _filter_incremental(selected, scope)
         if not push_selected:
             log("lilab feishu skipped: no new articles")
