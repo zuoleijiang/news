@@ -277,6 +277,30 @@ def _direct_ribosome_items(selected: list) -> list:
     return out
 
 
+_NEMATODE_DIRECT_RE = re.compile(
+    r"caenorhabditis|\bc\.?\s*elegans\b|\belegans\b|\bnematod\w*\b|\bnematicid\w*\b|"
+    r"\bworm(?:s)?\b|\bpristionchus\b|\bsteinernema\b|\bheterorhabditis\b|"
+    r"\bbrugia\b|\bonchocerca\b|\bascaris\b|\btrichinella\b|\bhaemonchus\b|"
+    r"\bteladorsagia\b|\bpanagrellus\b|\bplectus\b|\boscheius\b|\bmesorhabditis\b",
+    re.I,
+)
+
+
+def _direct_nematode_items(selected: list) -> list:
+    """ZhangLab 稳定版只保留与线虫/秀丽线虫直接相关的条目。"""
+    out = []
+    for r in selected:
+        text = " ".join([
+            r.get("title") or "",
+            r.get("takeaway") or "",
+            r.get("abstract") or "",
+            " ".join(r.get("points") or []),
+        ])
+        if _NEMATODE_DIRECT_RE.search(text):
+            out.append(r)
+    return out
+
+
 def _push_seen_path():
     return ROOT / "data" / "push_seen.json"
 
@@ -474,9 +498,9 @@ def send_zhang(selected: list, stats: dict, day: str | None = None) -> bool:
     if not selected:
         log("zhang stable feishu skipped: no latest-date articles")
         return False
-    selected = _direct_ribosome_items(selected)
+    selected = _direct_nematode_items(selected)
     if not selected:
-        log("zhang stable feishu skipped: no direct ribosome articles")
+        log("zhang stable feishu skipped: no direct nematode articles")
         return False
     inc = _filter_incremental(selected, scope)
     if not inc:
