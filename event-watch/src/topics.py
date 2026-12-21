@@ -91,13 +91,18 @@ def build_topics(conn, days: int = 2, limit: int = 10) -> list[dict]:
         terms = tp.get("terms") or []
         anchors = tp.get("anchors") or []
         matched = []
-        for a in rows:
-            text = ((a.get("title") or "") + " " + (a.get("summary") or "")).lower()
-            if anchors:
-                if all(x in entity_anchors(text) for x in anchors):
+        auto_event_id = ""
+        if tp.get("source") == "自动发现" and str(tp.get("id") or "").startswith("auto-"):
+            auto_event_id = str(tp.get("id"))[5:]
+            matched = [a for a in rows if auto_event_id in ea_map.get(a.get("id"), set())]
+        else:
+            for a in rows:
+                text = ((a.get("title") or "") + " " + (a.get("summary") or "")).lower()
+                if anchors:
+                    if all(x in entity_anchors(text) for x in anchors):
+                        matched.append(a)
+                elif any(_hit(t, text) for t in terms):
                     matched.append(a)
-            elif any(_hit(t, text) for t in terms):
-                matched.append(a)
         if not matched:
             if tp.get("source") != "手动创建":
                 continue

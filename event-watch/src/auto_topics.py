@@ -25,7 +25,72 @@ def _label(anchor: str) -> str:
     return ANCHOR_ZH.get(anchor, anchor)
 
 
-def refresh_auto_topics(conn, days: int = 2, limit: int = 4) -> list[dict]:
+def _refresh_from_events(conn, days: int = 2, limit: int = 6) -> list[dict]:
+    """以事件簇为单位生成自动专题：要求多源/社区热度、话题标题、去重和人工专题优先。"""
+    cfg = load_yaml("topics.yml") or {}
+    manual_terms = []
+    for tp in cfg.get("topics") or []:
+        ts = [str(x).strip().lower() for x in (tp.get("terms") or []) if str(x).strip()]
+        if ts:
+            manual_terms.append(ts)
+    since = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    try:
+        rows = [dict(r) for r in conn.execute(
+            """SELECT id,title,n_sources,n_articles,heat,community_heat,last_ts,domain
+               FROM events WHERE last_ts >= ? AND (n_sources >= 3 OR (n_sources >= 2 AND community_heat >= 50))
+               ORDER BY (heat + 0.05 * COALESCE(community_heat,0)) DESC LIMIT 80""", (since,)).fetchall()]
+    except Exception:  # noqa: BLE001
+        rows = []
+    kept = []
+    from difflib import SequenceMatcher
+    for r in rows:
+        title = (r.get("title") or "").strip()
+        if not title or not r.get("id"):
+            continue
+        low = title.lower()
+        if any(term in low for terms in manual_terms for term in terms):
+            continue
+        # 自动专题必须由多源事件驱动；社区很强但只有两个来源的事件才允许进入
+        if (r.get("n_sources") or 0) < 3 and (r.get("community_heat") or 0) < 50:
+            continue
+        # 标题相似自动专题去重
+        dup = False
+        for prev in kept:
+            if SequenceMatcher(None, title.lower(), (prev.get("_title") or "").lower()).ratio() >= 0.62:
+                dup = True
+                break
+        if dup:
+            continue
+        r["_title"] = title
+        kept.append(r)
+        if len(kept) >= limit:
+            break
+    out = []
+    for r in kept:
+        title = (r.get("_title") or r.get("title") or "").strip()
+        ns = int(r.get("n_sources") or 0); na = int(r.get("n_articles") or 0)
+        ch = float(r.get("community_heat") or 0)
+        reason = f"{ns} 个独立出版方 · {na} 篇报道" + (f" · 社区讨论 {ch:.0f}" if ch > 0 else "")
+        out.append({"id": "auto-" + str(r["id"]), "name": title[:120], "anchors": [], "terms": [],
+                    "score": float(r.get("heat") or 0) + 0.05 * ch, "reason": reason})
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    try:
+        try:
+            conn.execute("ALTER TABLE auto_topics ADD COLUMN reason TEXT")
+        except Exception:
+            pass
+        conn.execute("DELETE FROM auto_topics")
+        for x in out:
+            conn.execute("INSERT INTO auto_topics(id,name,anchors,terms,reason,updated) VALUES(?,?,?,?,?,?)",
+                         (x["id"], x["name"], "[]", "[]", x.get("reason") or "", now))
+        conn.commit()
+    except Exception:  # noqa: BLE001
+        pass
+    return out
+
+
+def refresh_auto_topics(conn, days: int = 2, limit: int = 6) -> list[dict]:
+    return _refresh_from_events(conn, days=days, limit=min(limit, 6))
     cfg = load_yaml("topics.yml") or {}
     covered = set()
     cfg_ids = set()
