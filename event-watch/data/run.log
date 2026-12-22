@@ -749,3 +749,13 @@
 [2026-12-21 20:58:12] classify: {'total': 4913, 'cached': 0, 'classified': 0, 'rule_kept': 4913, 'todo': 4913}
 [2026-12-21 20:58:56] done: {'articles': 28671, 'events': 4913, 'sources': 118, 'community': 200}
 [2026-12-21 20:58:56] event-watch Feishu push disabled: project A is independent
+[2026-12-22 12:31:05] feed fail reuters_gn: GET failed https://news.google.com/rss/search?q=site%3Areuters.com&hl=en-US&gl=US&ceid=US%3Aen: HTTP 429
+[2026-12-22 12:31:06] feed fail kyodo_gn: GET failed https://news.google.com/rss/search?q=site%3Aenglish.kyodonews.net&hl=en-US&gl=US&ceid=US%3Aen: HTTP 429
+[2026-12-22 12:31:06] media fetched: 2922 from 118 sources
+[2026-12-22 12:31:08] community fetched: 202 from 6 sources
+[2026-12-22 12:31:08] cluster input: 6617 articles
+[2026-12-22 12:31:08] noise dropped: 115, kept: 6445
+[2026-12-22 12:33:07] events built: 5802
+[2026-12-22 12:33:08] classify: {'total': 5802, 'cached': 0, 'classified': 0, 'rule_kept': 5802, 'todo': 5802}
+[2026-12-22 12:33:52] done: {'articles': 30687, 'events': 5802, 'sources': 118, 'community': 200}
+[2026-12-22 12:33:52] event-watch Feishu push disabled: project A is independent
