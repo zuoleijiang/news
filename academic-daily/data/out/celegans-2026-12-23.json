@@ -1,0 +1,154 @@
+{
+ "day": "2026-12-23",
+ "items": [
+  {
+   "source": "europepmc",
+   "external_id": "PPR1400056",
+   "doi": "10.64898/2026.12.18.774865",
+   "title": "Optimized detection of germline RNAs by single-molecule inexpensive FISH in whole-mount C. elegans larvae.",
+   "abstract": "Single-molecule fluorescence in situ hybridization (smFISH) approaches allow the visualization and quantification of RNA molecules with subcellular resolution in a wide range of cellular systems and model organisms. However, the performance of smFISH in thick specimens can be affected by variable accessibility of probes to internal tissues, potentially reducing the consistency of transcript detection and quantification. Here, we evaluate the robustness of whole-mount single-molecule inexpensive FISH (smiFISH) for detecting RNA transcripts in the C. elegans developing germline. Using a single smiFISH oligo(dT) probe to detect polyadenylated RNAs as an initial benchmark, we characterize a high degree of variability in germline poly(A)+ RNA transcript detection between different individuals. This feature is specific to smiFISH probe assemblies, as no such effect is observed using conventional oligo(dT) smFISH probes and highlight probe accessibility as a critical determinant of RNA detection consistency in whole-mount specimens. We identify specific permeabilization conditions that significantly increase the consistency of germline poly(A)+ RNA detection by smiFISH. We further evaluate the performance of smiFISH probes targeting individual transcripts and show that optimized sample permeabilization increases the simultaneous detection of poly(A)+ and target RNAs within the same germline, as well as overall quality of target RNA signal. We therefore propose that poly(A)+ RNA detection using an oligo(dT) smiFISH probe provides a practical internal quality-control readout for assessing sample permeabilization and overall smiFISH performance in the germline. We provide optimized, stage-specific permeabilization strategies for smiFISH detection in developing C. elegans germlines, including a dissection-free mechanical permeabilization of young adult larvae. These optimizations enable the visualization of germline RNA expression patterns at single-molecule resolution using standard widefield fluorescence microscopy.",
+   "journal": "bioRxiv",
+   "pub_date": "2026-12-21",
+   "pub_type": "Preprint",
+   "authors": "Cornes E, Billiet A.",
+   "affiliation": "",
+   "url": "https://europepmc.org/article/PPR/PPR1400056",
+   "is_preprint": true,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "preprint",
+   "score": 0.41200000000000003,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "优化透化条件可显著提高线虫生殖系smFISH检测一致性，oligo(dT)探针可作质控读出。",
+   "points": [
+    "全装片smiFISH检测生殖系poly(A)+ RNA在不同个体间差异大",
+    "该差异为smiFISH探针组装特有，常规smFISH未见此效应",
+    "特定透化条件提高检测一致性，并改善目标RNA信号质量"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "43223550",
+   "doi": "10.1055/a-3013-2746",
+   "title": "Role of Stabilized Rice Bran Extract in Alleviating Obesity-Induced Oxidative Stress in Caenorhabditis elegans.",
+   "abstract": "Obesity is a health concern associated with chronic oxidative stress and metabolic dysfunction. Natural extracts have gained attention as potential therapeutic agents due to their multi-targeted effects and safety profiles. Rice bran (RB), a byproduct of Oryza sativa L. milling, is rich in antioxidant phytochemicals including phenolic acids, γ-oryzanol and tocopherols, making it a promising candidate for managing obesity-induced oxidative damage. This study investigated the antioxidant and anti-obesity potential of stabilized rice bran extract (RBE) using glucose-induced obese Caenorhabditis elegans (C. elegans). Antioxidant activity was evaluated through survival assay under juglone-induced oxidative stress and intracellular reactive oxygen species (ROS) measurement. Green fluorescent protein (GFP) reporter assays were performed to assess abnormal dauer formation-16/forkhead box O (DAF-16/FOXO) and skinhead-1/nuclear erythroid-related factor-2 (SKN-1/Nrf2) signaling, as well as antioxidant gene expression, together with Nile Red staining to evaluate lipid accumulation. RBE enhanced survival under oxidative stress (p = 0.0008) and reduced ROS levels (p < 0.0001). Mechanistically, RBE promoted nuclear localization of the transcription factors DAF-16/FOXO and SKN-1/Nrf2, accompanied by increased expression of the antioxidant gene superoxide dismutase-3 (sod-3) (p < 0.0001), in addition to modulation of the downstream stress-response genes: glutamyl cysteine synthetase-1 (gcs-1) (p < 0.0001) and glutathione-S-transferase-4 (gst-4) (p < 0.0001). Additionally, RBE reduced intestinal lipid accumulation and delayed developmental growth. These findings demonstrate that stabilized RBE exerts significant antioxidant and lipid-lowering activities through conserved molecular pathways in C. elegans, highlighting its therapeutic potential for mitigating obesity-induced oxidative stress and supporting further investigation into its mechanisms and translational applications.",
+   "journal": "Planta medica",
+   "pub_date": "2026-12-21",
+   "pub_type": "IM,Journal Article",
+   "authors": "Eissa ZI, Thabit S, Heikal OA, Hashad IM.",
+   "affiliation": "German University in Cairo, Clinical Biochemistry Department, Faculty of Pharmacy and Biotechnology, Egypt, Cairo.",
+   "url": "https://europepmc.org/article/MED/43223550",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.40249999999999997,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "稳定米糠提取物经DAF-16与SKN-1通路减轻肥胖线虫氧化应激并降低脂质积累。",
+   "points": [
+    "提高氧化应激下存活率并降低胞内ROS水平",
+    "促进DAF-16/FOXO与SKN-1/Nrf2核定位，上调sod-3等抗氧化基因",
+    "减少肠道脂质积累并延缓发育生长"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "43220030",
+   "doi": "10.1039/d6fo03042d",
+   "title": "A defined &lt;i&gt;Clostridium&lt;/i&gt; consortium attenuates high-fat diet-induced obesity associated with gut microbiome and metabolome remodeling.",
+   "abstract": "The gut microbiota is a key regulator of host metabolism and an attractive therapeutic target for obesity. While conventional probiotics such as  Lactobacillus  and  Bifidobacterium  have been extensively studied, the probiotic potential of  Clostridium  species remains relatively underexplored. Here, we evaluated the anti-obesity effects of a defined  Clostridium  consortium (CC) using both  Caenorhabditis elegans  ( C. elegans ) and a high-fat diet (HFD)-induced obesity mouse model. In  C. elegans , lifespan, intestinal colonization, and lipid accumulation were assessed following treatment with  Clostridium  spp. Based on these screening results, a consortium comprising  Clostridium butyricum  and  Clostridium sporogenes  was selected for validation in HFD-fed mice. Metabolic outcomes, host gene expression, gut microbiota composition, and fecal metabolite profiles were subsequently analyzed.  Clostridium  spp. significantly extended lifespan and reduced lipid accumulation in  C. elegans , with intestinal colonization confirmed by transmission electron microscopy. In HFD-fed mice, CC supplementation attenuated obesity-associated phenotypes, including excessive body weight gain, gonadal fat accumulation, and dyslipidemia. CC also modulated hepatic genes involved in lipid and cholesterol metabolism, including  Acc ,  Ppara , and  Hmgcr , and partially restored intestinal  Muc2  expression. Furthermore, 16S rRNA gene sequencing and untargeted metabolomic analyses revealed that CC partially reversed HFD-induced alterations in gut microbial community structure and fecal metabolite profiles. Taken together, these findings demonstrate that a defined  Clostridium  consortium attenuates HFD-induced obesity and associated metabolic disturbances in association with gut microbiome and metabolome remodeling, highlighting its potential as a next-generation probiotic strategy and microbiota-targeted innovative functional foods for attenuating obesity and related metabolic disorders.",
+   "journal": "Food & function",
+   "pub_date": "2026-12-21",
+   "pub_type": "Journal Article",
+   "authors": "Son SH, Kang A, Choi Y, Seo E, Lee DJ, Kim Y.",
+   "affiliation": "Department of Agricultural Biotechnology and Research Institute of Agriculture and Life Science, Seoul National University, Seoul 08826, Korea. ykeys2584@snu.ac.kr.",
+   "url": "https://europepmc.org/article/MED/43220030",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.40249999999999997,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "由丁酸梭菌与生孢梭菌组成的复合菌群可减轻高脂饮食诱导的小鼠肥胖，并重塑肠道菌群与代谢物。",
+   "points": [
+    "在秀丽隐杆线虫中，梭菌属延长寿命、减少脂质积累，并定植于肠道。",
+    "小鼠中，复合菌群减轻体重增加、性腺脂肪堆积和血脂异常。",
+    "复合菌群调节肝脏脂质与胆固醇代谢基因，并部分恢复肠道Muc2表达。"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "PPR1399653",
+   "doi": "10.21203/rs.3.rs-11563262/v1",
+   "title": "Compartment-specific manipulation of the NAD⁺/NADH ratio affects locomotor behavior through the alteration of glutamatergic signaling",
+   "abstract": "Abstract      Nicotinamide adenine dinucleotide (NAD   +   ) mediates numerous biological functions, including immunity, aging, and neuronal regulation. Because all intracellular environments undergo continuous oxidation and reduction reactions, NAD   +   should be considered together with its reduced form, NADH, rather than interpreted independently to understand the biological meaning of NAD   +   . Therefore, we conducted an integrative study using   C. elegans   and a mouse model to investigate how changes in the NAD   +   /NADH ratio affect neuronal function through the heterologous expression of a protein called   Lb   NOX, which regulates the NAD   +   /NADH ratio. We found that changes in the NAD   +   /NADH ratio reduced locomotor activity of   C. elegans   , which was associated with metabolic and transcriptional alterations involving glutamate-associated and synaptic pathways. Modulating the NAD   +   /NADH ratio in either the cytosol or mitochondria did not affect the intrinsic excitability in mouse cortical neurons. Instead, elevating the NAD   +   /NADH ratio selectively enhanced glutamatergic, but not inhibitory, synaptic transmission. Together, our results demonstrate that the NAD   +   /NADH ratio functions not merely as a redox indicator but as a critical physiological regulator that modulates neuronal circuit activity and behavioral phenotypes.",
+   "journal": "Research Square",
+   "pub_date": "2026-12-21",
+   "pub_type": "Preprint",
+   "authors": "Kang S, Bae J, Yoo JH, Lee M, Park H, Kim I, Shin Y, Lee W, Shim D, Han K, Kim S.",
+   "affiliation": "",
+   "url": "https://europepmc.org/article/PPR/PPR1399653",
+   "is_preprint": true,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "preprint",
+   "score": 0.36400000000000005,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "NAD+/NADH比值变化经谷氨酸能信号影响运动行为，而非仅作氧化还原指标。",
+   "points": [
+    "线虫中改变NAD+/NADH比值降低运动活性",
+    "伴随谷氨酸相关及突触通路的代谢与转录改变",
+    "小鼠皮层神经元中升高比值选择性增强谷氨酸能突触传递"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "43219237",
+   "doi": "10.1021/acs.jafc.6c13774",
+   "title": "pH-Responsive Sodium Alginate/Chitosan Beads Based on a Combined \"Energy Trap\" and \"Kill\" Strategy for Precise and Sustainable Control of Root-Knot Nematodes.",
+   "abstract": "Owing to the hidden nature of root-knot nematodes, conventional chemical control faces challenges. Targeting the energy-limited J2 stage, we developed a multicross-linked bead (MeSA+AVM@SA-CS/CMCS) based on sodium alginate, chitosan, and carboxymethyl chitosan, combining host-locating disruption with killing. The Ca2+-mediated \"egg-box\" structure and electrostatic network endowed pH-responsive release (compact at low pH, swelling at high pH) and UV protection, ensuring stability under acidic conditions. Bioactivity studies revealed an \"energy trap\" mechanism: sustained MeSA release disrupted host location, lured nematodes into excessive movement, and depleted lipid reserves, weakening infectivity. The beads achieved >97% J2 mortality within 24 h and >90% egg hatching inhibition. Pot trials showed 96.00% control efficacy, superior to commercial granules (40.33%), while alleviating AVM phytotoxicity and promoting growth. Safety assessments indicated >90% seed germination and reduced zebrafish toxicity. This dual-action strategy offers a sustainable platform for precise pest management, providing new insights into behavioral interference-based precision delivery.",
+   "journal": "Journal of agricultural and food chemistry",
+   "pub_date": "2026-12-21",
+   "pub_type": "Journal Article",
+   "authors": "Zhou Y, Li Y, Wang S, Li D, Hu Z, Sun RF.",
+   "affiliation": "School of Life and Health Sciences, Hainan University, Haikou, Hainan570228, China.",
+   "url": "https://europepmc.org/article/MED/43219237",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.3605,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "pH响应型海藻酸钠/壳聚糖微球结合“能量陷阱”与“杀灭”策略，可精准、可持续地防控根结线虫。",
+   "points": [
+    "微球在低pH下致密、高pH下溶胀，并具紫外防护，酸性条件下稳定。",
+    "持续释放MeSA干扰线虫定位，使其过度运动、耗竭脂质，削弱侵染力。",
+    "24小时内J2死亡率>97%，卵孵化抑制>90%，盆栽防效96.00%。"
+   ]
+  }
+ ],
+ "stats": {
+  "received": 531,
+  "kept": 6,
+  "selected": 5,
+  "dropped_no_anchor": 0,
+  "dropped_no_match": 266,
+  "dropped_admission": 0,
+  "dropped_insitu": 0
+ }
+}

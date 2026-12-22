@@ -3155,5 +3155,533 @@
   "model": "deepseek-chat",
   "prompt_version": "academic-daily-v2-batch",
   "ts": "2026-12-21T23:59:06Z"
+ },
+ "c0993d214733840277fc5332bced8c3d2afcdc1a049ca84bd7e144b6e2d13f50": {
+  "takeaway": "KMG-3100通过立体化学依赖的CRBN-GSPT1三元复合物形成强效降解GSPT1。",
+  "points": [
+   "KMG-3100促进CRBN-GSPT1三元复合物形成并诱导靶蛋白降解",
+   "S异构体KMG-3100与R异构体KMG-3101的CRBN结合亲和力相当",
+   "仅KMG-3100有效促进三元复合物形成和GSPT1降解"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:36Z"
+ },
+ "stable:ddafa08f4790e1c5ab454bf0db7d985b4b58a0cfeeb79a00949469d6e5d56bf1": {
+  "takeaway": "KMG-3100通过立体化学依赖的CRBN-GSPT1三元复合物形成强效降解GSPT1。",
+  "points": [
+   "KMG-3100促进CRBN-GSPT1三元复合物形成并诱导靶蛋白降解",
+   "S异构体KMG-3100与R异构体KMG-3101的CRBN结合亲和力相当",
+   "仅KMG-3100有效促进三元复合物形成和GSPT1降解"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:36Z"
+ },
+ "e2c387d842c9752f19fc60277f5903641425be560c68f85302c831099286ef29": {
+  "takeaway": "TruA是APEC中结合c-di-GMP的效应蛋白，参与c-di-GMP稳态调节并影响致病性。",
+  "points": [
+   "ITC证实TruA与c-di-GMP直接结合，Kd约23.9 μM，为弱熵驱动相互作用",
+   "truA缺失不影响基础生长，但降低运动性、增强生物膜、削弱氧化应激耐受",
+   "truA缺失减弱对HD-11巨噬细胞的黏附、侵袭和胞内生存"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:36Z"
+ },
+ "stable:e54e701d76e62ee79b2d948c5a33a740d535c077b651d5953abe95f197f6cbe9": {
+  "takeaway": "TruA是APEC中结合c-di-GMP的效应蛋白，参与c-di-GMP稳态调节并影响致病性。",
+  "points": [
+   "ITC证实TruA与c-di-GMP直接结合，Kd约23.9 μM，为弱熵驱动相互作用",
+   "truA缺失不影响基础生长，但降低运动性、增强生物膜、削弱氧化应激耐受",
+   "truA缺失减弱对HD-11巨噬细胞的黏附、侵袭和胞内生存"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:36Z"
+ },
+ "8db21a95a3da766acba916fc4c81a5ce248c39b6679f9ab99666320304255256": {
+  "takeaway": "有丝分裂期核膜破裂使p300接近线粒体MCL1，促进其乙酰化稳定。",
+  "points": [
+   "核膜破裂与p300-MCL1邻近性增加相关",
+   "MCL1乙酰化与核膜破裂时间吻合",
+   "乙酰化模拟型MCL1泛素化减少、半衰期延长"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:36Z"
+ },
+ "stable:2152df2f34d7a89c9e8fdfe62c05f4c016fe54417828a3fdb814a1a46af9f7ca": {
+  "takeaway": "有丝分裂期核膜破裂使p300接近线粒体MCL1，促进其乙酰化稳定。",
+  "points": [
+   "核膜破裂与p300-MCL1邻近性增加相关",
+   "MCL1乙酰化与核膜破裂时间吻合",
+   "乙酰化模拟型MCL1泛素化减少、半衰期延长"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:36Z"
+ },
+ "9bd79cc1b0d62b97409e97e2a273bf6bc3fba06d061cdfe06833d7268358c699": {
+  "takeaway": "AN3365耐药突变分三类机制，且耐药突变体对正缬氨酸超敏。",
+  "points": [
+   "大肠杆菌耐药突变分为编辑域几何改变、蛋白-tRNA相互作用改变、关键氢键破坏三类",
+   "耐药性最强的突变体编辑活性缺陷最严重，对正缬氨酸超敏",
+   "正缬氨酸暴露诱导蛋白毒性热休克反应和明显生长缺陷"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:36Z"
+ },
+ "stable:be32ddfa5b4863e322be35d689f564e01d0591cdf5b2647f19952805037db15a": {
+  "takeaway": "AN3365耐药突变分三类机制，且耐药突变体对正缬氨酸超敏。",
+  "points": [
+   "大肠杆菌耐药突变分为编辑域几何改变、蛋白-tRNA相互作用改变、关键氢键破坏三类",
+   "耐药性最强的突变体编辑活性缺陷最严重，对正缬氨酸超敏",
+   "正缬氨酸暴露诱导蛋白毒性热休克反应和明显生长缺陷"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:36Z"
+ },
+ "238e5f97a6b64b8e7286512ce8969d971926f619838f2939a7f3c0a9a455ee0d": {
+  "takeaway": "USP7通过去泛素化稳定RNF8和RAD51，调控双链断裂修复。",
+  "points": [
+   "siRNA筛选鉴定USP7为RNF8和RAD51的关键调控因子",
+   "USP7通过去泛素化保护二者免于蛋白酶体降解",
+   "抑制或敲低USP7降低电离辐射后细胞存活，增加DNA损伤积累"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:36Z"
+ },
+ "stable:dab301d3b1b53a655df520071fbee429bf273d63788381e09304d20435c406bb": {
+  "takeaway": "USP7通过去泛素化稳定RNF8和RAD51，调控双链断裂修复。",
+  "points": [
+   "siRNA筛选鉴定USP7为RNF8和RAD51的关键调控因子",
+   "USP7通过去泛素化保护二者免于蛋白酶体降解",
+   "抑制或敲低USP7降低电离辐射后细胞存活，增加DNA损伤积累"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:36Z"
+ },
+ "7326ad0989fefbdc96b70ad9c83657c6cbc824239e93ae55adc61704b3ab7979": {
+  "takeaway": "mn-FANoS实现哺乳动物天然核仁的荧光激活分选与蛋白质组图谱绘制。",
+  "points": [
+   "方法基于荧光激活分选，适用于人乳腺癌MCF-7细胞",
+   "鉴定出多个此前未与核仁关联的因子，SPATS2、BUD13、Caspase 14经WB和共聚焦验证",
+   "以放线菌素D为概念验证，可定量核仁蛋白动态变化"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:36Z"
+ },
+ "stable:4f3c30895ffa731c05f47f8ef272f110dc4c9ada8a9cd61cce7dd0bd2b5b251a": {
+  "takeaway": "mn-FANoS实现哺乳动物天然核仁的荧光激活分选与蛋白质组图谱绘制。",
+  "points": [
+   "方法基于荧光激活分选，适用于人乳腺癌MCF-7细胞",
+   "鉴定出多个此前未与核仁关联的因子，SPATS2、BUD13、Caspase 14经WB和共聚焦验证",
+   "以放线菌素D为概念验证，可定量核仁蛋白动态变化"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:36Z"
+ },
+ "44e0c87d2ba290c4f91179d5f06b9ba8cf0b7d604d2e5dcc42f7cd340267c709": {
+  "takeaway": "吉西他滨相关肺部不良事件在FAERS和VigiBase中呈阳性信号，并伴炎症凝血标志物升高。",
+  "points": [
+   "12个肺部首选术语在两数据库均满足阳性信号标准，多变量校正后仍显著",
+   "信号在男性、≥65岁及胃肠道恶性肿瘤中更常见，严重和致死结局报告比值更高",
+   "临床队列中hsCRP和降钙素原升高幅度大于其他化疗组"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:36Z"
+ },
+ "stable:1217f4f1c8d94a3e243dea3395fbc233c49daafad13f577d9aa2373866988d07": {
+  "takeaway": "吉西他滨相关肺部不良事件在FAERS和VigiBase中呈阳性信号，并伴炎症凝血标志物升高。",
+  "points": [
+   "12个肺部首选术语在两数据库均满足阳性信号标准，多变量校正后仍显著",
+   "信号在男性、≥65岁及胃肠道恶性肿瘤中更常见，严重和致死结局报告比值更高",
+   "临床队列中hsCRP和降钙素原升高幅度大于其他化疗组"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:36Z"
+ },
+ "54ca0db45bcadf6dd3c0989bcb76384f110061172fb5d7c45a605a0c62c0fa78": {
+  "takeaway": "1,8-桉叶素在临床前研究中显示抗炎抗氧化和细胞保护作用，但转化证据有限。",
+  "points": [
+   "纳入38项研究，显示调节IL-6、IL-10水平并减轻氧化应激",
+   "提高SOD和谷胱甘肽过氧化物酶等抗氧化防御",
+   "激活Nrf2/HO-1和PI3K/Akt细胞保护信号通路"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:36Z"
+ },
+ "stable:17839c2c7f31118063cc67924c1c1c47e7b9518a3b6baac45cdb4caa4781a025": {
+  "takeaway": "1,8-桉叶素在临床前研究中显示抗炎抗氧化和细胞保护作用，但转化证据有限。",
+  "points": [
+   "纳入38项研究，显示调节IL-6、IL-10水平并减轻氧化应激",
+   "提高SOD和谷胱甘肽过氧化物酶等抗氧化防御",
+   "激活Nrf2/HO-1和PI3K/Akt细胞保护信号通路"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:36Z"
+ },
+ "ec081aeea89ab4906a0c97cc249455c902b3ea6ba7fdb521b73b89b9aa52fa83": {
+  "takeaway": "神经元激活触发FMRP介导的快速双相翻译调控，耦合突触与核反应。",
+  "points": [
+   "Opto-CLIP整合光遗传刺激与CA1神经元FMRP的CLIP",
+   "5分钟内FMRP从突触功能相关转录本释放，核糖体结合增加",
+   "30分钟时FMRP从核因子转录本解离，随后选择性重新结合突触功能转录本"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:36Z"
+ },
+ "stable:0a1b43d5c750c2ac4e811c705127f09b9fc19737674e757f38ba28b4d13dc4fb": {
+  "takeaway": "神经元激活触发FMRP介导的快速双相翻译调控，耦合突触与核反应。",
+  "points": [
+   "Opto-CLIP整合光遗传刺激与CA1神经元FMRP的CLIP",
+   "5分钟内FMRP从突触功能相关转录本释放，核糖体结合增加",
+   "30分钟时FMRP从核因子转录本解离，随后选择性重新结合突触功能转录本"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:36Z"
+ },
+ "203972c2a33095e67ba2012a6dcd80dd97ff31127a5a99f512d5336c3b7b2a4e": {
+  "takeaway": "IFIT1结合细胞mRNA的内含子和5′UTR，效应取决于结合位置而非仅结合与否。",
+  "points": [
+   "免疫刺激THP-1单核细胞中，IFIT1结合位点主要在RNA聚合酶II转录本",
+   "mRNA内主要结合内含子，外显子结合集中于5′UTR",
+   "IFIT1敲除后内含子结合mRNA的丰度和核糖体占据均下降"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:36Z"
+ },
+ "stable:520b2803deb85aae8eaf6de386d467d25e6508388d62fa8d9f0cc03de8ef8921": {
+  "takeaway": "IFIT1结合细胞mRNA的内含子和5′UTR，效应取决于结合位置而非仅结合与否。",
+  "points": [
+   "免疫刺激THP-1单核细胞中，IFIT1结合位点主要在RNA聚合酶II转录本",
+   "mRNA内主要结合内含子，外显子结合集中于5′UTR",
+   "IFIT1敲除后内含子结合mRNA的丰度和核糖体占据均下降"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:36Z"
+ },
+ "88ad9c75f3550c863d98332c72ea9b2f7b5f3bad6ba625ed2b115656809f3b73": {
+  "takeaway": "潮霉素A对结核分枝杆菌有强效抗菌活性，靶向核糖体，但胞内活性受限。",
+  "points": [
+   "对结核分枝杆菌选择性活性强，对多种临床分离株保持活性",
+   "耐药突变筛选和CRISPRi化学遗传学支持核糖体为靶点",
+   "杀菌活性强于利奈唑胺，与已知抗结核药无交叉耐药"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:36Z"
+ },
+ "stable:3b5b8beaebc0275a1556815e666437fbce8155c89a34fa70cb94aabfd7b59783": {
+  "takeaway": "潮霉素A对结核分枝杆菌有强效抗菌活性，靶向核糖体，但胞内活性受限。",
+  "points": [
+   "对结核分枝杆菌选择性活性强，对多种临床分离株保持活性",
+   "耐药突变筛选和CRISPRi化学遗传学支持核糖体为靶点",
+   "杀菌活性强于利奈唑胺，与已知抗结核药无交叉耐药"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:36Z"
+ },
+ "cc654f6cedf3c8666bd35c35dffb60db1dec2a3d31a5320651b10a99f4f1f0c3": {
+  "takeaway": "多菌株双歧杆菌后生元比单菌株制剂更强地调节肠道菌群和免疫。",
+  "points": [
+   "混合制剂Mix-L4降低血清IL-6和TNF-α，提高短链脂肪酸，丁酸增幅最明显",
+   "16S rRNA测序显示Mix-L4促进乳杆菌富集、改善菌群结构",
+   "非靶向代谢组显示主要调控氨基酸、维生素相关和胆汁酸代谢"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:36Z"
+ },
+ "stable:7846bbfb029b4c8525c4ff54935f7fff740ca277dc1e83446b78de2894cb3162": {
+  "takeaway": "多菌株双歧杆菌后生元比单菌株制剂更强地调节肠道菌群和免疫。",
+  "points": [
+   "混合制剂Mix-L4降低血清IL-6和TNF-α，提高短链脂肪酸，丁酸增幅最明显",
+   "16S rRNA测序显示Mix-L4促进乳杆菌富集、改善菌群结构",
+   "非靶向代谢组显示主要调控氨基酸、维生素相关和胆汁酸代谢"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:36Z"
+ },
+ "47bca19401e44f539cc31ab2cd14801d1fbdd1f42dc0cc6ed5846847faf6e333": {
+  "takeaway": "低水平JNK激活通过4EBP依赖的蛋白合成调控促进健康衰老。",
+  "points": [
+   "低水平JNK激活减轻小鼠年龄相关体重增加及运动和认知衰退",
+   "减少大脑皮层细胞衰老和神经炎症，下调核糖体和氧化磷酸化相关基因",
+   "上调翻译抑制因子4EBP1和AMPK活性，抑制整体蛋白合成"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:36Z"
+ },
+ "stable:d1a9107dd670b9d09e6978f0b92a0c4360cd54a2a1f858e448215fc4cde21725": {
+  "takeaway": "低水平JNK激活通过4EBP依赖的蛋白合成调控促进健康衰老。",
+  "points": [
+   "低水平JNK激活减轻小鼠年龄相关体重增加及运动和认知衰退",
+   "减少大脑皮层细胞衰老和神经炎症，下调核糖体和氧化磷酸化相关基因",
+   "上调翻译抑制因子4EBP1和AMPK活性，抑制整体蛋白合成"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:36Z"
+ },
+ "17ceae9e8b8c980156130073aebefdd88aec189003988aa5530191af7e339b07": {
+  "takeaway": "高通量蛋白质组学揭示HEK293细胞对rAAV生产的保守时空响应，并提示C11orf96为工程靶点。",
+  "points": [
+   "表达蛋白质组定量7000余种蛋白，rAAV生产引起细胞周期、DNA损伤应答、rRNA加工等通路重塑",
+   "流式细胞术验证rAAV生产细胞在S期积累",
+   "亚细胞蛋白质组将4500余种蛋白分类至12个亚细胞区室"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:36Z"
+ },
+ "stable:07e833c4646b2c4a51fbbb4e0fceeedecc964577a972c482b122e44910c1f94e": {
+  "takeaway": "高通量蛋白质组学揭示HEK293细胞对rAAV生产的保守时空响应，并提示C11orf96为工程靶点。",
+  "points": [
+   "表达蛋白质组定量7000余种蛋白，rAAV生产引起细胞周期、DNA损伤应答、rRNA加工等通路重塑",
+   "流式细胞术验证rAAV生产细胞在S期积累",
+   "亚细胞蛋白质组将4500余种蛋白分类至12个亚细胞区室"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:36Z"
+ },
+ "8c5869bd716fdbee9e43fd04ba005e31a552113e6af96eed876db83f0b3b9c0a": {
+  "takeaway": "Kaggle盲测竞赛显示基于模板的建模在RNA三维结构预测中日益重要。",
+  "points": [
+   "竞赛吸引1700余支队伍，使用43个此前未公开的结构",
+   "前三名算法得分与CASP16优胜者在统计误差内相当",
+   "最佳Kaggle策略为发现3D模板的流程，未使用深度学习"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:36Z"
+ },
+ "stable:e2d63fea21c7a8bc99b0229b2788156862590e0dd24f60841a5a9ddf05173579": {
+  "takeaway": "Kaggle盲测竞赛显示基于模板的建模在RNA三维结构预测中日益重要。",
+  "points": [
+   "竞赛吸引1700余支队伍，使用43个此前未公开的结构",
+   "前三名算法得分与CASP16优胜者在统计误差内相当",
+   "最佳Kaggle策略为发现3D模板的流程，未使用深度学习"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:36Z"
+ },
+ "90d087cfbab8762188ac1e6e84df05b986f2438cce16bbcfbb360289b32590e3": {
+  "takeaway": "基准分数若作为优化奖励必须“恰当”，否则搜索会收敛到非真值。",
+  "points": [
+   "单细胞RNA-seq去噪基准主指标缺少深度重缩放，其最优解是真值向零收缩",
+   "两个恰当准则下，若干系统报告的增益大多消失甚至反转",
+   "批次整合和细胞通讯任务中，平台分数也把非真值输出排在真值之上"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:36Z"
+ },
+ "stable:089f2e63f54c86c34e5366fa6a42000df7e9f23e0fcd1bee47a38187cdc2e7e8": {
+  "takeaway": "基准分数若作为优化奖励必须“恰当”，否则搜索会收敛到非真值。",
+  "points": [
+   "单细胞RNA-seq去噪基准主指标缺少深度重缩放，其最优解是真值向零收缩",
+   "两个恰当准则下，若干系统报告的增益大多消失甚至反转",
+   "批次整合和细胞通讯任务中，平台分数也把非真值输出排在真值之上"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:36Z"
+ },
+ "502f036816ac01d3bd16914e9f9d76ca4011a85e403c2d9aa2c9c311c35a6232": {
+  "takeaway": "LLM引导方程发现的部分增益源于复制的PySR基线和无信息成功标准。",
+  "points": [
+   "PySR基线被逐字复制到后续论文，重跑后优于全部八个已报告数值",
+   "统一协议下LLM引导搜索多数数据集胜出，但耗时以小时计而PySR以分钟计",
+   "匹配一小时等待时间后，两类方法在多数任务上无可靠优劣"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:36Z"
+ },
+ "stable:7cb3dfb9afc0add43edd7b04bc7df1392ab7dff4a26769c6d4cf621080906348": {
+  "takeaway": "LLM引导方程发现的部分增益源于复制的PySR基线和无信息成功标准。",
+  "points": [
+   "PySR基线被逐字复制到后续论文，重跑后优于全部八个已报告数值",
+   "统一协议下LLM引导搜索多数数据集胜出，但耗时以小时计而PySR以分钟计",
+   "匹配一小时等待时间后，两类方法在多数任务上无可靠优劣"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:36Z"
+ },
+ "3d99be1cb0b717e89e725cf121c14e5f27482d74c1c808f05b2212cce390b229": {
+  "takeaway": "AgenticDTCO用LLM控制器在搜索中结合部分单元表征和实例级Vt分配。",
+  "points": [
+   "部分单元表征将功耗和周期预测误差从1.60%和1.14%降至0.2%以下",
+   "循环内iVt分配使已评估设计的变体与新工艺设置竞争",
+   "ASAP7乘加阵列上30次系统评估接近预设规则90次的超体积，总时间减少71.4%"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:36Z"
+ },
+ "stable:bd74b671f646801256ae2daa6cfc93847cad0a48dbdef943c4fee65e77487937": {
+  "takeaway": "AgenticDTCO用LLM控制器在搜索中结合部分单元表征和实例级Vt分配。",
+  "points": [
+   "部分单元表征将功耗和周期预测误差从1.60%和1.14%降至0.2%以下",
+   "循环内iVt分配使已评估设计的变体与新工艺设置竞争",
+   "ASAP7乘加阵列上30次系统评估接近预设规则90次的超体积，总时间减少71.4%"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:36Z"
+ },
+ "9a50ba8d819d4e14454d93bac23c166cd4f7e860d529a0b92728f64f9a335e58": {
+  "takeaway": "MotionDet用MLLM引导的可见-事件运动目标检测，MotionDet-SD实现无MLLM高效推理。",
+  "points": [
+   "双分支Deformable DETR分别处理可见和事件流，轻量融合后检测",
+   "利用MLLM语义知识生成模态特异目标查询，为DETR提供语义引导初始化",
+   "运动判别学习模块促进模态内运动判别和跨模态特征对齐"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:36Z"
+ },
+ "stable:e40edbeaebf05f77c6a4056428562a7e3648321ae899070fe49dff3d30531e3d": {
+  "takeaway": "MotionDet用MLLM引导的可见-事件运动目标检测，MotionDet-SD实现无MLLM高效推理。",
+  "points": [
+   "双分支Deformable DETR分别处理可见和事件流，轻量融合后检测",
+   "利用MLLM语义知识生成模态特异目标查询，为DETR提供语义引导初始化",
+   "运动判别学习模块促进模态内运动判别和跨模态特征对齐"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:36Z"
+ },
+ "715f6dc18724dce453c064a2940f62b6cf2f8ff496ad28b3b5abc91ea3ebf595": {
+  "takeaway": "SOLM用零LLM调用的自组织晶格记忆构建结构，并借弱链接缓解聚合稀释。",
+  "points": [
+   "结构构建（自底向上放置、量化误差驱动分裂、跨分支弱链接）仅由嵌入计算",
+   "每查询一次固定LLM调用生成，每消息一次小模型调用做重要性评分",
+   "LongMemEval-S上弱链接带来7.7%相对准确率提升（68.6%到74.0%）"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:36Z"
+ },
+ "stable:b12ac5856d214a4b696fa5159ac6a5710c4657d3e144f9636441d089660da42d": {
+  "takeaway": "SOLM用零LLM调用的自组织晶格记忆构建结构，并借弱链接缓解聚合稀释。",
+  "points": [
+   "结构构建（自底向上放置、量化误差驱动分裂、跨分支弱链接）仅由嵌入计算",
+   "每查询一次固定LLM调用生成，每消息一次小模型调用做重要性评分",
+   "LongMemEval-S上弱链接带来7.7%相对准确率提升（68.6%到74.0%）"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:36Z"
+ },
+ "8222e48643f976dedc5f44b619e52200d411d1a763bdc68e8379f2c245f476ef": {
+  "takeaway": "人微血管内皮细胞通过隧道纳米管样连接向CD8+ T细胞转移线粒体并增强其代谢。",
+  "points": [
+   "共聚焦和流式证实标记线粒体存在于TNT内及CD8+ T细胞胞质中",
+   "TNT抑制剂减少标记CD8+ T细胞数量",
+   "共孵育后CD8+ T细胞线粒体代谢显著升高"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:36Z"
+ },
+ "stable:9352059130e045a3a44fd28ed143713396ec18b959612ba10ec219efd22daaf8": {
+  "takeaway": "人微血管内皮细胞通过隧道纳米管样连接向CD8+ T细胞转移线粒体并增强其代谢。",
+  "points": [
+   "共聚焦和流式证实标记线粒体存在于TNT内及CD8+ T细胞胞质中",
+   "TNT抑制剂减少标记CD8+ T细胞数量",
+   "共孵育后CD8+ T细胞线粒体代谢显著升高"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:36Z"
+ },
+ "05d529808c8e19b471cdf6429561f735103766135fedf7fbb2758e71fdada9d8": {
+  "takeaway": "优化透化条件可显著提高线虫生殖系smFISH检测一致性，oligo(dT)探针可作质控读出。",
+  "points": [
+   "全装片smiFISH检测生殖系poly(A)+ RNA在不同个体间差异大",
+   "该差异为smiFISH探针组装特有，常规smFISH未见此效应",
+   "特定透化条件提高检测一致性，并改善目标RNA信号质量"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:50Z"
+ },
+ "stable:0785a329fabca69699a9585187716629e3dd11b580b8aa8b745459332bb07dda": {
+  "takeaway": "优化透化条件可显著提高线虫生殖系smFISH检测一致性，oligo(dT)探针可作质控读出。",
+  "points": [
+   "全装片smiFISH检测生殖系poly(A)+ RNA在不同个体间差异大",
+   "该差异为smiFISH探针组装特有，常规smFISH未见此效应",
+   "特定透化条件提高检测一致性，并改善目标RNA信号质量"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:50Z"
+ },
+ "71cf241a48fc17498f025530b0740acd6b60108840cf4dd57d1f1463c616f212": {
+  "takeaway": "稳定米糠提取物经DAF-16与SKN-1通路减轻肥胖线虫氧化应激并降低脂质积累。",
+  "points": [
+   "提高氧化应激下存活率并降低胞内ROS水平",
+   "促进DAF-16/FOXO与SKN-1/Nrf2核定位，上调sod-3等抗氧化基因",
+   "减少肠道脂质积累并延缓发育生长"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:50Z"
+ },
+ "stable:e159ae8a58bf15d71214f6a995a943a4319c77dab356b6c2ac258826c74dbae4": {
+  "takeaway": "稳定米糠提取物经DAF-16与SKN-1通路减轻肥胖线虫氧化应激并降低脂质积累。",
+  "points": [
+   "提高氧化应激下存活率并降低胞内ROS水平",
+   "促进DAF-16/FOXO与SKN-1/Nrf2核定位，上调sod-3等抗氧化基因",
+   "减少肠道脂质积累并延缓发育生长"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:50Z"
+ },
+ "de0246503d99870e3fc256c05fb27b38bbde4bac1d4901c38d356995f91718d6": {
+  "takeaway": "NAD+/NADH比值变化经谷氨酸能信号影响运动行为，而非仅作氧化还原指标。",
+  "points": [
+   "线虫中改变NAD+/NADH比值降低运动活性",
+   "伴随谷氨酸相关及突触通路的代谢与转录改变",
+   "小鼠皮层神经元中升高比值选择性增强谷氨酸能突触传递"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:50Z"
+ },
+ "stable:005a60627b7a5eba9cdaee217eea71b520865db3e791b4d6457d65f9898822df": {
+  "takeaway": "NAD+/NADH比值变化经谷氨酸能信号影响运动行为，而非仅作氧化还原指标。",
+  "points": [
+   "线虫中改变NAD+/NADH比值降低运动活性",
+   "伴随谷氨酸相关及突触通路的代谢与转录改变",
+   "小鼠皮层神经元中升高比值选择性增强谷氨酸能突触传递"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-22T22:42:50Z"
  }
 }
