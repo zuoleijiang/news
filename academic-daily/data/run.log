@@ -1838,3 +1838,7 @@
 [2026-12-21 23:59:06] ai enrich done: ok=2 cache_hits=0 api_calls=1 pending=2 cache_entries=287
 [2026-12-21 23:59:09] weekly candidates: 300
 [2026-12-21 23:59:09] weekly domestic pool: fresh=136 added=134 total=815
+[2026-12-22 01:13:27] lilab stable feishu skipped: no direct ribosome articles
+[2026-12-22 01:13:27] lilab push-only: False
+[2026-12-22 01:13:29] feishu[zhang-stable] push ok
+[2026-12-22 01:13:29] zhang push-only: True
