@@ -70,9 +70,10 @@ jobs:
         run: |
           git config user.name "cloud-bot"
           git config user.email "actions@users.noreply.github.com"
+          git checkout -- academic-daily/data/run.log 2>/dev/null || true
           git add -A
           git diff --cached --quiet || git commit -m "issue action"
-          git pull --rebase origin main || true
+          git pull --rebase origin main
           git push
 
   daily-b:
@@ -124,10 +125,11 @@ jobs:
         run: |
           git config user.name "cloud-bot"
           git config user.email "actions@users.noreply.github.com"
+          git checkout -- academic-daily/data/run.log 2>/dev/null || true
           git add -A
           git add -f "academic-daily/data/out/$(TZ=Asia/Shanghai date +%F).json" "academic-daily/data/out/celegans-$(TZ=Asia/Shanghai date +%F).json" || true
           git diff --cached --quiet || git commit -m "daily b"
-          git pull --rebase origin main || true
+          git pull --rebase origin main
           git push
 
   daily-a:
@@ -173,9 +175,10 @@ jobs:
         run: |
           git config user.name "cloud-bot"
           git config user.email "actions@users.noreply.github.com"
+          git checkout -- academic-daily/data/run.log 2>/dev/null || true
           git add -A
           git diff --cached --quiet || git commit -m "daily a"
-          git pull --rebase origin main || true
+          git pull --rebase origin main
           git push
 
   weekly:
@@ -217,9 +220,10 @@ jobs:
         run: |
           git config user.name "cloud-bot"
           git config user.email "actions@users.noreply.github.com"
+          git checkout -- academic-daily/data/run.log 2>/dev/null || true
           git add -A
           git diff --cached --quiet || git commit -m "weekly"
-          git pull --rebase origin main || true
+          git pull --rebase origin main
           git push
 
   feedback-pool:
@@ -272,5 +276,5 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add feedback/feedback.jsonl
           git diff --cached --quiet || git commit -m "feedback: collect online pool"
-          git pull --rebase origin main || true
+          git pull --rebase origin main
           git push
