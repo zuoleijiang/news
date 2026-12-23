@@ -303,6 +303,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .topic-op[disabled]{opacity:.55;cursor:wait}
 .topic-op.danger{color:#b91c1c;border-color:#fecaca}
 .topic-op.danger:hover{background:#fef2f2;border-color:#b91c1c}
+.topic-op-pair{display:inline-flex;align-items:center;gap:4px;flex-wrap:nowrap}
 .topic-manage-bar .follow-fallback{margin-left:0;font-size:11.5px}
 .topic-disabled-panel{margin:14px 0 4px;padding:10px 12px;border:1px dashed #cbd5e1;border-radius:10px;background:#f8fafc}
 .topic-disabled-panel h3{margin:0 0 4px;font-size:13px;color:#334155;letter-spacing:0}
@@ -643,10 +644,10 @@ def _topic_manage_controls(tp: dict) -> str:
                  if remove_url else "")
     return (
         '<div class="topic-manage-bar"><span class="topic-manage-label">专题管理</span>'
-        f'<button type="button" class="topic-op" data-action="update-topic" data-id="{esc(tid)}">更新专题</button>'
-        f'{update_fb}'
-        f'<button type="button" class="topic-op danger" data-action="topic-remove" data-id="{esc(tid)}">停用专题</button>'
-        f'{remove_fb}</div>')
+        f'<span class="topic-op-pair"><button type="button" class="topic-op" data-action="update-topic" '
+        f'data-id="{esc(tid)}">更新专题</button>{update_fb}</span>'
+        f'<span class="topic-op-pair"><button type="button" class="topic-op danger" data-action="topic-remove" '
+        f'data-id="{esc(tid)}">停用专题</button>{remove_fb}</span></div>')
 
 
 def _action_ui_script() -> str:
