@@ -3683,5 +3683,401 @@
   "model": "deepseek-chat",
   "prompt_version": "academic-daily-v2-batch",
   "ts": "2026-12-22T22:42:50Z"
+ },
+ "1494ca3d8b61064b5df3278b17634a74939a0fb7c91489a808a7630649d64e6e": {
+  "takeaway": "烟草BY-2裂解液保留内源蛋白酶体与泛素化活性，可体外重建植物蛋白降解。",
+  "points": [
+   "BYL保留内源蛋白酶体与泛素化活性，部分泛素化蛋白发生蛋白酶体依赖降解",
+   "成功重建病原效应蛋白触发的植物转录因子降解",
+   "建立荧光素酶降解报告系统，可定量追踪并比较效应蛋白突变体活性"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-23T22:29:56Z"
+ },
+ "stable:a4b49aa7f7410320f9d493e2e3d1e9cfc351615f19a783e1a872d0871b04a5bc": {
+  "takeaway": "烟草BY-2裂解液保留内源蛋白酶体与泛素化活性，可体外重建植物蛋白降解。",
+  "points": [
+   "BYL保留内源蛋白酶体与泛素化活性，部分泛素化蛋白发生蛋白酶体依赖降解",
+   "成功重建病原效应蛋白触发的植物转录因子降解",
+   "建立荧光素酶降解报告系统，可定量追踪并比较效应蛋白突变体活性"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-23T22:29:56Z"
+ },
+ "9d99e085f1879e62b0987c7f2f4edf169c42c676361cc2d492531f672950036e": {
+  "takeaway": "耐热突变体HTR1在常温下即高表达分子伴侣与蛋白折叠质控基因，并鉴定热响应基因PyHRG2。",
+  "points": [
+   "比较SG104与HTR1在12°C与20°C转录组，7951个表达基因聚为四类模式",
+   "HTR1在12°C即维持较高分子伴侣与内质网蛋白折叠质控转录本",
+   "PyHRG2受热诱导、受冷与干燥抑制；在衣藻中过表达未增强耐热性"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-23T22:29:56Z"
+ },
+ "stable:7e61fa3d7c8e700f9a2ea9ea26399572a6df39339776af96eea63b96a64d9562": {
+  "takeaway": "耐热突变体HTR1在常温下即高表达分子伴侣与蛋白折叠质控基因，并鉴定热响应基因PyHRG2。",
+  "points": [
+   "比较SG104与HTR1在12°C与20°C转录组，7951个表达基因聚为四类模式",
+   "HTR1在12°C即维持较高分子伴侣与内质网蛋白折叠质控转录本",
+   "PyHRG2受热诱导、受冷与干燥抑制；在衣藻中过表达未增强耐热性"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-23T22:29:56Z"
+ },
+ "4a4831b019ddb3e3e75200132a2b3d6ef86b99071837f34dc3ba54cd72cd2d3d": {
+  "takeaway": "hnRNP R定位于应激颗粒，其缺失改变颗粒数量大小、poly(A)+RNA分配并延缓颗粒解聚。",
+  "points": [
+   "内源及GFP标记hnRNP R在亚砷酸钠处理后重分布至TIAR阳性应激颗粒",
+   "HNRNPR缺失改变颗粒数量与大小，增加poly(A)+RNA进入胞质颗粒并延缓解聚",
+   "HNRNPR敲除降低TDP-43与含RPS5复合物的共沉淀回收"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-23T22:29:56Z"
+ },
+ "stable:32a88325ae957dac8388083e98b7e2a8d50194d70ea1aa7f9709310a97026fdb": {
+  "takeaway": "hnRNP R定位于应激颗粒，其缺失改变颗粒数量大小、poly(A)+RNA分配并延缓颗粒解聚。",
+  "points": [
+   "内源及GFP标记hnRNP R在亚砷酸钠处理后重分布至TIAR阳性应激颗粒",
+   "HNRNPR缺失改变颗粒数量与大小，增加poly(A)+RNA进入胞质颗粒并延缓解聚",
+   "HNRNPR敲除降低TDP-43与含RPS5复合物的共沉淀回收"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-23T22:29:56Z"
+ },
+ "cce625d262ef8c8499c6a6af189f93650cba7e43b1d1e439fc3d7c47c66e3001": {
+  "takeaway": "心脏移植后左室质量动态变化反映移植物应激，重塑评分可预测移植物功能障碍与死亡。",
+  "points": [
+   "439例受者5563次LVM测量，贝叶斯联合模型估计LVM水平与变化率",
+   "LVM较高及斜率较正与移植物功能障碍、死亡及CAV 2/3级相关",
+   "不良重塑组LVM消退更慢，功能障碍与死亡比例更高"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-23T22:29:56Z"
+ },
+ "stable:122f9a07ebda623d46c393336ecb9170c3e9777eccbd590c1a9474ccf456ac35": {
+  "takeaway": "心脏移植后左室质量动态变化反映移植物应激，重塑评分可预测移植物功能障碍与死亡。",
+  "points": [
+   "439例受者5563次LVM测量，贝叶斯联合模型估计LVM水平与变化率",
+   "LVM较高及斜率较正与移植物功能障碍、死亡及CAV 2/3级相关",
+   "不良重塑组LVM消退更慢，功能障碍与死亡比例更高"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-23T22:29:56Z"
+ },
+ "9643e8bb3082332c0e0f3c30834831af77bd3cbbb2814e0727a7e593a574104e": {
+  "takeaway": "法语版CATS-2在魁北克青少年中显示良好信度与效度，支持其用于PTSD与复杂性PTSD评估。",
+  "points": [
+   "按WHO指南翻译并文化调适，1110名创伤暴露青少年纳入心理测量分析",
+   "各分量表内部一致性高（α=.78-.92），与ITQ-CA强相关支持聚合效度",
+   "验证性因子分析支持含三个相关PTSD因子的四因子模型"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-23T22:29:56Z"
+ },
+ "stable:f0d9ed07cde779a83f6ff14804bc08f7c7dee696716ef311b185af726c68d425": {
+  "takeaway": "法语版CATS-2在魁北克青少年中显示良好信度与效度，支持其用于PTSD与复杂性PTSD评估。",
+  "points": [
+   "按WHO指南翻译并文化调适，1110名创伤暴露青少年纳入心理测量分析",
+   "各分量表内部一致性高（α=.78-.92），与ITQ-CA强相关支持聚合效度",
+   "验证性因子分析支持含三个相关PTSD因子的四因子模型"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-23T22:29:56Z"
+ },
+ "445676d64693a26110b83e3f501eb09d32a76d8133a4d854423ee28c883f7df6": {
+  "takeaway": "登革病毒3'UTR高变区作为终止密码子与下游RNA结构间的柔性间隔，对病毒复制必需。",
+  "points": [
+   "HVR长度与病毒适应度相关，缺失后哺乳动物与蚊细胞中RNA扩增受损",
+   "HVR主要非翻译终止所需，而作为终止密码子与3'UTR结构的柔性间隔",
+   "实验进化显示血清型特异补偿：DENV2破坏重复xrRNA，DENV4部分重复单个xrRNA"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-23T22:29:56Z"
+ },
+ "stable:13b91222749c01d84b282224f6016792d5b776ca8986d0325aab75f0360e3064": {
+  "takeaway": "登革病毒3'UTR高变区作为终止密码子与下游RNA结构间的柔性间隔，对病毒复制必需。",
+  "points": [
+   "HVR长度与病毒适应度相关，缺失后哺乳动物与蚊细胞中RNA扩增受损",
+   "HVR主要非翻译终止所需，而作为终止密码子与3'UTR结构的柔性间隔",
+   "实验进化显示血清型特异补偿：DENV2破坏重复xrRNA，DENV4部分重复单个xrRNA"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-23T22:29:56Z"
+ },
+ "ae6af6b996d60242eddf06eaf9e32aeabb2aa86ff1ac6d5a12e75dd2ca962eb4": {
+  "takeaway": "mTRACE利用RNA修饰酶在活细胞中记录RNA相关事件历史，实现回顾性追踪。",
+  "points": [
+   "筛选34种候选酶，确定N6-腺苷甲基转移酶M.EcoGII高效且无偏",
+   "可回顾追踪RNA-蛋白互作，并偶联核糖体蛋白定量翻译活性与效率",
+   "工程化M.EcoGII变体可空间记录RNA在多个亚细胞区室的停留"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-23T22:29:56Z"
+ },
+ "stable:3983f1aa12ed0d4f686b81f802c3d3ae19e07abdd90b975fb9716563106a29c1": {
+  "takeaway": "mTRACE利用RNA修饰酶在活细胞中记录RNA相关事件历史，实现回顾性追踪。",
+  "points": [
+   "筛选34种候选酶，确定N6-腺苷甲基转移酶M.EcoGII高效且无偏",
+   "可回顾追踪RNA-蛋白互作，并偶联核糖体蛋白定量翻译活性与效率",
+   "工程化M.EcoGII变体可空间记录RNA在多个亚细胞区室的停留"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-23T22:29:56Z"
+ },
+ "dea44ba0a2b7a7c4770892ac798ec814371793a8b0fdab928703e17a54739556": {
+  "takeaway": "耦合核糖体通过翻译时序控制，使结构交织的BTB结构域二聚体绕过闭合单体状态完成组装。",
+  "points": [
+   "KEAP1、KLHL12、PATZ1的BTB结构域单体形成稳定闭合态，阻碍结构域交换组装",
+   "新生链片段按时序出现，提供绕过闭合单体的替代折叠-组装路径",
+   "该机制与E3连接酶SCFFBXL17的二聚化质控协同，适用于BTB结构域家族"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-23T22:29:56Z"
+ },
+ "stable:b57ce368c70866796380b516271fd2601de1581044d7bf8552b3805e0bd313bf": {
+  "takeaway": "耦合核糖体通过翻译时序控制，使结构交织的BTB结构域二聚体绕过闭合单体状态完成组装。",
+  "points": [
+   "KEAP1、KLHL12、PATZ1的BTB结构域单体形成稳定闭合态，阻碍结构域交换组装",
+   "新生链片段按时序出现，提供绕过闭合单体的替代折叠-组装路径",
+   "该机制与E3连接酶SCFFBXL17的二聚化质控协同，适用于BTB结构域家族"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-23T22:29:56Z"
+ },
+ "e26bd2907e9e06a6f4045a4d231851033b92aba27f910a0239460e2313d70295": {
+  "takeaway": "鼻咽癌组织中芽孢杆菌显著减少，枯草芽孢杆菌168株抑制肿瘤生长并下调MAPK/JNK信号。",
+  "points": [
+   "16S测序显示肿瘤组织芽孢杆菌耗竭，丰度与分期、淋巴结受累、CD8+TRM及生存相关",
+   "B.S.168抑制NPC细胞增殖迁移，诱导周期阻滞与凋亡，抑制裸鼠与人源化小鼠肿瘤生长",
+   "机制上下调C-JUN与RAC2、减弱MAPK/JNK信号、升高氢化肉桂酸，抑制EMT"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-23T22:29:56Z"
+ },
+ "stable:aac2c3d2d5a62dcd72a95e341bf1d3a91a7de2b0db882fa92722237eb57fb5c4": {
+  "takeaway": "鼻咽癌组织中芽孢杆菌显著减少，枯草芽孢杆菌168株抑制肿瘤生长并下调MAPK/JNK信号。",
+  "points": [
+   "16S测序显示肿瘤组织芽孢杆菌耗竭，丰度与分期、淋巴结受累、CD8+TRM及生存相关",
+   "B.S.168抑制NPC细胞增殖迁移，诱导周期阻滞与凋亡，抑制裸鼠与人源化小鼠肿瘤生长",
+   "机制上下调C-JUN与RAC2、减弱MAPK/JNK信号、升高氢化肉桂酸，抑制EMT"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-23T22:29:56Z"
+ },
+ "c10658503bb8a9e438d07602d28005dd8a7c4e70475f8d59a308ca49dab5a67b": {
+  "takeaway": "PELO高表达与胶质瘤高级别及不良预后相关，敲低可抑制细胞增殖、迁移与侵袭。",
+  "points": [
+   "PELO高表达与组织学分级及较短总生存相关，校正年龄性别及IDH/1p19q后仍显著",
+   "PELO在恶性细胞中检出率高于免疫细胞，高表达肿瘤富集EMT、E2F靶基因与G2/M检查点",
+   "敲低降低细胞活力、EdU掺入与Transwell穿膜细胞数，并改变vimentin、N-cadherin、E-cadherin表达"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-23T22:29:56Z"
+ },
+ "stable:bd506f06d70e120824f94ac24f4608d39c3ff9c8f5b31357c091d49ccbed94eb": {
+  "takeaway": "PELO高表达与胶质瘤高级别及不良预后相关，敲低可抑制细胞增殖、迁移与侵袭。",
+  "points": [
+   "PELO高表达与组织学分级及较短总生存相关，校正年龄性别及IDH/1p19q后仍显著",
+   "PELO在恶性细胞中检出率高于免疫细胞，高表达肿瘤富集EMT、E2F靶基因与G2/M检查点",
+   "敲低降低细胞活力、EdU掺入与Transwell穿膜细胞数，并改变vimentin、N-cadherin、E-cadherin表达"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-23T22:29:56Z"
+ },
+ "36348fbd582477ba6985150acf8d41c5ef54522738052b4888f64783da4f5595": {
+  "takeaway": "Muc4缺失减少PanIN病变面积，空间蛋白组提示NDUFA4、DPM3、YBX1为潜在治疗候选。",
+  "points": [
+   "构建KCM4小鼠，3月龄时胰腺重量与肿瘤面积较KC对照显著降低",
+   "空间蛋白组鉴定KCM4特异蛋白及KC与KCM4 PanIN间差异蛋白，富集翻译起始相关蛋白",
+   "NDUFA4、DPM3、YBX1在人PDAC中过表达、与生存相关且为细胞活力所必需"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-23T22:29:56Z"
+ },
+ "stable:373db8491901289387eefb823c1171baf9d25979bf19c2c8cd4e12b5426285cc": {
+  "takeaway": "Muc4缺失减少PanIN病变面积，空间蛋白组提示NDUFA4、DPM3、YBX1为潜在治疗候选。",
+  "points": [
+   "构建KCM4小鼠，3月龄时胰腺重量与肿瘤面积较KC对照显著降低",
+   "空间蛋白组鉴定KCM4特异蛋白及KC与KCM4 PanIN间差异蛋白，富集翻译起始相关蛋白",
+   "NDUFA4、DPM3、YBX1在人PDAC中过表达、与生存相关且为细胞活力所必需"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-23T22:29:56Z"
+ },
+ "b346456d3caf863c18fef4550d2a0b4cff4d661cfe91f92b2e419586fa842cde": {
+  "takeaway": "基于跨回合累积证据的阈值式领导者选择，可在异质LLM智能体团队中稳健选出领导者。",
+  "points": [
+   "每回合后由LLM评估器将各智能体领导行为汇总为可跨回合聚合的LPI",
+   "仅当累积证据足够强时才任命领导者，理论保证高概率识别最佳智能体",
+   "BW4T环境中提升协调效率、缩短任务完成时间，且上下文开销低于轨迹拼接"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-23T22:29:56Z"
+ },
+ "stable:9c9aab5b2118eeaf30a7d9a980b77b22c93b6c183123cb3e7365defa077289ca": {
+  "takeaway": "基于跨回合累积证据的阈值式领导者选择，可在异质LLM智能体团队中稳健选出领导者。",
+  "points": [
+   "每回合后由LLM评估器将各智能体领导行为汇总为可跨回合聚合的LPI",
+   "仅当累积证据足够强时才任命领导者，理论保证高概率识别最佳智能体",
+   "BW4T环境中提升协调效率、缩短任务完成时间，且上下文开销低于轨迹拼接"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-23T22:29:56Z"
+ },
+ "88e213161ebf90766b199a4dcc16147b5aa2b6351abcf558bffce77c6d04ca27": {
+  "takeaway": "LEAH联合训练LLM智能体在执行中修订其harness并采取环境动作，采用分层强化学习分配信用。",
+  "points": [
+   "现有方法固定模型或harness且全程使用同一指导，LEAH让二者共同训练",
+   "分层强化学习分别估计修订与动作的优势，使修订价值取决于其引发的后续执行",
+   "三个基准上优于固定harness与无分层信用分配的联合训练，模型与harness协同适应"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-23T22:29:56Z"
+ },
+ "stable:cf98fb0aef2923f8d41514e48feb758d3084dbbd578541663006a38bb7abf926": {
+  "takeaway": "LEAH联合训练LLM智能体在执行中修订其harness并采取环境动作，采用分层强化学习分配信用。",
+  "points": [
+   "现有方法固定模型或harness且全程使用同一指导，LEAH让二者共同训练",
+   "分层强化学习分别估计修订与动作的优势，使修订价值取决于其引发的后续执行",
+   "三个基准上优于固定harness与无分层信用分配的联合训练，模型与harness协同适应"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-23T22:29:56Z"
+ },
+ "6233805dfde0f52e8f50fb310ffd5b71633bcbfad9d9a310c39f7b6d58bd79e4": {
+  "takeaway": "LLM驱动的进化搜索发现BAO重建算法TWIST，在DESI DR1上收紧宇宙学参数约束。",
+  "points": [
+   "TWIST以类维纳滤波替代高斯平滑，正则化选择函数，加入二阶潮汐项并两遍求解位移",
+   "独立模拟中α_iso不确定度降低8-11%、α_AP降低10-14%，更密周期模拟达25%",
+   "DESI DR1 LRG样本上α_iso收紧至多12%、α_AP至多15%，与CMB及超新星联合使动态暗能量偏好降低0.5σ"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-23T22:29:56Z"
+ },
+ "stable:28841aa62daae46048a74890b9fd9ad8ea0bd998a6932d55687dbffb28cdc797": {
+  "takeaway": "LLM驱动的进化搜索发现BAO重建算法TWIST，在DESI DR1上收紧宇宙学参数约束。",
+  "points": [
+   "TWIST以类维纳滤波替代高斯平滑，正则化选择函数，加入二阶潮汐项并两遍求解位移",
+   "独立模拟中α_iso不确定度降低8-11%、α_AP降低10-14%，更密周期模拟达25%",
+   "DESI DR1 LRG样本上α_iso收紧至多12%、α_AP至多15%，与CMB及超新星联合使动态暗能量偏好降低0.5σ"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-23T22:29:56Z"
+ },
+ "259ead037db4a3e352fa7564b7cd523ad3cdea805ef6104a52fbe6c7cf03a428": {
+  "takeaway": "MemoraX W1为专用记忆写入模型，经两阶段强化学习在质量与输出长度间权衡。",
+  "points": [
+   "基于Qwen3.5-9B，采用统一五字段协议生成结构化可追溯记忆",
+   "先SFT，再两阶段RL：Quality Writer重答案质量，Efficient Writer重输出长度控制",
+   "Efficient Writer使序列化记忆token减少52.1%，离线QA平均下降3.13分"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-23T22:29:56Z"
+ },
+ "stable:674448faedd19522335a3e87268746240194766d17811ab5003ef460d2bb864d": {
+  "takeaway": "MemoraX W1为专用记忆写入模型，经两阶段强化学习在质量与输出长度间权衡。",
+  "points": [
+   "基于Qwen3.5-9B，采用统一五字段协议生成结构化可追溯记忆",
+   "先SFT，再两阶段RL：Quality Writer重答案质量，Efficient Writer重输出长度控制",
+   "Efficient Writer使序列化记忆token减少52.1%，离线QA平均下降3.13分"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-23T22:29:56Z"
+ },
+ "8f453b899f006228fd1002eff56ed81bcfe4b48c4dee168bdf856da0489e999c": {
+  "takeaway": "跨类群致瘿生物可能独立演化出不同分子策略，操纵有限的宿主发育调控因子。",
+  "points": [
+   "比较原生生物、线虫和昆虫的致瘿策略，涉及效应子递送、激素稳态、免疫抑制和营养重定向。",
+   "生长素与细胞分裂素信号反复成为核心发育控制点，免疫抑制和源-库转换有助于形成并维持虫瘿。",
+   "效应子功能在线虫和芸苔根肿菌中研究较多，昆虫虫瘿的起始与模式化分子仍大多未知。"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-23T22:30:18Z"
+ },
+ "stable:3d1d7c1f23f4ce4f33c54a22d111ad1337b7fb9264c0692754d8f9bba94db5e9": {
+  "takeaway": "跨类群致瘿生物可能独立演化出不同分子策略，操纵有限的宿主发育调控因子。",
+  "points": [
+   "比较原生生物、线虫和昆虫的致瘿策略，涉及效应子递送、激素稳态、免疫抑制和营养重定向。",
+   "生长素与细胞分裂素信号反复成为核心发育控制点，免疫抑制和源-库转换有助于形成并维持虫瘿。",
+   "效应子功能在线虫和芸苔根肿菌中研究较多，昆虫虫瘿的起始与模式化分子仍大多未知。"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-23T22:30:18Z"
+ },
+ "f93033b84e4c3a50da707a5e883ac258e682ab9dc66635acca603c7bfa600f47": {
+  "takeaway": "十年增温一致提高线虫丰度与多样性，增温是线虫群落结构的直接主导驱动因素。",
+  "points": [
+   "在密歇根南北两处早期演替草地开展10年增温实验，两地气候、土壤和植物群落不同。",
+   "增温在两站点均提高线虫丰度与多样性，与情境依赖的预期相反。",
+   "群落结构受地点影响，增温使群落转向食细菌类群和定殖者类群占优。"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-23T22:30:18Z"
+ },
+ "stable:67f2c718b7a531f418c1551d421e00c1f167786509316f27d6e0e6a7842d4fb1": {
+  "takeaway": "十年增温一致提高线虫丰度与多样性，增温是线虫群落结构的直接主导驱动因素。",
+  "points": [
+   "在密歇根南北两处早期演替草地开展10年增温实验，两地气候、土壤和植物群落不同。",
+   "增温在两站点均提高线虫丰度与多样性，与情境依赖的预期相反。",
+   "群落结构受地点影响，增温使群落转向食细菌类群和定殖者类群占优。"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-23T22:30:18Z"
+ },
+ "872be32dce4220e0e534cff828397ddfa955fba316dfe1252bf4c7a499c4c1e2": {
+  "takeaway": "蛔虫组织脂质组揭示组织特异性脂质及两个保守且无人类同源物的候选药物靶点。",
+  "points": [
+   "用LC-MS/MS分析成虫角质层、体壁、卵巢和睾丸组织的脂质组。",
+   "甘油磷酸胆碱是四类样本中最丰富的脂质类别，甾醇脂仅在生殖组织中高度丰富。",
+   "鉴定出8种卵巢偏向和27种睾丸偏向脂质，后者主要涉及甘油磷脂代谢。"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-23T22:30:18Z"
+ },
+ "stable:7cbf7c3ad3f90812deb8bc80ac7bef60850965ed74291a394ca6b1015dc8c9fb": {
+  "takeaway": "蛔虫组织脂质组揭示组织特异性脂质及两个保守且无人类同源物的候选药物靶点。",
+  "points": [
+   "用LC-MS/MS分析成虫角质层、体壁、卵巢和睾丸组织的脂质组。",
+   "甘油磷酸胆碱是四类样本中最丰富的脂质类别，甾醇脂仅在生殖组织中高度丰富。",
+   "鉴定出8种卵巢偏向和27种睾丸偏向脂质，后者主要涉及甘油磷脂代谢。"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-23T22:30:18Z"
  }
 }

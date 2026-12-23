@@ -1,0 +1,98 @@
+{
+ "day": "2026-12-24",
+ "items": [
+  {
+   "source": "europepmc",
+   "external_id": "43230499",
+   "doi": "10.1093/jxb/erag656",
+   "title": "Phenotype hijacking: developmental reprogramming of plants by cross-kingdom pathogens and pests.",
+   "abstract": "Gall-inducing organisms transform plant tissues into novel structures that provide nutrition, protection and a suitable environment for growth and reproduction. Although galling lifestyles have evolved independently across distant branches of life, whether underlying molecular strategies converge remains unclear. Here, we compare phenotype hijacking by major groups of gall-forming plant pathogens and pests from different evolutionary lineages: protists, nematodes, and insects. We examine how these organisms deliver effectors and other secreted molecules to reprogram host development, manipulate hormone homeostasis, suppress immunity, and redirect nutrients. Across the groups, auxin and cytokinin signalling repeatedly emerge as central developmental control points, while host immune signalling suppression, and source-to-sink transitions help establish and maintain the induced structures. However, the evidence is uneven. Effector functions are increasingly resolved in sedentary plant-parasitic nematodes and the protist Plasmodiophora brassicae, whereas the molecules responsible for initiating and patterning insect galls remain largely unknown. We propose the 'host-bottleneck' hypothesis, which predicts that evolutionarily distant gall-forming organisms have independently evolved distinct molecular strategies to manipulate a limited set of host developmental regulators controlling cell division, expansion, differentiation, and nutrient allocation. This hypothesis predicts that perturbing shared host regulators should compromise gall and feeding-site development across evolutionary lineages without broadly disrupting normal plant development. Advances in comparative genomics, functional genetics, and spatial and single-cell 'omic' approaches will enable testing of this hypothesis and establish the extent of molecular convergence across these systems. Decoding gall formation will not only expose vulnerabilities for crop protection but also potentially uncover molecular tools for engineering plant development.",
+   "journal": "Journal of experimental botany",
+   "pub_date": "2026-12-23",
+   "pub_type": "IM,Journal Article",
+   "authors": "Mukhopadhyay S, Collison WN, Groen SC, Martinson EO, Pérez-López E.",
+   "affiliation": "L'Institut EDS, Université Laval, Quebec City, Québec City, Québec, Canada.",
+   "url": "https://europepmc.org/article/MED/43230499",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "A4",
+   "score": 0.40950000000000003,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "跨类群致瘿生物可能独立演化出不同分子策略，操纵有限的宿主发育调控因子。",
+   "points": [
+    "比较原生生物、线虫和昆虫的致瘿策略，涉及效应子递送、激素稳态、免疫抑制和营养重定向。",
+    "生长素与细胞分裂素信号反复成为核心发育控制点，免疫抑制和源-库转换有助于形成并维持虫瘿。",
+    "效应子功能在线虫和芸苔根肿菌中研究较多，昆虫虫瘿的起始与模式化分子仍大多未知。"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "PPR1400514",
+   "doi": "10.21203/rs.3.rs-12111847/v1",
+   "title": "Nematode communities respond consistently to warming despite geographic variation in trophic and functional structure",
+   "abstract": "Abstract    Background  Anthropogenic warming can destabilize belowground organisms and decouple interactions with aboveground plant communities. Nematodes are key to soil food webs and belowground ecosystem stability, yet their responses to long-term warming remains poorly resolved, particularly across differing environmental contexts. Methods  We examined how 10 years of experimental warming influenced nematode communities in early-successional grasslands in southern and northern Michigan sites differing in climate, soil properties, and plant communities. Our goal was to determine whether direct effects of warming or plant-mediated indirect effects had stronger effects on nematode community structure. Nematode abundance, diversity, trophic structure, and colonizer-persister composition were quantified alongside plant diversity to assess direct and indirect warming effects. Results  Warming consistently increased nematode abundance and diversity across both sites, contrary to expectations of context-dependent responses. Community structure was shaped by location, with distinct trophic compositions reflecting different soil textures and resource availability between sites. Warming shifted communities toward dominance of bacterivores and colonizer-taxa, suggesting that fast-growing r-strategist taxa were most resistant to warming. Plant diversity had weak effects at the community level and across trophic and colonizer-persister groups. Several genera were positively affected by plant diversity, particularly under warming, suggesting the combined effect of warming and plant diversity is most pronounced at genus-level. Conclusion  Overall, our results demonstrate warming is a dominant, direct driver of nematode community structure. These findings suggest abiotic variables can outweigh biotic interactions in early-successional systems exposed to a decade of sustained warming, while plant diversity may help maintain belowground taxonomic structure as warming continues.",
+   "journal": "Research Square",
+   "pub_date": "2026-12-22",
+   "pub_type": "Preprint",
+   "authors": "Gattoni K, Young M, Hammond M, Ziss J, Zarnetske P, Sprunger C.",
+   "affiliation": "",
+   "url": "https://europepmc.org/article/PPR/PPR1400514",
+   "is_preprint": true,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "preprint",
+   "score": 0.6040000000000001,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "十年增温一致提高线虫丰度与多样性，增温是线虫群落结构的直接主导驱动因素。",
+   "points": [
+    "在密歇根南北两处早期演替草地开展10年增温实验，两地气候、土壤和植物群落不同。",
+    "增温在两站点均提高线虫丰度与多样性，与情境依赖的预期相反。",
+    "群落结构受地点影响，增温使群落转向食细菌类群和定殖者类群占优。"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "43227224",
+   "doi": "10.1371/journal.pone.0364070",
+   "title": "Mass spectrometry-based lipidomics profiling of Ascaris lumbricoides to identify potential drug targets.",
+   "abstract": "Ascariasis, an intestinal helminth infection caused by the parasitic nematode Ascaris lumbricoides, remains a major neglected tropical disease and a significant global public health concern. The development of resistance to benzimidazole anthelmintics has reduced the efficacy of the drug. The essential roles of lipids in Ascaris biology highlight the importance of understanding lipid composition and associated metabolic pathways to identify potential targets for further investigation. In this study, the lipidomic profiles of adult A. lumbricoides cuticle, somatic, ovarian, and testicular tissues were analyzed using LC-MS/MS. Common lipids and their associated metabolic pathways were characterized, and tissue-specific lipid species were identified. Among the identified lipids, glycerophosphocholine was the most abundant class across all four A. lumbricoides samples, whereas sterol lipids were among the most abundant lipids only in the reproductive tissues. Additionally, beta-oxidation of pristanoyl-CoA was the pathway most closely associated with the common abundant lipids shared between the cuticle and somatic tissues. In addition to common lipids, eight ovary-biased and twenty-seven testis-biased lipid species were identified, with the latter being primarily involved in glycerophospholipid metabolism. Notably, the phosphoethanolamine N-methyltransferase (PMT) and NADH-dependent glutamate synthase were identified as candidate drug targets based on their associations with glycerophospholipid metabolism and alanine and aspartate metabolism, respectively. Sequence comparisons showed that both proteins are conserved among the nematodes A. lumbricoides, Ascaris suum, and Caenorhabditis elegans, while no corresponding human homologs were identified, highlighting their potential as candidate drug targets. However, their expression in the tissues examined and their essentiality in A. lumbricoides remain to be established. These findings reveal tissue-specific lipid profiles in A. lumbricoides and provide a foundation for further functional evaluation of PMT and NADH-dependent glutamate synthase as candidate drug targets for the development of alternative treatments for ascariasis and other parasitic nematode infections.",
+   "journal": "PloS one",
+   "pub_date": "2026-12-22",
+   "pub_type": "IM,research-article,Journal Article",
+   "authors": "Uthailak N, Adisakwattana P, Phuphisut O, Inmai S, Thiangtrongjit T, Tipthara P, Tarning J, Reamtong O.",
+   "affiliation": "Mahidol Oxford Tropical Medicine Research Unit, Faculty of Tropical Medicine, Mahidol University, Bangkok, Thailand.",
+   "url": "https://europepmc.org/article/MED/43227224",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.301875,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "蛔虫组织脂质组揭示组织特异性脂质及两个保守且无人类同源物的候选药物靶点。",
+   "points": [
+    "用LC-MS/MS分析成虫角质层、体壁、卵巢和睾丸组织的脂质组。",
+    "甘油磷酸胆碱是四类样本中最丰富的脂质类别，甾醇脂仅在生殖组织中高度丰富。",
+    "鉴定出8种卵巢偏向和27种睾丸偏向脂质，后者主要涉及甘油磷脂代谢。"
+   ]
+  }
+ ],
+ "stats": {
+  "received": 560,
+  "kept": 3,
+  "selected": 3,
+  "dropped_no_anchor": 0,
+  "dropped_no_match": 249,
+  "dropped_admission": 0,
+  "dropped_insitu": 0
+ }
+}
