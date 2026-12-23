@@ -585,7 +585,8 @@ sources:
 
   - id: yonhap_en
     name: Yonhap News
-    url: https://en.yna.co.kr/RSS/news.xml
+    # 全球头条只用国内/政治/外交/防务分类，避免 all-news 里的娱乐、体育与企业简讯刷屏
+    url: https://en.yna.co.kr/RSS/national.xml
     lang: en
     country: KR
     city: Seoul
@@ -593,10 +594,12 @@ sources:
     lon: 126.98
     mtype: 通讯社
     weight: 0.75
+    region_min_fetched: "2026-12-23 01:50:00"
 
   - id: hani_en
-    name: The Hankyoreh
-    url: https://english.hani.co.kr/rss/
+    name: The Hankyoreh（Google News 聚合）
+    # 官网英文版 RSS 无发布日期，会被抓取层丢弃；改走近两日的英文版聚合源
+    url: "https://news.google.com/rss/search?q=site%3Aenglish.hani.co.kr+when%3A2d&hl=en-US&gl=US&ceid=US%3Aen"
     lang: en
     country: KR
     city: Seoul
@@ -604,6 +607,7 @@ sources:
     lon: 126.98
     mtype: 报纸
     weight: 0.65
+    region_min_fetched: "2026-12-23 01:50:00"
 
   # 土耳其 / 法国 / 印度
   - id: hurriyet
@@ -1267,7 +1271,8 @@ sources:
 
   - id: chosun
     name: Chosun Ilbo
-    url: "https://www.chosun.com/arc/outboundfeeds/rss/?outputType=xml"
+    # 只取政治版 RSS，避免综合版的体育、娱乐、消费维权和生活专栏进入全球头条
+    url: "https://www.chosun.com/arc/outboundfeeds/rss/category/politics/?outputType=xml"
     lang: ko
     country: KR
     city: Seoul
@@ -1276,6 +1281,7 @@ sources:
     mtype: 报纸
     publisher: chosun
     weight: 0.75
+    region_min_fetched: "2026-12-23 01:50:00"
 
   - id: fox_world
     name: Fox News World

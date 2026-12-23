@@ -9,6 +9,24 @@ from .common import load_yaml
 from .headline_policy import region_item_allowed
 
 
+_WIRE_PREFIX = re.compile(
+    r"^(?:\((?:lead|urgent|update|corrected|rpt|1st ld|2nd ld|3rd ld|4th ld|5th ld)\)|"
+    r"\[(?:속보|速報|快讯|快訊)\]\s*)",
+    re.I,
+)
+
+
+def _title_key(title: str) -> str:
+    """区域头条去重键：去掉 Yonhap 连续更新前缀与韩/日/中文快讯标记。"""
+    t = (title or "").strip()
+    for _ in range(2):
+        t2 = _WIRE_PREFIX.sub("", t).strip()
+        if t2 == t:
+            break
+        t = t2
+    return re.sub(r"\W+", "", t.lower())[:90]
+
+
 def build_regions(conn, days: int = 2, limit: int = 6) -> list[dict]:
     cfg = load_yaml("regions.yml") or {}
     src_cfg = load_yaml("sources.yml") or {}
@@ -22,57 +40,67 @@ def build_regions(conn, days: int = 2, limit: int = 6) -> list[dict]:
 
     out = []
     for rg in cfg.get("regions") or []:
+        rid = rg.get("id") or ""
         src_ids = [s for s in (rg.get("sources") or []) if s in src_by_id]
         queues = {sid: list(by_source.get(sid) or []) for sid in src_ids}
         items, seen, seen_urls = [], set(), set()
-        collect_limit = max(limit * 4, 24)
-        # 先保证每个有内容的主要媒体各出一条，再补第二条，避免单一高产源刷屏；
-        # 多收集一些候选，过滤软新闻后再截到 limit。
+
+        def next_allowed(sid: str):
+            """从该源队列取出下一条通过区域硬新闻策略的稿件；被拒稿不占名额。"""
+            q = queues.get(sid) or []
+            src = src_by_id.get(sid, {})
+            min_fetched = str(src.get("region_min_fetched") or "")
+            while q:
+                a = q.pop(0)
+                title = a.get("title") or ""
+                key = _title_key(title)
+                url_key = (a.get("url") or "").strip().lower()
+                if not key or key in seen or (url_key and url_key in seen_urls):
+                    continue
+                # 切换 RSS 后忽略旧源残留：只认切换后重新抓取入库的稿件。
+                if min_fetched and (a.get("fetched") or "") < min_fetched:
+                    continue
+                item = {
+                    "id": a.get("id"),
+                    "title": title,
+                    "url": a.get("url") or "",
+                    "summary": a.get("summary") or "",
+                    "source_id": sid,
+                    "source_name": src.get("name") or sid,
+                    "lang": a.get("lang") or "",
+                    "published": a.get("published") or "",
+                }
+                if not region_item_allowed(item, rid):
+                    continue
+                seen.add(key)
+                if url_key:
+                    seen_urls.add(url_key)
+                return item
+            return None
+
+        # 每轮先从每个仍有硬新闻的媒体各取一条，再补下一条；这样软新闻/小稿不会占满候选池，
+        # 也不会让更新更频繁的单一媒体挤掉同区域其他媒体。
         for _round in range(6):
+            round_items = []
             for sid in src_ids:
-                q = queues.get(sid) or []
-                while q:
-                    a = q.pop(0)
-                    key = re.sub(r"\W+", "", (a.get("title") or "").lower())[:90]
-                    url_key = (a.get("url") or "").strip().lower()
-                    if not key or key in seen or (url_key and url_key in seen_urls):
-                        continue
-                    seen.add(key)
-                    if url_key:
-                        seen_urls.add(url_key)
-                    src = src_by_id.get(sid, {})
-                    items.append({
-                        "id": a.get("id"),
-                        "title": a.get("title") or "",
-                        "url": a.get("url") or "",
-                        "summary": a.get("summary") or "",
-                        "source_id": sid,
-                        "source_name": src.get("name") or sid,
-                        "lang": a.get("lang") or "",
-                        "published": a.get("published") or "",
-                    })
-                    break
-                if len(items) >= collect_limit:
-                    break
-            if len(items) >= collect_limit:
+                it = next_allowed(sid)
+                if it:
+                    round_items.append(it)
+            if not round_items:
                 break
-        if not items:
-            out.append({
-                "id": rg.get("id"), "name": rg.get("name"),
-                "n_sources": 0, "n_langs": 0, "items": [], "empty": True,
-            })
-            continue
-        items.sort(key=lambda x: x.get("published") or "", reverse=True)
-        items = [it for it in items if region_item_allowed(it, rg.get("id") or "")]
-        if not items:
-            out.append({
-                "id": rg.get("id"), "name": rg.get("name"),
-                "n_sources": 0, "n_langs": 0, "items": [], "empty": True,
-            })
-            continue
+            round_items.sort(key=lambda x: x.get("published") or "", reverse=True)
+            items.extend(round_items)
+            if len(items) >= limit:
+                break
         items = items[:limit]
+        if not items:
+            out.append({
+                "id": rid, "name": rg.get("name"),
+                "n_sources": 0, "n_langs": 0, "items": [], "empty": True,
+            })
+            continue
         out.append({
-            "id": rg.get("id"), "name": rg.get("name"),
+            "id": rid, "name": rg.get("name"),
             "n_sources": len({x["source_id"] for x in items}),
             "n_langs": len({x["lang"] for x in items if x["lang"]}),
             "items": items,

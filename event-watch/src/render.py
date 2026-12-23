@@ -1467,15 +1467,16 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
             right.append(f'<div class="{cls}"><div class="global-region">'
                          f'<span class="region-badge">{esc(g["name"])}</span>'
                          f'<span class="region-meta">{len(g["items"])} 条 · {g.get("n_sources", 0)} 个来源</span></div>')
-            for it in g["items"][:g.get("visible", 1)]:
+            visible_n = g.get("visible", 1)
+            for it in g["items"][:visible_n]:
                 right.append(_global_item_html(it))
-            rest = g["items"][g.get("visible", 1):]
-            if rest:
+            if len(g["items"]) > visible_n:
                 rid = f"region-more-{gi}"
                 right.append(f'<button type="button" class="region-more-btn" data-region-more="{rid}">'
-                             f'更多 {len(rest)} 条</button>')
+                             f'查看全部 {len(g["items"])} 条</button>')
+                # 弹窗展示完整列表（含主页已直接显示的首条），不再只放剩余条目。
                 right.append(f'<div class="region-more-data" id="{rid}" hidden>'
-                             + "".join(_global_item_html(it) for it in rest) + '</div>')
+                             + "".join(_global_item_html(it) for it in g["items"]) + '</div>')
             right.append('</div>')
         right.append('</div>')
     else:
