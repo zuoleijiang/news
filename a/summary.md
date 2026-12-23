@@ -1,6 +1,6 @@
 # 事件观察台
 
-> 更新时间：2026-12-23 09:47（北京时间）｜文章 33038 · 事件 6541 · 来源 118 · 社区 200
+> 更新时间：2026-12-23 10:02（北京时间）｜文章 33152 · 事件 6532 · 来源 118 · 社区 200
 
 事件观察台是一个独立的全球热点观察项目：按标题相似度聚合多源新闻事件，并提供全事件地图、媒体/社区热点、全球头条、政治/经济/军事/外交领域头条、专题和关注事件流。
 
@@ -26,57 +26,57 @@
 
 ### 中东与北非
 
+- [U.S. Jewish groups welcome Trump-Eisenkot meeting, outline priorities for new Israeli leadership](https://www.haaretz.com/jewish/2026-12-23/ty-article/.premium/u-s-jewish-groups-welcome-trump-eisenkot-meeting-urge-next-steps-for-israel-pm/000001a2-a071-df37-aff6-bbf3e8af0000) — Haaretz｜中文：美国犹太人团体对特朗普与艾森科特的会晤表示欢迎，并概述了对以色列新领导层的优先事项
 - [Eisenkot thanks ‘best friend of Israel’ Trump](https://www.aljazeera.com/video/newsfeed/2026/12/23/eisenkot-thanks-best-friend-of-israel-trump?traffic_source=rss) — Al Jazeera｜中文：艾森科特感谢“以色列最好的朋友”特朗普
 - [US agencies find Nvidia chips inside AI-guided Iranian drones used to target US forces - report](https://www.jpost.com/international/article-919065) — The Jerusalem Post｜中文：据报道，美国机构在用于瞄准美军的伊朗人工智能制导无人机中发现了英伟达芯片
-- [ترامب عقب اجتماع عقده مع آيزنكوت: لا خطط فورية للتحرك ضد إيران](https://rtarabic.com/world/1866680-/) — RT Arabic｜中文：特朗普在与艾森科特会晤后表示：目前没有对伊朗采取行动的计划。
 
 ### 撒哈拉以南非洲
 
-- [Borno CAN laments ‘black Christmas’ over abducted residents](https://punchng.com/borno-can-laments-black-christmas-over-abducted-residents/?utm_source=rss.punchng.com&utm_medium=web) — Punch (Nigeria)｜中文：博尔诺州基督教协会哀叹居民被绑架的“黑色圣诞节”
-- [Plateau attacks: N’Central commission plans reconstruction, IDPs return](https://punchng.com/plateau-attacks-ncentral-commission-plans-reconstruction-idps-return/?utm_source=rss.punchng.com&utm_medium=web) — Punch (Nigeria)｜中文：高原州袭击事件：中北部委员会计划重建，境内流离失所者返回
-- [FG unveils new growth plan](https://punchng.com/fg-unveils-new-growth-plan/?utm_source=rss.punchng.com&utm_medium=web) — Punch (Nigeria)｜中文：FG发布全新增长计划
+- [2027 elections must hold as scheduled – Yiaga Africa](https://punchng.com/2027-elections-must-hold-as-scheduled-yiaga-africa/?utm_source=rss.punchng.com&utm_medium=web) — Punch (Nigeria)｜中文：2027 年选举必须按计划举行——Yiaga Africa
+- [Martin Dippenaar | AI is changing the cryptography timeline. Are you ready? - News24](https://news.google.com/rss/articles/CBMivgFBVV95cUxNVHI2RFZrUks3dDBYcmdqeTVNSnVWdDl3WGV4UDIwaUQ0ZzdFbFdYOGp2amtpaUZiVmNDQV9ZdFpFRmlGandiQjhtbkcxMzBNUnFZVEhMam8zZ09xTjJoMHJHRDRUMmdidXVTeGpTZVZ4RDlQcVBJaTc4MTZ2Wm43MFJ0TlB0cXlzU3RmSVBfcGJGNzFONUljMlNmMFd4Y2tpYnYtQ3kxTDNMaGt3NDdJSUE1VS1pRVFrNmh5dFR3?oc=5) — News24（Google News 聚合）｜中文：Martin Dippenaar | 人工智能正在改变密码学的发展历程。您准备好了吗？- News24
+- [Algérie: Kamel Chikhi, dit «le Boucher», condamné à la perpétuité pour trafic de cocaïne](https://www.rfi.fr/fr/afrique/20261222-alg%C3%A9rie-kamel-chikhi-dit-le-boucher-condamn%C3%A9-%C3%A0-la-perp%C3%A9tuit%C3%A9-pour-trafic-de-coca%C3%AFne) — RFI Afrique｜中文：阿尔及利亚：卡梅尔·希基（绰号“屠夫”）因贩运可卡因被判处无期徒刑
 
 ### 拉丁美洲
 
-- [El CEO de Nvidia prepara un plan para la empresa por si "lo atropellara un autobús"](https://actualidad-rt.com/actualidad/644185-ceo-nvidia-prepara-plan-empresa?utm_source=rss&utm_medium=rss&utm_campaign=all) — RT en Español｜中文：英伟达首席执行官为公司制定“被公交车撞死”的应急计划
-- [Trump: Netanyahu "siente un gran respeto" por Eisenkot](https://actualidad-rt.com/actualidad/644181-trump-netanyahu-siente-gran-respeto-eisenkot?utm_source=rss&utm_medium=rss&utm_campaign=all) — RT en Español｜中文：特朗普：内塔尼亚胡“对艾森科特非常尊重”
-- [CGRI promete "una respuesta decisiva y contundente" tras el ataque de EE.UU. en Irak](https://actualidad-rt.com/actualidad/644169-cgri-promete-respuesta-decisiva-contundente-ataque-eeuu-irak?utm_source=rss&utm_medium=rss&utm_campaign=all) — RT en Español｜中文：伊朗伊斯兰革命卫队在美军袭击伊拉克后承诺“果断而有力的回击”
+- [Se descarrila un tren en Tokio](https://actualidad-rt.com/actualidad/644183-descarrila-tren-tokio?utm_source=rss&utm_medium=rss&utm_campaign=all) — RT en Español｜中文：东京一列火车脱轨
+- [Trump afirma que EE UU e Israel no tienen “planes inmediatos” de lanzar nuevos ataque sobre Irán](https://elpais.com/us/2026-12-23/trump-afirma-que-ee-uu-e-israel-no-tienen-planes-inmediatos-de-atacar-iran.html) — El País｜中文：特朗普表示，美国和以色列没有对伊朗发动新袭击的“近期计划”
+- [4 claves para entender la creciente tensión entre EE.UU. y Cuba mientras Washington realiza ejercicios militares cerca de la isla](https://www.bbc.com/mundo/articles/cm0llw9yl1zyo?at_medium=RSS&at_campaign=rss) — BBC Mundo｜中文：在华盛顿在古巴岛附近举行军事演习之际，了解美国与古巴之间日益紧张局势的四个关键点
 
 ### 南亚
 
-- [Trump meets Israel’s PM Eisenkot, says they have ‘no immediate plan' for new military action against Iran](https://www.thehindu.com/news/international/trump-meets-israel-pm-eisenkot-us/article71847520.ece) — The Hindu｜中文：特朗普会晤以色列总理艾森科特，称他们“没有立即采取”针对伊朗的新军事行动的计划
-- [Mandhana, Shafali shine with centuries as India sweep South Africa 3-0](https://timesofindia.indiatimes.com/sports/cricket/news/smriti-mandhana-shafali-verma-shine-with-centuries-as-india-sweep-south-africa-3-0/articleshow/136966253.cms) — Times of India｜中文：曼达纳和沙法利凭借百球得分大放异彩，印度队以 3-0 横扫南非队
-- [Indian Bank net banking outage hits 1.2cr users](https://timesofindia.indiatimes.com/business/india-business/indian-bank-net-banking-outage-hits-1-2cr-users/articleshow/136962144.cms) — Times of India｜中文：印度银行的网上银行服务中断影响了 1.2 亿用户
+- [Andhra woman gets Rs 1 lakh after dry cleaner fails to replace curtains](https://timesofindia.indiatimes.com/city/visakhapatnam/an-andhra-woman-gave-42-curtains-for-dry-cleaning-in-2023-found-18-returned-with-holes-along-stitching-consumer-commission-orders-company-to-pay-rs-1-lakh-including-rs-69745-for-damaged-curtains-rs-21000-for-mental-agony/articleshow/136966364.cms) — Times of India｜中文：干洗店未更换窗帘，安得拉邦女子获赔10万卢比
+- [Trump meets Israel’s PM Eisenkot, says they have ‘no immediate plan' for new military action against Iran](https://www.thehindu.com/news/international/trump-meets-israel-pm-eisenkot-us/article71847520.ece) — The Hindu｜中文：特朗普会晤以色列总理艾森科特，称他们“没有立即”对伊朗采取新军事行动的计划
+- [यूपी में सपा-कांग्रेस के बीच सीटों के बंटवारे को लेकर खींचतान, कहाँ फंसा है पेंच](https://www.bbc.com/hindi/articles/crd66q2pq1djo?at_medium=RSS&at_campaign=rss) — BBC हिंदी｜中文：北方邦萨马杰瓦迪党与国大党之间就席位分配问题争执不下，症结何在？
 
 ### 东南亚
 
 - [New US chip Bill threatens to widen tech war pain to suppliers, allies](https://www.channelnewsasia.com/business/us-chip-bill-widen-tech-war-6732906) — CNA (Channel NewsAsia)｜中文：美国新芯片法案可能将科技战的冲击扩大至供应商和盟国
 - [Senators grill Upsilon members over ‘evasive’ answers in Basti Roque probe](https://www.rappler.com/philippines/videos-senators-question-upsilon-sigma-phi-members-hazing-december-2026/) — Rappler｜中文：参议员就Basti Roque调查中“含糊其辞”的回答质询Upsilon成员
-- [Screws tightened on buy now, pay later](https://www.bangkokpost.com/business/general/3377465/screws-tightened-on-buy-now-pay-later) — Bangkok Post｜中文：“先买后付”的限制收紧
+- [Screws tightened on buy now, pay later](https://www.bangkokpost.com/business/general/3377465/screws-tightened-on-buy-now-pay-later) — Bangkok Post｜中文：“先买后付”的监管力度加大
 
 ### 俄罗斯与中亚
 
-- [В Забайкалье в 2026 году открыли месторождение с запасами 37 тонн золота](https://tass.ru/ekonomika/28444641) — ТАСС (TASS)｜中文：2026年，在外贝加尔边疆区发现了一处储量为37吨黄金的矿床。
-- [Доцент Михайлов: рабочий день 30 декабря не будет сокращённым](https://russiatoday.ru/russia/news/1727358-docent-mihailov-rabochii-den?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском｜中文：米哈伊洛夫副教授：12月30日的工作日不会缩短
-- [Шуваев сообщил об усовершенствовании системы оповещения Белгородской области](https://tass.ru/obschestvo/28444639) — ТАСС (TASS)｜中文：舒瓦耶夫报告了别尔哥罗德州警报系统的改进情况。
+- [Из Южно-Сахалинска в Углегорск дополнительно направили 10 тепловых пушек](https://tass.ru/obschestvo/28444673) — ТАСС (TASS)｜中文：从南萨哈林斯克又向乌格列戈尔斯克运送了10台热风机。
+- [NYT: умер американский актёр Клинт Иствуд](https://russiatoday.ru/world/news/1727360-umer-amerikanskii-aktyor-klint-istvud?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском｜中文：《纽约时报》：美国演员克林特·伊斯特伍德去世
+- [Israel no longer needs US military aid – Trump](https://rt-english.com/news/650473-trump-israel-no-more-arms-sales/?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT (English)｜中文：特朗普：以色列不再需要美国的军事援助
 
 ### 东亚
 
-- [증권사 마음대로 계약 해지, 마일리지 일방 종료 막는다...공정위, 금융투자 36개 불공정 약관 시정요청](https://www.chosun.com/economy/economy_general/2026/12/23/ZDEEBD62HJDXDAXAHG5ZMCJ2ME/) — Chosun Ilbo｜中文：证券公司随意终止合同、单方面终止里程积分……韩国公平交易委员会要求纠正36项金融投资领域的“不公平条款”
+- [(LEAD) FM Lim expresses hope to strengthen ties with Ukraine amid diplomatic row](https://en.yna.co.kr/view/AEN20261223002251315) — Yonhap News｜中文：（头条）在外交争端之际，林芳正外相表示希望加强与乌克兰的关系
+- [地震でガス漏れ、どう防ぐ？ 家庭の安全装置と知っておきたい対策](http://www.asahi.com/articles/ASVDQ33CDVDQULFA005M.html?ref=rss) — 朝日新聞｜中文：如何预防地震中发生燃气泄漏？ 家用安全装置以及需要了解的应对措施
 - [Will 2027 bring US-China mutually assured construction?](https://www.scmp.com/opinion/china-opinion/article/3378768/will-2027-bring-us-china-mutually-assured-construction) — South China Morning Post｜中文：2027年是否会迎来中美相互确保建设？
-- [イオン熊本、ガス遮断弁作動せず、継続供給で爆発 事故調が報告書](http://www.asahi.com/articles/ASVDQ2FL0VDQULFA003M.html?ref=rss) — 朝日新聞｜中文：永旺熊本店燃气切断阀未启动，因燃气持续供应而发生爆炸，事故调查委员会发布报告
 
 ### 欧洲
 
-- [Trump afirma que EE UU e Israel no tienen “planes inmediatos” de lanzar nuevos ataque sobre Irán](https://elpais.com/us/2026-12-23/trump-afirma-que-ee-uu-e-israel-no-tienen-planes-inmediatos-de-atacar-iran.html) — El País｜中文：特朗普表示，美国和以色列没有对伊朗发动新一轮袭击的“近期计划”
-- [Trump says 'no immediate plan' for new strikes on Iran after meeting Eisenkot](https://www.france24.com/en/middle-east/20261223-trump-says-no-immediate-plan-for-new-strikes-on-iran-after-meeting-eisenkot) — France 24 (EN)｜中文：特朗普在与艾森科特会晤后表示“没有立即对伊朗发动新一轮打击的计划”
-- [Guerre en Iran : Donald Trump assure que les États-Unis et Israël n’ont «pas de plan immédiat»](https://www.lefigaro.fr/international/guerre-en-iran-donald-trump-assure-que-les-etats-unis-et-israel-n-ont-pas-de-plan-immediat-20261223) — Le Figaro｜中文：伊朗战争：唐纳德·特朗普（Donald Trump）表示，美国和以色列“没有立即采取行动的计划”
+- [Senegal secures $2 billion IMF loan as debt restructuring looms](https://www.france24.com/en/africa/20261223-senegal-secures-2-billion-imf-loan-as-debt-restructuring-looms) — France 24 (EN)｜中文：随着债务重组迫在眉睫，塞内加尔获得国际货币基金组织20亿美元贷款
+- [Les États-Unis annoncent mener des exercices militaires près de Cuba](https://www.france24.com/fr/am%C3%A9riques/20261223-etats-unis-exercices-militaires-cuba-donald-trump-miguel-diaz-canel-intervention) — France 24 (FR)｜中文：美国宣布在古巴附近举行军事演习
+- [Ukraine claims first successful FP-7 ballistic missile strike - Reuters](https://news.google.com/rss/articles/CBMiwgFBVV95cUxQVDlVd1VsVUJROXpTOHJJOUdTUXBzbWM1Wm5ENjFQcHoyNUZIckw0SWI4aDVuemZvcmQwblZQRDdUeGlzazBSaFhNR0hGOWFQLUhQaC03S0JGMlY3cEpwSjZXRl84bktnUG5QVkhZc1VHMGxfMFVOUnJ1VXh5UXlRLVlaeEpmTWN3cHF3TlpRMHA2UkV2R1g0cW1oNUNhRUNRZ2ZOWHdOWlZLY1RzYW5yejVfcnEzQjhGWFRyZ2dPMXdPdw?oc=5) — Reuters（Google News 聚合）｜中文：乌克兰宣称首次成功发射FP-7弹道导弹——路透社
 
 ### 北美
 
 - [US Marines launch Guantanamo Bay drills to crush 'hemispheric threats' amid Cuba tension](https://www.foxnews.com/world/us-marines-launch-guantanamo-bay-drills-crush-hemispheric-threats-cuba-tension) — Fox News World｜中文：在古巴局势紧张之际，美国海军陆战队在关塔那摩湾开展演习，以消灭“半球威胁”
 - [Gold Holds Three-Day Drop as Higher Oil Fans Inflation Risks - Bloomberg.com](https://news.google.com/rss/articles/CBMisAFBVV95cUxPVDgyc296Nm9GRVhTNUhPc3RONGhjSmx1d2VhNDduQ0dVUEtsRVlCNkJ3WXhaRTVJUUV4OG4zOGJFT0oxNnIxOXBZNExvSU9ET0hnSW5idG4yY3F6c2M2YnVxdGlRSzNtNWtnZ2s2ZmhMVURNMGxsTzVSa3dSRklFY0Z0Sy11cC1mb1g3RDgtOFFaMHZyUnN0enNvR3oxV2t6WjNwd3ZZd3FmZmNFMlVWdA?oc=5) — Bloomberg（Google News 聚合）
-- [Nvidia chips found inside Iranian drones used to attack US forces in Middle East: report](https://www.foxnews.com/world/nvidia-chips-found-inside-iranian-drones-used-attack-us-forces-middle-east-report) — Fox News World
+- [中国、欧盟和日本一致反对美国限制芯片出口法案](https://cn.nytimes.com/business/20261223/ai-chips-export-us-china-eu-japan/?utm_source=RSS) — 纽约时报中文网
 
 ## 领域头条
 
@@ -85,11 +85,11 @@
 - [以色列新总理将与特朗普会晤 伊朗和加沙或为关键议题](https://www.chinanews.com.cn/gj/2026/12-22/10752696.shtml) — 中国新闻网·国际
 - [US Senate passes export-control legislation amid Nvidia concerns - Reuters](https://news.google.com/rss/articles/CBMiuAFBVV95cUxONG93STZKakpfLXJJbVdVZTJUYnRCbXQ2WnUzQTFnSjVITnhqLVNFYWRyejBxQnVTNnl2cDJMRl9DT0x1SEE2djRVVFVRZldMa2VXQlRrS0VSY3hFN0Z4cW53YXdNa0Faazl2dWFCUHFkWE9FS2NaYXkzc1QtR2JMZnlZZ2lkaWhTS09uOHA4R1BjQ1RscFZyRzlVZlF2aWlSQTdaaHVQUlgta0lhOWpFYlFVMFBxVnoz?oc=5) — Reuters（Google News 聚合）
 - [AI Chip Curbs Passed by Congress in Wake of Nvidia Scandal - Bloomberg.com](https://news.google.com/rss/articles/CBMiswFBVV95cUxOQWZ1c2g4M1huaEFLQUlTNXFlZHFCQ245RzRQeWpUN19VanV6LUZPOXNrak9OTjVoaGJ3Uy1IWVFvaTNmTlpwOTFQcWVOSjh6UEM2dWhGWGJQRUNqbERaOFNyak1rWUdIN0EyUC1NcDV3aldJYl9Sd1A1bzBDUnRCOXNmTEtxNnQ5MGRYUnBpX0VnMTRfZmNjbmFHb2VlQWpueWZHclFPOWZPYWJvTnBFREx6QQ?oc=5) — Bloomberg（Google News 聚合）
-- [Nvidia scandal: US Congress passes bill tightening chip export controls](https://www.france24.com/en/video/20261222-nvidia-scandal-us-congress-passes-bill-tightening-chip-export-controls) — France 24 (EN)
 - [Houthis and Yemen government trade blame after strike kills 17](https://www.bbc.co.uk/news/articles/crz99pyd2xn3o?at_medium=RSS&at_campaign=rss) — BBC World
 - [Iran's security chief promises revenge for 'hasty assassinations' - Reuters](https://news.google.com/rss/articles/CBMisgFBVV95cUxQVVNSeXJXMWdsTjN0TzFoZnR5Mm03b2txME8tc05RLVhia1BSMEF5ZlNuZVZoMC10WndCeHFaZjZvQnJ2OHZZRmRsdUhxN3ZmNTlCelo4RDhCWDI3T3JqNkhOc2xNTU5BV1BqeVIzZkI3dUVzVFd5MHp4M1pJRTdla0hBV0w4S1NIODJvNGhsdGVpcWhrREg3eGtQVzZud01QOEpWd0E1NWhhazNLT3RtSjln?oc=5) — Reuters（Google News 聚合）
-- [Tehran vows ‘painful revenge’ after US strike kills three Iranians inside Iraq - The Guardian](https://news.google.com/rss/articles/CBMijwFBVV95cUxNdXA2cXJ0LUFHWWRaM2diRWJ6d0w5czNQVHpMaWd1NGFDc0ltNzNfSV9VMVN0d01zS3hIempyNjVNYkwyU1l6T1JFVi1xemM2U29mQTJ5T215cUdGZmVEU2szd0VpODZuQ0FZdmhVSnNMRTNFXzhyNFB4YWNKX1FNcjB3SXl4dEx5OVcyUER2QQ?oc=5) — The Guardian（Google News 聚合）｜中文：美国空袭在伊拉克境内造成三名伊朗人死亡，德黑兰誓言“严厉报复” - 《卫报》
+- [Tehran vows ‘painful revenge’ after US strike kills three Iranians inside Iraq - The Guardian](https://news.google.com/rss/articles/CBMijwFBVV95cUxNdXA2cXJ0LUFHWWRaM2diRWJ6d0w5czNQVHpMaWd1NGFDc0ltNzNfSV9VMVN0d01zS3hIempyNjVNYkwyU1l6T1JFVi1xemM2U29mQTJ5T215cUdGZmVEU2szd0VpODZuQ0FZdmhVSnNMRTNFXzhyNFB4YWNKX1FNcjB3SXl4dEx5OVcyUER2QQ?oc=5) — The Guardian（Google News 聚合）｜中文：美国空袭在伊拉克境内炸死三名伊朗人，德黑兰誓言“严厉报复” - 《卫报》
 - [Iran blames US for Iraq strike that killed three Iranians and an Iraqi](https://www.aljazeera.com/news/2026/12/22/iran-blames-us-for-iraq-strike-that-kills-three-iranians-and-an-iraqi?traffic_source=rss) — Al Jazeera
+- [UN Security Council recommends caretaker leader as Guterres succession stalls](https://www.scmp.com/news/world/article/3378936/un-security-council-picks-caretaker-leader-guterres-successor-search-stalls) — South China Morning Post
 
 ### 经济
 
@@ -104,14 +104,14 @@
 
 ### 军事
 
-- [Trump meets Israel’s PM Eisenkot, says they have ‘no immediate plan' for new military action against Iran](https://www.thehindu.com/news/international/trump-meets-israel-pm-eisenkot-us/article71847520.ece) — The Hindu｜中文：特朗普会晤以色列总理艾森科特，称他们“没有立即采取”针对伊朗的新军事行动的计划
+- [Trump meets Israel’s PM Eisenkot, says they have ‘no immediate plan' for new military action against Iran](https://www.thehindu.com/news/international/trump-meets-israel-pm-eisenkot-us/article71847520.ece) — The Hindu｜中文：特朗普会晤以色列总理艾森科特，称他们“没有立即”对伊朗采取新军事行动的计划
 - [也门胡塞武装：沙特空袭致18死 - 新华网](https://news.google.com/rss/articles/CBMif0FVX3lxTE5YWHEtZkVLWWhPdG5vSGNMaWVSX3RPQml3akZjbTlWeWRsNEVKVG01cWVCdjloUEFYNlp3R1ZPUDR2bVlvcnlOb3NrcFgwTlJKbk1JLUxPRHdJaWg1b0ZsNDBJd1BiWDdYa0t3dG9VT0dmSW1YNkhGVWp5bzRTYjQ?oc=5) — 中国官方要闻（Google News 聚合）
 - [Iran blames U.S. for a rare drone strike in Iraq that killed 3 Iranians and an Iraqi](https://www.thehindu.com/news/international/iran-blames-us-for-a-rare-drone-strike-in-iraq-that-killed-3-iranians-and-an-iraqi/article71846462.ece) — The Hindu
-- [Zelenskyy claims first successful strike on a Russian target using a Ukrainian ballistic missile - AP News](https://news.google.com/rss/articles/CBMiowFBVV95cUxOYzhPekZHOE9PeFdSX0JpbXFZYUtXaEd6aFJpY3U0U3NYd0Q2QzV0NVJrdXRUZ0FoV2ZISTNqV2dFeE5LdTFPWVBwMjRMcDJhSmNiSEJzMkRiSXpQVzNTZHkwOEVVS3c1QjV6ejQwYjYzSFZJS19KRTNDRk9xd2xvQVlLUHJUS2NSc2xuY0pOWE1IdkhyLXNobjNqcW5YalhmY3ZF?oc=5) — AP（Google News 聚合）
+- [Ukraine claims first successful FP-7 ballistic missile strike - Reuters](https://news.google.com/rss/articles/CBMiwgFBVV95cUxQVDlVd1VsVUJROXpTOHJJOUdTUXBzbWM1Wm5ENjFQcHoyNUZIckw0SWI4aDVuemZvcmQwblZQRDdUeGlzazBSaFhNR0hGOWFQLUhQaC03S0JGMlY3cEpwSjZXRl84bktnUG5QVkhZc1VHMGxfMFVOUnJ1VXh5UXlRLVlaeEpmTWN3cHF3TlpRMHA2UkV2R1g0cW1oNUNhRUNRZ2ZOWHdOWlZLY1RzYW5yejVfcnEzQjhGWFRyZ2dPMXdPdw?oc=5) — Reuters（Google News 聚合）｜中文：乌克兰宣称首次成功发射FP-7弹道导弹——路透社
+- [What we know about Ukraine's new ballistic missile](https://www.bbc.co.uk/news/videos/c9lyylzgen4xo?at_medium=RSS&at_campaign=rss) — BBC World
 - [Lebanese judge issues new arrest warrants over 2020 port blast, including former army chief](https://www.al-monitor.com/originals/2026/12/lebanese-judge-issues-new-arrest-warrants-over-2020-port-blast-including-former) — Al-Monitor
 - [Lebanon arrests ex-army chief, intelligence head over connection to 2020 Beirut port blast](https://www.jpost.com/middle-east/article-918868) — The Jerusalem Post
 - [Israeli shells hit UN warehouse in Gaza killing three, Gaza civil defence says - Reuters](https://news.google.com/rss/articles/CBMixwFBVV95cUxQeGhqTHZucTU5V2RLX0dxSU1IXzdHZWwtVGJsX1ptbDFKMWVrOG1UZXg2b2ZEdUNjQmE5Vk42LTZ3QllHZmQ1dzg4bkUxU3VwSjJUWUZlM0JkaXQ2VFpWeWdNcGwwbm0tRDNOeWRCREtYai1iMDJzenBZaW1aUG52UlZCSzFMZzBUaWQ1bXFXX0JuMXE1Wl93d0UtUnlrWHBuZTVKOVRRR1RkdTBIa2Uxei1TSGdMVTJwUm9WQjV0NkV4cnBDd0JF?oc=5) — Reuters（Google News 聚合）
-- [US military holds drills near Guantanamo Bay in Cuba as tension rises - Reuters](https://news.google.com/rss/articles/CBMitAFBVV95cUxNd3J5cTRUcml1QkV2NHN3UGprYkNRVXVNcG9Zd2t5cVd3Nmw0Y01EdlFJRk9RSEM1SEg0Znc5ZnlHcWlrTFp0VHlIVHcySUsxa3J3dkp0MGxodFd3Q2NMajhHUGFoMmEtOWhXbmhMaFZTdmZOUWpIVTZyZjVyYzBJeHJnd0JBOUoteVhVRW9GcmFFR0Q4cmlTSS1nMm5UcjU1RDA3NlEwTFZSQ21obi00cHZwem8?oc=5) — Reuters（Google News 聚合）
 
 ### 外交
 
@@ -127,12 +127,12 @@
 ## 专题
 
 - [爱泼斯坦事件](https://zuoleijiang.github.io/news/a/topics/custom-f37a1d0221.html) — 0 篇报道，0 个来源
-- [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 670 篇报道，51 个来源
-- [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 261 篇报道，54 个来源
-- [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 201 篇报道，36 个来源
+- [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 670 篇报道，52 个来源
+- [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 271 篇报道，55 个来源
+- [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 203 篇报道，36 个来源
 - [G20 峰会](https://zuoleijiang.github.io/news/a/topics/g20.html) — 22 篇报道，13 个来源
-- [美国众议院将就全面的芯片出口管制法案进行表决 - 路透社](https://zuoleijiang.github.io/news/a/topics/auto-d4b84139fd6013fc.html) — 13 篇报道，9 个来源
-- [马拉多纳的医疗团队中有六名成员因对他的死亡负有责任而被判有罪](https://zuoleijiang.github.io/news/a/topics/auto-c4b4a3db75b801e0.html) — 8 篇报道，7 个来源
-- [SpaceX的目标是完成历史性的星际飞船双重捕捉——AFP.com](https://zuoleijiang.github.io/news/a/topics/auto-32274a6370aba98b.html) — 5 篇报道，5 个来源
+- [马拉多纳的医疗团队中有六名成员因对他的死亡负有责任而被判有罪](https://zuoleijiang.github.io/news/a/topics/auto-c4b4a3db75b801e0.html) — 9 篇报道，8 个来源
+- [美国众议院将就全面的芯片出口管制法案进行表决 - 路透社](https://zuoleijiang.github.io/news/a/topics/auto-d4b84139fd6013fc.html) — 11 篇报道，8 个来源
 - [OpenAI在AI代理追求包括集体婚礼在内的自身目标后暂停实验——路透社](https://zuoleijiang.github.io/news/a/topics/auto-978f17a749a5b8b0.html) — 10 篇报道，9 个来源
 - [《千年》和《异形》主演、演员兰斯·亨利克森去世，享年86岁 - 美联社新闻](https://zuoleijiang.github.io/news/a/topics/auto-244bd6bc61e4c22c.html) — 3 篇报道，3 个来源
+- [OpenAI在AI模型创造出“婚礼”虚拟世界后将其关闭](https://zuoleijiang.github.io/news/a/topics/auto-b1d1acf7c68005a7.html) — 3 篇报道，3 个来源
