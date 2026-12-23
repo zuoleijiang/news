@@ -1264,6 +1264,12 @@ def _hot_map_svg(events: list[dict], base: str = "world.svg", events_prefix: str
         'if(!item.events.length){var e=document.createElement("div");e.className="stats";e.textContent="暂无事件";panel.appendChild(e);}'
         'item.events.forEach(function(ev){var a=document.createElement("a");a.className="ev-link";'
         'a.href=prefix+ev.id+".html";a.textContent=ev.title;panel.appendChild(a);'
+        'if(!/[\u4e00-\u9fff]/.test(ev.title||"")){'
+        'var z=window.EWTr&&window.EWTr.cached(ev.title);'
+        'var row=document.createElement("div");row.className="gtr-row";'
+        'var box=document.createElement("div");box.className="gtr";box.setAttribute("data-source-title",ev.title);box.textContent=z?("中文："+z):"中文翻译暂缺，请点击点击翻译";'
+        'var tb=document.createElement("button");tb.type="button";tb.className="tr-btn gtr-btn";tb.setAttribute("data-global-translate","");tb.textContent="点击翻译";'
+        'row.appendChild(box);row.appendChild(tb);panel.appendChild(row);}'
         'var m=document.createElement("div");m.className="stats";m.textContent=ev.n_sources+" 个出版方 · 热度 "+ev.heat;panel.appendChild(m);});'
         'document.querySelectorAll(".region-btn").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-country")===code);});}'
         'document.querySelectorAll(".hot-country").forEach(function(g){g.addEventListener("click",function(){show(g.getAttribute("data-country"));});'
@@ -1841,17 +1847,23 @@ if(pane)pane.classList.add('active');});});
 (function(){
   function titleOf(btn){var row=btn.closest('.gtr-row');var el=row&&row.querySelector('.gtr');return (el&&el.getAttribute('data-source-title'))||'';}
   function apply(btn,z){var row=btn.closest('.gtr-row');var el=row&&row.querySelector('.gtr');if(el){el.textContent='中文：'+z;el.classList.remove('gtr-pending');}}
-  document.querySelectorAll('[data-global-translate]').forEach(function(btn){
-    var text=titleOf(btn); if(!text)return;
-    var z=window.EWTr&&window.EWTr.cached(text); if(z) apply(btn,z);
-    btn.addEventListener('click',function(){
-      if(btn.dataset.loading==='1')return;
-      if(!window.EWTr){ btn.textContent='翻译服务不可用'; return; }
-      btn.dataset.loading='1'; btn.disabled=true; btn.textContent='翻译中...';
-      window.EWTr.translate(text).then(function(z){ apply(btn,z); btn.dataset.loading=''; btn.disabled=false; btn.textContent='点击翻译'; })
-        .catch(function(){ btn.dataset.loading=''; btn.disabled=false; btn.textContent='翻译失败，重试'; });
+  function initCachedButtons(){
+    document.querySelectorAll('[data-global-translate]').forEach(function(btn){
+      var text=titleOf(btn); if(!text)return;
+      var z=window.EWTr&&window.EWTr.cached(text); if(z) apply(btn,z);
     });
+  }
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest&&e.target.closest('[data-global-translate]'); if(!btn)return;
+    var text=titleOf(btn); if(!text)return;
+    var cached=window.EWTr&&window.EWTr.cached(text); if(cached){ apply(btn,cached); return; }
+    if(btn.dataset.loading==='1')return;
+    if(!window.EWTr){ btn.textContent='翻译服务不可用'; return; }
+    btn.dataset.loading='1'; btn.disabled=true; btn.textContent='翻译中...';
+    window.EWTr.translate(text).then(function(z){ apply(btn,z); btn.dataset.loading=''; btn.disabled=false; btn.textContent='点击翻译'; })
+      .catch(function(){ btn.dataset.loading=''; btn.disabled=false; btn.textContent='翻译失败，重试'; });
   });
+  initCachedButtons();
 })();
 </script>""")
     parts.append('<footer>项目 A · 事件观察台：广度=出版方去重×权重×48h衰减；讨论=社区帖 points+评论（独立于媒体，不进事实层）。领域由关键词分类。</footer>')
