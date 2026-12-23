@@ -28,6 +28,11 @@ def _hit(text: str, words: list[str]) -> bool:
         if re.search(r"[a-z0-9]", wl):
             if re.search(r"(?<![a-z0-9])" + re.escape(wl) + r"(?![a-z0-9])", low):
                 return True
+        elif re.search(r"[\u0400-\u04ff]", wl) and " " not in wl and "-" not in wl:
+            # 俄语等西里尔词干只要求“词首匹配”，避免短词干命中单词中间：
+            # 例如 газ（天然气）不应命中 магазины（商店）。
+            if re.search(r"(?<!\w)" + re.escape(wl), low):
+                return True
         elif wl in low:
             return True
     return False

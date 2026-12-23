@@ -72,12 +72,9 @@ allowed_sources:
   - wsj_world
   - fox_world
 
-# 信息源单一或受限的区域：放宽“必须命中硬新闻关键词”，但仍排除体育/娱乐等软内容。
-limited_regions:
-  - africa
-  - latam
-  - south_asia
-  - russia_cis
+# 各区域统一要求命中硬新闻关键词。此前对信息源较少区域放宽，
+# 会让消费维权、地方供暖、生活常识等小稿进入“全球头条”；当前数据量下不再需要该放宽。
+limited_regions: []
 
 official_allowed_sections:
   - 时政
@@ -348,6 +345,11 @@ soft_keywords:
   - 博物館
   - 展示
   - 文化
+  - uefa
+  - fifa
+  - deportistas
+  - どう防ぐ
+  - 知っておきたい
 
 hard_keywords:
   - election
