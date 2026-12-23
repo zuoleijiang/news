@@ -1893,3 +1893,7 @@
 [2026-12-23 00:30:08] lilab push-only: False
 [2026-12-23 00:30:09] feishu[zhang-stable] push ok
 [2026-12-23 00:30:09] zhang push-only: True
+[2026-12-23 06:23:46] lilab stable feishu skipped: no direct ribosome articles
+[2026-12-23 06:23:46] lilab push-only: False
+[2026-12-23 06:23:46] feishu zhang_daily skipped: already pushed today
+[2026-12-23 06:23:46] zhang push-only: False
