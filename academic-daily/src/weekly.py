@@ -1,4 +1,4 @@
-"""项目 B · 科研周报：各主要领域每周 1–3 条大事件。
+"""项目 B · 科研日报：各主要领域近7天大事新闻。
 
 用法：python -m src.weekly [--days 7]
 输出：data/out/weekly.html
@@ -34,7 +34,7 @@ _LLM_DISABLED = False
 MAX_LLM_FAILS = 2
 
 HTML_HEAD = """<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>科研周报</title><style>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>科研日报</title><style>
 :root{--ink:#1e293b;--muted:#64748b;--line:#e2e8f0;--accent:#0f766e}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:var(--toc-h,72px)}
@@ -492,8 +492,9 @@ def _load_domestic_pool(since_dt, until_dt):
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="科研周报：各领域 1–3 条本周大事件")
+    ap = argparse.ArgumentParser(description="科研日报：各领域近7天大事新闻")
     ap.add_argument("--days", type=int, default=7)
+    ap.add_argument("--daily", action="store_true", help="每日滚动版：最近7天（含今天）")
     ap.add_argument("--llm", action="store_true", help="手动启用 LLM 选文/摘要（默认纯规则，不调用 API）")
     ap.add_argument("--no-llm", action="store_true", help="兼容参数：同时强制关闭 LLM")
     ap.add_argument("--no-push", action="store_true")
@@ -505,11 +506,18 @@ def main(argv=None) -> int:
     # 固定周周期：上一个完整自然周（周一 00:00 至周日 23:59，北京时间）
     cn_tz = ZoneInfo("Asia/Shanghai")
     today_cn = now_cn().date()
-    monday_this = today_cn - timedelta(days=today_cn.weekday())
-    week_start = monday_this - timedelta(days=7)
-    week_end = monday_this - timedelta(days=1)
-    since_dt = datetime.combine(week_start, datetime.min.time(), tzinfo=cn_tz).astimezone(timezone.utc)
-    until_dt = datetime.combine(week_end, datetime.max.time(), tzinfo=cn_tz).astimezone(timezone.utc)
+    if args.daily:
+        week_start = today_cn - timedelta(days=6)
+        week_end = today_cn
+        since_dt = datetime.combine(week_start, datetime.min.time(), tzinfo=cn_tz).astimezone(timezone.utc)
+        until_dt = now_cn().astimezone(timezone.utc)
+    else:
+        # 兼容旧周报模式：上一个完整自然周（周一 00:00 至周日 23:59，北京时间）
+        monday_this = today_cn - timedelta(days=today_cn.weekday())
+        week_start = monday_this - timedelta(days=7)
+        week_end = monday_this - timedelta(days=1)
+        since_dt = datetime.combine(week_start, datetime.min.time(), tzinfo=cn_tz).astimezone(timezone.utc)
+        until_dt = datetime.combine(week_end, datetime.max.time(), tzinfo=cn_tz).astimezone(timezone.utc)
     start = week_start.strftime("%Y-%m-%d")
     end = week_end.strftime("%Y-%m-%d")
 
@@ -521,7 +529,7 @@ def main(argv=None) -> int:
         if _f.get("id") == "domestic":
             _f["name"] = "国内新闻补充"
     cand_n = int(wcfg.get("candidate_per_field", 15))
-    items = fetch_all(args.days, since_dt=since_dt, until_dt=until_dt)
+    items = fetch_all(max(args.days, 8) if args.daily else args.days, since_dt=since_dt, until_dt=until_dt)
     items = uniq_by_key(items)
     # 合并每日快照池中的国内候选，避免 RSS 保留时间短导致上一周国内栏目为空
     seen_keys = {x["_key"] for x in items}
@@ -634,8 +642,8 @@ def main(argv=None) -> int:
     _translate_results(results)
 
     parts = [HTML_HEAD,
-             f'<header class="hero" id="top"><a class="hub-link" href="index.html">← 返回统一入口</a><h1>科研周报 · 本周大事新闻</h1>'
-             f'<div class="sub">{start} ~ {end} · 各主要领域本周大事新闻 · 每领域 5–10 条</div>'
+             f'<header class="hero" id="top"><a class="hub-link" href="index.html">← 返回统一入口</a><h1>科研日报 · 近7天大事新闻</h1>'
+             f'<div class="sub">{start} ~ {end} · 各主要领域近7天大事新闻 · 每领域 5–10 条</div>'
              f'<div class="stats">共 {len(results)} 个栏目 · {sum(len(r["chosen"]) for r in results)} 条 · 点击领域标签切换，不在同一页平铺</div></header>']
     present = {r["field"].get("id"): r for r in results}
     active_groups = []
@@ -677,7 +685,7 @@ def main(argv=None) -> int:
                          + f'<div class="meta">{_clean(it.get("source"), 40)} · {it.get("published_iso", "")[:10]}</div>'
                          '</div>')
         parts.append('</section>')
-    parts.append(f'<footer>科研周报（项目 B 扩展）· 生成时间 {now_cn().strftime("%Y-%m-%d %H:%M")}（北京时间） · '
+    parts.append(f'<footer>科研日报（项目 B 扩展）· 生成时间 {now_cn().strftime("%Y-%m-%d %H:%M")}（北京时间） · '
                  f'候选 {len(items)} 条 · 各领域 5–10 条（候选不足时按实际显示）</footer>')
     parts.append('<a class="to-top" id="to-top" href="#top" aria-label="返回顶部">↑ 顶部</a>')
     parts.append("""<script>

@@ -139,13 +139,12 @@ def publish_weekly() -> None:
     (ROOT / "b").mkdir(parents=True, exist_ok=True)
     (ROOT / "b" / "weekly.html").write_text(_footer_link(raw, "archive/weekly/index.html"), encoding="utf-8")
     today_cn = datetime.now(CN).date()
-    week_end = today_cn - timedelta(days=today_cn.weekday()) - timedelta(days=1)
-    day = week_end.strftime("%Y-%m-%d")
+    day = today_cn.strftime("%Y-%m-%d")
     arch_dir = ROOT / "b" / "archive" / "weekly"
     arch_dir.mkdir(parents=True, exist_ok=True)
-    arch_weekly = raw.replace('href="index.html"', 'href="../../index.html"')
-    (arch_dir / f"weekly-{day}.html").write_text(_footer_link(arch_weekly, "index.html"), encoding="utf-8")
-    print("B weekly published + archive", day)
+    arch_daily = raw.replace('href="index.html"', 'href="../../index.html"')
+    (arch_dir / f"daily-{day}.html").write_text(_footer_link(arch_daily, "index.html"), encoding="utf-8")
+    print("B research daily published + archive", day)
 
 
 def _collect_archives() -> dict:
@@ -160,8 +159,9 @@ def _collect_archives() -> dict:
         if b_dir.exists() else set()
     weekly = []
     if w_dir.exists():
-        for p in sorted(w_dir.glob("weekly-????-??-??.html")):
-            pub = p.name[len("weekly-"):-len(".html")]
+        old = list(w_dir.glob("weekly-????-??-??.html")) + list(w_dir.glob("daily-????-??-??.html"))
+        for p in sorted(set(old), key=lambda x: x.name):
+            pub = p.name.split("-", 1)[1][:-5] if "-" in p.name else p.stem
             weekly.append({"pub": pub, "file": p.name, "period": _weekly_period(p) or pub})
     weekly.sort(key=lambda x: x["pub"], reverse=True)
     return {"a_days": a_days, "b_days": b_days, "z_days": z_days, "b_stats": b_stats, "weekly": weekly}
@@ -214,7 +214,7 @@ def _build_b_project_archives(b_days: set, z_days: set, weekly: list) -> None:
                 f'<div class="sub">{note} · <a href="../../index.html">← 返回统一入口</a> · '
                 f'<a href="{home_href}">← 返回最新日报</a></div></header>'
                 f'<section><h2>日报归档</h2><ul>{daily_li}</ul></section>'
-                f'<section><h2>科研周报归档</h2><ul>{weekly_li}</ul></section>')
+                f'<section><h2>科研日报归档</h2><ul>{weekly_li}</ul></section>')
         (d / "index.html").write_text(_archive_shell(f"{title} · 归档", body), encoding="utf-8")
 
     lilab_links = [f'<li><a href="../daily/{d}.html">Lilab学术日报 · {d}</a></li>'
@@ -237,7 +237,7 @@ def build_archive_index() -> None:
 <a class="card" href="a/archive/index.html"><h2>事件观察台</h2><div class="cm">每日热点 / 关注事件 / AI 分析<br>{len(a_days)} 天归档</div></a>
 </div>"""
     main_body = f"""<header><h1>事件观察台 · 历史归档</h1>
-<div class="sub">事件观察台独立归档；Lilab / ZhangLab 学术日报和科研周报的归档在各自项目入口内。</div>
+<div class="sub">事件观察台独立归档；Lilab / ZhangLab 学术日报和科研日报的归档在各自项目入口内。</div>
 <div class="nav"><a href="a/index.html">事件观察台</a></div></header>
 {cards}"""
     (ROOT / "archive.html").write_text(
@@ -311,7 +311,7 @@ def build_archive_index() -> None:
 
     build_project("事件观察台", ROOT / "a" / "archive", a_days, "a",
                   "../index.html", "../../archive.html")
-    build_project("科研周报", ROOT / "b" / "archive" / "weekly", {w["pub"] for w in weekly}, "weekly",
+    build_project("科研日报", ROOT / "b" / "archive" / "weekly", {w["pub"] for w in weekly}, "weekly",
                   "../../weekly.html", "../../index.html", weekly_items=weekly)
     _build_b_project_archives(b_days, data["z_days"], weekly)
     print(f"archive trees: A={len(a_days)} B={len(b_days)} W={len(weekly)}")
@@ -330,9 +330,9 @@ def _weekly_period(path: Path) -> str:
 
 
 def build_b_hub() -> None:
-    """统一入口：Lilab / ZhangLab 学术日报与科研周报。"""
+    """统一入口：Lilab / ZhangLab 学术日报与科研日报。"""
     html = """<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>统一入口 · Lilab学术日报 / ZhangLab学术日报 / 科研周报</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>统一入口 · Lilab学术日报 / ZhangLab学术日报 / 科研日报</title>
 <style>
 :root{--ink:#1e293b;--muted:#64748b;--line:#e2e8f0;--accent:#0f766e}
 *{box-sizing:border-box}
@@ -348,13 +348,13 @@ h1{font-size:24px;margin:0 0 6px}
 footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:22px}
 footer a{color:var(--muted)}
 </style></head><body>
-<header><h1>统一入口</h1><div class="sub">Lilab学术日报 / ZhangLab学术日报 · 科研周报</div></header>
+<header><h1>统一入口</h1><div class="sub">Lilab学术日报 / ZhangLab学术日报 · 科研日报</div></header>
 <main class="cards">
 <a class="card" href="latest.html"><h2>Lilab学术日报</h2><p>已发表论文 · 预印本 · 科研新闻 · 撤稿与科研诚信；科研新闻与 ZhangLab 共用</p></a>
 <a class="card" href="celegans.html"><h2>ZhangLab学术日报</h2><p>秀丽线虫 · 应激响应 · 翻译调控（C. elegans 重点）；科研新闻与 Lilab 共用</p></a>
-<a class="card" href="weekly.html"><h2>科研周报 · 大事新闻</h2><p>全领域重要大事 · 各领域点击切换 · 每领域 5–10 条</p></a>
+<a class="card" href="weekly.html"><h2>科研日报 · 大事新闻</h2><p>全领域重要大事 · 各领域点击切换 · 每领域 5–10 条</p></a>
 </main>
-<footer><a href="archive/lilab/index.html">Lilab学术日报归档</a> · <a href="archive/zhanglab/index.html">ZhangLab学术日报归档</a> · <a href="archive/weekly/index.html">科研周报归档</a></footer>
+<footer><a href="archive/lilab/index.html">Lilab学术日报归档</a> · <a href="archive/zhanglab/index.html">ZhangLab学术日报归档</a> · <a href="archive/weekly/index.html">科研日报归档</a></footer>
 </body></html>"""
     (ROOT / "b").mkdir(parents=True, exist_ok=True)
     (ROOT / "b" / "index.html").write_text(html, encoding="utf-8")
