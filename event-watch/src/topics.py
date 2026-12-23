@@ -22,17 +22,45 @@ def _topic_url(a: dict) -> str:
     return a.get("url") or ""
 
 
-def topic_catalog(conn) -> list[dict]:
+def disabled_topic_ids(conn) -> set[str]:
+    """已被管理员停用的专题 ID（配置、手动、自动专题通用）。"""
+    try:
+        return {str(r["topic_id"]) for r in conn.execute(
+            "SELECT topic_id FROM disabled_topics").fetchall()}
+    except Exception:  # noqa: BLE001
+        return set()
+
+
+def disabled_topic_records(conn) -> list[dict]:
+    """返回停用专题的展示信息，供主页“已停用专题”管理区恢复。"""
+    try:
+        rows = conn.execute(
+            "SELECT topic_id, name, source, disabled_at FROM disabled_topics "
+            "ORDER BY COALESCE(disabled_at,'') DESC, topic_id").fetchall()
+        return [dict(r) for r in rows]
+    except Exception:  # noqa: BLE001
+        return []
+
+
+def topic_catalog(conn, include_disabled: bool = False) -> list[dict]:
     """配置专题 + 手动创建专题 + 自动发现专题。"""
     cfg = load_yaml("topics.yml") or {}
+    hidden = set() if include_disabled else disabled_topic_ids(conn)
     out = []
     for tp in cfg.get("topics") or []:
+        if str(tp.get("id") or "") in hidden:
+            continue
         d = dict(tp)
         d.setdefault("source", "配置")
         out.append(d)
     try:
-        for r in conn.execute(
-                "SELECT id, name, terms FROM custom_topics WHERE active != 0 ORDER BY id").fetchall():
+        sql = "SELECT id, name, terms FROM custom_topics"
+        if not include_disabled:
+            sql += " WHERE active != 0"
+        sql += " ORDER BY id"
+        for r in conn.execute(sql).fetchall():
+            if r["id"] in hidden:
+                continue
             try:
                 terms = json.loads(r["terms"] or "[]")
             except Exception:  # noqa: BLE001
@@ -48,6 +76,8 @@ def topic_catalog(conn) -> list[dict]:
             rows_auto = conn.execute(
                 "SELECT id, name, anchors, terms FROM auto_topics ORDER BY id").fetchall()
         for r in rows_auto:
+            if r["id"] in hidden:
+                continue
             try:
                 anchors = json.loads(r["anchors"] or "[]")
                 terms = json.loads(r["terms"] or "[]")
@@ -62,6 +92,54 @@ def topic_catalog(conn) -> list[dict]:
     except Exception:  # noqa: BLE001
         pass
     return out
+
+
+def disable_topic(conn, topic_id: str) -> tuple[bool, str]:
+    """停用任意类型专题：配置、手动创建、自动发现。关注记录保留，恢复后自动回归。"""
+    tid = (topic_id or "").strip()
+    if not tid:
+        return False, "缺少专题 ID。"
+    existing = conn.execute(
+        "SELECT name FROM disabled_topics WHERE topic_id = ?", (tid,)).fetchone()
+    if existing:
+        return True, f"专题「{existing['name'] or tid}」已处于停用状态。"
+    tp = next((x for x in topic_catalog(conn, include_disabled=True)
+               if x.get("id") == tid), None)
+    if tp is None:
+        return False, "未找到对应专题。"
+    name = tp.get("name") or tid
+    source = tp.get("source") or "配置"
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    conn.execute(
+        """INSERT INTO disabled_topics(topic_id, name, source, disabled_at) VALUES(?,?,?,?)
+           ON CONFLICT(topic_id) DO UPDATE SET
+             name=excluded.name, source=excluded.source, disabled_at=excluded.disabled_at""",
+        (tid, name, source, now))
+    if source == "手动创建" or tid.startswith("custom-"):
+        conn.execute("UPDATE custom_topics SET active = 0 WHERE id = ?", (tid,))
+    conn.commit()
+    return True, f"已停用专题「{name}」（{source}）；可在主页“已停用专题”中恢复。"
+
+
+def restore_topic(conn, topic_id: str) -> tuple[bool, str]:
+    """恢复之前停用的专题（任意类型）。"""
+    tid = (topic_id or "").strip()
+    if not tid:
+        return False, "缺少专题 ID。"
+    row = conn.execute(
+        "SELECT name, source FROM disabled_topics WHERE topic_id = ?", (tid,)).fetchone()
+    if row is None:
+        crow = conn.execute(
+            "SELECT name FROM custom_topics WHERE id = ? AND active = 0", (tid,)).fetchone()
+        if not crow:
+            return False, "未找到已停用的专题。"
+        conn.execute("UPDATE custom_topics SET active = 1 WHERE id = ?", (tid,))
+        conn.commit()
+        return True, f"已恢复专题「{crow['name'] or tid}」。"
+    conn.execute("DELETE FROM disabled_topics WHERE topic_id = ?", (tid,))
+    conn.execute("UPDATE custom_topics SET active = 1 WHERE id = ?", (tid,))
+    conn.commit()
+    return True, f"已恢复专题「{row['name'] or tid}」。"
 
 
 def build_topics(conn, days: int = 2, limit: int = 10) -> list[dict]:
@@ -219,6 +297,8 @@ def suggest_topic_terms(conn, name: str, seed_terms: list[str] | None = None) ->
 
 def refresh_topic_data(conn, topic_id: str, days: int = 2) -> dict:
     """手动更新专题数据：抓取最新新闻、重建事件与自动专题，不改关注状态。"""
+    if topic_id in disabled_topic_ids(conn):
+        return {"ok": False, "error": "该专题已停用，请先在主页“已停用专题”中恢复展示后再更新。"}
     from .fetch import fetch_media
     from .run import persist
     from .cluster import build_events

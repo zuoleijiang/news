@@ -294,9 +294,22 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .legend-dot.ev-dot{background:#f97316}
 .legend-dot.media-dot{background:#2563eb}
 .legend-note{color:var(--meta)}
-.topic-manage{margin:0;font-size:12px}
-.topic-manage summary{font-size:12px;color:#64748b;padding:4px 0}
-.topic-actions .topic-manage{margin:0}
+.topic-group-title{display:flex;align-items:center;gap:8px;margin:16px 0 8px;font-size:14px;color:#334155;letter-spacing:0}
+.topic-group-title .stats{margin-top:0;font-weight:400}
+.topic-manage-bar{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;width:100%;margin-top:6px;padding-top:7px;border-top:1px dashed #e2e8f0}
+.topic-manage-label{font-size:12px;color:#475569;font-weight:700}
+.topic-op{display:inline-flex;align-items:center;justify-content:center;padding:3px 9px;border:1px solid #99f6e4;border-radius:7px;background:#fff;color:#0f766e;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;text-decoration:none}
+.topic-op:hover{background:#f0fdfa;border-color:#0f766e}
+.topic-op[disabled]{opacity:.55;cursor:wait}
+.topic-op.danger{color:#b91c1c;border-color:#fecaca}
+.topic-op.danger:hover{background:#fef2f2;border-color:#b91c1c}
+.topic-manage-bar .follow-fallback{margin-left:0;font-size:11.5px}
+.topic-disabled-panel{margin:14px 0 4px;padding:10px 12px;border:1px dashed #cbd5e1;border-radius:10px;background:#f8fafc}
+.topic-disabled-panel h3{margin:0 0 4px;font-size:13px;color:#334155;letter-spacing:0}
+.topic-disabled-list{display:grid;gap:7px;margin-top:8px}
+.topic-disabled-item{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding-top:7px;border-top:1px dashed #e2e8f0;font-size:13px}
+.topic-disabled-item:first-child{padding-top:0;border-top:0}
+.topic-disabled-item .t{font-weight:600;color:#334155}
 @media (max-width:700px){
   .global-map .map-side{max-height:260px;overflow:auto}
 }
@@ -616,30 +629,24 @@ def _topic_follow_controls(tp: dict) -> str:
     return state + btn + fallback
 
 
-def _topic_update_controls(tp: dict) -> str:
+def _topic_manage_controls(tp: dict) -> str:
     tid = tp.get("id")
     if not tid:
         return ""
-    url = _github_action_url("update-topic", tid)
-    btn = (
-        f'<button class="follow-btn ghost update-btn" style="padding:2px 10px;font-size:12px" '
-        f'data-action="update-topic" data-id="{esc(tid)}">更新专题</button>')
-    fallback = (f' <a class="follow-fallback" href="{esc(url)}" target="_blank" rel="noopener">'
-                f'无需 Token：GitHub 提交</a>' if url else "")
-    return btn + fallback
-
-
-def _topic_manage_controls(tp: dict) -> str:
-    if tp.get("source") != "手动创建" or not tp.get("id"):
-        return ""
-    tid = tp.get("id")
-    url = _github_action_url("topic-remove", tid)
-    fallback = (f' <a class="follow-fallback" href="{esc(url)}" target="_blank" rel="noopener">'
-                f'无需 Token：GitHub 提交</a>' if url else "")
+    update_url = _github_action_url("update-topic", tid)
+    remove_url = _github_action_url("topic-remove", tid)
+    update_fb = (f'<a class="follow-fallback" href="{esc(update_url)}" target="_blank" rel="noopener" '
+                 f'title="无需页面 Token：通过 GitHub Issue 提交更新">无需 Token 更新</a>'
+                 if update_url else "")
+    remove_fb = (f'<a class="follow-fallback" href="{esc(remove_url)}" target="_blank" rel="noopener" '
+                 f'title="无需页面 Token：通过 GitHub Issue 提交停用">无需 Token 停用</a>'
+                 if remove_url else "")
     return (
-        '<details class="topic-manage"><summary>专题管理</summary>'
-        f'<button class="follow-btn ghost" style="padding:2px 10px;font-size:12px" '
-        f'data-action="topic-remove" data-id="{esc(tid)}">停用专题</button>{fallback}</details>')
+        '<div class="topic-manage-bar"><span class="topic-manage-label">专题管理</span>'
+        f'<button type="button" class="topic-op" data-action="update-topic" data-id="{esc(tid)}">更新专题</button>'
+        f'{update_fb}'
+        f'<button type="button" class="topic-op danger" data-action="topic-remove" data-id="{esc(tid)}">停用专题</button>'
+        f'{remove_fb}</div>')
 
 
 def _action_ui_script() -> str:
@@ -743,7 +750,7 @@ def _action_ui_script() -> str:
     var orig = {{action: action, text: btn.textContent, cls: btn.className}};
     busy = true;
     btn.disabled = true;
-    var pendingMsg = {{'follow':'正在提交关注…','unfollow':'正在提交取消关注…','follow-topic':'正在提交关注专题…','unfollow-topic':'正在提交取消关注专题…','topic-add':'正在创建专题…','topic-remove':'正在停用专题…','refresh':'正在提交事件更新…','update-event':'正在更新事件…','update-topic':'正在更新专题…'}}[action] || '正在提交…';
+    var pendingMsg = {{'follow':'正在提交关注…','unfollow':'正在提交取消关注…','follow-topic':'正在提交关注专题…','unfollow-topic':'正在提交取消关注专题…','topic-add':'正在创建专题…','topic-remove':'正在停用专题…','topic-restore':'正在恢复专题…','refresh':'正在提交事件更新…','update-event':'正在更新事件…','update-topic':'正在更新专题…'}}[action] || '正在提交…';
     // 先给即时的关注状态反馈；若云端提交失败，catch 中回滚。
     if (action === 'follow-topic') {{
       btn.dataset.action = 'unfollow-topic'; btn.textContent = '取消关注专题'; btn.className = 'follow-btn ghost topic-follow-btn';
@@ -758,6 +765,7 @@ def _action_ui_script() -> str:
       else if (action === 'update-event') btn.textContent = '事件更新中…';
       else if (action === 'update-topic') btn.textContent = '专题更新中…';
       else if (action === 'topic-remove') btn.textContent = '停用中…';
+      else if (action === 'topic-restore') btn.textContent = '恢复中…';
       status(pendingMsg);
     }}
     try {{
@@ -792,6 +800,7 @@ def _action_ui_script() -> str:
         else if (action === 'update-event') btn.textContent = '已更新（刷新查看）';
         else if (action === 'update-topic') btn.textContent = '已更新（刷新查看）';
         else if (action === 'topic-remove') btn.textContent = '已停用（刷新查看）';
+        else if (action === 'topic-restore') btn.textContent = '已恢复（刷新查看）';
         else if (action === 'topic-add') btn.textContent = '已提交创建';
       }}
     }} catch(e) {{
@@ -820,7 +829,7 @@ def _action_ui_script() -> str:
     var p = readPending();
     if (p && p.num && (Date.now() - (p.ts || 0)) < 600000) {{
       var a = String(p.key || '').split('|')[0];
-      var names = {{'follow':'关注事件','unfollow':'取消关注事件','follow-topic':'关注专题','unfollow-topic':'取消关注专题','update-event':'更新事件','update-topic':'更新专题','refresh':'更新事件','topic-add':'创建专题','topic-remove':'停用专题'}};
+      var names = {{'follow':'关注事件','unfollow':'取消关注事件','follow-topic':'关注专题','unfollow-topic':'取消关注专题','update-event':'更新事件','update-topic':'更新专题','refresh':'更新事件','topic-add':'创建专题','topic-remove':'停用专题','topic-restore':'恢复专题'}};
       status('云端处理中：' + (names[a] || '关注操作') + '（issue #' + p.num + '）…完成后刷新查看', '#b45309');
     }}
   }})();
@@ -1577,17 +1586,14 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
     manual_topics = [t for t in topics if t.get("source") != "自动发现"]
     auto_topics = [t for t in topics if t.get("source") == "自动发现"]
     parts.append('<div class="section-head"><h2 id="topics">专题</h2>'
-                 '<span class="sub">手动与自动专题分开查看</span></div>')
-    parts.append(
-        '<div class="topic-tabs" id="topic-tabs">'
-        f'<button type="button" class="topic-tab active" data-topic-tab="manual">手动专题 <span>{len(manual_topics)}</span></button>'
-        f'<button type="button" class="topic-tab" data-topic-tab="auto">自动发现 <span>{len(auto_topics)}</span></button>'
-        '</div>')
-    parts.append('<div class="topic-pane active" data-topic-pane="manual">')
+                 '<span class="sub">全部专题直接展示；每张卡片均可关注、更新或停用</span></div>')
+
+    parts.append(f'<h3 class="topic-group-title" id="manual-topics">手动与配置专题 '
+                 f'<span class="stats">{len(manual_topics)} 个</span></h3>')
     if manual_topics:
         parts.append('<div class="topic-grid">' + "".join(topic_card(tp) for tp in manual_topics) + '</div>')
     else:
-        parts.append('<div class="empty">暂无手动专题。</div>')
+        parts.append('<div class="empty">暂无手动或配置专题。</div>')
     parts.append(
         '<details style="margin:12px 0"><summary>＋ 创建手动专题</summary>'
         '<div style="margin-top:8px">'
@@ -1598,24 +1604,54 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
         '<button class="follow-btn" data-action="topic-add">提交创建专题</button>'
         '<span class="follow-note">可只填专题名称，关键词留空会自动生成候选；创建后可像其他专题一样关注/取消关注</span>'
         '</div></details>')
-    parts.append('</div>')
-    parts.append('<div class="topic-pane" data-topic-pane="auto">')
+
+    parts.append(f'<h3 class="topic-group-title" id="auto-topics">自动发现专题 '
+                 f'<span class="stats">{len(auto_topics)} 个</span></h3>')
     if auto_topics:
         parts.append('<div class="topic-grid">' + "".join(topic_card(tp) for tp in auto_topics) + '</div>')
     else:
         parts.append('<div class="empty">暂无自动发现专题。</div>')
     parts.append('<div class="stats" style="margin-top:10px">自动专题由近期高频实体生成，仅作候选；'
-                 '名称为规则或已缓存的 LLM 辅助结果，不代表已确认事实。</div>')
-    parts.append('</div>')
+                 '名称为规则或已缓存的 LLM 辅助结果，不代表已确认事实。停用后原关注状态保留，可在下方恢复。</div>')
+
+    # 统一专题管理：任意类型专题（配置 / 手动创建 / 自动发现）停用后都在主页保留恢复入口。
+    from .common import db as _follow_db
+    from .topics import disabled_topic_ids as _disabled_topic_ids, disabled_topic_records
+    try:
+        _disabled_ids = _disabled_topic_ids(_follow_db())
+        _disabled_topics = disabled_topic_records(_follow_db())
+    except Exception:  # noqa: BLE001
+        _disabled_ids, _disabled_topics = set(), []
+    if _disabled_topics:
+        parts.append('<div class="topic-disabled-panel" id="disabled-topics">'
+                     f'<h3>已停用专题 <span class="stats">{len(_disabled_topics)} 个</span></h3>'
+                     '<div class="stats">停用后不在专题列表与关注专题中展示；点“恢复展示”即可重新启用，原关注状态保留。</div>'
+                     '<div class="topic-disabled-list">')
+        for dp in _disabled_topics:
+            did = dp.get("topic_id") or ""
+            dname = dp.get("name") or did
+            dsource = dp.get("source") or "配置"
+            dwhen = _fmt_local(dp.get("disabled_at") or "")
+            restore_url = _github_action_url("topic-restore", did)
+            restore_fb = (f'<a class="follow-fallback" href="{esc(restore_url)}" target="_blank" rel="noopener">'
+                          f'无需 Token 恢复</a>' if restore_url else "")
+            parts.append(
+                '<div class="topic-disabled-item">'
+                f'<span class="t">{esc(dname, 150)}</span>'
+                f'<span class="stats" style="margin:0">{esc(dsource)}'
+                + (f' · 停用时间 {esc(dwhen)}' if dwhen else '')
+                + '</span>'
+                f'<button type="button" class="topic-op" data-action="topic-restore" data-id="{esc(did)}">恢复展示</button>'
+                f'{restore_fb}</div>')
+        parts.append('</div></div>')
 
     # 关注事件与关注专题分开显示：专题只作为专题展示，不展开成事件列表
-    from .common import db as _follow_db
     active_follow_topics = [t for t in topics if t.get("followed")]
     try:
         _known_topics = {t.get("id") for t in active_follow_topics}
         for _r in _follow_db().execute(
                 "SELECT topic_id, name, created FROM followed_topics WHERE active != 0 ORDER BY id").fetchall():
-            if _r["topic_id"] not in _known_topics:
+            if _r["topic_id"] not in _known_topics and _r["topic_id"] not in _disabled_ids:
                 active_follow_topics.append({"id": _r["topic_id"], "name": _r["name"], "followed": True})
     except Exception:  # noqa: BLE001
         pass
@@ -1836,12 +1872,6 @@ btn.classList.add('active');var t=btn.dataset.tag||'';
 var pane=document.getElementById('pane-'+bar.dataset.d);
 pane.querySelectorAll('.multi-item').forEach(function(a){var ts=a.dataset.tags||'';
 a.style.display=(!t||ts.split(',').indexOf(t)>=0)?'':'none';});});});});
-document.querySelectorAll('.topic-tab').forEach(function(b){b.addEventListener('click',function(){
-document.querySelectorAll('.topic-tab').forEach(function(x){x.classList.remove('active')});
-document.querySelectorAll('.topic-pane').forEach(function(x){x.classList.remove('active')});
-b.classList.add('active');
-var pane=document.querySelector('.topic-pane[data-topic-pane="'+b.dataset.topicTab+'"]');
-if(pane)pane.classList.add('active');});});
 </script>""")
     parts.append("""<script>
 (function(){
@@ -1962,7 +1992,7 @@ def render_topic(tp: dict, events: list[dict], sources: dict) -> str:
               + (f' · 最后更新 {esc(_fmt_local(tp.get("last_ts")))}（北京时间）' if tp.get("last_ts") else '')
               + f'</div>{reason}'
               f'<div class="stats">{countries}</div>'
-              f'<div class="stats topic-actions" style="margin-top:8px">{_topic_follow_controls(tp)}{_topic_update_controls(tp)}{_topic_manage_controls(tp)}</div></header>'
+              f'<div class="stats topic-actions" style="margin-top:8px">{_topic_follow_controls(tp)}{_topic_manage_controls(tp)}</div></header>'
             + _local_map_html(occ, mcodes, "相关事件发生地与媒体点阵")
             + brief_html + top_html + ev_html
             + '<h2>出版方分布</h2><div>'
@@ -1988,7 +2018,7 @@ def _write_ai_artifacts(events, community, meta, follows, topics, regions, offic
         "- 顶部：全事件地图（按发生地聚合当前全部事件）",
         "- 左栏：媒体热点与社区热点；右栏：按区域划分的全球头条",
         "- 领域头条：政治、经济、军事、外交四个独立专区",
-        "- 专题：手动专题与自动发现专题，可用标签切换",
+        "- 专题：手动/配置专题与自动发现专题全部直接展示，均可关注、更新和停用；已停用专题可在主页管理区恢复",
         "- 个人关注事件流：关注事件及其相关报道", "",
         "## 全球头条 · 中国官方发布", "",
     ]

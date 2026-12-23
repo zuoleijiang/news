@@ -14,7 +14,7 @@ import requests
 
 from . import follow
 from .common import ROOT, db, load_yaml, log
-from .topics import topic_catalog
+from .topics import disable_topic, restore_topic, topic_catalog
 
 
 def _env() -> dict:
@@ -167,8 +167,11 @@ def sync() -> int:
                 try:
                     from .topics import refresh_topic_data
                     res = refresh_topic_data(conn, tid, days=2)
-                    msg = (f"专题更新完成：新增抓取 {res.get('fetched', 0)} 篇新闻，"
-                           f"当前事件 {res.get('events', 0)} 个。")
+                    if res.get("ok"):
+                        msg = (f"专题更新完成：新增抓取 {res.get('fetched', 0)} 篇新闻，"
+                               f"当前事件 {res.get('events', 0)} 个。")
+                    else:
+                        msg = res.get("error") or "专题更新失败。"
                 except Exception as e:  # noqa: BLE001
                     log(f"update-topic failed {tid}: {e}")
                     msg = f"专题更新失败：{e}"
@@ -237,15 +240,11 @@ def sync() -> int:
         elif low.startswith("[topic-remove]"):
             m = re.search(r"\[topic-remove\]\s+([A-Za-z0-9_-]+)", title, re.I)
             tid = m.group(1) if m else ""
-            row = conn.execute("SELECT name FROM custom_topics WHERE id=? AND active != 0", (tid,)).fetchone()
-            now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-            if row:
-                conn.execute("UPDATE custom_topics SET active=0 WHERE id=?", (tid,))
-                conn.execute("UPDATE followed_topics SET active=0, unfollowed_at=? WHERE topic_id=?", (now, tid))
-                conn.commit()
-                msg = f"已停用手动专题「{row['name']}」。"
-            else:
-                msg = "未找到该手动专题。"
+            _ok, msg = disable_topic(conn, tid)
+        elif low.startswith("[topic-restore]"):
+            m = re.search(r"\[topic-restore\]\s+([A-Za-z0-9_-]+)", title, re.I)
+            tid = m.group(1) if m else ""
+            _ok, msg = restore_topic(conn, tid)
         else:
             continue
         try:

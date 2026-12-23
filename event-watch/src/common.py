@@ -135,6 +135,9 @@ def db() -> sqlite3.Connection:
     CREATE TABLE IF NOT EXISTS auto_topics(
       id TEXT PRIMARY KEY, name TEXT, anchors TEXT, terms TEXT, reason TEXT, updated TEXT
     );
+    CREATE TABLE IF NOT EXISTS disabled_topics(
+      topic_id TEXT PRIMARY KEY, name TEXT, source TEXT, disabled_at TEXT
+    );
     CREATE TABLE IF NOT EXISTS topic_briefs(
       topic_id TEXT PRIMARY KEY, brief TEXT, model TEXT, ts TEXT
     );
@@ -183,6 +186,14 @@ def db() -> sqlite3.Connection:
         conn.execute("ALTER TABLE articles ADD COLUMN is_repost INTEGER DEFAULT 0")
     if "repost_root" not in acols:
         conn.execute("ALTER TABLE articles ADD COLUMN repost_root TEXT")
+    # 兼容旧版“停用即把 custom_topics.active 置 0”的数据：补登记到统一停用表，主页可恢复。
+    try:
+        conn.execute(
+            "INSERT OR IGNORE INTO disabled_topics(topic_id,name,source,disabled_at) "
+            "SELECT id,name,'手动创建',COALESCE(created,'') FROM custom_topics WHERE active=0")
+        conn.commit()
+    except Exception:  # noqa: BLE001
+        pass
     return conn
 
 
