@@ -6,7 +6,7 @@
 
 - [事件观察台首页](https://zuoleijiang.github.io/news/a/index.html)  
 - [事件观察台归档](https://zuoleijiang.github.io/news/a/archive/index.html)  
-- [今日归档](https://zuoleijiang.github.io/news/a/archive/2026-12-23.html)  
+- [今日归档](https://zuoleijiang.github.io/news/a/archive/2026-12-24.html)  
 - [机器可读摘要](https://zuoleijiang.github.io/news/a/summary.md)  
 - [Sitemap](https://zuoleijiang.github.io/news/sitemap.xml)
 

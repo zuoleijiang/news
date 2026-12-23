@@ -816,3 +816,12 @@
 [2026-12-23 12:33:35] classify: {'total': 6161, 'cached': 0, 'classified': 0, 'rule_kept': 6161, 'todo': 6161}
 [2026-12-23 12:34:24] done: {'articles': 34845, 'events': 6161, 'sources': 118, 'community': 200}
 [2026-12-23 12:34:25] event-watch Feishu push disabled: project A is independent
+[2026-12-23 18:50:43] feed fail indianexpress: GET failed https://indianexpress.com/section/india/feed/: HTTP 403
+[2026-12-23 18:50:43] media fetched: 3066 from 118 sources
+[2026-12-23 18:50:45] community fetched: 202 from 6 sources
+[2026-12-23 18:50:45] cluster input: 7345 articles
+[2026-12-23 18:50:45] noise dropped: 143, kept: 7118
+[2026-12-23 18:53:48] events built: 6274
+[2026-12-23 18:53:51] classify: {'total': 6274, 'cached': 0, 'classified': 0, 'rule_kept': 6274, 'todo': 6274}
+[2026-12-23 18:54:41] done: {'articles': 35952, 'events': 6274, 'sources': 118, 'community': 200}
+[2026-12-23 18:54:41] event-watch Feishu push disabled: project A is independent
