@@ -1,0 +1,182 @@
+{
+ "day": "2026-12-25",
+ "items": [
+  {
+   "source": "pubmed",
+   "external_id": "43237513",
+   "doi": "10.1039/d6fo04270h",
+   "title": "Weissella koreensis extends lifespan and enhances oxidative stress resistance while reducing fat accumulation through an NHR-49/ACS-2 dependent pathway.",
+   "abstract": "Microbial regulation of host metabolism can influence aging, but the effects of Weissella koreensis (W. koreensis) on longevity and metabolic homeostasis remain poorly understood. Using Caenorhabditis elegans (C. elegans) as an in vivo model, we found that GFP-labeled W. koreensis was readily detected in the intestine following bacterial feeding. Dietary W. koreensis extended lifespan, increased locomotor activity and pharyngeal pumping, and reduced autofluorescent age-pigment accumulation without altering total egg production. The lifespan extension remained intact in mutants deficient in DAF-16/FOXO, SKN-1/Nrf2, PMK-1/p38 MAPK, or XBP-1 but was lost following disruption of NHR-49/ACS-2. W. koreensis increased the expression of nhr-49 and the fatty acid β-oxidation-associated genes acs-2, ech-1, and F09F3.9. Both the transcriptional induction of these genes and the increase in fluorescence of the acs-2 reporter required NHR-49. W. koreensis also improved survival following paraquat or arsenite exposure, accompanied by lower reactive oxygen species levels and higher superoxide dismutase activity. These antioxidant effects were absent in nhr-49 mutants. Furthermore, Oil Red O staining showed that W. koreensis reduced lipid accumulation in wild-type worms, whereas this effect was lost in nhr-49(nr2041), acs-2(ok2457), and nhr-49(nr2041);acs-2(ok2457) double mutants. These data support a model in which W. koreensis induces NHR-49/ACS-2-dependent expression of fatty acid β-oxidation-associated genes; this induction is associated with reduced fat storage and increased longevity, while NHR-49 is also required for enhanced oxidative stress resistance. These findings identify an NHR-49/ACS-2-dependent lipid metabolic program as a distinct mechanism underlying W. koreensis-mediated longevity, which is not absolutely dependent on DAF-16/FOXO under the conditions tested.",
+   "journal": "Food & function",
+   "pub_date": "2026-12-24",
+   "pub_type": "Journal Article",
+   "authors": "Wang Q, Xiao X, Fu Y, Huang T, Chen B, Xiao Y",
+   "affiliation": "The Key Lab of Guizhou Provincial Department of Education for Medical Prevention and Treatment of Tumor, Zunyi Medical University, Zunyi Guizhou 563000, China.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43237513/",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.3185,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "W. koreensis经NHR-49/ACS-2通路延长线虫寿命、减少脂肪并增强抗氧化。",
+   "points": [
+    "喂食后肠道可检出菌体，寿命延长、运动与咽泵增强",
+    "寿命延长不依赖DAF-16、SKN-1、PMK-1、XBP-1，但依赖NHR-49/ACS-2",
+    "诱导脂肪酸β氧化基因，降低脂质积累；抗氧化效应需NHR-49"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "PPR1401272",
+   "doi": "10.21203/rs.3.rs-12129470/v1",
+   "title": "The calmodulin-like protein OsCML36 interacting with transcription factor OsMYB36b positively regulated rice resistance to Meloidogyne graminicola",
+   "abstract": "Abstract      Root-knot nematodes are major plant-parasitic pathogens that disrupt rice root architecture and cause severe yield losses. The regulatory role of calcium signaling in rice defense against root-knot nematodes, especially its link to downstream transcriptional regulation, remains poorly understood. Here, we performed a time-course transcriptomic analysis of roots of the moderately resistant rice cultivar Zhonghua 11 (ZH11) after   Meloidogyne graminicola   inoculation, and identified the calmodulin-like protein OsCML36 as a candidate resistance regulator. Genetic validation showed that OsCML36 knockout lines were more susceptible to nematode infection, while OsCML36 overexpression increased resistance. OsCML36 was detected in the nucleus, cytoplasm, and cell-peripheral regions, and physically interacted with the nuclear transcription factor OsMYB36b. Loss of OsMYB36b function also significantly increased rice susceptibility to   M. graminicola   . Transcriptomic comparison revealed distinct transcriptional changes between the two mutants.   Oscml36   mutation broadly affected defense signaling and hormone response pathways, while   Osmyb36b   mainly affected secondary metabolism and cell wall remodeling. Collectively, these findings identified OsCML36 and OsMYB36b as positive regulators of rice resistance to   M. graminicola   and suggested that their interaction connected calcium-associated signaling with downstream transcriptional responses.",
+   "journal": "Research Square",
+   "pub_date": "2026-12-23",
+   "pub_type": "Preprint",
+   "authors": "wu q, Ai A, Liu Y, Yuan X, Li J, Zeng R, Miao W, Lin Y, Kuang W, Shi X, Sun X, Zhang L, Cui R.",
+   "affiliation": "",
+   "url": "https://europepmc.org/article/PPR/PPR1401272",
+   "is_preprint": true,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "preprint",
+   "score": 0.41200000000000003,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "OsCML36与OsMYB36b互作，正向调控水稻对禾本科根结线虫的抗性。",
+   "points": [
+    "转录组筛选出候选抗性调控因子OsCML36",
+    "敲除更感病、过表达增强抗性；OsMYB36b缺失亦增感病",
+    "OsCML36与核内OsMYB36b互作，连接钙信号与转录响应"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "43230499",
+   "doi": "10.1093/jxb/erag656",
+   "title": "Phenotype hijacking: developmental reprogramming of plants by cross-kingdom pathogens and pests.",
+   "abstract": "Gall-inducing organisms transform plant tissues into novel structures that provide nutrition, protection and a suitable environment for growth and reproduction. Although galling lifestyles have evolved independently across distant branches of life, whether underlying molecular strategies converge remains unclear. Here, we compare phenotype hijacking by major groups of gall-forming plant pathogens and pests from different evolutionary lineages: protists, nematodes, and insects. We examine how these organisms deliver effectors and other secreted molecules to reprogram host development, manipulate hormone homeostasis, suppress immunity, and redirect nutrients. Across the groups, auxin and cytokinin signalling repeatedly emerge as central developmental control points, while host immune signalling suppression, and source-to-sink transitions help establish and maintain the induced structures. However, the evidence is uneven. Effector functions are increasingly resolved in sedentary plant-parasitic nematodes and the protist Plasmodiophora brassicae, whereas the molecules responsible for initiating and patterning insect galls remain largely unknown. We propose the 'host-bottleneck' hypothesis, which predicts that evolutionarily distant gall-forming organisms have independently evolved distinct molecular strategies to manipulate a limited set of host developmental regulators controlling cell division, expansion, differentiation, and nutrient allocation. This hypothesis predicts that perturbing shared host regulators should compromise gall and feeding-site development across evolutionary lineages without broadly disrupting normal plant development. Advances in comparative genomics, functional genetics, and spatial and single-cell 'omic' approaches will enable testing of this hypothesis and establish the extent of molecular convergence across these systems. Decoding gall formation will not only expose vulnerabilities for crop protection but also potentially uncover molecular tools for engineering plant development.",
+   "journal": "Journal of experimental botany",
+   "pub_date": "2026-12-23",
+   "pub_type": "Journal Article",
+   "authors": "Mukhopadhyay S, Collison WN, Groen SC, Martinson EO, Pérez-López E.",
+   "affiliation": "L'Institut EDS, Université Laval, Quebec City, Québec City, Québec, Canada.",
+   "url": "https://europepmc.org/article/MED/43230499",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "A4",
+   "score": 0.40950000000000003,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "跨类群致瘿生物可能独立演化出不同分子策略，操纵有限的宿主发育调控因子。",
+   "points": [
+    "比较原生生物、线虫和昆虫的致瘿策略，涉及效应子递送、激素稳态、免疫抑制和营养重定向。",
+    "生长素与细胞分裂素信号反复成为核心发育控制点，免疫抑制和源-库转换有助于形成并维持虫瘿。",
+    "效应子功能在线虫和芸苔根肿菌中研究较多，昆虫虫瘿的起始与模式化分子仍大多未知。"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "43231403",
+   "doi": "10.1094/phyto-09-26-0301-r",
+   "title": "Strain-Specific In Vitro Adhesion and Agglutination Between Seed-Gall Nematodes (<i>Anguina</i> and <i>Afrina</i>) and <i>Rathayibacter</i> spp.",
+   "abstract": "Anguina funesta, A. tritici, and Afrina sporoboliae (all members of family Anguinidae) are obligate, highly specialized gall‑forming nematodes that induce seed galls in annual ryegrass (Lolium rigidum and related species), wheat (Triticum aestivum L.), and sand dropseed (Sporobolus cryptandrus), respectively. Their economic and environmental importance reflects their broad distribution across cereals and forage grass hosts, as well their capacity to transmit Rathayibacter species. R. toxicus is of particular concern because it produces corynetoxins that can cause fatal neurological disorders in livestock grazing on infected plants. The purpose of this study was to evaluate specificity of nematode-bacterium interactions and to elucidate putative associations related to pathogen transmission. We optimized an in vitro agglutination assay where second-stage juveniles (J2) were incubated with bacteria and assessed for agglutination (clumping), which is interpreted as a compatible interaction and a candidate association for transmission in vivo. This assay was used to test interactions between A. funesta, A. tritici, Af. sporoboliae and 15 bacterial species, including four R. toxicus strains. The observed in vitro compatibility exhibited specie specificity: A. funesta reacted with R. toxicus strains FH232 and CS39; A. tritici with R. tritici, R. toxicus FH79 and FH145; and Af. sporoboliae with R. 'sporobolus', R. toxicus FH232 and FH79. These highly specific interaction patterns, based solely on in vitro observations, demonstrate that nematode species present in the United States can interact with Rathayibacter spp., including R. toxicus, clarifying the potential risk for establishment or spread in the U.S.",
+   "journal": "Phytopathology",
+   "pub_date": "2026-12-23",
+   "pub_type": "IM,Journal Article",
+   "authors": "Duarte A, Rogers EE, Schroeder BK, Sechler AJ, Luster DG, Murray TD.",
+   "affiliation": "Washington State University, Plant Pathology, Pullman, Washington, United States; tim.murray@wsu.edu.",
+   "url": "https://europepmc.org/article/MED/43231403",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.40249999999999997,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "体外凝集试验显示种子瘿线虫与Rathayibacter属细菌的互作具种特异性。",
+   "points": [
+    "优化J2与细菌体外凝集试验，凝集视为相容互作",
+    "三种线虫与15种细菌测试，仅特定R. toxicus菌株反应",
+    "提示美国线虫可与Rathayibacter互作，存在传播风险"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "43235824",
+   "doi": "10.1094/pdis-07-26-1511-re",
+   "title": "Distribution, Identification, and Genetic Diversity of Cereal Cyst Nematode in Shaanxi Province.",
+   "abstract": "To characterize the distribution, species composition, and population genetic diversity of cereal cyst nematode (CCN) infecting wheat across Shaanxi Province, systematic surveys were conducted from 2024 to 2025 in wheat fields covering 39 districts and counties of seven prefecture-level cities. A total of 435 soil samples were collected, among which 158 samples tested positive, yielding an overall detection rate of 36.3%. Cyst densities varied from 0 to 116 cysts per 100 cm3 soil. Xi'an, Baoji, Weinan, and Xianyang had field infestation rate exceeding 50%, with Fuping and Qianxian showing 100% sample detection. Six localities were newly confirmed CCN-infested areas. Integrated morphological and molecular species identification revealed that Heterodera avenae prevailed at most sites, whereas limited sampling sites presented single H. filipjevi infection or co-infection by both CCN species. Twelve distinct H. avenae haplotypes were detected based on mitochondrial COI sequences. The population had moderate haplotype diversity (Hd= 0.646 ± 0.065) and low nucleotide diversity (π= 0.00689). Weinan populations contained abundant closely related mutant haplotypes, and Baoji populations possessed the richest haplotype diversity and a unique lineage. By comparison, Xi'an and Xianyang populations exhibited simpler haplotype composition, and Hap3 as the dominant haplotype across the province. Phylogenetic reconstruction partitioned Shaanxi H. Avenae isolates into three major genetic clades. A subset of local populations clustered with Australian H. australis reference isolates, forming a distinct lineage that was genetically divergent from conspecific populations originating from adjacent Chinese provinces and overseas territories.",
+   "journal": "Plant disease",
+   "pub_date": "2026-12-23",
+   "pub_type": "IM,Journal Article",
+   "authors": "Guo H, Peng D, Chen Z, Peng H, Zhao M, Wang J, Li Y, Fu B.",
+   "affiliation": "Bio-Agriculture Institute of Shaanxi, Xi'an, China; lisa_265@163.com.",
+   "url": "https://europepmc.org/article/MED/43235824",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.3185,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "陕西麦田禾谷孢囊线虫检出率36.3%，以H. avenae为主，遗传多样性中等。",
+   "points": [
+    "435份土样158份阳性，西安、宝鸡、渭南、咸阳侵染率超50%",
+    "形态与分子鉴定以H. avenae为主，少数H. filipjevi或混合感染",
+    "COI检出12个单倍型，Hd=0.646，Hap3为优势单倍型"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "43234247",
+   "doi": "10.1016/j.ijbiomac.2026.155760",
+   "title": "Chemical characterization of a galactose-rich acidic heteropolysaccharide from Cibotium barometz and its DAF-16-associated lifespan-extending activity in Caenorhabditis elegans.",
+   "abstract": "Polysaccharides from Cibotium barometz rhizomes have attracted interest for their antioxidant and health-promoting properties, but the relationships among their chemical features, antioxidant activity, and lifespan-extending effects remain unclear. Here, crude C. barometz polysaccharides (CBP) were obtained by hot-water extraction and separated by DEAE-Seplife FF chromatography into four fractions. The antioxidant capacity of the major fractions was screened using four radical-scavenging assays. The third fraction (CBP-3), which showed the strongest superoxide anion and hydroxyl radical-scavenging activities, was further purified by Sephacryl S-400 HR chromatography to yield CBP-3b. Chemical characterization showed that CBP-3b is an acidic heteropolysaccharide (weight-average molecular weight, 60.370 kDa) composed of nine monosaccharides, with galactose, rhamnose, and fucose predominant and uronic acids accounting for 12.20%. Methylation analysis identified 21 derivatives consistent with a branched, galactose-containing architecture, while XRD and SEM revealed an amorphous, porous sheet-like structure. In Caenorhabditis elegans, CBP-3b at 2 mg/mL extended median lifespan from 12.5 to 18 days (a 44% increase) and enhanced resistance to H₂O₂-induced oxidative stress, with no significant difference in egg production detected at the tested dose. Transcriptomic analysis of surviving worms collected on day 14, a time point beyond the median lifespan of the control group, showed expression changes consistent with DAF-16-associated regulation, accompanied by induction of the lipid metabolism genes lipl-3 and fat-3. These findings suggest that DAF-16-associated regulation involving lipid metabolism is a candidate mechanism underlying the lifespan-extending activity of CBP-3b, a hypothesis that warrants genetic verification.",
+   "journal": "International journal of biological macromolecules",
+   "pub_date": "2026-12-23",
+   "pub_type": "IM,Journal Article",
+   "authors": "Huang Y, Cheng Y, Chu W.",
+   "affiliation": "School of Life Science and Technology, China Pharmaceutical University, Nanjing, 210009, China. Electronic address: chuweihua@cpu.edu.cn.",
+   "url": "https://europepmc.org/article/MED/43234247",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.3185,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "金毛狗脊酸性杂多糖CBP-3b经DAF-16相关调控延长线虫寿命。",
+   "points": [
+    "CBP-3b为60.37 kDa酸性杂多糖，含9种单糖，半乳糖为主",
+    "2 mg/mL使中位寿命由12.5天增至18天（+44%），增强抗氧化",
+    "转录组示DAF-16相关调控及lipl-3、fat-3诱导"
+   ]
+  }
+ ],
+ "stats": {
+  "received": 618,
+  "kept": 8,
+  "selected": 6,
+  "dropped_no_anchor": 0,
+  "dropped_no_match": 234,
+  "dropped_admission": 0,
+  "dropped_insitu": 0
+ }
+}

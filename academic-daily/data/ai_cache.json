@@ -4079,5 +4079,511 @@
   "model": "deepseek-chat",
   "prompt_version": "academic-daily-v2-batch",
   "ts": "2026-12-23T22:30:18Z"
+ },
+ "5bab7ef70e3330c400c2303f110aeea49f69e474a45b85c38aac5315e1d37c2c": {
+  "takeaway": "首次系统描绘酵母长期多种胁迫下tRNA修饰谱，呈胁迫特异、时间依赖的全局重编程。",
+  "points": [
+   "长期热、pH、氧化、渗透、基因毒胁迫均改变tRNA修饰",
+   "pH与百草枯致mcm5s2U34近乎完全丢失，mcm5U34前体升高",
+   "pH胁迫硫醇化缺失可逆，百草枯不可逆；修饰变化独立于tRNA丰度"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-24T22:33:05Z"
+ },
+ "stable:e603133d25e86bc8bca62d6f3a311c2f1f4fc213743e30620b475e662dcdd921": {
+  "takeaway": "首次系统描绘酵母长期多种胁迫下tRNA修饰谱，呈胁迫特异、时间依赖的全局重编程。",
+  "points": [
+   "长期热、pH、氧化、渗透、基因毒胁迫均改变tRNA修饰",
+   "pH与百草枯致mcm5s2U34近乎完全丢失，mcm5U34前体升高",
+   "pH胁迫硫醇化缺失可逆，百草枯不可逆；修饰变化独立于tRNA丰度"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-24T22:33:05Z"
+ },
+ "1f213204cf603c91d325ee5399dbfec095d7110ff573ced07f93c620f12b01a3": {
+  "takeaway": "多组学提示胞内ATP是长期导尿患者导管生物膜形成的候选驱动因素。",
+  "points": [
+   "高生物膜组富集Serratia、Brevundimonas、Pseudomonas及ATP酶基因",
+   "胞内ATP对生物膜形成预测力最强（R2=0.76）",
+   "酸性条件与负电荷表面提高粪肠球菌胞内ATP和生物膜产量"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-24T22:33:05Z"
+ },
+ "stable:bf35c977d66a9acd12ba0faf61168c2b628c5172bf31143201089a1b3ebf2abf": {
+  "takeaway": "多组学提示胞内ATP是长期导尿患者导管生物膜形成的候选驱动因素。",
+  "points": [
+   "高生物膜组富集Serratia、Brevundimonas、Pseudomonas及ATP酶基因",
+   "胞内ATP对生物膜形成预测力最强（R2=0.76）",
+   "酸性条件与负电荷表面提高粪肠球菌胞内ATP和生物膜产量"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-24T22:33:05Z"
+ },
+ "9f0aefe86e16aab19f5def3285b53fa16484e8d3ae8af06024ac43c3d76de8fa": {
+  "takeaway": "mcm5s2U34修饰通过密码子偏好翻译支持应激颗粒形成，促进黑色素瘤转移。",
+  "points": [
+   "缺失mcm5s2U34降低密码子偏好翻译、迁移侵袭与体内转移负荷",
+   "应激颗粒组分在转移结节蛋白水平上调但转录不变",
+   "密码子改造的G3BP1可回补应激颗粒形成"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-24T22:33:05Z"
+ },
+ "stable:99176c3941ab4123b006b2eb009a143f8a35bd349cc2b39695f501bbe87e707f": {
+  "takeaway": "mcm5s2U34修饰通过密码子偏好翻译支持应激颗粒形成，促进黑色素瘤转移。",
+  "points": [
+   "缺失mcm5s2U34降低密码子偏好翻译、迁移侵袭与体内转移负荷",
+   "应激颗粒组分在转移结节蛋白水平上调但转录不变",
+   "密码子改造的G3BP1可回补应激颗粒形成"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-24T22:33:05Z"
+ },
+ "0fed47b7687adc81b57ce53f56ab5db5bb42f31707e4b239d25ce855d48ca905": {
+  "takeaway": "CTP肽修饰脂质体递送麦冬皂苷D可减轻急性高原缺氧心肌损伤。",
+  "points": [
+   "OPD溶解度差、无靶向、易代谢，限制临床转化",
+   "OPD@TLipo借CTP亲和心肌细胞，选择性蓄积并内化",
+   "体外减轻氧化应激与线粒体功能障碍，体内保护心功能"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-24T22:33:05Z"
+ },
+ "stable:db6ea427ee6df344b5b5fdaacfff129a337655bb61bc066f5f353ed275bd6084": {
+  "takeaway": "CTP肽修饰脂质体递送麦冬皂苷D可减轻急性高原缺氧心肌损伤。",
+  "points": [
+   "OPD溶解度差、无靶向、易代谢，限制临床转化",
+   "OPD@TLipo借CTP亲和心肌细胞，选择性蓄积并内化",
+   "体外减轻氧化应激与线粒体功能障碍，体内保护心功能"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-24T22:33:05Z"
+ },
+ "346f562a43e9330f83ddb40a95ae9589e9602f885843423e2e08bcb495b63a6b": {
+  "takeaway": "二甲双胍或通过恢复神经元EIF2/PERK通路改善糖尿病相关认知障碍。",
+  "points": [
+   "TH小鼠认知异常被二甲双胍缓解，对照无影响",
+   "下丘脑RNA测序示多个EIF2蛋白失调并被二甲双胍纠正",
+   "T2D患者iPSC神经元中EIF2/PERK通路失调，用药史可恢复"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-24T22:33:05Z"
+ },
+ "stable:ead84b6dd67f13f7688ba7ba1bd31b76d62c82d261669440a46bab8809f084e0": {
+  "takeaway": "二甲双胍或通过恢复神经元EIF2/PERK通路改善糖尿病相关认知障碍。",
+  "points": [
+   "TH小鼠认知异常被二甲双胍缓解，对照无影响",
+   "下丘脑RNA测序示多个EIF2蛋白失调并被二甲双胍纠正",
+   "T2D患者iPSC神经元中EIF2/PERK通路失调，用药史可恢复"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-24T22:33:05Z"
+ },
+ "af46e2ec8648c1c2c48d217fbe5600b556cf809ae0c3df0321597180d646f63a": {
+  "takeaway": "NR2F1-CPEB1-HDAC2级联通过抑制HDAC2翻译驱动子痫前期滋养层凋亡与衰老。",
+  "points": [
+   "CPEB1在PE中上调，与凋亡衰老加重相关",
+   "CPEB1结合HDAC2 3'-UTR抑制其翻译",
+   "NR2F1转录抑制CPEB1，HDAC2缺失消除CPEB1沉默的保护"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-24T22:33:05Z"
+ },
+ "stable:818466b71922c2fb77257ac598ffaceb8676fd23d333a32a6057481190da3904": {
+  "takeaway": "NR2F1-CPEB1-HDAC2级联通过抑制HDAC2翻译驱动子痫前期滋养层凋亡与衰老。",
+  "points": [
+   "CPEB1在PE中上调，与凋亡衰老加重相关",
+   "CPEB1结合HDAC2 3'-UTR抑制其翻译",
+   "NR2F1转录抑制CPEB1，HDAC2缺失消除CPEB1沉默的保护"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-24T22:33:05Z"
+ },
+ "080e84906a70cd93d90a064dafb9b393f9df8c5857dd72318c560232fe952d00": {
+  "takeaway": "综述指出cGAS-STING通路是帕金森病核心致病中介与潜在疾病修饰靶点。",
+  "points": [
+   "介导I型干扰素与促炎因子，也调控自噬和溶酶体生成",
+   "与α-Syn聚集、线粒体功能障碍等形成自放大环路",
+   "提出细胞/分期特异调控、脑穿透调节剂与联合策略"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-24T22:33:05Z"
+ },
+ "stable:a1628e68f70eda075e11817ac730e67dfa5a4b03e7720129095f805094ba4090": {
+  "takeaway": "综述指出cGAS-STING通路是帕金森病核心致病中介与潜在疾病修饰靶点。",
+  "points": [
+   "介导I型干扰素与促炎因子，也调控自噬和溶酶体生成",
+   "与α-Syn聚集、线粒体功能障碍等形成自放大环路",
+   "提出细胞/分期特异调控、脑穿透调节剂与联合策略"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-24T22:33:05Z"
+ },
+ "0dadd51d95324381cf54787082e4ac184d478f7d41dbefff565ac085f0d2b901": {
+  "takeaway": "STAT3 Cys259 S-亚硝基化促其溶酶体定位，增强自噬溶酶体功能并抑制衰老。",
+  "points": [
+   "衰老细胞中STAT3 S-亚硝基化与溶酶体定位均下降",
+   "Cys259修饰促STAT3结合ATP6V1A，提升溶酶体活性",
+   "该修饰抑制STAT3二聚化、磷酸化与核转位，减少促衰老炎症因子"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-24T22:33:05Z"
+ },
+ "stable:192307ec34b97cddb2d489c4ab23cf152fad8ed9c04ca5b69a10f476368fbd02": {
+  "takeaway": "STAT3 Cys259 S-亚硝基化促其溶酶体定位，增强自噬溶酶体功能并抑制衰老。",
+  "points": [
+   "衰老细胞中STAT3 S-亚硝基化与溶酶体定位均下降",
+   "Cys259修饰促STAT3结合ATP6V1A，提升溶酶体活性",
+   "该修饰抑制STAT3二聚化、磷酸化与核转位，减少促衰老炎症因子"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-24T22:33:05Z"
+ },
+ "0ad9bd1effd0d1085e88ca8cbc2816677b27e4425aa953143aba7f8c8ba03cb5": {
+  "takeaway": "用AlphaFold3预测N端中间体结构，重建三个蛋白域的共翻译折叠轨迹。",
+  "points": [
+   "hPin1重现螺旋到链转变，解析首个β-发夹形成",
+   "λ阻遏物NTD早期H1-H3呈非天然熔球样排列",
+   "MJ0366首次提示共翻译打结，残基78处形成三叶拓扑"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-24T22:33:05Z"
+ },
+ "stable:9d23d9749445b6ae1e0a2ddaa0daa3d2ada4dcecebfce967c5f3ce4748a9ccf1": {
+  "takeaway": "用AlphaFold3预测N端中间体结构，重建三个蛋白域的共翻译折叠轨迹。",
+  "points": [
+   "hPin1重现螺旋到链转变，解析首个β-发夹形成",
+   "λ阻遏物NTD早期H1-H3呈非天然熔球样排列",
+   "MJ0366首次提示共翻译打结，残基78处形成三叶拓扑"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-24T22:33:05Z"
+ },
+ "5ca3507524798196de97a04241724e1e3b1328f49fe37c8aa713c575c2dd2f64": {
+  "takeaway": "Bottromycin A2将EF-Tu-Gly-tRNA捕获在核糖体上，选择性阻滞甘氨酸密码子翻译。",
+  "points": [
+   "BOT结合EF-Tu与Gly-tRNA CCA端界面，稳定A/T态三元复合物",
+   "作用依赖tRNA身份，不同于其他EF-Tu靶向抗生素",
+   "EF-Tu点突变致耐药；艰难梭菌对该药高度敏感"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-24T22:33:05Z"
+ },
+ "stable:52fd732ced9b0f49aef57c2a99af6264ab14831384e8b3f7c33b4fb867577b1a": {
+  "takeaway": "Bottromycin A2将EF-Tu-Gly-tRNA捕获在核糖体上，选择性阻滞甘氨酸密码子翻译。",
+  "points": [
+   "BOT结合EF-Tu与Gly-tRNA CCA端界面，稳定A/T态三元复合物",
+   "作用依赖tRNA身份，不同于其他EF-Tu靶向抗生素",
+   "EF-Tu点突变致耐药；艰难梭菌对该药高度敏感"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-24T22:33:05Z"
+ },
+ "83cfa9de42ac3ba03ec7c087ca5966edfaef83d73eff1d3d1c7b2ec9bfcac1ab": {
+  "takeaway": "PPIA通过翻译控制与CD147信号驱动肝星状细胞-肝癌细胞互作，促进纤维化相关HCC。",
+  "points": [
+   "PPIA在纤维化-肝硬化-HCC连续谱中渐进上调",
+   "胞内PPIA结合eEF1A1 P93增强GTP酶活性与全局翻译",
+   "分泌PPIA激活CD147-MAPK促eIF4E磷酸化；环孢素A联合索拉非尼有效"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-24T22:33:05Z"
+ },
+ "stable:85f2fa664f25791c284e6c32c406f5beb31f8c17ec21c5c947390745337e25d6": {
+  "takeaway": "PPIA通过翻译控制与CD147信号驱动肝星状细胞-肝癌细胞互作，促进纤维化相关HCC。",
+  "points": [
+   "PPIA在纤维化-肝硬化-HCC连续谱中渐进上调",
+   "胞内PPIA结合eEF1A1 P93增强GTP酶活性与全局翻译",
+   "分泌PPIA激活CD147-MAPK促eIF4E磷酸化；环孢素A联合索拉非尼有效"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-24T22:33:05Z"
+ },
+ "e2733c30880d18a0587de4f13eb1512dfc60fd9b12f7009e711968827d5affc4": {
+  "takeaway": "T细胞活化中A-to-I编辑组动态重编程，ADAR介导的SPN 3'UTR编辑负调控SPN表达。",
+  "points": [
+   "三种T细胞亚型活化后全局编辑水平下降",
+   "差异编辑位点富集于3'UTR和内含子，涉及核糖体生物发生等通路",
+   "SPN 3'UTR编辑位点活化24小时后下降>20%，与表达负相关"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-24T22:33:05Z"
+ },
+ "stable:652b6b7b6d2d20d9286cd96131cb04fe44da9e5f900d860e3109ba32cab60e49": {
+  "takeaway": "T细胞活化中A-to-I编辑组动态重编程，ADAR介导的SPN 3'UTR编辑负调控SPN表达。",
+  "points": [
+   "三种T细胞亚型活化后全局编辑水平下降",
+   "差异编辑位点富集于3'UTR和内含子，涉及核糖体生物发生等通路",
+   "SPN 3'UTR编辑位点活化24小时后下降>20%，与表达负相关"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-24T22:33:05Z"
+ },
+ "cd4cc507e0d6e3197e953b1b71375bb2b282184cf9a3035bc5dfffc8de496a77": {
+  "takeaway": "绵羊早期妊娠阶段特异调控子宫内膜AMPK与PI3K/AKT/mTOR通路。",
+  "points": [
+   "LKB1随妊娠下降，CPT1升高；AMPKα、ATGL、FASN下调",
+   "SIRT1在G13达峰，HSL在G13/G16受抑",
+   "PI3K、4EBP1、PTEN、PDK1、S6K1下调，FOXO1、mTOR、AKT1上调"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-24T22:33:05Z"
+ },
+ "stable:2ef0b269d326c946aafdd8e924867f222fbd72b49aaa84b81cdc3aafb437ea5c": {
+  "takeaway": "绵羊早期妊娠阶段特异调控子宫内膜AMPK与PI3K/AKT/mTOR通路。",
+  "points": [
+   "LKB1随妊娠下降，CPT1升高；AMPKα、ATGL、FASN下调",
+   "SIRT1在G13达峰，HSL在G13/G16受抑",
+   "PI3K、4EBP1、PTEN、PDK1、S6K1下调，FOXO1、mTOR、AKT1上调"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-24T22:33:05Z"
+ },
+ "fdb9617cf40b1fc161cc9c8db5510d15467a177617015b9ddedc9597423fbb78": {
+  "takeaway": "建立石墨烯/铜界面掺杂筛选框架，W掺杂兼顾最低热阻与电导保持。",
+  "points": [
+   "用第一性原理与高通量筛选评估30种掺杂剂",
+   "LLM辅助从约1200篇文献提取晶体结构信息",
+   "Ti、Mo、W改善声子态密度匹配；W热阻最低且电导保持"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-24T22:33:05Z"
+ },
+ "stable:8c6eed781c1e8422ab458c3f168b5fad7b6c6188407ac00adf8cd2d3a67eb065": {
+  "takeaway": "建立石墨烯/铜界面掺杂筛选框架，W掺杂兼顾最低热阻与电导保持。",
+  "points": [
+   "用第一性原理与高通量筛选评估30种掺杂剂",
+   "LLM辅助从约1200篇文献提取晶体结构信息",
+   "Ti、Mo、W改善声子态密度匹配；W热阻最低且电导保持"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-24T22:33:05Z"
+ },
+ "9f1470fad09f2a910526f3fb03765cdbe743bbb7ef56d6076719a37249a33dc9": {
+  "takeaway": "将训练过程视为统一状态转移，用等价非同构计算图加速训练。",
+  "points": [
+   "提出十条主张引导LLM发现更快、更省内存、更准的计算图",
+   "六类模型在RTX A6000上中位加速1.408倍（83次计时比较）",
+   "另有两个工作负载仅在改写后才可运行"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-24T22:33:05Z"
+ },
+ "stable:b96da6a413a782106c5bb6a89c886cd964482486d893ea5052f6aeaeb35dbf3d": {
+  "takeaway": "将训练过程视为统一状态转移，用等价非同构计算图加速训练。",
+  "points": [
+   "提出十条主张引导LLM发现更快、更省内存、更准的计算图",
+   "六类模型在RTX A6000上中位加速1.408倍（83次计时比较）",
+   "另有两个工作负载仅在改写后才可运行"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-24T22:33:05Z"
+ },
+ "342d40e6616a36976594ea792e883c19f7c1f9776e43b942b3305b3fc42d77c8": {
+  "takeaway": "LLM的J-space活动与人类全局神经元工作空间相关脑区激活对应。",
+  "points": [
+   "听/读故事时J-space活动预测角回、顶内、前额叶、楔前叶激活",
+   "J-space解释独特方差，超出听觉、视觉、语义等预测因子",
+   "24个模型中专业性越高，J-space与脑相关越强"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-24T22:33:05Z"
+ },
+ "stable:11dade43a221cdc0b1e527872708710d8cfdf6b925630f84241f6521780e9586": {
+  "takeaway": "LLM的J-space活动与人类全局神经元工作空间相关脑区激活对应。",
+  "points": [
+   "听/读故事时J-space活动预测角回、顶内、前额叶、楔前叶激活",
+   "J-space解释独特方差，超出听觉、视觉、语义等预测因子",
+   "24个模型中专业性越高，J-space与脑相关越强"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-24T22:33:05Z"
+ },
+ "40d48e05a10b10f268af1dff72a01de01a329519f9780e64dd5dc035c267469b": {
+  "takeaway": "基于LLM的流程自动提取系统综述森林图数据，准确率中等偏高但重建易错。",
+  "points": [
+   "55篇综述、440项meta分析，meta分析级准确率84.5%，数据元级89.5%",
+   "Cochrane综述准确率高于非Cochrane；非Cochrane错误98%源于文档解析",
+   "排除解析失败后准确率升至89.8%与97.1%，每篇平均78秒"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-24T22:33:05Z"
+ },
+ "stable:2883ab74f64b6167c48509c7db729ec9e0b4696d50d14f5cd3efd5b4327c4973": {
+  "takeaway": "基于LLM的流程自动提取系统综述森林图数据，准确率中等偏高但重建易错。",
+  "points": [
+   "55篇综述、440项meta分析，meta分析级准确率84.5%，数据元级89.5%",
+   "Cochrane综述准确率高于非Cochrane；非Cochrane错误98%源于文档解析",
+   "排除解析失败后准确率升至89.8%与97.1%，每篇平均78秒"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-24T22:33:05Z"
+ },
+ "2baba6651aea9a46a0fc1e63de45d3660f790fd2b1f3c0d78c5cc0e9e447cb0d": {
+  "takeaway": "两项独立小鼠数据提示视神经损伤后线粒体质量控制与轴突运输基因表达重塑。",
+  "points": [
+   "伤后4天Optn/Park2转录比在发现与验证数据集分别升2.51与2.22倍",
+   "Optn上调伴Park2下降，效应方向稳健",
+   "Kif5a、Rhot1、Trak1及Tomm20一致下调"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-24T22:33:05Z"
+ },
+ "stable:15f386849dfc6603bfced423cd5bc09b72ce71aabf0ca9dc25e26c9017592dd7": {
+  "takeaway": "两项独立小鼠数据提示视神经损伤后线粒体质量控制与轴突运输基因表达重塑。",
+  "points": [
+   "伤后4天Optn/Park2转录比在发现与验证数据集分别升2.51与2.22倍",
+   "Optn上调伴Park2下降，效应方向稳健",
+   "Kif5a、Rhot1、Trak1及Tomm20一致下调"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-24T22:33:05Z"
+ },
+ "8849149e7291c027b39be9da9905698e12bfb0d2e9b4b919e6566a69e05fc99e": {
+  "takeaway": "W. koreensis经NHR-49/ACS-2通路延长线虫寿命、减少脂肪并增强抗氧化。",
+  "points": [
+   "喂食后肠道可检出菌体，寿命延长、运动与咽泵增强",
+   "寿命延长不依赖DAF-16、SKN-1、PMK-1、XBP-1，但依赖NHR-49/ACS-2",
+   "诱导脂肪酸β氧化基因，降低脂质积累；抗氧化效应需NHR-49"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-24T22:36:18Z"
+ },
+ "stable:201c8fe881d3d6ad9e1de52075b8e030dd9a545150b4e41f69611906742174b6": {
+  "takeaway": "W. koreensis经NHR-49/ACS-2通路延长线虫寿命、减少脂肪并增强抗氧化。",
+  "points": [
+   "喂食后肠道可检出菌体，寿命延长、运动与咽泵增强",
+   "寿命延长不依赖DAF-16、SKN-1、PMK-1、XBP-1，但依赖NHR-49/ACS-2",
+   "诱导脂肪酸β氧化基因，降低脂质积累；抗氧化效应需NHR-49"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-24T22:36:18Z"
+ },
+ "b0c68f32680ef5d8172327466c7a979bf5c2eba4a811ef87d30918a9d734aff3": {
+  "takeaway": "OsCML36与OsMYB36b互作，正向调控水稻对禾本科根结线虫的抗性。",
+  "points": [
+   "转录组筛选出候选抗性调控因子OsCML36",
+   "敲除更感病、过表达增强抗性；OsMYB36b缺失亦增感病",
+   "OsCML36与核内OsMYB36b互作，连接钙信号与转录响应"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-24T22:36:18Z"
+ },
+ "stable:72798e0a7273710bcd176fcae5e88528e66f0e71952bda5b5a84b6b597bb05b4": {
+  "takeaway": "OsCML36与OsMYB36b互作，正向调控水稻对禾本科根结线虫的抗性。",
+  "points": [
+   "转录组筛选出候选抗性调控因子OsCML36",
+   "敲除更感病、过表达增强抗性；OsMYB36b缺失亦增感病",
+   "OsCML36与核内OsMYB36b互作，连接钙信号与转录响应"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-24T22:36:18Z"
+ },
+ "c25e065b1809d9393c0316c209947a92a1a43a04b483497cd993f1168e86b050": {
+  "takeaway": "体外凝集试验显示种子瘿线虫与Rathayibacter属细菌的互作具种特异性。",
+  "points": [
+   "优化J2与细菌体外凝集试验，凝集视为相容互作",
+   "三种线虫与15种细菌测试，仅特定R. toxicus菌株反应",
+   "提示美国线虫可与Rathayibacter互作，存在传播风险"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-24T22:36:18Z"
+ },
+ "stable:fe007e6d462e49757aa7b14446e97898ac4f08ae5e0aaa91efe0c04583b5a1cc": {
+  "takeaway": "体外凝集试验显示种子瘿线虫与Rathayibacter属细菌的互作具种特异性。",
+  "points": [
+   "优化J2与细菌体外凝集试验，凝集视为相容互作",
+   "三种线虫与15种细菌测试，仅特定R. toxicus菌株反应",
+   "提示美国线虫可与Rathayibacter互作，存在传播风险"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-24T22:36:18Z"
+ },
+ "81e7d42d8c396aa0b115e81812b0b2ee848918316762ccf83eef93634bbe0294": {
+  "takeaway": "陕西麦田禾谷孢囊线虫检出率36.3%，以H. avenae为主，遗传多样性中等。",
+  "points": [
+   "435份土样158份阳性，西安、宝鸡、渭南、咸阳侵染率超50%",
+   "形态与分子鉴定以H. avenae为主，少数H. filipjevi或混合感染",
+   "COI检出12个单倍型，Hd=0.646，Hap3为优势单倍型"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-24T22:36:18Z"
+ },
+ "stable:89bc236107f80419edb8ec8a9c52d3c930838752f6b608af444b38f0c330d29a": {
+  "takeaway": "陕西麦田禾谷孢囊线虫检出率36.3%，以H. avenae为主，遗传多样性中等。",
+  "points": [
+   "435份土样158份阳性，西安、宝鸡、渭南、咸阳侵染率超50%",
+   "形态与分子鉴定以H. avenae为主，少数H. filipjevi或混合感染",
+   "COI检出12个单倍型，Hd=0.646，Hap3为优势单倍型"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-24T22:36:18Z"
+ },
+ "f7059a2ce4547ad2313a678702201f45f40b4d77b5911368a6528ca4ada159e9": {
+  "takeaway": "金毛狗脊酸性杂多糖CBP-3b经DAF-16相关调控延长线虫寿命。",
+  "points": [
+   "CBP-3b为60.37 kDa酸性杂多糖，含9种单糖，半乳糖为主",
+   "2 mg/mL使中位寿命由12.5天增至18天（+44%），增强抗氧化",
+   "转录组示DAF-16相关调控及lipl-3、fat-3诱导"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-24T22:36:18Z"
+ },
+ "stable:e66ecf74e6a98cf0fca06f2e7a261133da5a66a7e2c1c618f488d0d389405cdf": {
+  "takeaway": "金毛狗脊酸性杂多糖CBP-3b经DAF-16相关调控延长线虫寿命。",
+  "points": [
+   "CBP-3b为60.37 kDa酸性杂多糖，含9种单糖，半乳糖为主",
+   "2 mg/mL使中位寿命由12.5天增至18天（+44%），增强抗氧化",
+   "转录组示DAF-16相关调控及lipl-3、fat-3诱导"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-24T22:36:18Z"
  }
 }
