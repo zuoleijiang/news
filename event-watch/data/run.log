@@ -825,3 +825,12 @@
 [2026-12-23 18:53:51] classify: {'total': 6274, 'cached': 0, 'classified': 0, 'rule_kept': 6274, 'todo': 6274}
 [2026-12-23 18:54:41] done: {'articles': 35952, 'events': 6274, 'sources': 118, 'community': 200}
 [2026-12-23 18:54:41] event-watch Feishu push disabled: project A is independent
+[2026-12-24 12:31:03] feed fail google_news_cn_gov: GET failed https://news.google.com/rss/search?q=site%3Agov.cn&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans: HTTP 429
+[2026-12-24 12:31:03] media fetched: 3070 from 118 sources
+[2026-12-24 12:31:07] community fetched: 202 from 6 sources
+[2026-12-24 12:31:07] cluster input: 6858 articles
+[2026-12-24 12:31:08] noise dropped: 116, kept: 6673
+[2026-12-24 12:33:42] events built: 5841
+[2026-12-24 12:33:44] classify: {'total': 5841, 'cached': 0, 'classified': 0, 'rule_kept': 5841, 'todo': 5841}
+[2026-12-24 12:34:30] done: {'articles': 37987, 'events': 5841, 'sources': 118, 'community': 200}
+[2026-12-24 12:34:31] event-watch Feishu push disabled: project A is independent
