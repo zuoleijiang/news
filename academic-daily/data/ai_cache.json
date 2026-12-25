@@ -4585,5 +4585,313 @@
   "model": "deepseek-chat",
   "prompt_version": "academic-daily-v2-batch",
   "ts": "2026-12-24T22:36:18Z"
+ },
+ "62d370d99ccc9396db309764c262191888ca4ec089f0b0028e0059589508873d": {
+  "takeaway": "tRNA反密码子第34位修饰可影响A位点与CAR位点的相互作用，从而调节翻译保真度与速度。",
+  "points": [
+   "CAR三残基界面以序列依赖方式与mRNA +1密码子氢键结合，参与翻译速度调节",
+   "分子动力学模拟显示第34位修饰改变A位点与CAR位点的氢键和堆积相互作用",
+   "结合基因序列与核糖体谱分析，提出第34位修饰可调节CAR对翻译的序列依赖调控"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-25T22:24:22Z"
+ },
+ "stable:8d75272c9913069d7a0824b1ae185a299dbe9cdbda5db146d71d837e16cb413a": {
+  "takeaway": "tRNA反密码子第34位修饰可影响A位点与CAR位点的相互作用，从而调节翻译保真度与速度。",
+  "points": [
+   "CAR三残基界面以序列依赖方式与mRNA +1密码子氢键结合，参与翻译速度调节",
+   "分子动力学模拟显示第34位修饰改变A位点与CAR位点的氢键和堆积相互作用",
+   "结合基因序列与核糖体谱分析，提出第34位修饰可调节CAR对翻译的序列依赖调控"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-25T22:24:22Z"
+ },
+ "04cf7b88ce69ebf14ca99046d82a7df6f81f0a267a6aac122b54410dc319c4ef": {
+  "takeaway": "单剂量alpinetin在大鼠睾丸缺血再灌注损伤中显示初步细胞保护作用，机制涉及氧化、炎症与凋亡通路。",
+  "points": [
+   "I/R组睾酮、GSH、Bcl-2、NFE2L2下降，MDA、IL-6、TNF-α、caspase-3及p38/MAPK/pERK升高",
+   "ALP逆转上述变化，恢复GSH与Bcl-2，降低MDA、IL-6、TNF-α及caspase-3",
+   "ALP上调NFE2L2、下调iNOS mRNA，降低p38、MAPK、pERK水平；仍需剂量与安全性研究"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-25T22:24:22Z"
+ },
+ "stable:fc44986b1df364ab948b5ec291577d37556929e4834032687e26a51ac8a23801": {
+  "takeaway": "单剂量alpinetin在大鼠睾丸缺血再灌注损伤中显示初步细胞保护作用，机制涉及氧化、炎症与凋亡通路。",
+  "points": [
+   "I/R组睾酮、GSH、Bcl-2、NFE2L2下降，MDA、IL-6、TNF-α、caspase-3及p38/MAPK/pERK升高",
+   "ALP逆转上述变化，恢复GSH与Bcl-2，降低MDA、IL-6、TNF-α及caspase-3",
+   "ALP上调NFE2L2、下调iNOS mRNA，降低p38、MAPK、pERK水平；仍需剂量与安全性研究"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-25T22:24:22Z"
+ },
+ "0f153a7a6e10d4793b6a85c9bfedf0b8ad07158c79efc181d803766826dcc0aa": {
+  "takeaway": "小鼠持续3小时高血糖未改变心脏、骨骼肌和肝脏的蛋白O-GlcNAc、OGT及OGA水平。",
+  "points": [
+   "采用连续葡萄糖输注，高血糖组血浆葡萄糖约300 mg/dL，对照组约100 mg/dL",
+   "免疫印迹显示心脏、骨骼肌、肝脏的泛蛋白O-GlcNAc、OGT、OGA水平均无变化",
+   "结果挑战O-GlcNAc水平与葡萄糖可用性直接成正比的传统观点"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-25T22:24:22Z"
+ },
+ "stable:47d643a981f379c335d83eb1f1edd96872b0a116c129eff4093757ef9a57c5c9": {
+  "takeaway": "小鼠持续3小时高血糖未改变心脏、骨骼肌和肝脏的蛋白O-GlcNAc、OGT及OGA水平。",
+  "points": [
+   "采用连续葡萄糖输注，高血糖组血浆葡萄糖约300 mg/dL，对照组约100 mg/dL",
+   "免疫印迹显示心脏、骨骼肌、肝脏的泛蛋白O-GlcNAc、OGT、OGA水平均无变化",
+   "结果挑战O-GlcNAc水平与葡萄糖可用性直接成正比的传统观点"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-25T22:24:22Z"
+ },
+ "c555c0e36fa9a5f128f6befaf935a7cf3d3472339e2a72fdeb2e8a7b21f9d71b": {
+  "takeaway": "基于CVB3 IRES构建位点特异性敲入细胞株，其驱动抗性基因表达强于EMCV IRES。",
+  "points": [
+   "将EGFP、CVB3 IRES与Puro基因组装入pDonor载体，经CRISPR/Cas9敲入HEK-293T的AAVS1位点",
+   "嘌呤霉素杀伤与CCK-8实验显示CVB3 IRES整合细胞耐受性高于EMCV IRES细胞",
+   "在Puro基因引入Y171F突变降低酶活、提高嘌呤霉素敏感性，为筛选高活性IRES奠定基础"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-25T22:24:22Z"
+ },
+ "stable:9fc5fa79318ec5621ff8922bebea0a56923a5eb56d3ff38ee6b6941436dafe3f": {
+  "takeaway": "基于CVB3 IRES构建位点特异性敲入细胞株，其驱动抗性基因表达强于EMCV IRES。",
+  "points": [
+   "将EGFP、CVB3 IRES与Puro基因组装入pDonor载体，经CRISPR/Cas9敲入HEK-293T的AAVS1位点",
+   "嘌呤霉素杀伤与CCK-8实验显示CVB3 IRES整合细胞耐受性高于EMCV IRES细胞",
+   "在Puro基因引入Y171F突变降低酶活、提高嘌呤霉素敏感性，为筛选高活性IRES奠定基础"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-25T22:24:22Z"
+ },
+ "e30c87d7ee335618e476a6ffcaa16c652d833d51a0ca9c3efaa3f950e0b966bd": {
+  "takeaway": "弓形虫翻译效率主要由5' UTR特征决定，并受上游AUG数量调节。",
+  "points": [
+   "在人成纤维细胞中对弓形虫进行高分辨率核糖体谱分析",
+   "核糖体广泛在uAUG上组装但很少翻译uORF；大规模报告实验验证了这些决定因素",
+   "基于3万余条合成5' UTR训练的模型可准确预测新设计5' UTR的翻译效率"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-25T22:24:22Z"
+ },
+ "stable:69c6f9f8fdf781570becee3dff1031e25099f83e5e5f8780eac51d48434ed548": {
+  "takeaway": "弓形虫翻译效率主要由5' UTR特征决定，并受上游AUG数量调节。",
+  "points": [
+   "在人成纤维细胞中对弓形虫进行高分辨率核糖体谱分析",
+   "核糖体广泛在uAUG上组装但很少翻译uORF；大规模报告实验验证了这些决定因素",
+   "基于3万余条合成5' UTR训练的模型可准确预测新设计5' UTR的翻译效率"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-25T22:24:22Z"
+ },
+ "d8fa7b385aacc44558d49a26deeba1f183ad663ee846825f1abb82fdff3654e7": {
+  "takeaway": "SARS-CoV-2 Nsp1诱导的mRNA切割经转酯机制发生，依赖距5'端约10-22 nt的鸟苷。",
+  "points": [
+   "切割由Nsp1 N端结构域、eIF3g RRM结构域与40S协同诱导，产生5'OH和2',3'-环磷酸末端",
+   "切割窗口位于该G上游，在相对G的-6/-7与-7/-8位之间效率最高，偏好嘌呤/嘧啶配对",
+   "病毒mRNA因G23G24距5'端较远且上游寡嘧啶段缺乏-7/-8位嘌呤而抵抗切割"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-25T22:24:22Z"
+ },
+ "stable:90814dae65afc048f7ab7c0fb0bcbf253e0cc9359909016c5ceb8dedafb7e13b": {
+  "takeaway": "SARS-CoV-2 Nsp1诱导的mRNA切割经转酯机制发生，依赖距5'端约10-22 nt的鸟苷。",
+  "points": [
+   "切割由Nsp1 N端结构域、eIF3g RRM结构域与40S协同诱导，产生5'OH和2',3'-环磷酸末端",
+   "切割窗口位于该G上游，在相对G的-6/-7与-7/-8位之间效率最高，偏好嘌呤/嘧啶配对",
+   "病毒mRNA因G23G24距5'端较远且上游寡嘧啶段缺乏-7/-8位嘌呤而抵抗切割"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-25T22:24:22Z"
+ },
+ "678432474c0be71f073f263651d5216be1eea3b841ebc039585d69e399f37b8e": {
+  "takeaway": "利用325-mer真值RNA建立NanoGTR模型，实现单分子单核苷酸分辨率m6A预测。",
+  "points": [
+   "合成覆盖全部256种NNm6ANN五聚体基序、m6A状态精确的真值RNA",
+   "NanoGTR可预测单分子m6A状态并估计位点修饰比例",
+   "在总RNA、染色质相关、核质、胞质及多聚核糖体RNA中揭示m6A与poly(A)长度、可变剪接和翻译效率的关系"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-25T22:24:22Z"
+ },
+ "stable:759b27129e39de17678c9f674d2c0c5ec12eed9a3b3eae190bd3b4e098bcd330": {
+  "takeaway": "利用325-mer真值RNA建立NanoGTR模型，实现单分子单核苷酸分辨率m6A预测。",
+  "points": [
+   "合成覆盖全部256种NNm6ANN五聚体基序、m6A状态精确的真值RNA",
+   "NanoGTR可预测单分子m6A状态并估计位点修饰比例",
+   "在总RNA、染色质相关、核质、胞质及多聚核糖体RNA中揭示m6A与poly(A)长度、可变剪接和翻译效率的关系"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-25T22:24:22Z"
+ },
+ "e1663dbefc14c790558b4bfb365f79b365d4f9a1f2bba61c7f97efed46377003": {
+  "takeaway": "VCP依赖的ERAD降解部分可变剪接产生的蛋白异构体，剪接生成的序列决定其分泌或降解。",
+  "points": [
+   "时间分辨降解组学追踪8,987种蛋白，鉴定95个高置信度短寿命VCP降解底物",
+   "TMED5异构体2的移码C端作为伴侣结合基序使其滞留ER并经SEL1L依赖ERAD降解",
+   "将该基序加到分泌蛋白FAM3A上可促使其ER滞留"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-25T22:24:22Z"
+ },
+ "stable:32898b4ed5aa0b52def3e41c3721025a6db5efbf1fdf80d93c97b80116d90310": {
+  "takeaway": "VCP依赖的ERAD降解部分可变剪接产生的蛋白异构体，剪接生成的序列决定其分泌或降解。",
+  "points": [
+   "时间分辨降解组学追踪8,987种蛋白，鉴定95个高置信度短寿命VCP降解底物",
+   "TMED5异构体2的移码C端作为伴侣结合基序使其滞留ER并经SEL1L依赖ERAD降解",
+   "将该基序加到分泌蛋白FAM3A上可促使其ER滞留"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-25T22:24:22Z"
+ },
+ "455ffc34c442efa7922026378bcef3d7aba1ea833b0c3c92eee38e90edc9d1e2": {
+  "takeaway": "KAA以双位点结合抑制恶性疟原虫PfLysRS，但选择性有限，定位为机制探针而非治疗先导。",
+  "points": [
+   "KAA以纳摩尔效价抑制氨基酸活化，诱导配体依赖热稳定，并在亚微摩尔浓度抑制虫体生长",
+   "晶体结构显示KAA同时结合ATP与氨基酸口袋，并稳定催化位点元件",
+   "宿主与寄生虫酶活性位点保守限制选择性，极性与渗透性降低细胞效力"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-25T22:24:22Z"
+ },
+ "stable:3a4e4429bbb15b06ffca1136be0b7c62f65774c50dce8e14cacd58deba08cc9c": {
+  "takeaway": "KAA以双位点结合抑制恶性疟原虫PfLysRS，但选择性有限，定位为机制探针而非治疗先导。",
+  "points": [
+   "KAA以纳摩尔效价抑制氨基酸活化，诱导配体依赖热稳定，并在亚微摩尔浓度抑制虫体生长",
+   "晶体结构显示KAA同时结合ATP与氨基酸口袋，并稳定催化位点元件",
+   "宿主与寄生虫酶活性位点保守限制选择性，极性与渗透性降低细胞效力"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-25T22:24:22Z"
+ },
+ "37e8978fa193cbc67e36017635aa157fb076fef670eac3a486c0cd28339c6d43": {
+  "takeaway": "印度首次确认记录Moelleriella属，鉴定为M. globostromata，扩展其分布至东喜马拉雅。",
+  "points": [
+   "在阿鲁纳恰尔邦Chimpu附近Thladiantha cordifolia茎上介壳虫发现橙色子座",
+   "形态与tef-1α贝叶斯分析鉴定为M. globostromata，与华南菌株聚为一支（后验概率=1）",
+   "标本与原始描述部分孢子尺寸一致，子座大小形状、子囊壳与分生孢子尺寸略有差异，同一子座具无性与有性型"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-25T22:24:22Z"
+ },
+ "stable:b912cabae4b81b2124c524f99be1ed904e1ba5e134a17cd321aa758832431338": {
+  "takeaway": "印度首次确认记录Moelleriella属，鉴定为M. globostromata，扩展其分布至东喜马拉雅。",
+  "points": [
+   "在阿鲁纳恰尔邦Chimpu附近Thladiantha cordifolia茎上介壳虫发现橙色子座",
+   "形态与tef-1α贝叶斯分析鉴定为M. globostromata，与华南菌株聚为一支（后验概率=1）",
+   "标本与原始描述部分孢子尺寸一致，子座大小形状、子囊壳与分生孢子尺寸略有差异，同一子座具无性与有性型"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-25T22:24:22Z"
+ },
+ "b02a822ab369a3524d5ea530048e49b11a1814c0fc69e046a332f2e48fe65d49": {
+  "takeaway": "首次描述Rhabdochona属线虫感染黄鱼肠道组织病理，并关联寄生虫形态。",
+  "points": [
+   "寄生虫呈聚集分布，多数游离于肠绒毛间，部分钻入黏膜",
+   "切片见上皮损伤、炎性细胞浸润、黏液细胞增生及早期肉芽肿",
+   "虫体细胞内容物支持牙齿致组织损伤及摄食宿主组织的假说"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-25T22:24:38Z"
+ },
+ "stable:1c20633719033dfa774d9868277be996336cc774fa19078c806f47adbc528db0": {
+  "takeaway": "首次描述Rhabdochona属线虫感染黄鱼肠道组织病理，并关联寄生虫形态。",
+  "points": [
+   "寄生虫呈聚集分布，多数游离于肠绒毛间，部分钻入黏膜",
+   "切片见上皮损伤、炎性细胞浸润、黏液细胞增生及早期肉芽肿",
+   "虫体细胞内容物支持牙齿致组织损伤及摄食宿主组织的假说"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-25T22:24:38Z"
+ },
+ "4dc15be857a270aa0ab6b1acaccf339ba9368cbe4ce6370119fbefa0887ad4ba": {
+  "takeaway": "高浓度昆虫病原线虫土壤施用未损害线虫群落与食物网功能，反随时间改善土壤。",
+  "points": [
+   "设水对照及低、标准、高三种H. bacteriophora侵染期幼虫浓度",
+   "第0、2、21、42天采集根际土，按科鉴定并计算多样性指数",
+   "最高浓度亦无负面影响，各浓度随时间改善土壤富集与结构"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-25T22:24:38Z"
+ },
+ "stable:f14367776203151c183c3baa3c92886da4cf8e9726955d3df5fe3a58d54bbffc": {
+  "takeaway": "高浓度昆虫病原线虫土壤施用未损害线虫群落与食物网功能，反随时间改善土壤。",
+  "points": [
+   "设水对照及低、标准、高三种H. bacteriophora侵染期幼虫浓度",
+   "第0、2、21、42天采集根际土，按科鉴定并计算多样性指数",
+   "最高浓度亦无负面影响，各浓度随时间改善土壤富集与结构"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-25T22:24:38Z"
+ },
+ "1fb1051b4b4987bb28d1e292011f2dd97beb832b6e76802ec0411260de45f6e4": {
+  "takeaway": "长期地膜覆盖与微塑料累积、气体排放阶段性变化及微生物残体碳持续增加相关。",
+  "points": [
+   "覆盖5年后CO2与N2O排放达峰，累积CO2为对照2.65倍",
+   "微生物残体碳由0.50增至2.00 g/kg，甲烷仍为净汇但吸收减弱",
+   "细菌、真菌、藻类、线虫多样性中期达峰，古菌与原生生物持续升高"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-25T22:24:38Z"
+ },
+ "stable:05070678694f9ee2584fea0a3d40558abc1d0d434874defab3935022353683d8": {
+  "takeaway": "长期地膜覆盖与微塑料累积、气体排放阶段性变化及微生物残体碳持续增加相关。",
+  "points": [
+   "覆盖5年后CO2与N2O排放达峰，累积CO2为对照2.65倍",
+   "微生物残体碳由0.50增至2.00 g/kg，甲烷仍为净汇但吸收减弱",
+   "细菌、真菌、藻类、线虫多样性中期达峰，古菌与原生生物持续升高"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-25T22:24:38Z"
+ },
+ "7484c599e858e61f01e50cf7bcb2b990dc6fdcebbd43d08484db122b9157139e": {
+  "takeaway": "线虫减数分裂前期I生殖颗粒结构存在性别二态性，并涉及Argonaute蛋白WAGO-4。",
+  "points": [
+   "PGL-1与ZNFX-1在减数分裂前期I进程中呈性别二态性",
+   "两蛋白共定位频率随性别及减数分裂进程变化",
+   "WAGO-4被鉴定为生殖颗粒的性别二态性组分"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-25T22:24:38Z"
+ },
+ "stable:ea4543afab53f46927eab97842f7cadedfa1ec4386232d078c8fc0e118465014": {
+  "takeaway": "线虫减数分裂前期I生殖颗粒结构存在性别二态性，并涉及Argonaute蛋白WAGO-4。",
+  "points": [
+   "PGL-1与ZNFX-1在减数分裂前期I进程中呈性别二态性",
+   "两蛋白共定位频率随性别及减数分裂进程变化",
+   "WAGO-4被鉴定为生殖颗粒的性别二态性组分"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-25T22:24:38Z"
  }
 }

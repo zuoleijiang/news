@@ -1,0 +1,154 @@
+{
+ "day": "2026-12-26",
+ "items": [
+  {
+   "source": "pubmed",
+   "external_id": "43241526",
+   "doi": "10.1111/jfd.70349",
+   "title": "Not Just a Pretty Face: Rhabdochona spp. Infections in Labeobarbus spp.",
+   "abstract": "Labeobarbus aeneus (Burchell, 1822) and Labeobarbus kimberleyensis (Gilchrist and Thompson, 1913) are freshwater cyprinids endemic to the Orange-Vaal River system in South Africa. Despite their ecological and socio-economic importance and their declining numbers, little is known about their parasites. Two intestinal nematodes of the genus Rhabdochona Railliet, 1916, have recently been reported from these hosts, but their impacts are unknown. We report lesions associated with the attachment sites of the nematodes within the intestinal mucosa of the smallmouth yellowfish and provide numerical parameters of the infections in the two fish species examined. Unattached parasites and resin-embedded infected host tissue sections were studied with light (LM) and scanning electron microscopy (SEM). The parasites have an aggregated distribution. Although some nematodes tunnelled into the mucosa, the majority occurred unattached between the intestinal villi. Examination of sections showed epithelial damage, inflammatory cell infiltration, mucous cell hyperplasia, and early granuloma formation in infected hosts. Cellular content occurring within intestine supported the hypotheses that the teeth cause tissue damage and that the parasites consume host tissue. This study provides the first description of uninfected intestinal tissue and histopathology associated with Rhabdochona spp. infection linking it to the morphology of the parasites.",
+   "journal": "Journal of fish diseases",
+   "pub_date": "2026-12-25",
+   "pub_type": "Journal Article",
+   "authors": "Masango N, Dos Santos QM, Avenant-Oldewage A",
+   "affiliation": "Department of Zoology, University of Johannesburg, Auckland Park, South Africa.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43241526/",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.3605,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "首次描述Rhabdochona属线虫感染黄鱼肠道组织病理，并关联寄生虫形态。",
+   "points": [
+    "寄生虫呈聚集分布，多数游离于肠绒毛间，部分钻入黏膜",
+    "切片见上皮损伤、炎性细胞浸润、黏液细胞增生及早期肉芽肿",
+    "虫体细胞内容物支持牙齿致组织损伤及摄食宿主组织的假说"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "PPR1402648",
+   "doi": "10.21203/rs.3.rs-12071140/v1",
+   "title": "Effect of inundative soil application of entomopathogenic nematodes on the nematode soil community, and soil food web functioning and condition in an apple orchard in South Africa",
+   "abstract": "Abstract      Entomopathogenic nematodes (EPNs) are increasingly used as biocontrol agents against insect pests, reducing reliance on chemical pesticides in agriculture and horticulture. Nematodes are important components of the interconnected community of soil organisms and the soil food web, and they are widely used as bioindicators of soil ecosystem functioning and services, and soil health. However, the effects of inundative EPN applications on nematode soil communities, as well as on food web functioning and condition have received limited attention. Our study evaluated the effects of increasing concentrations of infective juveniles (IJs) of   Heterorhabditis bacteriophora   on the nematode soil community composition and biodiversity, and soil food web functioning and condition in a South African apple orchard. Four treatments were applied to the soil surrounding apple trees: a water control and low (2 × 10⁵ IJs/m²), standard (1 × 10⁶ IJs/m²) and high (5 × 10⁷ IJs/m²) concentrations of   H. bacteriophora   IJs. Rhizosphere soil samples were collected before application (day 0) and at 2, 21 and 42 days after application of the IJs. Nematodes were identified to family level, and their population densities were determined. Nematode-based biodiversity and soil food web functioning indices were calculated to assess the effect of the EPN applications. Even at the highest concentration, no negative effects on the biodiversity of the soil nematodes or soil food web functioning and condition were observed. Instead, all application concentrations progressively improved soil enrichment and structure trajectories over time, with the greatest improvement in soil structure observed at the highest concentration. These findings suggest that inundative EPN applications may enhance soil food web enrichment and structure without negatively affecting soil ecosystem processes and services.",
+   "journal": "Research Square",
+   "pub_date": "2026-12-24",
+   "pub_type": "Preprint",
+   "authors": "Kapp C, De Waele D, Malan AP.",
+   "affiliation": "",
+   "url": "https://europepmc.org/article/PPR/PPR1402648",
+   "is_preprint": true,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "preprint",
+   "score": 0.7000000000000001,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "高浓度昆虫病原线虫土壤施用未损害线虫群落与食物网功能，反随时间改善土壤。",
+   "points": [
+    "设水对照及低、标准、高三种H. bacteriophora侵染期幼虫浓度",
+    "第0、2、21、42天采集根际土，按科鉴定并计算多样性指数",
+    "最高浓度亦无负面影响，各浓度随时间改善土壤富集与结构"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "43240819",
+   "doi": "10.1016/j.envres.2026.126534",
+   "title": "Long-term plastic film mulching: associations with soil microplastic accumulation, soil biological characteristics, greenhouse gas emissions, and soil carbon dynamics.",
+   "abstract": "Plastic film mulching is widespread in dryland agriculture, but its long-term effects on greenhouse gas emissions and microbial carbon accumulation remain unclear. Using an in situ experiment in an oasis cotton field, we examined microplastic accumulation, emissions of carbon dioxide, methane and nitrous oxide, microbial necromass carbon, six soil biotic groups (bacteria, fungi, archaea, algae, protists, and nematodes), and carbon, methane and nitrogen cycling genes. Mulching duration was associated with progressive microplastic accumulation, marked differences in soil physicochemical properties and aggregate size distribution, and non-monotonic gaseous emissions. Carbon dioxide and nitrous oxide emissions peaked after five years of mulching, with cumulative carbon dioxide 2.65-fold higher than in the unmulched control, whereas methane remained a net sink with progressively weaker uptake. Microbial necromass carbon increased continuously, from 0.50 ± 0.03 to 2.00 ± 0.06 g kg-1. Bacterial, fungal, algal and nematode diversity peaked at the intermediate stage, whereas archaeal and protistan diversity increased continuously. Genes of organic carbon degradation, methane cycling and microbial carbon assimilation were enriched at the intermediate and late stages, and stage-specific enrichment of ammonia-oxidising, nitrite-oxidising and nitrous oxide-reducing genes indicated shifting nitrogen-cycling potential. Exploratory partial least squares path modelling and random forest analyses suggested that global warming potential was associated with higher trophic consumers and the contribution of necromass carbon to soil organic carbon with lower trophic microorganisms. These findings indicate that mulching duration is associated with stage-dependent gaseous losses and progressive necromass accumulation, although soil texture co-varies along the same gradient.",
+   "journal": "Environmental research",
+   "pub_date": "2026-12-24",
+   "pub_type": "IM,Journal Article",
+   "authors": "Zhu J, Chen J, Shi Q, Song X, Xu W, Zhuang Z, Jia Y, Xu Z, Fan J.",
+   "affiliation": "Academy of Environmental Planning and Design, Co.,Ltd. Nanjing University, Nanjing 210093, China.",
+   "url": "https://europepmc.org/article/MED/43240819",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.3185,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "长期地膜覆盖与微塑料累积、气体排放阶段性变化及微生物残体碳持续增加相关。",
+   "points": [
+    "覆盖5年后CO2与N2O排放达峰，累积CO2为对照2.65倍",
+    "微生物残体碳由0.50增至2.00 g/kg，甲烷仍为净汇但吸收减弱",
+    "细菌、真菌、藻类、线虫多样性中期达峰，古菌与原生生物持续升高"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "43239741",
+   "doi": "10.1091/mbc.e26-05-0243",
+   "title": "<i>Caenorhabditis elegans</i> form sexually dimorphic germ granules during meiotic prophase I progression.",
+   "abstract": "In sexually-reproducing organisms, germ cells faithfully transmit the genome and epigenetic information across generations via haploid gametes, such as oocytes and sperm. Small RNA pathways tune gene expression in a sex-specific manner during germ cell development to facilitate both proper germ cell formation and transgenerational inheritance. In Caenorhabditis elegans, components of small RNA pathways localize to germ granules, liquid-like membraneless organelles within the cytoplasm of developing germ cells. During oogenesis, germ granules form hierarchal sub-compartments that may be required for proper germ cell development and epigenetic inheritance. However, germ granule structure during spermatogenesis remains largely undescribed. Here we identify sexual dimorphisms of the germ granule structural components PGL-1 and ZNFX-1 during meiotic prophase I progression. Further, we quantitate the sexually dimorphic sub-compartmentalization of these two proteins within the germ granule, determining that while PGL-1 and ZNFX-1 do associate during germ cell development, their co-localization frequency varies between sexes and throughout meiotic progression. Additionally, we identify WAGO-4, an endogenous small RNA pathway Argonaute, as a sexually dimorphic component of the germ granule. Together, our study reveals sexual dimorphisms of germ granule structure and potential interactions with an Argonaute protein, which may underpin sex-specific gene regulation during germ cell development.",
+   "journal": "Molecular biology of the cell",
+   "pub_date": "2026-12-24",
+   "pub_type": "IM,Journal Article",
+   "authors": "DiNardo AL, Kurhanewicz NA, Libuda DE.",
+   "affiliation": "Institute of Molecular Biology, Department of Biology, University of Oregon, 1229 Franklin Blvd Eugene, OR 97403, USA.",
+   "url": "https://europepmc.org/article/MED/43239741",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.3185,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "线虫减数分裂前期I生殖颗粒结构存在性别二态性，并涉及Argonaute蛋白WAGO-4。",
+   "points": [
+    "PGL-1与ZNFX-1在减数分裂前期I进程中呈性别二态性",
+    "两蛋白共定位频率随性别及减数分裂进程变化",
+    "WAGO-4被鉴定为生殖颗粒的性别二态性组分"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "43237513",
+   "doi": "10.1039/d6fo04270h",
+   "title": "&lt;i&gt;Weissella koreensis&lt;/i&gt; extends lifespan and enhances oxidative stress resistance while reducing fat accumulation through an NHR-49/ACS-2 dependent pathway.",
+   "abstract": "Microbial regulation of host metabolism can influence aging, but the effects of  Weissella koreensis  ( W. koreensis ) on longevity and metabolic homeostasis remain poorly understood. Using  Caenorhabditis elegans  ( C. elegans ) as an  in vivo  model, we found that GFP-labeled  W. koreensis  was readily detected in the intestine following bacterial feeding. Dietary  W. koreensis  extended lifespan, increased locomotor activity and pharyngeal pumping, and reduced autofluorescent age-pigment accumulation without altering total egg production. The lifespan extension remained intact in mutants deficient in DAF-16/FOXO, SKN-1/Nrf2, PMK-1/p38 MAPK, or XBP-1 but was lost following disruption of NHR-49/ACS-2.  W. koreensis  increased the expression of  nhr-49  and the fatty acid β-oxidation-associated genes  acs-2 ,  ech-1 , and  F09F3.9 . Both the transcriptional induction of these genes and the increase in fluorescence of the  acs-2  reporter required NHR-49.  W. koreensis  also improved survival following paraquat or arsenite exposure, accompanied by lower reactive oxygen species levels and higher superoxide dismutase activity. These antioxidant effects were absent in  nhr-49  mutants. Furthermore, Oil Red O staining showed that  W. koreensis  reduced lipid accumulation in wild-type worms, whereas this effect was lost in  nhr-49(nr2041) ,  acs-2(ok2457) , and  nhr-49(nr2041);acs-2(ok2457)  double mutants. These data support a model in which  W. koreensis  induces NHR-49/ACS-2-dependent expression of fatty acid β-oxidation-associated genes; this induction is associated with reduced fat storage and increased longevity, while NHR-49 is also required for enhanced oxidative stress resistance. These findings identify an NHR-49/ACS-2-dependent lipid metabolic program as a distinct mechanism underlying  W. koreensis -mediated longevity, which is not absolutely dependent on DAF-16/FOXO under the conditions tested.",
+   "journal": "Food & function",
+   "pub_date": "2026-12-24",
+   "pub_type": "Journal Article",
+   "authors": "Wang Q, Xiao X, Fu Y, Huang T, Chen B, Xiao Y.",
+   "affiliation": "The Key Lab of Guizhou Provincial Department of Education for Medical Prevention and Treatment of Tumor, Zunyi Medical University, Zunyi Guizhou 563000, China.",
+   "url": "https://europepmc.org/article/MED/43237513",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.3185,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "W. koreensis经NHR-49/ACS-2通路延长线虫寿命、减少脂肪并增强抗氧化。",
+   "points": [
+    "喂食后肠道可检出菌体，寿命延长、运动与咽泵增强",
+    "寿命延长不依赖DAF-16、SKN-1、PMK-1、XBP-1，但依赖NHR-49/ACS-2",
+    "诱导脂肪酸β氧化基因，降低脂质积累；抗氧化效应需NHR-49"
+   ]
+  }
+ ],
+ "stats": {
+  "received": 560,
+  "kept": 6,
+  "selected": 5,
+  "dropped_no_anchor": 0,
+  "dropped_no_match": 182,
+  "dropped_admission": 0,
+  "dropped_insitu": 0
+ }
+}
