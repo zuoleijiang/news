@@ -852,3 +852,13 @@
 [2026-12-25 12:33:39] classify: {'total': 4843, 'cached': 0, 'classified': 0, 'rule_kept': 4843, 'todo': 4843}
 [2026-12-25 12:34:25] done: {'articles': 40708, 'events': 4843, 'sources': 118, 'community': 200}
 [2026-12-25 12:34:25] event-watch Feishu push disabled: project A is independent
+[2026-12-25 18:32:21] feed fail nature: GET failed https://www.nature.com/nature.rss: HTTP 503
+[2026-12-25 18:32:26] feed fail rappler: GET failed https://www.rappler.com/feed/: HTTP 403
+[2026-12-25 18:32:26] media fetched: 2742 from 118 sources
+[2026-12-25 18:32:28] community fetched: 200 from 6 sources
+[2026-12-25 18:32:28] cluster input: 5357 articles
+[2026-12-25 18:32:28] noise dropped: 89, kept: 5230
+[2026-12-25 18:34:42] events built: 4640
+[2026-12-25 18:34:44] classify: {'total': 4640, 'cached': 0, 'classified': 0, 'rule_kept': 4640, 'todo': 4640}
+[2026-12-25 18:35:06] done: {'articles': 41507, 'events': 4640, 'sources': 118, 'community': 200}
+[2026-12-25 18:35:06] event-watch Feishu push disabled: project A is independent
