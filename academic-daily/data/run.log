@@ -1937,3 +1937,7 @@
 [2026-12-25 07:29:17] lilab push-only: False
 [2026-12-25 07:29:17] feishu zhang_daily skipped: already pushed today
 [2026-12-25 07:29:17] zhang push-only: False
+[2026-12-26 00:30:27] feishu[stable] push ok
+[2026-12-26 00:30:27] lilab push-only: True
+[2026-12-26 00:30:27] feishu[zhang-stable] push ok
+[2026-12-26 00:30:27] zhang push-only: True
