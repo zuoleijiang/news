@@ -1,0 +1,98 @@
+{
+ "day": "2026-12-27",
+ "items": [
+  {
+   "source": "pubmed",
+   "external_id": "43242422",
+   "doi": "10.1093/g3journal/jkag360",
+   "title": "Natural variation in C. elegans alcohol sensitivity.",
+   "abstract": "Differences in naïve alcohol sensitivity among individuals are a strong predictor of later-life alcohol use disorders (AUD). However, the genetic basis of alcohol sensitivity (beyond ethanol metabolism) and pharmacological approaches to modulate alcohol sensitivity remain poorly understood. We used a high-throughput behavioral assay to measure acute behavioral sensitivity to alcohol, a model of intoxication, in a genetically diverse set of over 150 wild strains of the nematode Caenorhabditis elegans. We performed a genome-wide association study and identified five quantitative trait loci (QTL) that underlie natural variation in alcohol sensitivity. Multiple lines of experimental evidence suggested that a C. elegans ortholog of protein kinase D, dkf-2, in the chromosome V QTL contributes to natural differences in alcohol sensitivity. Specifically, lower alcohol sensitivity, i.e. resistance to intoxication, was conferred by dkf-2 loss-of-function mutations in the lab and wild genetic backgrounds. Moreover, targeted conversion of natural variants in the ubiquitin-like domain of DKF-2 lowered alcohol sensitivity in one wild strain. Protein kinase D might represent a conserved, druggable target to modify alcohol sensitivity with applications towards AUD.",
+   "journal": "G3 (Bethesda, Md.)",
+   "pub_date": "2026-12-26",
+   "pub_type": "Journal Article",
+   "authors": "Clites BL, Frohock B, Koury EJ, Ogunbi OC, Jones MM, Kanna BV, Andersen EC, Pierce JT",
+   "affiliation": "Waggoner Center for Alcohol and Addiction Research, Center for Learning and Memory, Department of Neuroscience, The University of Texas at Austin, Austin TX 78712, USA.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43242422/",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.40249999999999997,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "在150余株野生秀丽隐杆线虫中定位到5个酒精敏感性QTL，蛋白激酶D同源基因dkf-2参与自然差异。",
+   "points": [
+    "高通量行为测定150余株野生线虫的急性酒精敏感性",
+    "GWAS鉴定5个QTL，V号染色体QTL中dkf-2起作用",
+    "dkf-2功能缺失降低酒精敏感性，泛素样结构域自然变异可改变敏感性"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "43241538",
+   "doi": "10.1021/acs.est.6c12364",
+   "title": "Residual Mulching Film Leachate Triggers Dopaminergic Degeneration and Parkinson-like Symptoms in C. elegans.",
+   "abstract": "Agricultural plastic mulching films (APMF) enhance agricultural production efficiency, but they leave a large amount of residues in the soil. The chemical additives in them migrate with water, posing a potential threat to the ecosystem. This study found that environmental aging alters the physical and chemical properties of APMF and promotes the release of internal additives. Therefore, the Caenorhabditis elegans was used to assess the neurotoxic effects of 10%, 20%, 50%, and 100% leachate. Toxicological experiments showed that both unused- and residual-APMF leachates contained various inorganic and organic constituents, with residual-APMF leachate inducing more pronounced locomotor impairment in nematode. Further investigations of residual-APMF leachate revealed decreased dopamine levels, dopaminergic neuronal damage, and alterations in α-synuclein-associated responses. Using average locomotor amplitude as the toxicity end point, an EC50-based toxicity-unit analysis identified Ni (34.45%), Co (9.75%), Pb (9.67%), and As (9.37%) as the major estimated contributors. Mechanistic investigations revealed increased reactive oxygen species (ROS) production, decreased SOD and GST activities, and reduced ATP levels following residual-APMF leachate exposure. Importantly, NAC intervention significantly alleviated ROS accumulation, restored ATP levels, and improved dopaminergic neuronal integrity, α-synuclein-related fluorescence responses, and locomotor behavior. These findings provide functional evidence supporting the involvement of oxidative stress in residual-APMF leachate-induced PD-like neurotoxicity.",
+   "journal": "Environmental science & technology",
+   "pub_date": "2026-12-25",
+   "pub_type": "IM,Journal Article",
+   "authors": "Chen X, Gu Y, Guo H, Chen J, Cui J, Wei J, Chen H, Li H.",
+   "affiliation": "Institute for Environmental Pollution and Health, School of Environmental and Chemical Engineering, Shanghai University, Shanghai200444, China.",
+   "url": "https://europepmc.org/article/MED/43241538",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.3605,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "残留地膜浸出液经氧化应激致线虫多巴胺能神经元损伤和运动障碍，NAC可缓解。",
+   "points": [
+    "环境老化促进地膜添加剂释放，残留地膜浸出液致更明显运动损伤",
+    "浸出液降低多巴胺、损伤多巴胺能神经元并改变α-突触核蛋白相关反应",
+    "Ni、Co、Pb、As为主要估算贡献者；ROS升高、SOD/GST与ATP降低，NAC可缓解"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "43241526",
+   "doi": "10.1111/jfd.70349",
+   "title": "Not Just a Pretty Face: Rhabdochona spp. Infections in Labeobarbus spp.",
+   "abstract": "Labeobarbus aeneus (Burchell, 1822) and Labeobarbus kimberleyensis (Gilchrist and Thompson, 1913) are freshwater cyprinids endemic to the Orange-Vaal River system in South Africa. Despite their ecological and socio-economic importance and their declining numbers, little is known about their parasites. Two intestinal nematodes of the genus Rhabdochona Railliet, 1916, have recently been reported from these hosts, but their impacts are unknown. We report lesions associated with the attachment sites of the nematodes within the intestinal mucosa of the smallmouth yellowfish and provide numerical parameters of the infections in the two fish species examined. Unattached parasites and resin-embedded infected host tissue sections were studied with light (LM) and scanning electron microscopy (SEM). The parasites have an aggregated distribution. Although some nematodes tunnelled into the mucosa, the majority occurred unattached between the intestinal villi. Examination of sections showed epithelial damage, inflammatory cell infiltration, mucous cell hyperplasia, and early granuloma formation in infected hosts. Cellular content occurring within intestine supported the hypotheses that the teeth cause tissue damage and that the parasites consume host tissue. This study provides the first description of uninfected intestinal tissue and histopathology associated with Rhabdochona spp. infection linking it to the morphology of the parasites.",
+   "journal": "Journal of fish diseases",
+   "pub_date": "2026-12-25",
+   "pub_type": "Journal Article",
+   "authors": "Masango N, Dos Santos QM, Avenant-Oldewage A.",
+   "affiliation": "Department of Zoology, University of Johannesburg, Auckland Park, South Africa.",
+   "url": "https://europepmc.org/article/MED/43241526",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.3605,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "首次描述Rhabdochona属线虫感染黄鱼肠道组织病理，并关联寄生虫形态。",
+   "points": [
+    "寄生虫呈聚集分布，多数游离于肠绒毛间，部分钻入黏膜",
+    "切片见上皮损伤、炎性细胞浸润、黏液细胞增生及早期肉芽肿",
+    "虫体细胞内容物支持牙齿致组织损伤及摄食宿主组织的假说"
+   ]
+  }
+ ],
+ "stats": {
+  "received": 489,
+  "kept": 4,
+  "selected": 3,
+  "dropped_no_anchor": 0,
+  "dropped_no_match": 81,
+  "dropped_admission": 0,
+  "dropped_insitu": 0
+ }
+}

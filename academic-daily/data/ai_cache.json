@@ -4893,5 +4893,181 @@
   "model": "deepseek-chat",
   "prompt_version": "academic-daily-v2-batch",
   "ts": "2026-12-25T22:24:38Z"
+ },
+ "4ebde59ce403a3e118efc30210dcbe4ee677fdfe403cc205069e678d8ec1dc14": {
+  "takeaway": "spHRI2的N端区促进二聚化并增强激酶活性，但非必需；hemin可降低eIF2α磷酸化。",
+  "points": [
+   "系统发育分析将两个spHRI旁系同源物置于与脊椎动物HRI相邻的单一分支",
+   "50 nM质量光度法显示C端截短体呈单体与二聚体，去磷酸化形式以二聚体为主",
+   "孤立激酶域为单体且磷酸化eIF2α更慢，提示N端区促进二聚化并增强底物磷酸化"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-26T21:17:57Z"
+ },
+ "stable:88f90a8d99dd3764ff90e8fb7653365d6ca2ec2709a9e0a2d1501afd041ba29d": {
+  "takeaway": "spHRI2的N端区促进二聚化并增强激酶活性，但非必需；hemin可降低eIF2α磷酸化。",
+  "points": [
+   "系统发育分析将两个spHRI旁系同源物置于与脊椎动物HRI相邻的单一分支",
+   "50 nM质量光度法显示C端截短体呈单体与二聚体，去磷酸化形式以二聚体为主",
+   "孤立激酶域为单体且磷酸化eIF2α更慢，提示N端区促进二聚化并增强底物磷酸化"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-26T21:17:57Z"
+ },
+ "198ebaa2422bfd2e86364bc565cdc0ceca047a699539ce21518c2f8efb8b3cec": {
+  "takeaway": "综述非编码RNA在心血管疾病中的调控网络、miR-33a/b与lncRNA Lionheart的作用及循环miRNA生物标志物。",
+  "points": [
+   "miR-33a/b依器官与情境调控脂代谢、胆固醇外流、炎症、动脉粥样硬化、心脏重塑等",
+   "lncRNA Lionheart与PURA互作，在压力负荷下维持Myh6表达与心肌收缩力",
+   "血清miR-1、miR-133a、miR-122-5p或可作为急性心衰心肌与肝损伤标志物"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-26T21:17:57Z"
+ },
+ "stable:0387b635baf4cbf902c68ce1320951392aa48b43d80af2acdb6a7dbe43c7113c": {
+  "takeaway": "综述非编码RNA在心血管疾病中的调控网络、miR-33a/b与lncRNA Lionheart的作用及循环miRNA生物标志物。",
+  "points": [
+   "miR-33a/b依器官与情境调控脂代谢、胆固醇外流、炎症、动脉粥样硬化、心脏重塑等",
+   "lncRNA Lionheart与PURA互作，在压力负荷下维持Myh6表达与心肌收缩力",
+   "血清miR-1、miR-133a、miR-122-5p或可作为急性心衰心肌与肝损伤标志物"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-26T21:17:57Z"
+ },
+ "ab9b57a68bb38df05a6d10e940af42994843209fadb25a86657fe8f3bb34f2f9": {
+  "takeaway": "玉米、拟南芥、水稻核糖体蛋白序列变异中，肽出口隧道与P-stalk区域富集耐冷相关变异。",
+  "points": [
+   "对三种植物种质核糖体蛋白序列比对，鉴定与耐冷相关的变异",
+   "肽出口隧道与P-stalk区域在所有物种中均富集耐冷相关变异",
+   "FoldX预测这些变异未显著降低蛋白稳定性，而多位于潜在互作结构域内或附近"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-26T21:17:57Z"
+ },
+ "stable:f767173fec38bc916de0bb2821d9212e3d7ef2ffd7db84eec92a08b560bfb90b": {
+  "takeaway": "玉米、拟南芥、水稻核糖体蛋白序列变异中，肽出口隧道与P-stalk区域富集耐冷相关变异。",
+  "points": [
+   "对三种植物种质核糖体蛋白序列比对，鉴定与耐冷相关的变异",
+   "肽出口隧道与P-stalk区域在所有物种中均富集耐冷相关变异",
+   "FoldX预测这些变异未显著降低蛋白稳定性，而多位于潜在互作结构域内或附近"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-26T21:17:57Z"
+ },
+ "75c3f983db3743d37c3df7abf2836044f50bf67a82b36c744134a15aac31d789": {
+  "takeaway": "综述免疫原性细胞死亡（ICD）重塑结直肠癌免疫抑制微环境的机制、局限与治疗策略。",
+  "points": [
+   "MSS型CRC呈免疫“冷”表型：新抗原负荷低、TIL稀疏、微环境免疫抑制",
+   "ICD通过释放TAAs与DAMPs促进DC募集成熟与抗原交叉呈递，激活CD8+ T细胞",
+   "综述肠道菌群、ER应激、cGAS-STING及纳米载体与天然活性化合物等增强ICD的策略"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-26T21:17:57Z"
+ },
+ "stable:8ca4006b321f0801d87eeb0b8f105de8cdda1987ae30424b9a719e64b8023bb7": {
+  "takeaway": "综述免疫原性细胞死亡（ICD）重塑结直肠癌免疫抑制微环境的机制、局限与治疗策略。",
+  "points": [
+   "MSS型CRC呈免疫“冷”表型：新抗原负荷低、TIL稀疏、微环境免疫抑制",
+   "ICD通过释放TAAs与DAMPs促进DC募集成熟与抗原交叉呈递，激活CD8+ T细胞",
+   "综述肠道菌群、ER应激、cGAS-STING及纳米载体与天然活性化合物等增强ICD的策略"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-26T21:17:57Z"
+ },
+ "ef846d909e7c426f1b195979c34779d551669bad8708feda5fa35e3c4d2997b4": {
+  "takeaway": "评估刺激隐核虫包囊形态计量预测幼虫产量，并验证18S SSU-rRNA qPCR定量方法。",
+  "points": [
+   "包囊短轴长度是每个包囊孵出幼虫数的最佳预测指标，二次回归R²=0.90",
+   "qPCR批内Ct标准差0.102–0.164，含单个幼虫样本检出率100%",
+   "log10幼虫数与Ct负相关（R²=0.66），预测误差约1.32–1.39倍"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-26T21:17:57Z"
+ },
+ "stable:7726309f6fa28c172a9bf1d760f121ef985bd183dea7ce4539b12bcda70da2d0": {
+  "takeaway": "评估刺激隐核虫包囊形态计量预测幼虫产量，并验证18S SSU-rRNA qPCR定量方法。",
+  "points": [
+   "包囊短轴长度是每个包囊孵出幼虫数的最佳预测指标，二次回归R²=0.90",
+   "qPCR批内Ct标准差0.102–0.164，含单个幼虫样本检出率100%",
+   "log10幼虫数与Ct负相关（R²=0.66），预测误差约1.32–1.39倍"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-26T21:17:57Z"
+ },
+ "bae1b16bb84e7fed72531068c09e410e7d60ade2c3a62aefe8ca1e9123c48401": {
+  "takeaway": "尼古丁经胞质PICT1/Rps27a/p53轴促进HPV永生化宫颈上皮细胞增殖。",
+  "points": [
+   "0.5 μM尼古丁促进HPV16 E6/E7永生化H8细胞增殖，对正常宫颈上皮细胞无影响",
+   "尼古丁选择性升高胞质PICT1，促进Rps27a核质转位并降低胞质Mdm2与p53",
+   "PICT1敲低可消除尼古丁促增殖并恢复p53及其靶基因p21、PUMA"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-26T21:17:57Z"
+ },
+ "stable:edfeb7ce35df22c9266c8710427ba94b2b83ee8b87922ca4b15b1adc07c70e0a": {
+  "takeaway": "尼古丁经胞质PICT1/Rps27a/p53轴促进HPV永生化宫颈上皮细胞增殖。",
+  "points": [
+   "0.5 μM尼古丁促进HPV16 E6/E7永生化H8细胞增殖，对正常宫颈上皮细胞无影响",
+   "尼古丁选择性升高胞质PICT1，促进Rps27a核质转位并降低胞质Mdm2与p53",
+   "PICT1敲低可消除尼古丁促增殖并恢复p53及其靶基因p21、PUMA"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-26T21:17:57Z"
+ },
+ "279f6f55ecdb12d6ba58f9fc2fed3185339d4d803906ab14acbcdf715178f908": {
+  "takeaway": "在150余株野生秀丽隐杆线虫中定位到5个酒精敏感性QTL，蛋白激酶D同源基因dkf-2参与自然差异。",
+  "points": [
+   "高通量行为测定150余株野生线虫的急性酒精敏感性",
+   "GWAS鉴定5个QTL，V号染色体QTL中dkf-2起作用",
+   "dkf-2功能缺失降低酒精敏感性，泛素样结构域自然变异可改变敏感性"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-26T21:18:13Z"
+ },
+ "stable:8e2f904ab4283e392aec52769687dcdd81ac798dbfe6b3cfebe162f8b2d2c377": {
+  "takeaway": "在150余株野生秀丽隐杆线虫中定位到5个酒精敏感性QTL，蛋白激酶D同源基因dkf-2参与自然差异。",
+  "points": [
+   "高通量行为测定150余株野生线虫的急性酒精敏感性",
+   "GWAS鉴定5个QTL，V号染色体QTL中dkf-2起作用",
+   "dkf-2功能缺失降低酒精敏感性，泛素样结构域自然变异可改变敏感性"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-26T21:18:13Z"
+ },
+ "35c2fe1f16fd3a650254f06ade5dd7c7482e0f00ee84b89f1e6a4b9945ba0337": {
+  "takeaway": "残留地膜浸出液经氧化应激致线虫多巴胺能神经元损伤和运动障碍，NAC可缓解。",
+  "points": [
+   "环境老化促进地膜添加剂释放，残留地膜浸出液致更明显运动损伤",
+   "浸出液降低多巴胺、损伤多巴胺能神经元并改变α-突触核蛋白相关反应",
+   "Ni、Co、Pb、As为主要估算贡献者；ROS升高、SOD/GST与ATP降低，NAC可缓解"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-26T21:18:13Z"
+ },
+ "stable:3442826a2c29c34407f423170df0b9d39974bd8698f77e5e79f2c25016261689": {
+  "takeaway": "残留地膜浸出液经氧化应激致线虫多巴胺能神经元损伤和运动障碍，NAC可缓解。",
+  "points": [
+   "环境老化促进地膜添加剂释放，残留地膜浸出液致更明显运动损伤",
+   "浸出液降低多巴胺、损伤多巴胺能神经元并改变α-突触核蛋白相关反应",
+   "Ni、Co、Pb、As为主要估算贡献者；ROS升高、SOD/GST与ATP降低，NAC可缓解"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-26T21:18:13Z"
  }
 }
