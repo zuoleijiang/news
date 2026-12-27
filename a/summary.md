@@ -1,6 +1,6 @@
 # 事件观察台
 
-> 更新时间：2026-12-27 20:25（北京时间）｜文章 43548 · 事件 3937 · 来源 118 · 社区 200
+> 更新时间：2026-12-27 20:26（北京时间）｜文章 43548 · 事件 3937 · 来源 118 · 社区 200
 
 事件观察台是一个独立的全球热点观察项目：按标题相似度聚合多源新闻事件，并提供全事件地图、媒体/社区热点、全球头条、政治/经济/军事/外交领域头条、专题和关注事件流。
 
@@ -108,26 +108,26 @@
 - [US warship spotted off the coast of Cuba amid mounting tensions](https://www.france24.com/en/americas/20261226-us-warship-spotted-off-the-coast-of-cuba-amid-mounting-tensions) — France 24 (EN)｜中文：在紧张局势加剧之际，美国军舰在古巴海岸被发现
 - [Boko Haram kills 56 Chad soldiers near Niger border, army says](https://www.bbc.co.uk/news/articles/cm700e9dg8xwo?at_medium=RSS&at_campaign=rss) — BBC World｜中文：军方称博科圣地在尼日尔边境附近杀死了 56 名乍得士兵
 - [Finnish president says downed object was likely a Russian cruise missile - AP News](https://news.google.com/rss/articles/CBMimwFBVV95cUxPMnUtVWFuX0NueGllZlluVmNpZ1VoZ19uQkVYVXBSMnRYSnNRTVVEajJOU3dqV2NTVUw3SVVfUWFOQWNtbk9RVHBTTUJkSXNIMG5CR3lKNzE0THltaFpSdElyQVU2d24xUjFBYVFMaTlLckY0Zk15UWxaUTVJaG4wbzFFbFhVaWdDRG9BYzNfOWxVMFI1TmVzUVVmNA?oc=5) — AP（Google News 聚合）｜中文：芬兰总统称坠落物体可能是俄罗斯巡航导弹 - 美联社新闻
-- [Finland Says Missile It Shot Down Dec. 23 Was Likely Russian - Bloomberg.com](https://news.google.com/rss/articles/CBMitAFBVV95cUxPRlk5M0NOcS0xRDFrM3lMclR2OTBsYnNZenNrOHF4SXJZeGFoS0xScmNUelR1U2JLdV9jcE5CYUE2bzhaWjdyV1JIVnA1V2Z2b0x4Z0JBaUFSNmVpX04yZlpET21qTHpLNDZxTVhnZlk1aEFfX0tZTUh1dFRKa3FDQXdSc0hITmZoeHQtT0VydXJkOFdFNHBYN3Rrbml4MFBuY3M0emQwTHdha2tiSmtlODVnUl8?oc=5) — Bloomberg（Google News 聚合）
-- [China urges US to stop military threats against Cuba, lift sanctions](https://timesofindia.indiatimes.com/world/us/china-urges-us-to-stop-military-threats-against-cuba-lift-sanctions/articleshow/137040612.cms) — Times of India
+- [Finland Says Missile It Shot Down Dec. 23 Was Likely Russian - Bloomberg.com](https://news.google.com/rss/articles/CBMitAFBVV95cUxPRlk5M0NOcS0xRDFrM3lMclR2OTBsYnNZenNrOHF4SXJZeGFoS0xScmNUelR1U2JLdV9jcE5CYUE2bzhaWjdyV1JIVnA1V2Z2b0x4Z0JBaUFSNmVpX04yZlpET21qTHpLNDZxTVhnZlk1aEFfX0tZTUh1dFRKa3FDQXdSc0hITmZoeHQtT0VydXJkOFdFNHBYN3Rrbml4MFBuY3M0emQwTHdha2tiSmtlODVnUl8?oc=5) — Bloomberg（Google News 聚合）｜中文：芬兰称 12 月 23 日击落的导弹可能是俄罗斯导弹 - Bloomberg.com
+- [China urges US to stop military threats against Cuba, lift sanctions](https://timesofindia.indiatimes.com/world/us/china-urges-us-to-stop-military-threats-against-cuba-lift-sanctions/articleshow/137040612.cms) — Times of India｜中文：中国敦促美国停止对古巴的军事威胁并解除制裁
 - [韩国启动核潜艇建造程序 - China Daily](https://news.google.com/rss/articles/CBMif0FVX3lxTE5LeXRGczJxbmNLSmY5Z0hKNG45RUJvS1lwc21EbEtnS1U0NnAwUy1SQWJGRWxqbUVpOGRqaWdSOWVNb3VfbEhoelZBZHc3RHdSRkRMVktyQzNWNS1GN0pBNlhUZEdCa1N1ZzJuZDBHcFRRS3VCYW5pRkhrWkNCOVE?oc=5) — 中国日报网（Google News 聚合）
-- [Israeli defence minister seeks probe into Netanyahu's last-minute Iran attack order](https://www.middleeasteye.net/live-blog/live-blog-update/israeli-defence-minister-seeks-probe-netanyahus-last-minute-iran-attack) — Middle East Eye
+- [Israeli defence minister seeks probe into Netanyahu's last-minute Iran attack order](https://www.middleeasteye.net/live-blog/live-blog-update/israeli-defence-minister-seeks-probe-netanyahus-last-minute-iran-attack) — Middle East Eye｜中文：以色列国防部长寻求调查内塔尼亚胡最后一刻对伊朗发动袭击的命令
 
 ### 外交
 
-- [Japan lawmakers visit execution chamber amid little debate on death penalty - Japan Wire by Kyodo News](https://news.google.com/rss/articles/CBMiWkFVX3lxTFB3ZGp5blRkYnItc1A3LXVfR241eGVSSDh6Xzl2cWk5bXM0Uzc1VnlfWktBeGVVM2lQeFUwdHV2aWVYbm90ZGI0R2dqTWN3eHQ1MEdjRk42YlptQQ?oc=5) — Kyodo News（Google News 聚合）
-- [‘No serious’ ceasefire talks currently taking place with US, Araghchi says - Dawn](https://news.google.com/rss/articles/CBMiqAFBVV95cUxQa3V3dzNNTktfNXdsZFdWRGIzTmc0MDNCaGFtQWJWVzJESU51aG8tLWJXUHpMdEVlb0t0MWV3Z3BFYl9YTlVUVHpETFhGRXBXcTVidzJmLTNVdm9LSUVxQ1NWR3FFOTEwdGRxZHZzYkdfSHIzZkx6ZHM5N2NGVUN0V1JoRTl6VkNOWmdMRXFTLXcxSmpSbXFlOW43Uk5Eb2ZIbkZ2MjZ1ejg?oc=5) — Dawn（Google News 聚合）
-- [Araghchi says Iran not engaging in any 'serious' ceasefire talks with US](https://www.middleeasteye.net/live-blog/live-blog-update/araghchi-says-iran-not-engaging-any-serious-ceasefire-talks-us) — Middle East Eye
-- [Iraqi delegation in Iran for talks on tanker attacks, factions: security source](https://www.thehindu.com/news/international/iraqi-delegation-in-iran-for-talks-on-tanker-attacks-factions-security-source/article71858951.ece) — The Hindu
-- [台湾問題の位置づけは 異例の4回、米中首脳会談を台湾の識者が分析](http://www.asahi.com/articles/ASVDS444FVDSUHBI01LM.html?ref=rss) — 朝日新聞
-- [Рябков заявил, что РФ и США далеки от запуска переговоров по СНВ](https://tass.ru/politika/28455037) — ТАСС (TASS)
-- [Le «parti européen de la guerre» cherche délibérément à faire échouer les négociations sur l’Ukraine, affirme la diplomatie russe](https://rtenfrancais.tv/russie/141452-parti-europeen-guerre-cherche-deliberement-echouer-negociations-ukraine-diplomatie-russe) — RT Français
-- [Principled diplomacy in a world full of uncertainty - The Jakarta Post](https://news.google.com/rss/articles/CBMiowFBVV95cUxPV21ZQXVMX3V2Y19RSTdUdzdnYW5EYThCX241MzJuV3N5OEd6SFhZcG1GQlRMTU1aSGJ2VS1FNzFiV09KVVBFM2J4ak9NUmdUdHU4RHh6LWJqWHM0S09jeXg5X3FrbGRGZV9EQ1F5NUpCc29pRV9UUmI4LV8yTW5yTEd0Qms0TC16UkVTTWppcjZkQ1VlUVlxZk5KbVduR2owMUNR?oc=5) — The Jakarta Post（Google News 聚合）
+- [Japan lawmakers visit execution chamber amid little debate on death penalty - Japan Wire by Kyodo News](https://news.google.com/rss/articles/CBMiWkFVX3lxTFB3ZGp5blRkYnItc1A3LXVfR241eGVSSDh6Xzl2cWk5bXM0Uzc1VnlfWktBeGVVM2lQeFUwdHV2aWVYbm90ZGI0R2dqTWN3eHQ1MEdjRk42YlptQQ?oc=5) — Kyodo News（Google News 聚合）｜中文：日本议员参观死刑室，但死刑争论甚少 - Japan Wire by Kyodo News
+- [‘No serious’ ceasefire talks currently taking place with US, Araghchi says - Dawn](https://news.google.com/rss/articles/CBMiqAFBVV95cUxQa3V3dzNNTktfNXdsZFdWRGIzTmc0MDNCaGFtQWJWVzJESU51aG8tLWJXUHpMdEVlb0t0MWV3Z3BFYl9YTlVUVHpETFhGRXBXcTVidzJmLTNVdm9LSUVxQ1NWR3FFOTEwdGRxZHZzYkdfSHIzZkx6ZHM5N2NGVUN0V1JoRTl6VkNOWmdMRXFTLXcxSmpSbXFlOW43Uk5Eb2ZIbkZ2MjZ1ejg?oc=5) — Dawn（Google News 聚合）｜中文：阿拉格奇表示，目前与美国“没有进行认真的”停火谈判 - 《黎明报》
+- [Araghchi says Iran not engaging in any 'serious' ceasefire talks with US](https://www.middleeasteye.net/live-blog/live-blog-update/araghchi-says-iran-not-engaging-any-serious-ceasefire-talks-us) — Middle East Eye｜中文：阿拉格奇表示伊朗没有与美国进行任何“认真的”停火谈判
+- [Iraqi delegation in Iran for talks on tanker attacks, factions: security source](https://www.thehindu.com/news/international/iraqi-delegation-in-iran-for-talks-on-tanker-attacks-factions-security-source/article71858951.ece) — The Hindu｜中文：伊拉克代表团前往伊朗就油轮袭击事件进行会谈，派别：安全来源
+- [台湾問題の位置づけは 異例の4回、米中首脳会談を台湾の識者が分析](http://www.asahi.com/articles/ASVDS444FVDSUHBI01LM.html?ref=rss) — 朝日新聞｜中文：史无前例的四次美中首脑会晤 台专家分析台湾问题立场
+- [Рябков заявил, что РФ и США далеки от запуска переговоров по СНВ](https://tass.ru/politika/28455037) — ТАСС (TASS)｜中文：里亚布科夫表示，俄美远未启动《削减战略武器条约》谈判
+- [Le «parti européen de la guerre» cherche délibérément à faire échouer les négociations sur l’Ukraine, affirme la diplomatie russe](https://rtenfrancais.tv/russie/141452-parti-europeen-guerre-cherche-deliberement-echouer-negociations-ukraine-diplomatie-russe) — RT Français｜中文：俄罗斯外交称“欧洲战争党”故意破坏乌克兰谈判
+- [Principled diplomacy in a world full of uncertainty - The Jakarta Post](https://news.google.com/rss/articles/CBMiowFBVV95cUxPV21ZQXVMX3V2Y19RSTdUdzdnYW5EYThCX241MzJuV3N5OEd6SFhZcG1GQlRMTU1aSGJ2VS1FNzFiV09KVVBFM2J4ak9NUmdUdHU4RHh6LWJqWHM0S09jeXg5X3FrbGRGZV9EQ1F5NUpCc29pRV9UUmI4LV8yTW5yTEd0Qms0TC16UkVTTWppcjZkQ1VlUVlxZk5KbVduR2owMUNR?oc=5) — The Jakarta Post（Google News 聚合）｜中文：充满不确定性的世界中的原则外交 - 雅加达邮报
 
 ## 专题
 
 - [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 254 篇报道，32 个来源
-- [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 119 篇报道，26 个来源
+- [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 118 篇报道，26 个来源
 - [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 50 篇报道，21 个来源
 - [由于对军事打击的担忧加剧，美国军舰在古巴附近被发现 - 路透中文网](https://zuoleijiang.github.io/news/a/topics/auto-2ac2e163dddf3530.html) — 10 篇报道，10 个来源
 - [巴西养老院圣诞节发生火灾，造成至少 14 人死亡 - 路透中文网](https://zuoleijiang.github.io/news/a/topics/auto-4fa2bda239da05e1.html) — 8 篇报道，9 个来源
@@ -135,4 +135,3 @@
 - [芬兰总统称坠落物体可能是俄罗斯巡航导弹 - 美联社新闻](https://zuoleijiang.github.io/news/a/topics/auto-ba9b94ffa4ca2319.html) — 6 篇报道，6 个来源
 - [刚果卫生部报告显示，本周刚果首都洪水已造成 115 人死亡 - 路透中文网](https://zuoleijiang.github.io/news/a/topics/auto-f8c262abfe3f5fac.html) — 3 篇报道，3 个来源
 - [芬兰在抗议被击落导弹后报告新的疑似俄罗斯飞机违规行为 - AFP.com](https://zuoleijiang.github.io/news/a/topics/auto-e5f49167d02f29ab.html) — 2 篇报道，2 个来源
-- [G20 峰会](https://zuoleijiang.github.io/news/a/topics/g20.html) — 3 篇报道，1 个来源
