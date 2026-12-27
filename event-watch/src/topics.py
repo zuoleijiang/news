@@ -138,6 +138,16 @@ def restore_topic(conn, topic_id: str) -> tuple[bool, str]:
         return True, f"已恢复专题「{crow['name'] or tid}」。"
     conn.execute("DELETE FROM disabled_topics WHERE topic_id = ?", (tid,))
     conn.execute("UPDATE custom_topics SET active = 1 WHERE id = ?", (tid,))
+    if tid.startswith("auto-"):
+        # 手动恢复自动专题后重新开始 7 天生命周期
+        now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        try:
+            conn.execute("CREATE TABLE IF NOT EXISTS auto_topic_seen(topic_id TEXT PRIMARY KEY, first_seen TEXT NOT NULL, last_seen TEXT)")
+            conn.execute("""INSERT INTO auto_topic_seen(topic_id, first_seen, last_seen) VALUES(?,?,?)
+                            ON CONFLICT(topic_id) DO UPDATE SET first_seen=excluded.first_seen, last_seen=excluded.last_seen""",
+                         (tid, now, now))
+        except Exception:  # noqa: BLE001
+            pass
     conn.commit()
     return True, f"已恢复专题「{row['name'] or tid}」。"
 

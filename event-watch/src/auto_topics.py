@@ -6,7 +6,7 @@ from collections import Counter
 from datetime import datetime, timedelta, timezone
 from itertools import combinations
 
-from .common import load_yaml
+from .common import load_yaml, log
 from .entities import entity_anchors
 
 ANCHOR_ZH = {
@@ -33,6 +33,12 @@ def _refresh_from_events(conn, days: int = 2, limit: int = 6) -> list[dict]:
         ts = [str(x).strip().lower() for x in (tp.get("terms") or []) if str(x).strip()]
         if ts:
             manual_terms.append(ts)
+    # 记录自动专题首次发现时间，连续活跃满 7 天后自动停用并移入历史专题
+    try:
+        conn.execute("""CREATE TABLE IF NOT EXISTS auto_topic_seen(
+            topic_id TEXT PRIMARY KEY, first_seen TEXT NOT NULL, last_seen TEXT)""")
+    except Exception:  # noqa: BLE001
+        pass
     since = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
     try:
         rows = [dict(r) for r in conn.execute(
@@ -82,20 +88,58 @@ def _refresh_from_events(conn, days: int = 2, limit: int = 6) -> list[dict]:
                 pass
         out.append({"id": "auto-" + str(r["id"]), "name": display_name[:120], "anchors": [], "terms": [],
                     "score": float(r.get("heat") or 0) + 0.05 * ch, "reason": reason})
-    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    now_dt = datetime.now(timezone.utc)
+    now = now_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+    active = []
     try:
         try:
             conn.execute("ALTER TABLE auto_topics ADD COLUMN reason TEXT")
         except Exception:
             pass
-        conn.execute("DELETE FROM auto_topics")
+        seen = {}
+        try:
+            seen = {r["topic_id"]: dict(r) for r in conn.execute(
+                "SELECT topic_id, first_seen, last_seen FROM auto_topic_seen").fetchall()}
+        except Exception:  # noqa: BLE001
+            seen = {}
         for x in out:
+            tid = x["id"]
+            first_dt = now_dt
+            prev = seen.get(tid)
+            if prev:
+                try:
+                    first_dt = datetime.fromisoformat(prev["first_seen"].replace("Z", "+00:00"))
+                    # 首次发现时间在主题生命周期内保持不变：满 7 天即自动停用
+                except Exception:  # noqa: BLE001
+                    first_dt = now_dt
+            first_s = first_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+            if now_dt - first_dt >= timedelta(days=7):
+                try:
+                    conn.execute(
+                        """INSERT OR IGNORE INTO disabled_topics(topic_id,name,source,disabled_at)
+                           VALUES(?,?,?,?)""",
+                        (tid, x["name"], "自动发现", now))
+                except Exception:  # noqa: BLE001
+                    pass
+                log(f"auto topic expired after 7 days: {tid} {x['name']}")
+                continue
+            conn.execute(
+                """INSERT INTO auto_topic_seen(topic_id, first_seen, last_seen) VALUES(?,?,?)
+                   ON CONFLICT(topic_id) DO UPDATE SET last_seen=excluded.last_seen""",
+                (tid, first_s, now))
+            active.append(x)
+        conn.execute("DELETE FROM auto_topics")
+        for x in active:
             conn.execute("INSERT INTO auto_topics(id,name,anchors,terms,reason,updated) VALUES(?,?,?,?,?,?)",
                          (x["id"], x["name"], "[]", "[]", x.get("reason") or "", now))
         conn.commit()
-    except Exception:  # noqa: BLE001
-        pass
-    return out
+    except Exception as e:  # noqa: BLE001
+        try:
+            from .common import log as _log
+            _log(f"auto topic expiry handling failed: {e}")
+        except Exception:
+            pass
+    return active
 
 
 def refresh_auto_topics(conn, days: int = 2, limit: int = 6) -> list[dict]:
