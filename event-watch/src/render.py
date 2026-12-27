@@ -1191,14 +1191,17 @@ def _hot_map_svg(events: list[dict], base: str = "world.svg", events_prefix: str
     """全事件地图：按发生地聚合全部事件，点击圆点或区域列表查看事件。"""
     by_country = {}
     for ev in events:
-        for c in (ev.get("countries") or "").split(","):
-            c = c.strip()
-            if c not in COUNTRIES:
-                continue
-            by_country.setdefault(c, []).append({
-                "id": ev["id"], "title": ev.get("title") or "",
-                "n_sources": ev.get("n_sources", 0), "heat": round(float(ev.get("heat") or 0), 2),
-            })
+        # 每个事件只按“主要发生国”计入一个地区，避免同一事件因多个国家提及而重复计数
+        codes = [x.strip() for x in (ev.get("countries") or "").split(",") if x.strip()]
+        if not codes:
+            continue
+        c = codes[0]
+        if c not in COUNTRIES:
+            continue
+        by_country.setdefault(c, []).append({
+            "id": ev["id"], "title": ev.get("title") or "",
+            "n_sources": ev.get("n_sources", 0), "heat": round(float(ev.get("heat") or 0), 2),
+        })
     W, H = 660, 340
 
     def xy(code):
@@ -1249,7 +1252,7 @@ def _hot_map_svg(events: list[dict], base: str = "world.svg", events_prefix: str
     out = (
         f'<section class="global-map" id="map" data-events-prefix="{esc(events_prefix)}">'
         f'<div class="map-head"><h2>{esc(heading)}</h2>'
-        f'<div class="stats">共 {total} 个事件 · 覆盖 {covered} 个国家/地区 · 圆点越大事件越多 · 标注仅显示事件数前 3 的地区</div></div>'
+        f'<div class="stats">共 {total} 个事件 · 按主要发生地统计（每个事件只计一次）· 覆盖 {covered} 个国家/地区 · 标注仅显示事件数前 3 的地区</div></div>'
         '<div class="map-tools">'
         '<label><input type="checkbox" checked data-layer-toggle="hot"> 显示事件发生地</label>'
         '<span>点击圆点或右侧区域列表查看事件（不刷新页面）</span></div>'

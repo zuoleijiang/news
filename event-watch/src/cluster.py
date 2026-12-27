@@ -69,6 +69,52 @@ def detect_countries(text: str) -> list[str]:
     return hits
 
 
+def detect_primary_country(title: str, summary: str = "") -> str | None:
+    """判断事件的主要发生国，避免把英国媒体/英国籍当事人一概计入英国发生事件。
+
+    规则：优先标题；地点介词（in/at/在……）和动作目标（strikes/attacks/visits…）后的国家权重最高；
+    单独出现的形容词（British/Chinese…）降权；标题无结果再看摘要开头。
+    """
+    loc_prep = re.compile(r"(?:\b(?:in|at|near|outside|inside|across|throughout|from|within|into|towards?|on|over|inside|visits?|visiting|arrives?\s+in|landed\s+in|strikes?|struck|attacks?|attacked|bombs?|bombed|shells?|shelled|raids?|raided|invades?|invaded|hits?|hit|enters?|entered)\s+(?:the\s+)?|在|于|位于|发生在|从|向|进入|抵达|访问|袭击|空袭|炮击|轰炸|打击|入侵)\s*$", re.I)
+    adj_suffix = re.compile(r"(?:ish|ese|ian|ic)$", re.I)
+    def scan(text: str):
+        low = (text or "").lower()
+        best = None
+        for code, (zh, en, _, _) in COUNTRIES.items():
+            keys = list(zh) + list(en)
+            for key in keys:
+                k = str(key).strip().lower()
+                if not k:
+                    continue
+                start = 0
+                while True:
+                    pos = low.find(k, start)
+                    if pos < 0:
+                        break
+                    start = pos + max(1, len(k))
+                    prefix = low[:pos]
+                    # avoid substring hits inside an unrelated Latin word
+                    if re.match(r"[a-z]", k) and pos > 0 and low[pos - 1].isalnum() and low[pos - 1].isascii():
+                        continue
+                    if re.match(r"[a-z]", k) and pos + len(k) < len(low) and low[pos + len(k)].isalnum() and low[pos + len(k)].isascii():
+                        continue
+                    score = 1
+                    if loc_prep.search(prefix[-48:]):
+                        score += 4
+                    is_adj = bool(re.search(r"[a-z]$", k) and adj_suffix.search(k))
+                    if is_adj and not loc_prep.search(prefix[-48:]):
+                        score -= 2
+                    # the target country after a strike/visit verb usually follows the verb directly
+                    if re.search(r"(?:strikes?|struck|attacks?|attacked|bombs?|bombed|invades?|invaded|visits?|visiting|arrives?\s+in|hits?|hit)\s+(?:the\s+)?$", prefix[-32:], re.I):
+                        score += 2
+                    cand = (score, -pos, code)
+                    if best is None or cand > best:
+                        best = cand
+        return best[2] if best and best[0] >= 1 else None
+    return scan(title) or scan((summary or "")[:700])
+
+
+
 # 非时事噪声：导购/测评/优惠/个人专栏
 NOISE = re.compile(
     r"deal|sale|discount|coupon|promo|best .* to buy|review:|review\b|gift guide|prime day|"
@@ -338,7 +384,9 @@ def build_events(days: int = 2, sim_threshold: float = 0.30) -> int:
         for m in members:
             for c in detect_countries(m["title"] + " " + (m["summary"] or "")):
                 cset[c] += 1
-        countries = [c for c, _ in cset.most_common(3)]
+        primary = detect_primary_country(rep.get("title") or "", rep.get("summary") or "")
+        ordered = ([primary] if primary else []) + [c for c, _ in cset.most_common() if c != primary]
+        countries = ordered[:3]
         eid = fingerprint(rep["title"] + "|" + min(m["published"] for m in members)[:10])
         text_all = " ".join((m["title"] or "") + " " + (m.get("summary") or "") for m in members)
         domain = classify_domain(text_all)
