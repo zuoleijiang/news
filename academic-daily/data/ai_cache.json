@@ -5069,5 +5069,49 @@
   "model": "deepseek-chat",
   "prompt_version": "academic-daily-v2-batch",
   "ts": "2026-12-26T21:18:13Z"
+ },
+ "819d48c408093ea9fc7223ccbb649cffc0823d7fb41531db39c393f0bc4c6fd0": {
+  "takeaway": "斑马鱼uba52缺失致胚胎致死，伴核糖体丰度下降、蛋白合成减少及血管异常。",
+  "points": [
+   "uba52-/-斑马鱼4 dpf死亡，多器官发育缺陷并贫血",
+   "敲低UBA52抑制HUVEC血管形成，VEGFR2蛋白降低",
+   "核糖体蛋白及40S/60S/80S/多聚核糖体减少，P53凋亡激活"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-27T21:48:23Z"
+ },
+ "stable:7b8cb35983f1cc81e63cf239d51a655a471a9b526218fe4a2d788af1d862431d": {
+  "takeaway": "斑马鱼uba52缺失致胚胎致死，伴核糖体丰度下降、蛋白合成减少及血管异常。",
+  "points": [
+   "uba52-/-斑马鱼4 dpf死亡，多器官发育缺陷并贫血",
+   "敲低UBA52抑制HUVEC血管形成，VEGFR2蛋白降低",
+   "核糖体蛋白及40S/60S/80S/多聚核糖体减少，P53凋亡激活"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-27T21:48:23Z"
+ },
+ "5ea0b2bff3c13ade6009872b1b98194ead11e2025689be95581ab5a963f4d766": {
+  "takeaway": "线虫效应子Minc02097通过靶向剪接因子SF7重编程宿主RNA加工，促进感病。",
+  "points": [
+   "Minc02097定位于质膜和细胞核，在核内与SF7特异互作",
+   "过表达Minc02097或SF7增强感病，沉默SF7降低感病",
+   "沉默SF7可消除Minc02097过表达带来的感病增强"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-27T21:48:36Z"
+ },
+ "stable:bcb8acaeb6f388852ff50c2f5370c0edf6e44b0c50beb28cde954d5970803b03": {
+  "takeaway": "线虫效应子Minc02097通过靶向剪接因子SF7重编程宿主RNA加工，促进感病。",
+  "points": [
+   "Minc02097定位于质膜和细胞核，在核内与SF7特异互作",
+   "过表达Minc02097或SF7增强感病，沉默SF7降低感病",
+   "沉默SF7可消除Minc02097过表达带来的感病增强"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-27T21:48:36Z"
  }
 }

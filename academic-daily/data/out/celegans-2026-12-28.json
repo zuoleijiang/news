@@ -1,0 +1,98 @@
+{
+ "day": "2026-12-28",
+ "items": [
+  {
+   "source": "europepmc",
+   "external_id": "43242750",
+   "doi": "10.1093/plphys/kiag959",
+   "title": "The root-knot nematode effector Minc02097 targets the splicing factor SF7 to reprogram host RNA processing and promote susceptibility.",
+   "abstract": "Root-knot nematodes profoundly reprogram host cells to establish and maintain specialized feeding sites, yet the regulatory mechanisms coordinating these changes remain incompletely understood. Here, we functionally characterized the conserved Meloidogyne incognita effector Minc02097 and revealed its mode of action. Minc02097 localized to both the plasma membrane and nucleus and specifically interacted with the plant splicing factor SF7 in the nucleus. SF7 was strongly induced during giant-cell formation and progressively increased along the giant-cell developmental trajectory, linking its activity to nematode feeding-site development. Stable transgenic tomato (Solanum lycopersicum) plants overexpressing either Minc02097 or SF7 enhanced nematode susceptibility, whereas SF7 silencing reduced susceptibility. Importantly, silencing SF7 in Minc02097-overexpressing plants abolished the enhanced susceptibility associated with Minc02097 overexpression, bringing nematode infection and reproduction to levels comparable to wild-type plants. Thus, the susceptibility-promoting activity of Minc02097 is SF7-dependent, providing genetic evidence supporting the functional importance of the Minc02097-SF7 interaction in promoting M. incognita infection. Transcriptome analysis revealed extensive overlap in gene expression changes between Minc02097- and SF7-overexpressing plants, including coordinated regulation of genes involved in redox homeostasis, hormone signaling, nutrient transport, defense, and cell-wall remodeling. Strikingly, Minc02097 and SF7 also induced substantial overlap in genome-wide alternative splicing, affecting genes involved in immune signaling, hormone responses, RNA processing, vesicle trafficking, nutrient transport, and cellular remodeling. Together, our findings advance the emerging paradigm of pathogen-mediated RNA-processing manipulation by identifying SF7 as a target of root-knot nematode virulence and supporting alternative splicing as a mechanism through which nematodes reprogram host gene function to promote parasitism.",
+   "journal": "Plant physiology",
+   "pub_date": "2026-12-26",
+   "pub_type": "IM,Journal Article",
+   "authors": "Zadegan SB, Abbas HMK, Li P, Coffey N, Rice JH, Hawk TE, Hewezi T.",
+   "affiliation": "Department of Plant Pathology, The Ohio State University, Columbus, OH 43210, USA.",
+   "url": "https://europepmc.org/article/MED/43242750",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "A4",
+   "score": 0.6795,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "线虫效应子Minc02097通过靶向剪接因子SF7重编程宿主RNA加工，促进感病。",
+   "points": [
+    "Minc02097定位于质膜和细胞核，在核内与SF7特异互作",
+    "过表达Minc02097或SF7增强感病，沉默SF7降低感病",
+    "沉默SF7可消除Minc02097过表达带来的感病增强"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "43242422",
+   "doi": "10.1093/g3journal/jkag360",
+   "title": "Natural variation in C. elegans alcohol sensitivity.",
+   "abstract": "Differences in naïve alcohol sensitivity among individuals are a strong predictor of later-life alcohol use disorders (AUD). However, the genetic basis of alcohol sensitivity (beyond ethanol metabolism) and pharmacological approaches to modulate alcohol sensitivity remain poorly understood. We used a high-throughput behavioral assay to measure acute behavioral sensitivity to alcohol, a model of intoxication, in a genetically diverse set of over 150 wild strains of the nematode Caenorhabditis elegans. We performed a genome-wide association study and identified five quantitative trait loci (QTL) that underlie natural variation in alcohol sensitivity. Multiple lines of experimental evidence suggested that a C. elegans ortholog of protein kinase D, dkf-2, in the chromosome V QTL contributes to natural differences in alcohol sensitivity. Specifically, lower alcohol sensitivity, i.e. resistance to intoxication, was conferred by dkf-2 loss-of-function mutations in the lab and wild genetic backgrounds. Moreover, targeted conversion of natural variants in the ubiquitin-like domain of DKF-2 lowered alcohol sensitivity in one wild strain. Protein kinase D might represent a conserved, druggable target to modify alcohol sensitivity with applications towards AUD.",
+   "journal": "G3 (Bethesda, Md.)",
+   "pub_date": "2026-12-26",
+   "pub_type": "Journal Article",
+   "authors": "Clites BL, Frohock B, Koury EJ, Ogunbi OC, Jones MM, Kanna BV, Andersen EC, Pierce JT.",
+   "affiliation": "Waggoner Center for Alcohol and Addiction Research, Center for Learning and Memory, Department of Neuroscience, The University of Texas at Austin, Austin TX 78712, USA.",
+   "url": "https://europepmc.org/article/MED/43242422",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.40249999999999997,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "在150余株野生秀丽隐杆线虫中定位到5个酒精敏感性QTL，蛋白激酶D同源基因dkf-2参与自然差异。",
+   "points": [
+    "高通量行为测定150余株野生线虫的急性酒精敏感性",
+    "GWAS鉴定5个QTL，V号染色体QTL中dkf-2起作用",
+    "dkf-2功能缺失降低酒精敏感性，泛素样结构域自然变异可改变敏感性"
+   ]
+  },
+  {
+   "source": "pubmed",
+   "external_id": "43240819",
+   "doi": "10.1016/j.envres.2026.126534",
+   "title": "Long-term plastic film mulching: associations with soil microplastic accumulation, soil biological characteristics, greenhouse gas emissions, and soil carbon dynamics.",
+   "abstract": "Plastic film mulching is widespread in dryland agriculture, but its long-term effects on greenhouse gas emissions and microbial carbon accumulation remain unclear. Using an in situ experiment in an oasis cotton field, we examined microplastic accumulation, emissions of carbon dioxide, methane and nitrous oxide, microbial necromass carbon, six soil biotic groups (bacteria, fungi, archaea, algae, protists, and nematodes), and carbon, methane and nitrogen cycling genes. Mulching duration was associated with progressive microplastic accumulation, marked differences in soil physicochemical properties and aggregate size distribution, and non-monotonic gaseous emissions. Carbon dioxide and nitrous oxide emissions peaked after five years of mulching, with cumulative carbon dioxide 2.65-fold higher than in the unmulched control, whereas methane remained a net sink with progressively weaker uptake. Microbial necromass carbon increased continuously, from 0.50 ± 0.03 to 2.00 ± 0.06 g kg-1. Bacterial, fungal, algal and nematode diversity peaked at the intermediate stage, whereas archaeal and protistan diversity increased continuously. Genes of organic carbon degradation, methane cycling and microbial carbon assimilation were enriched at the intermediate and late stages, and stage-specific enrichment of ammonia-oxidising, nitrite-oxidising and nitrous oxide-reducing genes indicated shifting nitrogen-cycling potential. Exploratory partial least squares path modeling and random forest analyses suggested that global warming potential was associated with higher trophic consumers and the contribution of necromass carbon to soil organic carbon with lower trophic microorganisms. These findings indicate that mulching duration is associated with stage-dependent gaseous losses and progressive necromass accumulation, although soil texture co-varies along the same gradient.",
+   "journal": "Environmental research",
+   "pub_date": "2026-12-26",
+   "pub_type": "Journal Article",
+   "authors": "Zhu J, Chen J, Shi Q, Song X, Xu W, Zhuang Z, Jia Y, Xu Z, Fan J",
+   "affiliation": "Academy of Environmental Planning and Design, Co.,Ltd., Nanjing University, Nanjing, 210093, China.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43240819/",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.3185,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "长期地膜覆盖与微塑料累积、气体排放阶段性变化及微生物残体碳持续增加相关。",
+   "points": [
+    "覆盖5年后CO2与N2O排放达峰，累积CO2为对照2.65倍",
+    "微生物残体碳由0.50增至2.00 g/kg，甲烷仍为净汇但吸收减弱",
+    "细菌、真菌、藻类、线虫多样性中期达峰，古菌与原生生物持续升高"
+   ]
+  }
+ ],
+ "stats": {
+  "received": 456,
+  "kept": 3,
+  "selected": 3,
+  "dropped_no_anchor": 0,
+  "dropped_no_match": 58,
+  "dropped_admission": 0,
+  "dropped_insitu": 0
+ }
+}

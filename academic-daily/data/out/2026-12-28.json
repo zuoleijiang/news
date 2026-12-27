@@ -1,0 +1,309 @@
+{
+ "day": "2026-12-28",
+ "stats": {
+  "received": 1197,
+  "kept": 7,
+  "selected": 7,
+  "dropped_no_anchor": 3,
+  "dropped_no_match": 255,
+  "dropped_admission": 6,
+  "dropped_insitu": 0,
+  "dropped_cross_domain_dup": 0
+ },
+ "items": [
+  {
+   "source": "europepmc",
+   "external_id": "43197619",
+   "doi": "10.1073/pnas.2617054123",
+   "title": "The role of ribosome hibernation factors on physiology and bioproduction: Beyond ribosomal dormancy.",
+   "abstract": "Ribosome hibernation factors (RHF) reversibly inactivate ribosomes under stress to promote survival, but their regulation and physiological role during active growth remain poorly understood. We found that RHF are expressed during growth, not just at stationary phase, with expression levels dependent on growth rate and nutrient quality. RHF promoter activity was transient in rich media but sustained in poor carbon sources, linking hibernation to nutrient limitation. Growth profiling in many carbon sources showed that Δ rmf  strain exhibited fitness benefits, whereas Δ raiA  mutants displayed condition-dependent effects, indicating distinct regulatory roles. We also analyzed data from bioproduction showing that RHF expression is affected by protein identity, displaying an increased expression in hard to express proteins. Furthermore, RHF expression is elevated during industrially relevant fed batch cultivation and during nutrient starvation in scale-down experiments. Motivated by the apparent constraint in bioproduction from RHF expression, we showed that the deletion of  raiA  or  rmf  in  Escherichia coli  increased translational capacity, improving heterologous protein yields up to twofold and metabolite production up to 62%. Transcriptomic analysis of Δ raiA  revealed a metabolic shift from stress-responsive to growth-promoting programs, with RpoS downregulation and CRP-cAMP activation that redirect resources from stress responses to translation. Extending this approach, RHF inactivation enhanced protein production in  Pseudomonas  putida and  Saccharomyces cerevisiae , demonstrating conservation of this constraint across domains. These findings identify ribosome hibernation as a constraint on the proteome budget available for heterologous expression and establish RHF deletion as a strategy to enhance microbial biosynthesis.",
+   "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+   "pub_date": "2026-12-16",
+   "pub_type": "Journal Article",
+   "authors": "Díaz-Ramírez J, Miranda-Neri A, Díaz-Méndez R, Rosas-Santiago P, Utrilla J.",
+   "affiliation": "Programa de Biología Sintética, Centro de Ciencias Genómicas, Universidad Nacional Autónoma de México, Cuernavaca, Morelos 62210, México.",
+   "url": "https://europepmc.org/article/MED/43197619",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "B5",
+   "ok": true,
+   "priority": "B5-core",
+   "signals": [
+    "strong-ribosome-hibernation"
+   ],
+   "n_hits": 5,
+   "tier": "unknown",
+   "score": 0.17639999999999997,
+   "takeaway": "核糖体休眠因子在生长中表达并受营养限制调控，其缺失可提升异源蛋白与代谢物产量。",
+   "points": [
+    "RHF在生长期即表达，水平依赖生长速率与营养质量",
+    "Δrmf具适应优势，ΔraiA效应依条件而异，调控角色不同",
+    "缺失raiA或rmf提高翻译能力，蛋白产量至多2倍、代谢物62%"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "43173222",
+   "doi": "10.1038/s41467-026-80062-1",
+   "title": "Cold-induced structural remodeling of the translation machinery in a thermophilic eukaryote.",
+   "abstract": "Translation is a complex process during which ribosomes iteratively cycle through differentially populated functional states and interact with multiple translation factors. How this process is fine-tuned to life at high temperatures in thermophilic organisms remains enigmatic. Here, we used cellular cryo-electron tomography to quantitatively assess the translation process in the thermophilic eukaryote Chaetomium thermophilum, natively growing at 50-55 °C. Comparison to published data demonstrated that the overall distribution of translation states in C. thermophilum was comparable to mesophilic organisms, indicating deep conservation of the translation mechanism across a vast range of physiological temperatures. When exposed to cold temperatures, we observed re-equilibration in the relative abundance of translation states and elevated levels of the translation-promoting factor eIF5A on ribosomes. Under extended periods of cold stress, this was accompanied by a strong enrichment of eEF2-bound hibernating ribosomes, reflecting partial shutdown of translational activity. Collectively, this study provides a molecular resolution quantitative view on translation in a thermophilic eukaryote and how it is remodeled in response to cold stress at the single-cell level.",
+   "journal": "Nature communications",
+   "pub_date": "2026-12-11",
+   "pub_type": "Research Support, Non-U.S. Gov't,research-article,Journal Article",
+   "authors": "Kopetschke S, Filbeck S, Kotan I, Luzarowski M, Kramer G, Anders S, Pfeffer S.",
+   "affiliation": "Center for Molecular Biology of Heidelberg University (ZMBH), Universität Heidelberg, Heidelberg, Germany. s.pfeffer@zmbh.uni-heidelberg.de.",
+   "url": "https://europepmc.org/article/MED/43173222",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "B5",
+   "ok": true,
+   "priority": "B5-core",
+   "signals": [
+    "strong-ribosome-hibernation"
+   ],
+   "n_hits": 0,
+   "tier": "A3",
+   "score": 0.1584,
+   "takeaway": "嗜热真核生物冷胁迫下翻译状态重新平衡，eIF5A升高并富集eEF2结合的休眠核糖体。",
+   "points": [
+    "用细胞冷冻电子断层定量评估50-55°C生长的嗜热真菌翻译过程",
+    "整体翻译状态分布与中温生物相当，显示翻译机制深度保守",
+    "冷胁迫下eIF5A升高，长期冷胁迫富集eEF2结合休眠核糖体"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "43161387",
+   "doi": "10.1038/s41477-026-02470-x",
+   "title": "Conservation and evolution of the ribosome across the photosynthetic lineage.",
+   "abstract": "Regulated biogenesis of photosynthetic proteins by chloroplast ribosomes is central to plant development and environmental adaptation. Here we describe changes to the ribosome that occurred during the evolution of chloroplasts from cyanobacteria in the photosynthetic lineage from structural, proteomic and bioinformatic analyses. We identify that the ribosome region associated with translation initiation comprising bS1, bS21 and bS23 is structurally conserved between cyanobacteria and chloroplasts and distinct from other bacterial lineages. The structures suggest roles for the cyanobacterial ribosomal protein bS24, the chloroplast ribosomal protein cL38 that is conserved among land plants and algae, and ribosomal proteins unique to land plant chloroplasts (cL37, cS22 and bTHXc). We identify variation among land plant lineages that remodels the peptide exit tunnel, the gain and loss of rRNA modification sites across the photosynthetic lineage, and partially conserved modes of hibernation factor binding in cyanobacteria and chloroplasts. Collectively, these findings revise the evolutionary history of the chloroplast ribosome, revealing features that were inherited from cyanobacteria, emerged following endosymbiosis, and arose during land plant evolution.",
+   "journal": "Nature plants",
+   "pub_date": "2026-12-09",
+   "pub_type": "research-article,Journal Article",
+   "authors": "Pearce D, Turner NN, Tasker-Brown W, van Dorst S, Pramanick I, Vogirala VK, Griffith AT, Galiberti G, Curson ARJ, Michel B, Richardson J, Rehman S, Saalbach G, Waltz F, Lea-Smith DJ, Engel BD, Webster MW.",
+   "affiliation": "Department of Biochemistry and Metabolism, John Innes Centre, Norwich Research Park, Norwich, UK. michael.webster@jic.ac.uk.",
+   "url": "https://europepmc.org/article/MED/43161387",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "B5",
+   "ok": true,
+   "priority": "B5-core",
+   "signals": [
+    "strong-ribosome-hibernation"
+   ],
+   "n_hits": 2,
+   "tier": "A3",
+   "score": 0.216,
+   "takeaway": "光合谱系核糖体演化显示蓝细菌与叶绿体共有及新获特征。",
+   "points": [
+    "bS1、bS21、bS23起始区在蓝细菌与叶绿体间保守，区别于其他细菌",
+    "鉴定bS24、cL38及陆生植物特有cL37、cS22、bTHXc的潜在作用",
+    "陆生植物谱系变异重塑肽出口通道，rRNA修饰位点增减，休眠因子结合模式部分保守"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "PPR1389158",
+   "doi": "10.64898/2026.12.05.771587",
+   "title": "Predicting the structure of proteins on the ribosome with RiBoltz2",
+   "abstract": "The ribosome binds hundreds of proteins that regulate its function, yet the structural basis of many of these interactions remains inaccessible. Some ribosome-associated proteins are intrinsically disordered and many bind to the ribosome only transiently, frustrating both experimental imaging and computational prediction. The sheer size of the ribosome further complicates efforts to predict structures. Here we present RiBoltz2, a pipeline built on the Boltz-2 architecture that predicts the structures of proteins bound to the ribosome in under five minutes on a single Nvidia A100 GPU. RiBoltz2 simplifies the prediction task by folding a protein against a scaffold carved from a reference ribosome structure, rather than a complete ribosome. We predict structures of ribosome complexes containing several previously intractable proteins: the E3 ubiquitin ligase Hel2, the endonuclease Cue2, and the enigmatic eIF2A. These predictions reveal potential structural explanations for Hel2 collision sensing, the two functional modes of Cue2, and suggest a role for eIF2A as a 40S hibernation factor. Furthermore, we identify previously unknown ribosome binding proteins in E. coli and experimentally verify that YigA, one of the hits from the screen, associates with ribosomes on sucrose gradients. RiBoltz2 can be generalized to other megadalton-scale complexes, including those responsible for chromatin remodeling, transcription, splicing, and proteolysis.",
+   "journal": "bioRxiv",
+   "pub_date": "2026-12-08",
+   "pub_type": "Preprint",
+   "authors": "Ouyang JR, Green R, Buskirk AR.",
+   "affiliation": "",
+   "url": "https://europepmc.org/article/PPR/PPR1389158",
+   "is_preprint": true,
+   "cited_by": 0,
+   "domain": "B5",
+   "ok": true,
+   "priority": "B5-core",
+   "signals": [
+    "strong-ribosome-hibernation"
+   ],
+   "n_hits": 2,
+   "tier": "preprint",
+   "score": 0.14400000000000002,
+   "takeaway": "RiBoltz2可在单GPU五分钟内预测核糖体结合蛋白结构。",
+   "points": [
+    "以参考核糖体切出的支架折叠蛋白，简化预测任务",
+    "预测Hel2、Cue2、eIF2A结构，提示eIF2A或为40S休眠因子",
+    "在大肠杆菌筛出未知结合蛋白并实验验证YigA结合核糖体"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "43149575",
+   "doi": "10.1038/s41467-026-79971-y",
+   "title": "Hibernation factors are prone to structural divergence and spontaneous loss in bacterial species.",
+   "abstract": "Proteins known as ribosome hibernation factors enable bacteria to survive in growth-limiting environments by preventing the degradation of their inactive ribosomes until conditions improve. Because many hibernation factors, initially identified in Escherichia coli, have homologs across diverse bacteria, they have been assumed to be broadly conserved. Here, we revise the actual conservation of hibernation factors across bacterial species and reveal two previously unappreciated aspects of their evolutionary diversity. First, we show that these proteins are frequently lost, with over 10% of representative bacteria lacking all currently known hibernation factors. This loss is particularly common among organisms with small genomes, including most intracellular parasites and endosymbiotic bacteria. Second, we show that many proteins annotated as long HPF/RaiA in fact have an alternative domain architecture, in which the N-terminal domain of HPF/RaiA is fused to fragments of other stress-response proteins. These alternative factors appear to remain functionally silent in stationary phase but are activated in a condition-specific manner by stresses such as hypoxia. Overall, our work reveals that hibernation factors are either completely absent or structurally modified in a substantial number of bacteria, and identifies organisms that must rely on alternative mechanisms due to the lack of all currently known hibernation factors.",
+   "journal": "Nature communications",
+   "pub_date": "2026-12-07",
+   "pub_type": "research-article,Journal Article",
+   "authors": "Chan LI, Omae K, Brown CR, Amikura K, Helena-Bueno K, Ekemezie CL, Clark J, Nishide K, Palmowski P, Porter A, Mullappillil A, Basle A, Suzuki S, Melnikov SV.",
+   "affiliation": "School of Medicine, Newcastle University, Newcastle upon Tyne, UK. sergey.melnikov@ncl.ac.uk.",
+   "url": "https://europepmc.org/article/MED/43149575",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "B5",
+   "ok": true,
+   "priority": "B5-core",
+   "signals": [
+    "strong-ribosome-hibernation"
+   ],
+   "n_hits": 4,
+   "tier": "A3",
+   "score": 0.2736,
+   "takeaway": "休眠因子在细菌中常丢失或结构分化，并非普遍保守。",
+   "points": [
+    "超10%代表性细菌缺失全部已知休眠因子，小基因组菌尤甚",
+    "许多注释为长HPF/RaiA的蛋白实为N端结构域与其他应激蛋白片段融合",
+    "这类替代因子在稳定期沉默，缺氧等特定胁迫下被激活"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "PPR1386055",
+   "doi": "10.64898/2026.12.02.770794",
+   "title": "Structural basis for intersubunit rotation in hibernating bacterial ribosomes",
+   "abstract": "ABSTRACT   It is well established that for protein synthesis to occur in living cells, ribosomes must continuously cycle between non-rotated and rotated conformations, which allows them to bind translation factors in an ordered manner and move along mRNA. However, little is known about ribosome conformations during stress and starvation, when ribosomes dissociate from mRNAs and associate with hibernation factor proteins to initiate the process of ribosome storage, known as ribosome hibernation. Here, we address this using single-particle cryo-EM of native complexes of hibernating ribosomes isolated from stationary-phase bacterial cells. We show that ribosomes bound to the hibernation factors HPF and RaiA retain the ability to adopt rotated conformations and are preferentially rotated in the human pathogen  Acinetobacter baumannii , non-rotated in  Ralstonia pickettii , and split between defined non-rotated and rotated states in  Escherichia coli . Yet in all these species, hibernating ribosomes adopt a continuum of conformational states that differ in intersubunit rotation (up to ∼12°) and head swiveling (up to ∼6.5°), thereby exhibiting conformations compatible with the binding of ribosome recycling factors. Furthermore, we show that during head swiveling, the hibernation factors HPF/RaiA remain attached to the body of the small subunit, keeping its decoding center inaccessible to aminoglycoside antibiotics. Overall, our work improves our understanding of how a key molecular machine of the cell, the ribosome, engages with hibernation factor proteins, and suggests how these ubiquitous proteins can protect ribosomes while keeping them accessible to recycling factors, thereby allowing cells to recover rapidly once starvation and stress subside.",
+   "journal": "bioRxiv",
+   "pub_date": "2026-12-04",
+   "pub_type": "Preprint",
+   "authors": "Chan LI, Helena-Bueno K, Snyder SE, Brotherton H, Lawn R, Demo G, Djuranovic S, Melnikov SV.",
+   "affiliation": "",
+   "url": "https://europepmc.org/article/PPR/PPR1386055",
+   "is_preprint": true,
+   "cited_by": 0,
+   "domain": "B5",
+   "ok": true,
+   "priority": "B5-core",
+   "signals": [
+    "strong-ribosome-hibernation"
+   ],
+   "n_hits": 4,
+   "tier": "preprint",
+   "score": 0.18240000000000003,
+   "takeaway": "休眠核糖体仍可采取旋转构象，HPF/RaiA结合不阻碍回收因子结合。",
+   "points": [
+    "HPF/RaiA结合核糖体保留旋转能力，各物种偏好旋转或非旋转态不同",
+    "休眠核糖体呈亚基旋转至约12°、头部摆动至约6.5°的连续构象谱",
+    "头部摆动时HPF/RaiA仍附着小亚基体部，使解码中心不可及氨基糖苷类"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "43243088",
+   "doi": "10.1016/j.bbadis.2026.168575",
+   "title": "Uba52 is required for embryonic development and maintenance of ribosome abundance in zebrafish.",
+   "abstract": "Ubiquitin A-52 residual ribosomal protein fusion product 1 (Uba52) is essential for the embryonic development in mice. However, the regulatory mechanism remains unclear. In this study, we delete uba52 gene in zebrafish by using CRISPR-Cas9 system. The uba52-/- zebrafish die at 4 days post fertilization (dpf) with developmental defect of multiple organs, such as microphthalmia, malformation of liver, intestine and pancreas, anemia, and abnormal vascularization in tested eye, brain and dorsal aorta. Silence of UBA52 by siRNA inhibits the vascular tube formation and sprouting of human umbilical vein endothelial cells (HUVECs), accompanied by reduced VEGFR2 protein expression. At the molecular level, Uba52-deletion reduces the abundance of Rps3, Rps6, Rpl11 and Rpl5 protein, as well as the ribosomal profiles of 40S, 60S, 80S and polysomes. Puromycin incorporation assays further reveal decreased global protein synthesis. Uba52-knockout also activates P53-dependent apoptosis. However, deletion of P53 in uba52-/- zebrafish reduces the apoptosis, but fails to rescue the embryonic lethality. Taken together, these findings establish an essential role for Uba52 in zebrafish embryonic development and identify reduced ribosome abundance, decreased protein synthesis, and vascular abnormalities as features of Uba52 deficiency.",
+   "journal": "Biochimica et biophysica acta. Molecular basis of disease",
+   "pub_date": "2026-12-26",
+   "pub_type": "IM,Journal Article",
+   "authors": "Jia X, Xue M, Shang G, Cui X, Dong Y, Li F, Xiao X, Zhang Y, Zhang Y, Li N, Wang L, Zhang F, Yang P, Hu Y, Peng X.",
+   "affiliation": "The Laboratory of Ophthalmology and Vision Science, Department of Ophthalmology, Henan International Joint Research Laboratory for Ocular Immunology and Retinal Injury Repair, Henan Province Engineering Research Center of Fundus Disease and Ocular Trauma Prevention and Treatment, The First Affiliated Hospital of Zhengzhou University, Zhengzhou University, Zhengzhou, China. Electronic address: xuyanpeng331@163.com.",
+   "url": "https://europepmc.org/article/MED/43243088",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "B1",
+   "b1_rank_flags": {
+    "direct_struct": false,
+    "high_res": false,
+    "new_factor": false,
+    "mechanism": true,
+    "struct_limited": false
+   },
+   "ok": true,
+   "priority": "B1-core",
+   "signals": [],
+   "n_hits": 4,
+   "structural": false,
+   "species": [
+    "人源",
+    "其他真核"
+   ],
+   "tier": "unknown",
+   "score": 0.4653936000000001,
+   "takeaway": "斑马鱼uba52缺失致胚胎致死，伴核糖体丰度下降、蛋白合成减少及血管异常。",
+   "points": [
+    "uba52-/-斑马鱼4 dpf死亡，多器官发育缺陷并贫血",
+    "敲低UBA52抑制HUVEC血管形成，VEGFR2蛋白降低",
+    "核糖体蛋白及40S/60S/80S/多聚核糖体减少，P53凋亡激活"
+   ]
+  }
+ ],
+ "news": [
+  {
+   "title": "China completes massive 16-meter carbon-fiber methane tank for reusable rocket",
+   "url": "https://interestingengineering.com/space/china-carbon-fiber-methane-tank-reusable-rocket",
+   "summary": "Chinese aerospace company WELIGHT has completed the main structure of a 16-meter methane tank for...",
+   "published": "Sun, 27 Dec 2026 17:13:25 +0000",
+   "source": "Interesting Engineering",
+   "integrity": false,
+   "published_iso": "2026-12-27T17:13:25Z"
+  },
+  {
+   "title": "Weekend reads: Vaccine-autism paper retracted; the legacy of a 1978 joke; more stolen identities",
+   "url": "https://retractionwatch.com/2026/12/26/weekend-reads-vaccine-autism-paper-retracted-the-legacy-of-a-1978-joke-more-stolen-identities/",
+   "summary": "If your week flew by — we know ours did — catch up here with what you might have missed. The week at Retraction Watch featured: Cancer researcher to appeal Swedish board’s misconduct finding as another paper comes under scrutiny. How did 11 authors of a study become 11 different people? ‘They stole my identity’: &#8230; Continue reading Weekend reads: Vaccine-autism paper retracted; the legacy of …",
+   "published": "Sat, 26 Dec 2026 11:00:00 +0000",
+   "source": "Retraction Watch",
+   "integrity": true,
+   "published_iso": "2026-12-26T11:00:00Z"
+  },
+  {
+   "title": "Custom protein scaffolds guide crystal growth with atomic precision",
+   "url": "https://phys.org/news/2026-12-custom-protein-scaffolds-crystal-growth.html",
+   "summary": "Researchers at the UW Medicine Institute for Protein Design have taken a major step toward programming the assembly of inorganic materials: They've created proteins that can guide the growth of minerals and do so with atomic-level precision.",
+   "published": "Thu, 24 Dec 2026 14:00:05 EST",
+   "source": "Phys.org",
+   "integrity": false,
+   "published_iso": "2026-12-24T19:00:05Z"
+  },
+  {
+   "title": "Molecular shape helps sensor tell similar gas molecules apart",
+   "url": "https://phys.org/news/2026-12-molecular-sensor-similar-gas-molecules.html",
+   "summary": "Distinguishing chemically similar molecules is important for applications such as monitoring environmental pollutants and detecting disease. Yet subtle differences in molecular structure are difficult to detect because similar molecules often interact with sensing materials in similar ways. Sensors that detect these small differences could open new possibilities for chemical identification.",
+   "published": "Thu, 24 Dec 2026 12:00:08 EST",
+   "source": "Phys.org",
+   "integrity": false,
+   "published_iso": "2026-12-24T17:00:08Z"
+  },
+  {
+   "title": "AstraZeneca to take $374M hit as Ionis withdraws from Wainua pact",
+   "url": "https://endpoints.news/astrazeneca-to-take-374m-hit-as-ionis-withdraws-from-wainua-pact/",
+   "summary": "Ionis Pharmaceuticals has spelled out the terms on which it is walking away from Wainua, the gene-silencing rare disease drug it developed and sold together with AstraZeneca, and which suffered a nasty clinical trial failure ...",
+   "published": "Thu, 24 Dec 2026 11:42:29 +0000",
+   "source": "Endpoints News",
+   "integrity": false,
+   "published_iso": "2026-12-24T11:42:29Z"
+  },
+  {
+   "title": "The FDA's end-of-year trial modernization push",
+   "url": "https://endpoints.news/the-fdas-end-of-year-trial-modernization-push/",
+   "summary": "The FDA is closing out the year with a flurry of action aimed at improving clinical trial policies. It’s an area the agency has focused on all year. But the FDA’s work in the last ...",
+   "published": "Wed, 23 Dec 2026 17:04:39 +0000",
+   "source": "Endpoints News",
+   "integrity": false,
+   "published_iso": "2026-12-23T17:04:39Z"
+  },
+  {
+   "title": "MediciNova's stock falls on ALS result; Grail offering raises $403M",
+   "url": "https://endpoints.news/medicinovas-stock-falls-on-als-result-grail-offering-raises-403m/",
+   "summary": "Plus news about Pfizer, Servier, LeonaBio, Italfarmaco, JCR Pharmaceuticals, Foresee Pharmaceuticals, Mitovera, Protara Therapeutics and Camurus. MediciNova sinks on ALS failure: The company said its most advanced clinical trial, the Phase ...",
+   "published": "Wed, 23 Dec 2026 16:03:07 +0000",
+   "source": "Endpoints News",
+   "integrity": false,
+   "published_iso": "2026-12-23T16:03:07Z"
+  },
+  {
+   "title": "‘They stole my identity’: Researchers are still being impersonated in sham journals",
+   "url": "https://retractionwatch.com/2026/12/23/they-stole-my-identity-researchers-are-still-being-impersonated-in-sham-journals/",
+   "summary": "In January, Anna Bratt noticed a new paper on her ResearchGate profile. The 2023 paper bore her name and that of her colleague Cecilia Fagerström, and even listed her real university email address at Linnaeus University in Växjö, Sweden. The issue: Neither Bratt nor Fagerström had ever seen the paper. “Investigating the Relationship between Attitude &#8230; Continue reading ‘They stole my identity…",
+   "published": "Wed, 23 Dec 2026 13:00:00 +0000",
+   "source": "Retraction Watch",
+   "integrity": true,
+   "published_iso": "2026-12-23T13:00:00Z"
+  }
+ ]
+}
