@@ -1,6 +1,6 @@
 # 事件观察台
 
-> 更新时间：2026-12-27 23:11（北京时间）｜文章 45621 · 事件 3727 · 来源 118 · 社区 200
+> 更新时间：2026-12-27 23:25（北京时间）｜文章 45664 · 事件 3739 · 来源 118 · 社区 200
 
 事件观察台是一个独立的全球热点观察项目：按标题相似度聚合多源新闻事件，并提供全事件地图、媒体/社区热点、全球头条、政治/经济/军事/外交领域头条、专题和关注事件流。
 
@@ -26,9 +26,9 @@
 
 ### 中东与北非
 
-- [سلوتسكي لرئيس فنلندا: روسيا لا تقبل لغة الإنذارات ولا يمكن خداعها مجددا](https://rtarabic.com/world/1868277-%D8%B3%D9%84%D9%88%D8%AA%D8%B3%D9%83%D9%8A-%D9%84%D8%B1%D8%A6%D9%8A%D8%B3-%D9%81%D9%86%D9%84%D9%86%D8%AF%D8%A7-%D8%B1%D9%88%D8%B3%D9%8A%D8%A7-%D9%84%D8%A7-%D8%AA%D9%82%D8%A8%D9%84-%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%B0%D8%A7%D8%B1%D8%A7%D8%AA-%D9%88%D9%84%D8%A7-%D9%8A%D9%85%D9%83%D9%86-%D8%AE%D8%AF%D8%A7%D8%B9%D9%87%D8%A7-%D9%85%D8%AC%D8%AF%D8%AF%D8%A7/) — RT Arabic｜中文：斯卢茨基致芬兰总统：俄罗斯不接受最后通牒语言，不能再受欺骗
+- ["أمير كويتي لحكم مصر".. تصريحات وزير سابق تفجر موجة غضب وسخرية](https://rtarabic.com/middle_east/1868283-%D8%A3%D9%85%D9%8A%D8%B1-%D9%83%D9%88%D9%8A%D8%AA%D9%8A-%D9%84%D8%AD%D9%83%D9%85-%D9%85%D8%B5%D8%B1-%D8%AA%D8%B5%D8%B1%D9%8A%D8%AD%D8%A7%D8%AA-%D9%88%D8%B2%D9%8A%D8%B1-%D8%B3%D8%A7%D8%A8%D9%82-%D8%AA%D9%81%D8%AC%D8%B1-%D9%85%D9%88%D8%AC%D8%A9-%D8%BA%D8%B6%D8%A8-%D9%88%D8%B3%D8%AE%D8%B1%D9%8A%D8%A9/) — RT Arabic｜中文：“统治埃及的科威特王子。”前部长的言论引发愤怒和嘲笑
+- [Israeli forces kill young girl in central Gaza](https://www.middleeasteye.net/live-blog/live-blog-update/israeli-forces-kill-young-girl-central-gaza) — Middle East Eye｜中文：以色列军队在加沙中部杀害年轻女孩
 - [Youngest MK in Israel’s history says his generation has earned a seat at the decision-making table](https://www.jpost.com/israel-news/politics-and-diplomacy/article-919502) — The Jerusalem Post｜中文：以色列历史上最年轻的国会议员表示，他这一代人已经在决策桌上赢得了一席之地
-- [Israel's central bank governor says he will step down early in March](https://www.al-monitor.com/originals/2026/12/israels-central-bank-governor-says-he-will-step-down-early-march) — Al-Monitor｜中文：以色列央行行长表示将于三月初辞职
 
 ### 撒哈拉以南非洲
 
@@ -44,21 +44,21 @@
 
 ### 南亚
 
-- [Parliament to debate tribal rights for 2 days, BJP likely to field only tribal MPs](https://timesofindia.indiatimes.com/india/parliament-to-debate-tribal-rights-for-two-days-bjp-likely-to-field-only-tribal-mps/articleshow/137083830.cms) — Times of India｜中文：议会将辩论部落权利两天，印度人民党可能只派出部落议员
-- [Houthis strike electricity transmission station in Jeddah - Dawn](https://news.google.com/rss/articles/CBMilgFBVV95cUxPbHViQW1vTDlWQXg5eldTc1ZtQjBoZnhyb2JCZlN1dFhtc25vdUZWMXloNDhwTlhrMWhmR2dZaVNFZHZGdXA0UWpTRjg5VjNaR2ltRFk0R29xakVNamlkTFpiakFkOU1vRXVIS3pZUXB2dk1aQ3ktdlllVWNxUm1CTnQ4VWRsS1QxZTNhbWhHNXBvamFDV2c?oc=5) — Dawn（Google News 聚合）｜中文：胡塞武装袭击吉达输变电站 - Dawn
+- [Congress seals alliance with GFP, RGP for 2027 Goa Assembly elections](https://timesofindia.indiatimes.com/india/congress-seals-alliance-with-gfp-rgp-for-2027-goa-assembly-elections/articleshow/137084614.cms) — Times of India｜中文：国会与 GFP、RGP 就 2027 年果阿议会选举结盟
+- [Houthis strike electricity transmission station in Jeddah - Dawn](https://news.google.com/rss/articles/CBMilgFBVV95cUxPbHViQW1vTDlWQXg5eldTc1ZtQjBoZnhyb2JCZlN1dFhtc25vdUZWMXloNDhwTlhrMWhmR2dZaVNFZHZGdXA0UWpTRjg5VjNaR2ltRFk0R29xakVNamlkTFpiakFkOU1vRXVIS3pZUXB2dk1aQ3ktdlllVWNxUm1CTnQ4VWRsS1QxZTNhbWhHNXBvamFDV2c?oc=5) — Dawn（Google News 聚合）｜中文：胡塞武装袭击吉达输电站 - Dawn
 - [Russian attacks kill 10 in Ukraine as European nations report drone crashes and incursions](https://www.thehindu.com/news/international/russian-attacks-kill-10-in-ukraine-as-european-nations-report-drone-crashes-and-incursions/article71861804.ece) — The Hindu｜中文：欧洲国家报告无人机坠毁和入侵事件，俄罗斯袭击乌克兰10人死亡
 
 ### 东南亚
 
 - [Israeli airstrikes hit eastern Lebanon, security sources say](https://www.channelnewsasia.com/world/israeli-airstrikes-hit-eastern-lebanon-security-sources-say-6738206) — CNA (Channel NewsAsia)｜中文：安全消息人士称，以色列空袭黎巴嫩东部
-- [Israel's central bank governor Amir Yaron announces his resignation - The Straits Times](https://news.google.com/rss/articles/CBMiswFBVV95cUxOZ1VYOFhCcnhMUHZwUndXa244bENmeW4yMzhvRXVsRGo2dWVGUjBjRFZUZTNCVE11bnNYY3UwallLeXBvODdsX3cwY2daNWJNc3RsTWxTMHZWVDB6OE5HRWhna0J4TjB6Ym5IMVJONEF2NUZ5ZHJEV3otcGhPOEZTZUlUbndjeVhVZ0RoZ29IcE1MRlVpSTlsUEo0NmtpTWpCck1MbDlQTWtMMEk1UjNPUXREVQ?oc=5) — The Straits Times（Google News 聚合）｜中文：以色列央行行长阿米尔·亚龙宣布辞职 - 海峡时报
+- [Israel's central bank governor says he will step down early in March - The Straits Times](https://news.google.com/rss/articles/CBMiswFBVV95cUxOZ1VYOFhCcnhMUHZwUndXa244bENmeW4yMzhvRXVsRGo2dWVGUjBjRFZUZTNCVE11bnNYY3UwallLeXBvODdsX3cwY2daNWJNc3RsTWxTMHZWVDB6OE5HRWhna0J4TjB6Ym5IMVJONEF2NUZ5ZHJEV3otcGhPOEZTZUlUbndjeVhVZ0RoZ29IcE1MRlVpSTlsUEo0NmtpTWpCck1MbDlQTWtMMEk1UjNPUXREVQ?oc=5) — The Straits Times（Google News 聚合）｜中文：以色列央行行长表示将于三月初辞职 - 海峡时报
 - [Sotto seeks smaller vice presidential security detail](https://www.rappler.com/philippines/tito-sotto-vice-president-security/) — Rappler｜中文：索托寻求更小的副总统安全细节
 
 ### 俄罗斯与中亚
 
-- [Дружинин отметил высокий уровень организации выборов президента Сербии](https://russiatoday.ru/world/news/1729487-serbiya-vybory-prezidenta-nablyudateli?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском｜中文：德鲁日宁指出塞尔维亚总统选举的组织水平很高
-- [В Тбилиси проходит масштабная акция протеста в поддержку бездомных собак](https://tass.ru/mezhdunarodnaya-panorama/28457827) — ТАСС (TASS)｜中文：第比利斯正在发生支持流浪狗的大规模抗议活动
-- [No Ukraine peace without talking to Putin – Finland’s president](https://rt-english.com/news/650621-no-ukraine-peace-without-talking-putin/?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT (English)｜中文：芬兰总统：不与普京对话就不可能实现乌克兰和平
+- [Фицо заявил, что процесс вступления Украины в Евросоюз займёт долгие годы](https://russiatoday.ru/world/news/1729491-fitso-ukraina-vstuplenie-es?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском｜中文：菲科表示乌克兰加入欧盟的过程将需要很多年
+- [Путин во время «прямой линии» забыл слова гимна. Уже две недели Кремль занимается демедж-контролем — и никак не может остановиться. Теперь президент увидел в строчке своего сочинения «что-то от молитвы»](https://meduza.io/feature/2026/12/27/putin-vo-vremya-pryamoy-linii-zabyl-slova-gimna-uzhe-dve-nedeli-kreml-zanimaetsya-demedzh-kontrolem-i-nikak-ne-mozhet-ostanovitsya) — Meduza (RU)｜中文：普京在“直通电话”中忘记了国歌的歌词。克里姆林宫已经进行损害控制工作两周了，而且无法停止。现在总统在他的文章中看到了“祈祷的东西”
+- [Reuters: четверть промышленных компаний ФРГ планируют сокращать персонал](https://tass.ru/ekonomika/28457833) — ТАСС (TASS)｜中文：路透社：四分之一德国工业企业计划裁员
 
 ### 东亚
 
@@ -68,15 +68,15 @@
 
 ### 欧洲
 
+- [Maldives : les autorités rassurent les touristes après une polémique sur les célébrations de Noël](https://rtenfrancais.tv/international/141470-maldives-autorites-rassurent-touristes-noel) — RT Français｜中文：马尔代夫：圣诞节庆祝活动引发争议后，当局向游客保证
 - [Los equipos de emergencia tratan de reflotar una embarcación de recreo encallada en Lanzarote con 1.500 litros de gasoil](https://elpais.com/espana/2026-12-27/los-equipos-de-emergencia-tratan-de-reflotar-una-embarcacion-de-recreo-encallada-en-lanzarote-con-1500-litros-de-gasoil.html) — El País｜中文：应急小组试图用 1,500 升柴油让一艘搁浅在兰萨罗特岛的休闲船重新浮起
 - [Five reasons to be cheerful about a UK economy defying the pessimists | Heather Stewart - The Guardian](https://news.google.com/rss/articles/CBMiqgFBVV95cUxPdkJNY01DVXgxRlNDcHU0NlEwVkVHa3ZVODdadnZuOWh2NEd2d0FDTGdSdVU4QXBZSWVzQUkyUjZGNEFKOFNFTmE2U2RzeGgzTWNPRHYtM0RDb0pMUmxROFZFanRJMGlJblBtVDRQZkUwQTFkLXMxWjd0aTNoUmNFbzhRWUtmQXJjbXl3cDlYZS1sV3dfSzM4ekdNcURfZ2FEVHpRcFVUNFFvUQ?oc=5) — The Guardian（Google News 聚合）｜中文：英国经济战胜悲观主义者的五个理由让我们感到高兴希瑟·斯图尔特 - 卫报
-- [«Plus tôt ce sera, mieux ce sera» : Vladimir Poutine espère un retour rapide de la paix en Ukraine](https://rtenfrancais.tv/russie/141469-plus-tot-ce-sera-mieux-ce-sera-vladimir-poutine-espere-retour-rapide-de-la-paix-en-ukraine) — RT Français｜中文：“越早越好”：弗拉基米尔·普京希望乌克兰迅速恢复和平
 
 ### 北美
 
 - [Israel kills Hezbollah military chief in major attack in Lebanon](https://www.npr.org/2026/12/27/g-s1-161208/israel-kills-hezbollah-military-chief-in-major-attack-in-lebanon) — NPR World｜中文：以色列在黎巴嫩重大袭击中杀死真主党军事首领
+- [Houthi Missile Attack Kills Two People, Injures Dozens in Riyadh - Bloomberg.com](https://news.google.com/rss/articles/CBMitAFBVV95cUxOOVpkNEJtVHdCdzd4bFZmSWRKMG54blJWQXlCUFlrOGVZMjIwUjFna0ZDVjI2eTlLckRfQ0FGeDdxT3ZXeXZIVU9jWm1QQzNkLU8tUHpMamNyNURqc19JdlhabG1COERvR3QweXhhUmNYVFJXVjNWR1hVcUd3eTBZNkJNOVlNZWZva3hoWThka0FnYVJxWU81WVNaWUZIaVRqdHdoZFNkSWJxclQ3cFpxckl0cFQ?oc=5) — Bloomberg（Google News 聚合）
 - [Why Taiwan matters to America's national security as experts weigh threats from China](https://www.foxnews.com/world/why-taiwan-matters-americas-national-security-experts-weigh-threats-from-china) — Fox News World
-- [Iran's nuclear activities are 'stronger than before,' atomic energy chief says](https://www.cnbc.com/2026/12/27/irans-nuclear-activities-stronger-than-before-atomic-energy-chief.html) — CNBC World
 
 ## 领域头条
 
@@ -94,24 +94,24 @@
 ### 经济
 
 - [商务部：对美两起贸易壁垒调查已完成 将适时公布结论 - 新华网](https://news.google.com/rss/articles/CBMif0FVX3lxTE5QMkRhcHRMMlhramNySTJ1aEY5RGxhRE5jaVQxTm92ZFZKUGIySEFOc2hMMy1qcnhudTkwdlNUQ0V2Sk1DZUVtYVBSay1GejZZQjJiaU53OWtVMU55aXlaQWUxOFhQTGxUZmQ4VGVPVmZseWNKWHVJTHQ2NkI5ZGc?oc=5) — 中国官方要闻（Google News 聚合）
-- [Israel's central bank governor Amir Yaron announces his resignation - Reuters](https://news.google.com/rss/articles/CBMipwFBVV95cUxOTThmc2ZfRFFUeHhhR01pbnRjRTVDOGxyUkp0bmROUEJZWlBWaVczbTZhb3hUZ0txVnRIa2lQZHNfWVE5T2laNXFsNnhiU2x3WXNrdU1wbEZPcHZjLU1OS05Nem1MVHU1ZGNDRU5tdmdjZks0X2tGSGlOZkhCRG1VaDJhZWlJdHVhdVJEZ3JxX1ZNMVp5OWdpeVQ4cTBSMGt4MDlCT0Vuaw?oc=5) — Reuters（Google News 聚合）
 - [Iran's nuclear activities are 'stronger than before,' atomic energy chief says](https://www.cnbc.com/2026/12/27/irans-nuclear-activities-stronger-than-before-atomic-energy-chief.html) — CNBC World
 - [China completes US trade barrier probes, holds back findings - Reuters](https://news.google.com/rss/articles/CBMiqwFBVV95cUxOaUpJOFBJNFV2UWtiM3dodmg4RFBiYmE1YTFMNGs1NEp2WjNUZEpILTU0QU94ZnloWjVWXzVybXVFclo1cTgzVzE3cno2Q0NjWFVLSU1aZlowYVpCRU9fcVVyQnBtal9vMUNIdmw3bDBXRzBnM3FjMTd4MlB0TTI2aDZOWWZvQm0tMlA1ekluUlRwWU1WOC1XRTdVbUFYRmY1RWs1N0NrSzlta1U?oc=5) — Reuters（Google News 聚合）
 - [China Completes Its US Trade-Barrier Investigations - Bloomberg.com](https://news.google.com/rss/articles/CBMitAFBVV95cUxPTGdDRS1kUXpPSEJWeDBaNzRJc19WTmpxX2pUVmtoUDNydm9JOTRWR053eW9hXzVDd196VFBhTUs2cExNVU5scTJNc1NnbVhVSGxUd2tjQkk5UGZxRkkxWkRjc3p6QUdnNXM1U2FaUnNhY21veUtXSGEtQkl4Z1NaMDlmX0NubTUyQWw0aVdWV29VU244R1ZCUzNTS1cwTkxic3hvMEtqcUtLclhkTm9kZy0zQWo?oc=5) — Bloomberg（Google News 聚合）
 - [我国日均词元调用量超1200万亿--经济·科技 - 人民网财经](https://news.google.com/rss/articles/CBMibkFVX3lxTFBhYll3c1NWMXVQcW5xQUg2VmtDWG9MQXFDNGpreWlMSEtDVVdxSHlPRFJQM0NiRUFya1hrNlhDVllPcmx3QUpBS1c2MVJMa25PcUNJSHRQeXRLNDdURThYbF9fOU8zeDNmemdRTWVR?oc=5) — 人民网（Google News 聚合）
+- [Israel's central bank governor Amir Yaron announces his resignation - Reuters](https://news.google.com/rss/articles/CBMipwFBVV95cUxOTThmc2ZfRFFUeHhhR01pbnRjRTVDOGxyUkp0bmROUEJZWlBWaVczbTZhb3hUZ0txVnRIa2lQZHNfWVE5T2laNXFsNnhiU2x3WXNrdU1wbEZPcHZjLU1OS05Nem1MVHU1ZGNDRU5tdmdjZks0X2tGSGlOZkhCRG1VaDJhZWlJdHVhdVJEZ3JxX1ZNMVp5OWdpeVQ4cTBSMGt4MDlCT0Vuaw?oc=5) — Reuters（Google News 聚合）
 - [Мэр Берлина заявил об усилении защиты энергосетей](https://tass.ru/mezhdunarodnaya-panorama/28457639) — ТАСС (TASS)
-- [Зеленский подтвердил повреждение энергообъектов на Украине](https://tass.ru/mezhdunarodnaya-panorama/28456293) — ТАСС (TASS)
+- [Arab taxi driver attacked with tear gas in Haifa: 'We live in fear'](https://www.haaretz.com/israel-news/2026-12-26/ty-article/.premium/arab-taxi-driver-tear-gassed-in-haifa-as-attacks-mount-we-live-in-fear/000001a2-b30b-d43f-a1ae-b3efc5c40000) — Haaretz
 
 ### 军事
 
 - [US warship spotted off Cuba as fears of military strike mount - Reuters](https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQlVwTUh2Q0dnOWkzeGJsZUxUV3lKam93UVFMUGpMT1RaMjJSb2xFbjF2NUotS0hiWU5lQ0JieUlGR1dJNXp2bTJ6LWV5SVBXRnBTblhDUXI5cWRjczlLVWpUemFwZ3M4c1dkVDZLNngzQlFaRWtMSDZQaUFYbE1IN1lCYUNBS1ZUTmZlN0d2Yk1qNnJIZjRHamtSMlc1SzdaNkY4d0ljeUcyQQ?oc=5) — Reuters（Google News 聚合）｜中文：由于对军事打击的担忧加剧，美国军舰在古巴附近被发现 - 路透中文网
 - [US warship spotted off Cuba, Cuban president promeses he will not surrender](https://www.france24.com/en/us-warship-spotted-off-cuba-cuban-president-promeses-he-will-not-surrender) — France 24 (EN)
 - [US warship spotted off the coast of Cuba amid mounting tensions](https://www.france24.com/en/americas/20261226-us-warship-spotted-off-the-coast-of-cuba-amid-mounting-tensions) — France 24 (EN)
-- [Israel launches wave of strikes on eastern Lebanon, after killing Hezbollah military commander - Reuters](https://news.google.com/rss/articles/CBMixgFBVV95cUxQbVVkOEJIM1lSakhoWjBfUzhJVnh4UHVnVEZSRjlRc01DVlBCTTdPOTNIXzZuckJiQUxwMVk4WnpMUjhkYXJzbThsbGZQOXEwVTIxazktVnB3TFdNY29NVUtkX2haeUdtSjV5SmZEY18zZmRKVzJha2xUd1BtRVFyU2M2ZVZpeXUtVzFRZm1mQmdSMjZld2RFbHNDNWIyR3dNRWIxTm4tNE05ak5kN2VBcW0zTm5TcGh5TUZ2Y3phbUt4TXRfQ3c?oc=5) — Reuters（Google News 聚合）
+- [Israel launches wave of strikes on eastern Lebanon, after killing Hezbollah military commander - Reuters](https://news.google.com/rss/articles/CBMixgFBVV95cUxQbVVkOEJIM1lSakhoWjBfUzhJVnh4UHVnVEZSRjlRc01DVlBCTTdPOTNIXzZuckJiQUxwMVk4WnpMUjhkYXJzbThsbGZQOXEwVTIxazktVnB3TFdNY29NVUtkX2haeUdtSjV5SmZEY18zZmRKVzJha2xUd1BtRVFyU2M2ZVZpeXUtVzFRZm1mQmdSMjZld2RFbHNDNWIyR3dNRWIxTm4tNE05ak5kN2VBcW0zTm5TcGh5TUZ2Y3phbUt4TXRfQ3c?oc=5) — Reuters（Google News 聚合）｜中文：以色列在杀害真主党军事指挥官后对黎巴嫩东部发动一波袭击 - 路透中文网
+- [胡塞武装旗下媒体称也门两港口遭沙特空袭](https://www.chinanews.com.cn/gj/2026/12-26/10755196.shtml) — 中国新闻网·国际
 - [Military helicopter crash kills 15 in South Sudan](https://punchng.com/military-helicopter-crash-kills-15-in-south-sudan/?utm_source=rss.punchng.com&utm_medium=web) — Punch (Nigeria)
 - [Boko Haram kills 56 Chad soldiers near Niger border, army says](https://www.bbc.co.uk/news/articles/cm700e9dg8xwo?at_medium=RSS&at_campaign=rss) — BBC World
-- [Two women killed by intercepted Houthi missile debris in Riyadh, officials say](https://www.bbc.co.uk/news/articles/cmrllk3glgp1o?at_medium=RSS&at_campaign=rss) — BBC World
-- [Ukraine’s Christmas ceasefire ends with missiles and drones - The Washington Post](https://news.google.com/rss/articles/CBMipgFBVV95cUxQMXQ4QW54QWRGbzRsVV9SQ2NlZjh3X2ZZN2tmUDN0eU9ZSWJZXzVVWUd2V1JEaWtRc29GTU5fbndNYUpQcmtfbGJzWkowTngzakZkRXBGYnhGVS01Z1pIcGtDdFlhQnp5bHpqMnFzUmgzbVBWYnhBeENfQUdGcjgzSUhiN1RWUW5UQzR1TG5Gbng4amc2WjhaTUFjenM4MkgzRl9Oejh3?oc=5) — The Washington Post（Google News 聚合）
+- [2 women killed, 24 injured in Riyadh by debris from intercepted Houthi missile - Dawn](https://news.google.com/rss/articles/CBMiSEFVX3lxTE9zWng1NnhNdTJQcTZJRjRTRGEtZmVXOGZ0SnhlLXg5YlhwNkdZb3VSY2IxRDZkbHVQb3NMb0EyaGpCckpmLXBJVg?oc=5) — Dawn（Google News 聚合）
 
 ### 外交
 
@@ -126,12 +126,12 @@
 
 ## 专题
 
-- [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 462 篇报道，38 个来源
-- [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 165 篇报道，27 个来源
+- [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 467 篇报道，38 个来源
+- [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 170 篇报道，27 个来源
 - [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 70 篇报道，23 个来源
 - [由于对军事打击的担忧加剧，美国军舰在古巴附近被发现 - 路透中文网](https://zuoleijiang.github.io/news/a/topics/auto-2ac2e163dddf3530.html) — 13 篇报道，13 个来源
 - [巴西养老院圣诞节发生火灾，造成至少 14 人死亡 - 路透中文网](https://zuoleijiang.github.io/news/a/topics/auto-4fa2bda239da05e1.html) — 9 篇报道，10 个来源
-- [刚果称埃博拉疫情死亡人数已突破 7,000 人 - 路透中文网](https://zuoleijiang.github.io/news/a/topics/auto-bedd4ac92ba88915.html) — 8 篇报道，7 个来源
-- [芬兰总统称坠落物体可能是俄罗斯巡航导弹 - 美联社新闻](https://zuoleijiang.github.io/news/a/topics/auto-ba9b94ffa4ca2319.html) — 3 篇报道，3 个来源
+- [刚果称埃博拉疫情死亡人数已超过 7,000 人 - 路透中文网](https://zuoleijiang.github.io/news/a/topics/auto-bedd4ac92ba88915.html) — 8 篇报道，7 个来源
+- [法新社分析：美军飞机在古巴附近驻扎一波 - 法新社](https://zuoleijiang.github.io/news/a/topics/auto-0130aab1bce694f3.html) — 5 篇报道，5 个来源
+- [芬兰称其击落的物体“极有可能”是俄罗斯巡航导弹，并报告了新的领空侵犯事件 - 路透中文网](https://zuoleijiang.github.io/news/a/topics/auto-d5c3eb7e5906cea0.html) — 3 篇报道，3 个来源
 - [芬兰在抗议被击落导弹后报告新的疑似俄罗斯飞机违规行为 - AFP.com](https://zuoleijiang.github.io/news/a/topics/auto-e5f49167d02f29ab.html) — 2 篇报道，2 个来源
-- [芬兰称 12 月 23 日击落的导弹可能是俄罗斯导弹 - Bloomberg.com](https://zuoleijiang.github.io/news/a/topics/auto-ed9c6e024f2ab8a4.html) — 1 篇报道，1 个来源
