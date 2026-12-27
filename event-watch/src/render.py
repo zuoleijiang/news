@@ -1585,8 +1585,16 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
             f'<div class="m">{meta_line}</div><div class="m">{source_line}</div>'
             f'{reason}{heads}<div class="topic-actions" style="margin-top:6px">{follow_btn}{manage_btn}</div></div>')
 
-    manual_topics = [t for t in topics if t.get("source") != "自动发现"]
-    auto_topics = [t for t in topics if t.get("source") == "自动发现"]
+    # 已停用专题不进入任何活动专题列表，统一归入下方“历史专题”
+    from .common import db as _follow_db
+    from .topics import disabled_topic_ids as _disabled_topic_ids, disabled_topic_records
+    try:
+        _disabled_ids = _disabled_topic_ids(_follow_db())
+        _disabled_topics = disabled_topic_records(_follow_db())
+    except Exception:  # noqa: BLE001
+        _disabled_ids, _disabled_topics = set(), []
+    manual_topics = [t for t in topics if t.get("source") != "自动发现" and str(t.get("id")) not in _disabled_ids]
+    auto_topics = [t for t in topics if t.get("source") == "自动发现" and str(t.get("id")) not in _disabled_ids]
     parts.append('<div class="section-head"><h2 id="topics">专题</h2>'
                  '<span class="sub">全部专题直接展示；每张卡片均可关注、更新或停用</span></div>')
 
@@ -1616,39 +1624,8 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
     parts.append('<div class="stats" style="margin-top:10px">自动专题由近期高频实体生成，仅作候选；'
                  '名称为规则或已缓存的 LLM 辅助结果，不代表已确认事实。停用后原关注状态保留，可在下方恢复。</div>')
 
-    # 统一专题管理：任意类型专题（配置 / 手动创建 / 自动发现）停用后都在主页保留恢复入口。
-    from .common import db as _follow_db
-    from .topics import disabled_topic_ids as _disabled_topic_ids, disabled_topic_records
-    try:
-        _disabled_ids = _disabled_topic_ids(_follow_db())
-        _disabled_topics = disabled_topic_records(_follow_db())
-    except Exception:  # noqa: BLE001
-        _disabled_ids, _disabled_topics = set(), []
-    if _disabled_topics:
-        parts.append('<div class="topic-disabled-panel" id="disabled-topics">'
-                     f'<h3>已停用专题 <span class="stats">{len(_disabled_topics)} 个</span></h3>'
-                     '<div class="stats">停用后不在专题列表与关注专题中展示；点“恢复展示”即可重新启用，原关注状态保留。</div>'
-                     '<div class="topic-disabled-list">')
-        for dp in _disabled_topics:
-            did = dp.get("topic_id") or ""
-            dname = dp.get("name") or did
-            dsource = dp.get("source") or "配置"
-            dwhen = _fmt_local(dp.get("disabled_at") or "")
-            restore_url = _github_action_url("topic-restore", did)
-            restore_fb = (f'<a class="follow-fallback" href="{esc(restore_url)}" target="_blank" rel="noopener">'
-                          f'无需 Token 恢复</a>' if restore_url else "")
-            parts.append(
-                '<div class="topic-disabled-item">'
-                f'<span class="t">{esc(dname, 150)}</span>'
-                f'<span class="stats" style="margin:0">{esc(dsource)}'
-                + (f' · 停用时间 {esc(dwhen)}' if dwhen else '')
-                + '</span>'
-                f'<button type="button" class="topic-op" data-action="topic-restore" data-id="{esc(did)}">恢复展示</button>'
-                f'{restore_fb}</div>')
-        parts.append('</div></div>')
-
     # 关注事件与关注专题分开显示：专题只作为专题展示，不展开成事件列表
-    active_follow_topics = [t for t in topics if t.get("followed")]
+    active_follow_topics = [t for t in topics if t.get("followed") and str(t.get("id")) not in _disabled_ids]
     try:
         _known_topics = {t.get("id") for t in active_follow_topics}
         for _r in _follow_db().execute(
@@ -1718,10 +1695,26 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
             f'<button type="button" class="history-hide" data-history-hide="event" '
             f'data-history-id="{esc(str(fo["id"]))}">删除记录</button></div>')
     parts.append('</div>')
-    parts.append('<h3>历史关注专题</h3>')
+    parts.append('<h3 id="history-topics">历史专题</h3>')
     parts.append('<div class="history-card" id="history-topics-list">')
-    if not history_topics:
-        parts.append('<div class="empty">暂无历史关注专题。</div>')
+    if not history_topics and not _disabled_topics:
+        parts.append('<div class="empty">暂无历史专题。</div>')
+    for dp in _disabled_topics:
+        did = dp.get("topic_id") or ""
+        dname = dp.get("name") or did
+        dsource = dp.get("source") or "配置"
+        dwhen = _fmt_local(dp.get("disabled_at") or "")
+        restore_url = _github_action_url("topic-restore", did)
+        restore_fb = (f'<a class="follow-fallback" href="{esc(restore_url)}" target="_blank" rel="noopener">'
+                      f'无需 Token 恢复</a>' if restore_url else "")
+        parts.append(
+            f'<div class="history-item topic-disabled-item" data-disabled-topic="{esc(did)}">'
+            f'<div class="history-main"><span>◆ {esc(dname, 150)}</span>'
+            f'<div class="history-meta">已停用 · {esc(dsource)}'
+            + (f' · 停用时间 {esc(dwhen)}' if dwhen else '')
+            + '</div></div>'
+            f'<button type="button" class="topic-op" data-action="topic-restore" data-id="{esc(did)}">恢复展示</button>'
+            f'{restore_fb}</div>')
     for ht in history_topics:
         parts.append(
             f'<div class="history-item" data-history-topic="{esc(ht.get("topic_id"))}">'
@@ -1746,7 +1739,7 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
     ['history-events-list','history-topics-list'].forEach(function(cid){
       var card=document.getElementById(cid);
       if(card && !Array.prototype.some.call(card.querySelectorAll('.history-item'),function(x){return x.style.display!=='none';})){
-        var msg=cid==='history-events-list'?'暂无历史关注事件（已在本浏览器隐藏）。':'暂无历史关注专题（已在本浏览器隐藏）。';
+        var msg=cid==='history-events-list'?'暂无历史关注事件（已在本浏览器隐藏）。':'暂无历史专题（已在本浏览器隐藏）。';
         if(!card.querySelector('.empty')) card.insertAdjacentHTML('beforeend','<div class="empty">'+msg+'</div>');
       }
     });
