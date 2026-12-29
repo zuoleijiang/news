@@ -5355,5 +5355,379 @@
   "model": "deepseek-chat",
   "prompt_version": "academic-daily-v2-batch",
   "ts": "2026-12-29T01:26:20Z"
+ },
+ "50b3621ab074fe60aa9cc9551b4a98fc2ce61d1e59415de835cf05788c212c82": {
+  "takeaway": "7g为强效选择性5-HT7反向激动剂，跨物种活性一致，改善慢性应激模型认知与抑郁样行为。",
+  "points": [
+   "芳基磺酰胺衍生物经SAR优化，丙烯连接链与4-羟基提升效价和选择性",
+   "分子对接提示与S5.42形成稳定氢键",
+   "7g在人、大鼠、小鼠5-HT7受体活性一致，4h在小鼠效价降低"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T22:59:46Z"
+ },
+ "stable:6d90403402e70ea29e14faddb823271df3b99bbeed71676da75a86d3b487e947": {
+  "takeaway": "7g为强效选择性5-HT7反向激动剂，跨物种活性一致，改善慢性应激模型认知与抑郁样行为。",
+  "points": [
+   "芳基磺酰胺衍生物经SAR优化，丙烯连接链与4-羟基提升效价和选择性",
+   "分子对接提示与S5.42形成稳定氢键",
+   "7g在人、大鼠、小鼠5-HT7受体活性一致，4h在小鼠效价降低"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T22:59:46Z"
+ },
+ "060144d566d7daafa075ebdc3b08e61b4dbd136956436e9d992970aa122d62fc": {
+  "takeaway": "瘿蜂产卵后1小时内激活茉莉酸与乙烯防御通路，并伴随细胞壁重塑与结构重编程。",
+  "points": [
+   "产卵后10分钟至7天多时间点RNA测序",
+   "1小时内茉莉酸/乙烯通路激活，第1天释放水杨酸甲酯",
+   "苯丙烷通路激活，水杨酸信号第7天增强"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T22:59:46Z"
+ },
+ "stable:2b47615b566ec4c91b95dbe603fef580f3bba5981ae803e6e0b4e9c191349a5d": {
+  "takeaway": "瘿蜂产卵后1小时内激活茉莉酸与乙烯防御通路，并伴随细胞壁重塑与结构重编程。",
+  "points": [
+   "产卵后10分钟至7天多时间点RNA测序",
+   "1小时内茉莉酸/乙烯通路激活，第1天释放水杨酸甲酯",
+   "苯丙烷通路激活，水杨酸信号第7天增强"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T22:59:46Z"
+ },
+ "a4d4aa91e3a32fb2a52ca444d209e7e3c13a067da6416a4501d76074e59adb0e": {
+  "takeaway": "整合单细胞与批量转录组及机器学习，构建IC诊断模型并提名氟桂利嗪为候选药物。",
+  "points": [
+   "LASSO回归得10基因诊断模型，AUC为0.865",
+   "6个关键基因经外部数据集与免疫组化交叉验证",
+   "T细胞亚群分群显示关键基因沿拟时序动态表达"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T22:59:46Z"
+ },
+ "stable:7aa4ffbe44f43cfc7e6813283b79792671b3f9b64c89db30a7c80b7c7ad8e5e9": {
+  "takeaway": "整合单细胞与批量转录组及机器学习，构建IC诊断模型并提名氟桂利嗪为候选药物。",
+  "points": [
+   "LASSO回归得10基因诊断模型，AUC为0.865",
+   "6个关键基因经外部数据集与免疫组化交叉验证",
+   "T细胞亚群分群显示关键基因沿拟时序动态表达"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T22:59:46Z"
+ },
+ "c98df761f20adb7710715aa0eb4758ace4886ec8231bebe2c3e2c451c7d7875d": {
+  "takeaway": "圆口铜鱼胚胎发育存在代谢重编程节点，神经胚期氨基酸与通路变化显著。",
+  "points": [
+   "卵膜直径呈双相变化，反映卵周隙而非卵黄量",
+   "总氨基酸下降，必需氨基酸在神经胚期达峰",
+   "谷氨酸净下降伴glud1高表达、got1低表达"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T22:59:46Z"
+ },
+ "stable:b96a15e46991324b3c6ffb188f7b9e9e4bc6cbd22da94fb81733ef6a29e50668": {
+  "takeaway": "圆口铜鱼胚胎发育存在代谢重编程节点，神经胚期氨基酸与通路变化显著。",
+  "points": [
+   "卵膜直径呈双相变化，反映卵周隙而非卵黄量",
+   "总氨基酸下降，必需氨基酸在神经胚期达峰",
+   "谷氨酸净下降伴glud1高表达、got1低表达"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T22:59:46Z"
+ },
+ "5d487e8f74ca3c311beb34bdf1ce86e8961eca9a0f6f06cd1b0f35fe35478d3d": {
+  "takeaway": "植物单细胞注释在跨研究泛化上明显下降，模型排名可反转，需用留出研究校准。",
+  "points": [
+   "5折随机划分Macro-F1比留一研究高出0.105至0.191",
+   "误差集中于柱状细胞/侧根冠双向混淆，方向随实验室反转",
+   "用留出研究选阈值可将覆盖率误差降至1.9-3.5个百分点"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T22:59:46Z"
+ },
+ "stable:4631089a07a4295cc0a67f17fe534d4c5e5aa54974c86690af611cc0d2c9af17": {
+  "takeaway": "植物单细胞注释在跨研究泛化上明显下降，模型排名可反转，需用留出研究校准。",
+  "points": [
+   "5折随机划分Macro-F1比留一研究高出0.105至0.191",
+   "误差集中于柱状细胞/侧根冠双向混淆，方向随实验室反转",
+   "用留出研究选阈值可将覆盖率误差降至1.9-3.5个百分点"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T22:59:46Z"
+ },
+ "8dc19e042fec2ad2e37b2c1b5ed6793290e8099d6f8c922b425693162043401d": {
+  "takeaway": "本地部署LLM工具用五点量表评估谷氨酸棒杆菌代谢工程难度，模型选择最关键。",
+  "points": [
+   "五点量表覆盖十类常见工程瓶颈，评估100种代谢物",
+   "11个开源LLM以GPT-5.5代理参考分基准测试",
+   "提示工程与RAG/PubMed检索均未带来一致提升"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T22:59:46Z"
+ },
+ "stable:b1415b4321578bf7007679d91371800edadff5273c58a22c96127130b5c1e9a1": {
+  "takeaway": "本地部署LLM工具用五点量表评估谷氨酸棒杆菌代谢工程难度，模型选择最关键。",
+  "points": [
+   "五点量表覆盖十类常见工程瓶颈，评估100种代谢物",
+   "11个开源LLM以GPT-5.5代理参考分基准测试",
+   "提示工程与RAG/PubMed检索均未带来一致提升"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T22:59:46Z"
+ },
+ "9eae505b28f0d3632d00645c7b2af2b8e26a074d7dd0b1b56272c6c1b34d7759": {
+  "takeaway": "CryoEmu直接从冷冻电镜颗粒图像建模全原子构象系综，无需逐状态重建密度图。",
+  "points": [
+   "在预训练扩散模型配对表示空间中以混合模型表示系综",
+   "最大后验估计训练，边缘化未知颗粒姿态，分裂合并EM调整组分数",
+   "UvrA中恢复两种激活构象，含基础模型未采样者"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T22:59:46Z"
+ },
+ "stable:84d2f18c3a697a432f0880da98d3b6688e3dc3c3fab84090a7bb6999eeb50ac7": {
+  "takeaway": "CryoEmu直接从冷冻电镜颗粒图像建模全原子构象系综，无需逐状态重建密度图。",
+  "points": [
+   "在预训练扩散模型配对表示空间中以混合模型表示系综",
+   "最大后验估计训练，边缘化未知颗粒姿态，分裂合并EM调整组分数",
+   "UvrA中恢复两种激活构象，含基础模型未采样者"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T22:59:46Z"
+ },
+ "6c3b36a56ba55a8f5664be0d012deb2527d1cef6bfbe44da917e56a8411d4915": {
+  "takeaway": "SolidGeoGen以可验证符号生成构建立体几何基准与训练集，VISTA显著提升多模态推理。",
+  "points": [
+   "生成对齐图示、形式表示与可验证推理轨迹的立体几何题",
+   "S²Bench含2000题、十类任务；S²Train含10000例",
+   "开源MLLM平均准确率低于30%，最强闭源模型67.2%"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T22:59:46Z"
+ },
+ "stable:6a6cb149f25b62ff96b60599e5a17209a5f4006b51ca8f196f4332bd9e59b63b": {
+  "takeaway": "SolidGeoGen以可验证符号生成构建立体几何基准与训练集，VISTA显著提升多模态推理。",
+  "points": [
+   "生成对齐图示、形式表示与可验证推理轨迹的立体几何题",
+   "S²Bench含2000题、十类任务；S²Train含10000例",
+   "开源MLLM平均准确率低于30%，最强闭源模型67.2%"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T22:59:46Z"
+ },
+ "c8e89488f9e32581dc95193107acfc07f43cf2ad9d005873d7280798c0672d8f": {
+  "takeaway": "γ-谷氨酰半胱氨酸通过恢复供体星形胶质细胞线粒体功能，促进向神经元转移并保护缺血损伤。",
+  "points": [
+   "γ-GC为谷胱甘肽直接前体，增强星形胶质细胞向神经元线粒体转移",
+   "体外OGD/R与体内MCAO模型显示降低氧化应激、维持膜电位、改善动力学与呼吸",
+   "转录组与遗传学实验支持Nrf2抗氧化信号与Miro1线粒体运输协同参与"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T22:59:46Z"
+ },
+ "stable:59232dbc18b3e6e732d594492ad0e2320621de8e21657bf8a738dbbbff3e69a6": {
+  "takeaway": "γ-谷氨酰半胱氨酸通过恢复供体星形胶质细胞线粒体功能，促进向神经元转移并保护缺血损伤。",
+  "points": [
+   "γ-GC为谷胱甘肽直接前体，增强星形胶质细胞向神经元线粒体转移",
+   "体外OGD/R与体内MCAO模型显示降低氧化应激、维持膜电位、改善动力学与呼吸",
+   "转录组与遗传学实验支持Nrf2抗氧化信号与Miro1线粒体运输协同参与"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T22:59:46Z"
+ },
+ "d7c0e904da5451986116ea06b288e7839462dbc60b0c0fa079287f9d69cd4e8d": {
+  "takeaway": "从宿主测序数据中意外获得寄生线虫基因组，揭示其基因组可塑性与种群结构。",
+  "points": [
+   "从松小蠹测序数据中回收两个C. reversus基因组，主组装79.4 Mb、9个连锁群、11244个蛋白编码基因",
+   "与近缘种比较显示广泛染色体重排和共线性极度丧失，提示基因组高度可塑",
+   "利用705头宿主重测序数据，35个地点感染率0%–50%，线虫种群结构与宿主大致一致且核苷酸多样性明显降低"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T23:00:03Z"
+ },
+ "stable:3b7246f6eb9f7850b5dc3a4ee1d28eac74bfad1dd39eac3077718423e1a34393": {
+  "takeaway": "从宿主测序数据中意外获得寄生线虫基因组，揭示其基因组可塑性与种群结构。",
+  "points": [
+   "从松小蠹测序数据中回收两个C. reversus基因组，主组装79.4 Mb、9个连锁群、11244个蛋白编码基因",
+   "与近缘种比较显示广泛染色体重排和共线性极度丧失，提示基因组高度可塑",
+   "利用705头宿主重测序数据，35个地点感染率0%–50%，线虫种群结构与宿主大致一致且核苷酸多样性明显降低"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T23:00:03Z"
+ },
+ "03f09934a86c615ef753300666316f3a98137703aa16e84d4e6ef2b94270c034": {
+  "takeaway": "α-酮丁酸通过过氧化物酶体依赖的NRF2激活抑制SASP，减轻小鼠皮肤光老化。",
+  "points": [
+   "α-KB补充缓解光老化小鼠皮肤表型与病理，抑制SASP因子表达",
+   "α-KB增加皮肤过氧化物酶体数量，伴随NRF2激活与自噬增强",
+   "机制上α-KB以过氧化物酶体依赖方式恢复NRF2活性，抑制SASP并增强自噬"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T23:00:03Z"
+ },
+ "stable:5fb0e47f87f452dc6f1557a6d7a63c5579cb725925b4a59553d476f860d06050": {
+  "takeaway": "α-酮丁酸通过过氧化物酶体依赖的NRF2激活抑制SASP，减轻小鼠皮肤光老化。",
+  "points": [
+   "α-KB补充缓解光老化小鼠皮肤表型与病理，抑制SASP因子表达",
+   "α-KB增加皮肤过氧化物酶体数量，伴随NRF2激活与自噬增强",
+   "机制上α-KB以过氧化物酶体依赖方式恢复NRF2活性，抑制SASP并增强自噬"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T23:00:03Z"
+ },
+ "63eeab29727f479062795079dfb2b71bed9a130ce006e0a55b8fbbd0b74c0233": {
+  "takeaway": "丙烯酰胺与阳离子聚丙烯酰胺经多巴胺能与胆碱能信号紊乱及氧化-内质网应激致线虫神经毒性。",
+  "points": [
+   "AM与CPAM浓度和时间依赖地降低存活，抑制生长、运动并造成生殖缺陷",
+   "转基因报告显示多巴胺能神经元dat-1::GFP升高、胆碱能神经元unc-17::GFP降低",
+   "两者诱导ROS积累并激活UPRER；AM抑制SOD和CAT，CPAM仅抑制SOD"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T23:00:03Z"
+ },
+ "stable:fa8f6ce306fe1106c5eed35426cefc92041b18f8aadead20a24a1055d1ab8c91": {
+  "takeaway": "丙烯酰胺与阳离子聚丙烯酰胺经多巴胺能与胆碱能信号紊乱及氧化-内质网应激致线虫神经毒性。",
+  "points": [
+   "AM与CPAM浓度和时间依赖地降低存活，抑制生长、运动并造成生殖缺陷",
+   "转基因报告显示多巴胺能神经元dat-1::GFP升高、胆碱能神经元unc-17::GFP降低",
+   "两者诱导ROS积累并激活UPRER；AM抑制SOD和CAT，CPAM仅抑制SOD"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T23:00:03Z"
+ },
+ "cc866ef7e0a2192db8c71591a5465a838320e6d71b6a14cc9a7fc2decba85b14": {
+  "takeaway": "建立检测绵羊环纹背带线虫ES抗原的粪便抗原捕获ELISA，结果与感染状态一致。",
+  "points": [
+   "从成虫回收ES材料，用兔和羊制备多抗，建立抗原捕获ELISA",
+   "30只感染羊、20只阴性羊及10份交叉反应样本检测结果与实际感染状态完全一致，无交叉反应",
+   "最低可检出100 eggs/g粪便；80°C热处理粪便上清似可改善抗原检测，OD值与FEC无显著相关"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T23:00:03Z"
+ },
+ "stable:da5cd5d10a568e81e4c4e16707db0bad8cf876cfc2c7c8eab5fce4704f3b381e": {
+  "takeaway": "建立检测绵羊环纹背带线虫ES抗原的粪便抗原捕获ELISA，结果与感染状态一致。",
+  "points": [
+   "从成虫回收ES材料，用兔和羊制备多抗，建立抗原捕获ELISA",
+   "30只感染羊、20只阴性羊及10份交叉反应样本检测结果与实际感染状态完全一致，无交叉反应",
+   "最低可检出100 eggs/g粪便；80°C热处理粪便上清似可改善抗原检测，OD值与FEC无显著相关"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T23:00:03Z"
+ },
+ "d86fe04161056f6058f92ab2c64b365364fc38c31dbbc4f672cdfc09e4ecffd0": {
+  "takeaway": "昆虫病原线虫共生菌无细胞上清在实验室显著抑制南方根结线虫，但半自然条件下效果未证实。",
+  "points": [
+   "实验室中CFS与未过滤发酵液在减少根结、根结指数和卵块方面优于侵染期幼虫、感染尸体和游离菌体",
+   "提示Xenorhabdus胞外代谢物可能是主要杀线虫活性来源",
+   "半自然条件下对根结密度和根生物量无显著影响；细菌处理未显著改变葡萄汁理化与挥发性特征"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T23:00:03Z"
+ },
+ "stable:595ccc528b7d102d038a895c06cc1edeed79bb6cd49cd00d43abe36d7a0ec8db": {
+  "takeaway": "昆虫病原线虫共生菌无细胞上清在实验室显著抑制南方根结线虫，但半自然条件下效果未证实。",
+  "points": [
+   "实验室中CFS与未过滤发酵液在减少根结、根结指数和卵块方面优于侵染期幼虫、感染尸体和游离菌体",
+   "提示Xenorhabdus胞外代谢物可能是主要杀线虫活性来源",
+   "半自然条件下对根结密度和根生物量无显著影响；细菌处理未显著改变葡萄汁理化与挥发性特征"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T23:00:03Z"
+ },
+ "b3f4f0937f22a9274e61dfac9a6032b092a352d713270bd946fc40fd22a8e27c": {
+  "takeaway": "短链FBSA在秀丽隐杆线虫中生殖毒性强于PFOS，涉及激素受体与DNA损伤依赖的生殖系凋亡。",
+  "points": [
+   "相同浓度下FBSA生殖毒性强于PFOS，尽管碳链更短",
+   "分子对接与动力学提示FBSA与人和线虫雌激素、雄激素受体形成稳定复合物",
+   "生殖损伤依赖NHR-69、NHR-14及hus-1、cep-1，伴生殖系HUS-1::GFP焦点增加和生殖细胞凋亡升高"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T23:00:03Z"
+ },
+ "stable:5c38ff17e18430688c0c9411c601a4b097e437ef5d0a02b50f8e55144e535798": {
+  "takeaway": "短链FBSA在秀丽隐杆线虫中生殖毒性强于PFOS，涉及激素受体与DNA损伤依赖的生殖系凋亡。",
+  "points": [
+   "相同浓度下FBSA生殖毒性强于PFOS，尽管碳链更短",
+   "分子对接与动力学提示FBSA与人和线虫雌激素、雄激素受体形成稳定复合物",
+   "生殖损伤依赖NHR-69、NHR-14及hus-1、cep-1，伴生殖系HUS-1::GFP焦点增加和生殖细胞凋亡升高"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T23:00:03Z"
+ },
+ "5676f4d907ab4cf2d6e24df3f881ab5b74183dc886984838eaa796057ddaf7d2": {
+  "takeaway": "头孢布烯联合多黏菌素B在体外对碳青霉烯-多黏菌素耐药肺炎克雷伯菌呈协同杀菌作用。",
+  "points": [
+   "1×和2×MIC下CTB/PMB协同，AUC低于单药，药效模型显示抗菌效力更强",
+   "联合产生低水平ROS，呈剂量依赖杀菌效应",
+   "无溶血、对线虫寿命无毒性，并在线虫感染模型中有效控制感染"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T23:00:03Z"
+ },
+ "stable:64b07adefb6dff49f80196232322f9c97d5eb168211baff75cd3c14b4808ad2f": {
+  "takeaway": "头孢布烯联合多黏菌素B在体外对碳青霉烯-多黏菌素耐药肺炎克雷伯菌呈协同杀菌作用。",
+  "points": [
+   "1×和2×MIC下CTB/PMB协同，AUC低于单药，药效模型显示抗菌效力更强",
+   "联合产生低水平ROS，呈剂量依赖杀菌效应",
+   "无溶血、对线虫寿命无毒性，并在线虫感染模型中有效控制感染"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T23:00:03Z"
+ },
+ "18a480f1f5f71c7e5401bf4ea7cb8700e1abb3a10969a02a2d266613af945c6b": {
+  "takeaway": "ITS-2线虫群落扩增子测序中，引物、PCR重复与生物信息学合并策略均影响结果，需技术重复与过滤。",
+  "points": [
+   "不同检测方案间总体一致性较强，技术重复的稀释曲线测序深度估计一致",
+   "无单一合并策略持续优于其他策略，生物信息学合并带来的变异与PCR技术重复相当",
+   "无合并方式持续更接近物理合并样本，提示需纳入技术重复与伪读段过滤"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T23:00:03Z"
+ },
+ "stable:d901affbb46ac00ee70e1e17e107d789181fa18f1c915dfa02a52007c410764f": {
+  "takeaway": "ITS-2线虫群落扩增子测序中，引物、PCR重复与生物信息学合并策略均影响结果，需技术重复与过滤。",
+  "points": [
+   "不同检测方案间总体一致性较强，技术重复的稀释曲线测序深度估计一致",
+   "无单一合并策略持续优于其他策略，生物信息学合并带来的变异与PCR技术重复相当",
+   "无合并方式持续更接近物理合并样本，提示需纳入技术重复与伪读段过滤"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T23:00:03Z"
  }
 }

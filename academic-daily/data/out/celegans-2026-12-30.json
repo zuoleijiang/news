@@ -1,0 +1,238 @@
+{
+ "day": "2026-12-30",
+ "items": [
+  {
+   "source": "pubmed",
+   "external_id": "43251674",
+   "doi": "10.1093/gbe/evag322",
+   "title": "Hidden in the genomic bycatch: recovering parasite genomes and population structure from host sequencing datasets.",
+   "abstract": "Whole-genome sequencing projects frequently capture DNA from host-associated organisms, creating an opportunity to study parasites without targeted sampling. Insect-parasitic nematodes are widespread and often substantially reduce host fitness, yet the biology and evolutionary dynamics of most species remain poorly understood, in part because of their cryptic lifestyles and the lack of genomic resources. Contortylenchus reversus is a hemocoel-inhabiting parasitic nematode that infects Dendroctonus bark beetles, notably impacting host mobility and fecundity. During a sequencing project of a host, Dendroctonus ponderosae, we serendipitously recovered two C. reversus genome assemblies, the primary assembly yielding a 79.4 Mb genome resolved into nine linkage groups with 11,244 protein-coding genes. Synteny comparisons with the closest relatives for which complete assemblies are available reveal extensive chromosomal rearrangements and extreme loss of gene collinearity, suggesting that these insect-parasitic nematodes may have exceptionally malleable genomes. Using this genome assembly and repurposed reduced-representation genomic data from 705 D. ponderosae individuals, we investigated infection frequencies and population structure, identifying infection rates ranging from 0% to 50% across 35 geographically widespread collection sites. Population structure in C. reversus appears broadly concordant with that of its host beetle, suggesting a shared evolutionary history, while nucleotide diversity in the parasitic nematode is markedly reduced. Together, these results provide new insights into the population genetics and host associations of an ecologically important nematode and illustrate the broader potential of whole-genome sequencing of parasitized hosts to generate parasite genome assemblies and unlock population genomic information from previously published host sequencing datasets.",
+   "journal": "Genome biology and evolution",
+   "pub_date": "2026-12-29",
+   "pub_type": "Journal Article",
+   "authors": "Campusano YJ, Lagunas-Robles G, Stevens L, Ragsdale EJ, Bracewell RR",
+   "affiliation": "Department of Biology, Indiana University, 1001 E 3rd St, Bloomington, Indiana 47405.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43251674/",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.44449999999999995,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "从宿主测序数据中意外获得寄生线虫基因组，揭示其基因组可塑性与种群结构。",
+   "points": [
+    "从松小蠹测序数据中回收两个C. reversus基因组，主组装79.4 Mb、9个连锁群、11244个蛋白编码基因",
+    "与近缘种比较显示广泛染色体重排和共线性极度丧失，提示基因组高度可塑",
+    "利用705头宿主重测序数据，35个地点感染率0%–50%，线虫种群结构与宿主大致一致且核苷酸多样性明显降低"
+   ]
+  },
+  {
+   "source": "pubmed",
+   "external_id": "43251655",
+   "doi": "10.1111/acel.70919",
+   "title": "Alpha-Ketobutyrate Attenuates Skin Photoaging by Suppressing the Senescence-Associated Secretory Phenotype Through Peroxisomes.",
+   "abstract": "Alpha-ketobutyrate (α-KB), an intermediate of the transsulfuration pathway, has been demonstrated to extend lifespan in the nematode Caenorhabditis elegans and reduce senescence in fibroblasts by promoting peroxisomal function. However, it remains unclear whether α-KB exerts protective effects against aging and age-related diseases in mammals. In this study, we investigated the protective effect of α-KB against skin photoaging. We found that α-KB supplementation alleviated skin photoaging phenotypes and pathologies and suppressed the expression of senescence-associated secretory phenotype (SASP) factors in the skin of photoaged mice. α-KB supplementation increased peroxisome abundance in the skin of photoaged mice, accompanied by activation of nuclear factor erythroid 2-related factor 2 (NRF2) and autophagy. Mechanistically, we demonstrated that α-KB restored NRF2 activity in a peroxisome-dependent manner in photoaged mice, thereby suppressing the SASP while also enhancing autophagy. These findings uncover a novel role for α-KB in attenuating skin photoaging through peroxisome-nuclear crosstalk.",
+   "journal": "Aging cell",
+   "pub_date": "2026-12-29",
+   "pub_type": "Journal Article",
+   "authors": "Lu KJ, Tang XY, Ma YC, Gao Y, Wei DY, Zhang XY, Wang FF, He L, Zou CG",
+   "affiliation": "Southwest United Graduate School, Yunnan University, Kunming, Yunnan, China.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43251655/",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "A4",
+   "score": 0.40950000000000003,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "α-酮丁酸通过过氧化物酶体依赖的NRF2激活抑制SASP，减轻小鼠皮肤光老化。",
+   "points": [
+    "α-KB补充缓解光老化小鼠皮肤表型与病理，抑制SASP因子表达",
+    "α-KB增加皮肤过氧化物酶体数量，伴随NRF2激活与自噬增强",
+    "机制上α-KB以过氧化物酶体依赖方式恢复NRF2活性，抑制SASP并增强自噬"
+   ]
+  },
+  {
+   "source": "pubmed",
+   "external_id": "43252895",
+   "doi": "10.1002/jat.70553",
+   "title": "Acrylamide and Cationic Polyacrylamide Induce Neurotoxicity in Caenorhabditis elegans Involving Concurrent Disruption of Dopaminergic and Cholinergic Signaling and Activation of Oxidative-ER Stress Responses.",
+   "abstract": "Acrylamide (AM), a food-processing contaminant, and polyacrylamide (PAM), widely used in water treatment and industry, are environmental pollutants whose toxic mechanisms remain insufficiently elucidated. Using Caenorhabditis elegans as a model, we systematically investigated the acute, developmental, reproductive and neurotoxic effects of both compounds, as well as their impact on oxidative stress and proteostasis. Both AM and cationic polyacrylamide (CPAM) reduced survival in a concentration- and time-dependent manner, inhibited growth (reduced body length and width), impaired locomotor behaviour (decreased head thrashes and body bends) and caused reproductive deficits (reduced in utero egg number and egg hatchability). Transgenic reporter strains showed that AM and CPAM exposure was accompanied by increased dat-1::GFP fluorescence in dopaminergic neurons and decreased unc-17::GFP fluorescence in cholinergic neurons. Furthermore, both compounds induced reactive oxygen species (ROS) accumulation and activated the endoplasmic reticulum unfolded protein response (UPRER), indicating oxidative stress and proteostasis imbalance. Analysis of antioxidant enzyme activities showed that AM significantly inhibited both superoxide dismutase (SOD) and catalase (CAT), whereas CPAM significantly suppressed only SOD. These findings demonstrate that the neurotoxicity of AM and CPAM is associated with combined disruption of dopaminergic and cholinergic neurotransmission, along with activation of oxidative-ER stress responses, thus providing experimental evidence for the environmental health risk assessment of these pollutants.",
+   "journal": "Journal of applied toxicology : JAT",
+   "pub_date": "2026-12-29",
+   "pub_type": "Journal Article",
+   "authors": "Zhang L, Wang Y, Gai T, Ma M, Chen Z, Liao Z, Wu Q",
+   "affiliation": "Anhui Provincial Key Laboratory of Advanced Catalysis and Energy Materials, Anqing Normal University, Anqing, People's Republic of China.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43252895/",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.3185,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "丙烯酰胺与阳离子聚丙烯酰胺经多巴胺能与胆碱能信号紊乱及氧化-内质网应激致线虫神经毒性。",
+   "points": [
+    "AM与CPAM浓度和时间依赖地降低存活，抑制生长、运动并造成生殖缺陷",
+    "转基因报告显示多巴胺能神经元dat-1::GFP升高、胆碱能神经元unc-17::GFP降低",
+    "两者诱导ROS积累并激活UPRER；AM抑制SOD和CAT，CPAM仅抑制SOD"
+   ]
+  },
+  {
+   "source": "pubmed",
+   "external_id": "43252321",
+   "doi": "10.1002/vms3.71396",
+   "title": "Development and Evaluation of Copro-Antigen Capture ELISA for the Detection of the Nematode, Teladorsagia circumcincta in Sheep.",
+   "abstract": "BACKGROUND: Immunological methods have been considered for detecting prevalent gastrointestinal nematode infections in small ruminants. The antigen detection by the ELISA assay has been investigated and the excretory/secretory (ES) products appear to be promising targets. In this study, a copro-antigen capture ELISA method was developed to detect the ES antigens of Teladorsagia circumcincta in the faecal samples of sheep. MATERIALS AND METHODS: The ES material was recovered from adult T. circumcincta, and polyclonal antisera were obtained by immunising a rabbit and a sheep. Then, an antigen capture ELISA was conducted on faecal elutes from 30 sheep harbouring the worm in their abomasa, 20 negative animals and 10 samples to test cross-reactivity. The faecal egg count (FEC) was also determined using the modified McMaster technique. RESULTS: According to the optical density (OD) levels and the estimated cut-off value, the test results were fully consistent with the actual infection status in the abomasum. Additionally, no cross-reactivity was observed. The test detected infections in animals with a minimum of 100 eggs per gram of faeces; However, the obtained OD values did not show a significant correlation with the FEC. CONCLUSIONS: In this study, a heat treatment of the faecal supernatants at 80°C appeared to improve antigen detection. Future studies are needed to demonstrate the effectiveness of this method in sheep with early or low-intensity infections. Overall, measuring the ES products in faecal samples may provide a promising approach but requires further validation in larger samples and external populations.",
+   "journal": "Veterinary medicine and science",
+   "pub_date": "2026-12-29",
+   "pub_type": "Journal Article",
+   "authors": "Asl NS, Rakhshandehroo E, Yektaseresht A, Alavi AM, Golvajouei MS",
+   "affiliation": "Department of Pathobiology, School of Veterinary Medicine, Shiraz University, Shiraz, Iran.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43252321/",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.3185,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "建立检测绵羊环纹背带线虫ES抗原的粪便抗原捕获ELISA，结果与感染状态一致。",
+   "points": [
+    "从成虫回收ES材料，用兔和羊制备多抗，建立抗原捕获ELISA",
+    "30只感染羊、20只阴性羊及10份交叉反应样本检测结果与实际感染状态完全一致，无交叉反应",
+    "最低可检出100 eggs/g粪便；80°C热处理粪便上清似可改善抗原检测，OD值与FEC无显著相关"
+   ]
+  },
+  {
+   "source": "pubmed",
+   "external_id": "43251073",
+   "doi": "10.1016/j.jip.2026.108834",
+   "title": "Efficacy of entomopathogenic nematodes, symbiotic bacteria, and cell-free supernatants against Meloidogyne incognita in grapevines and their effects on grape composition.",
+   "abstract": "Root-knot nematodes (Meloidogyne spp., particularly M. incognita) are major soilborne pests affecting numerous crops, including grapevine, and sustainable alternatives to chemical nematicides are urgently needed. This study investigated the potential of two entomopathogenic nematodes (EPNs), Steinernema carpocapsae and S. feltiae, their symbiotic bacteria, Xenorhabdus nematophila and X. bovienii, respectively, and their bacterial-derived products for the management of M. incognita. Under laboratory bioassays, grapevine seedlings were treated with infective juveniles (IJs), EPN-infected Galleria mellonella cadavers, free bacterial cells (FBC), cell-free supernatants (CFS), or unfiltered fermentation broth (UF), alongside appropriate controls. The most effective treatments were subsequently evaluated under semi-natural conditions and compared with the commercial products BioAct® Prime (biocontrol) and Velum® Prime (chemical). Under laboratory conditions, CFS and UF treatments consistently reduced gall formation, the galling index, and egg mass production more effectively than IJs, EPN-infected cadavers, or FBC. These results suggest that extracellular metabolites produced by Xenorhabdus spp. are likely responsible for most of the observed nematicidal activity. However, no significant treatment effects on gall density or root biomass were detected under semi-natural conditions. The absence of egg masses and uncertainty regarding nematode infection establishment prevented definitive conclusions about treatment efficacy under these conditions. Importantly, none of the bacterial-derived treatments significantly altered the physicochemical characteristics or volatile profiles of the grape must obtained under semi-natural conditions, indicating no detectable detrimental effects on grape quality. Overall, the laboratory findings highlight Xenorhabdus-derived metabolites as promising candidates for the sustainable management of M. incognita in grapevine. Future studies should prioritize formulation improvements and optimize application rates, determining the best timing across different PPN infection pressures and environmental conditions to maximize treatment efficacy.",
+   "journal": "Journal of invertebrate pathology",
+   "pub_date": "2026-12-28",
+   "pub_type": "Journal Article",
+   "authors": "González-Trujillo MM, Vilanova M, Dueñas-Hernani J, Vaquero E, Ross-Magahy ML, Campos-Herrera R, Álvarez-Ortega S",
+   "affiliation": "Departamento de Biología, Universidad Rey Juan Carlos, Móstoles, Madrid, Spain; Instituto de Investigación en Cambio Global (IICG-URJC), Universidad Rey Juan Carlos, Móstoles, Madrid, Spain. Electronic address: sergio.aortega@urjc.es.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43251073/",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.40249999999999997,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "昆虫病原线虫共生菌无细胞上清在实验室显著抑制南方根结线虫，但半自然条件下效果未证实。",
+   "points": [
+    "实验室中CFS与未过滤发酵液在减少根结、根结指数和卵块方面优于侵染期幼虫、感染尸体和游离菌体",
+    "提示Xenorhabdus胞外代谢物可能是主要杀线虫活性来源",
+    "半自然条件下对根结密度和根生物量无显著影响；细菌处理未显著改变葡萄汁理化与挥发性特征"
+   ]
+  },
+  {
+   "source": "pubmed",
+   "external_id": "43250884",
+   "doi": "10.1016/j.cbpc.2026.110775",
+   "title": "Short-chain, not safer: perfluorobutane sulfonamide (FBSA) is more reproductively toxic than PFOS in Caenorhabditis elegans through hormone receptor signaling and DNA damage-dependent germline apoptosis.",
+   "abstract": "Perfluorobutane sulfonamide (FBSA) is a short-chain per- and polyfluoroalkyl substance (PFAS) increasingly used to replace perfluorooctane sulfonate (PFOS) in semiconductor manufacturing. Although environmental monitoring has increasingly detected FBSA across diverse matrices, its reproductive toxicity on living organisms after long-term exposure remain largely uncharacterized. Here, we compared the reproductive toxicity of FBSA with that of legacy long-chain PFOS in Caenorhabditis elegans and investigated the underlying mechanisms. Wild-type N2 L1 larvae were exposed to FBSA or PFOS at 0, 0.1, 1, and 10 μg/mL. Despite its shorter carbon chain, FBSA was more reproductively toxic than PFOS under these conditions. Molecular docking and molecular dynamics simulations suggested that FBSA forms stable complexes with both human and C. elegans estrogen and androgen receptors, suggesting endocrine interference that may be conserved between nematodes and humans. FBSA exposure also triggered a germline DNA damage response, as evidenced by an increased number of HUS-1::GFP foci in the germline and elevated germ cell apoptosis. Mutant and RNA interference analyses showed that the reproductive impairment depends on the nuclear hormone receptor homologs NHR-69 (androgen receptor) and NHR-14 (estrogen receptor), as well as the evolutionarily conserved DNA damage response genes hus-1 and cep-1 (homologs of human HUS1 and p53). These results indicate that FBSA impairs reproduction through a coupled hormone receptor-mediated and DNA damage-dependent apoptotic pathway. Given FBSA's expanding production and limited environmental monitoring, its occurrence, concentrations, persistence, and bioaccumulation remain insufficiently characterized, which raises concern about its potential reproductive risk to exposed ecosystems.",
+   "journal": "Comparative biochemistry and physiology. Toxicology & pharmacology : CBP",
+   "pub_date": "2026-12-28",
+   "pub_type": "Journal Article",
+   "authors": "Chuah WL, Yen PL, Chang WH, Liao VH",
+   "affiliation": "Department of Bioenvironmental Systems Engineering, National Taiwan University, Taipei, 106, Taiwan. Electronic address: vivianliao@ntu.edu.tw.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43250884/",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.40249999999999997,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "短链FBSA在秀丽隐杆线虫中生殖毒性强于PFOS，涉及激素受体与DNA损伤依赖的生殖系凋亡。",
+   "points": [
+    "相同浓度下FBSA生殖毒性强于PFOS，尽管碳链更短",
+    "分子对接与动力学提示FBSA与人和线虫雌激素、雄激素受体形成稳定复合物",
+    "生殖损伤依赖NHR-69、NHR-14及hus-1、cep-1，伴生殖系HUS-1::GFP焦点增加和生殖细胞凋亡升高"
+   ]
+  },
+  {
+   "source": "pubmed",
+   "external_id": "43251376",
+   "doi": "10.1016/j.eimce.2026.503366",
+   "title": "In vitro pharmacodynamic characterization of ceftibuten and polymyxin B combination against carbapenem-polymyxin-resistant Klebsiella pneumonia.",
+   "abstract": "INTRODUCTION: Carbapenem-polymyxin-resistant Klebsiella pneumoniae (CPR-Kp) poses a serious global health threat due to limited treatment options. This study aimed to characterize the dose-response activity of the ceftibuten/polymyxin B combination against a strain of CPR-Kp using static time-kill assays and a modified Emax pharmacodynamic model. METHODS: Time-kill experiments were conducted with seven doses of CTB/PMB, the resulting data was fitted to a modified Emax model. Area under curve (AUC) values were calculated. Reactive oxygen species (ROS) were evaluated, and the CPR-Kp intracellular components were quantified to assess the effect of the treatment on bacterial cells. Treatment toxicity was assessed through hemolysis and by determining the influence on the lifespan of Caenorhabditis elegans, which was also used as an in vivo model to examine the CTB/PMB infection control potential. RESULTS: A synergistic effect was revealed for CTB/PMB at 1× and 2× minimum inhibitory concentration (MIC), with reduced AUC values compared to those of the antibiotics individually. The combination showed greater antibacterial potency on the shared concentration scale used in the pharmacodynamic model compared with the monotherapy regimens. CTB/PMB produced low levels of ROS. Further, the combination showed a dose-dependent bactericidal effect. Additionally, CTB/PMB caused no hemolysis or toxicity in the C. elegans model, effectively controlling the nematode infection. CONCLUSIONS: Overall, CTB/PMB (1× and 2× MIC) represents a promising pharmacodynamic combination against CPR-Kp under static in vitro conditions.",
+   "journal": "Enfermedades infecciosas y microbiologia clinica (English ed.)",
+   "pub_date": "2026-12-28",
+   "pub_type": "Journal Article",
+   "authors": "Sturaro MC, Damaceno NDS, Cornelius EB, Pires LP, Rossato L, de Almeida de Souza GH, Almeida Alves I, Simionatto S",
+   "affiliation": "Laboratory of Research in Health Sciences, Federal University of Grande Dourados (UFGD), Brazil. Electronic address: simonesimionatto@ufgd.edu.br.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43251376/",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.3605,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "头孢布烯联合多黏菌素B在体外对碳青霉烯-多黏菌素耐药肺炎克雷伯菌呈协同杀菌作用。",
+   "points": [
+    "1×和2×MIC下CTB/PMB协同，AUC低于单药，药效模型显示抗菌效力更强",
+    "联合产生低水平ROS，呈剂量依赖杀菌效应",
+    "无溶血、对线虫寿命无毒性，并在线虫感染模型中有效控制感染"
+   ]
+  },
+  {
+   "source": "pubmed",
+   "external_id": "43250949",
+   "doi": "10.1016/j.ijpara.2026.105065",
+   "title": "Distinguishing real from spurious signal in high-throughput ITS-2 rRNA gene \"nemabiome\" amplicon metabarcoding.",
+   "abstract": "Deep amplicon sequencing is a widely used approach for characterising parasite communities. Despite its increasing popularity, studies directly comparing different methodological approaches and primer sets for gastrointestinal nematode metabarcoding have rarely incorporated technical replication and bioinformatic filtering or pooling strategies. Because different implementations of the technique can introduce methodological biases, direct comparisons are necessary to determine whether results generated by different workflows can be meaningfully integrated. The aim of this study was to reveal the impact of alternative protocols on the qualitative and quantitative outcomes of ITS-2 amplicon metabarcoding of gastrointestinal nematodes in cattle. We targeted the ITS-2 region using nematode-positive cattle faecal samples and examined the effects of primer choice, PCR replication, pooling of PCR products, bioinformatic pooling of sequence data, sequencing depth and thresholds applied for the removal of potentially spurious reads. Sequencing data were processed and analysed using a common bioinformatic workflow, enabling direct comparison of the effects of individual protocol steps on both amplicon sequence variant (ASV) and species-level outcomes. Results demonstrated strong agreement between assays and consistent rarefaction-derived sequencing-depth estimates across technical replicates. However, there was insufficient evidence to conclude that any single pooling strategy consistently outperformed the others. Variation attributable to bioinformatic pooling strategies was comparable to variation observed among technical PCR replicates and no pooling approach consistently provided superior agreement with physically pooled samples. Collectively, these findings indicate that uncertainty is concentrated among extremely low-abundance detections and cannot be resolved solely through increased sequencing depth, technical replication or pooling strategies.",
+   "journal": "International journal for parasitology",
+   "pub_date": "2026-12-28",
+   "pub_type": "Journal Article",
+   "authors": "Francis EK, Stocker T, Williams SA, Pafčo B, Redman E, Gilleard JS, Šlapeta J",
+   "affiliation": "Sydney School of Veterinary Science, Faculty of Science, The University of Sydney, New South Wales, Australia; Sydney Infectious Diseases Institute, The University of Sydney, Sydney, New South Wales, Australia.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43250949/",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.3605,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "ITS-2线虫群落扩增子测序中，引物、PCR重复与生物信息学合并策略均影响结果，需技术重复与过滤。",
+   "points": [
+    "不同检测方案间总体一致性较强，技术重复的稀释曲线测序深度估计一致",
+    "无单一合并策略持续优于其他策略，生物信息学合并带来的变异与PCR技术重复相当",
+    "无合并方式持续更接近物理合并样本，提示需纳入技术重复与伪读段过滤"
+   ]
+  }
+ ],
+ "stats": {
+  "received": 432,
+  "kept": 12,
+  "selected": 8,
+  "dropped_no_anchor": 0,
+  "dropped_no_match": 244,
+  "dropped_admission": 0,
+  "dropped_insitu": 0
+ }
+}
