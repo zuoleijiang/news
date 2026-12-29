@@ -5113,5 +5113,247 @@
   "model": "deepseek-chat",
   "prompt_version": "academic-daily-v2-batch",
   "ts": "2026-12-27T21:48:36Z"
+ },
+ "c82389da57b3e04072c8a85cf36a6d5d584f88370d5d0199ffa45ea83a1eee05": {
+  "takeaway": "内质网靶向荧光分选可在单细胞克隆早期富集高产CHO细胞系。",
+  "points": [
+   "用内质网靶向染料经流式分选高/低内质网含量亚群",
+   "高内质网亚群及克隆重组蛋白产量与培养表现更优",
+   "蛋白组学显示RNA加工、翻译调控与氧化磷酸化通路激活"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T01:26:20Z"
+ },
+ "stable:b8c834e058671b04931b55fe373da9ac5ef4d92381adbdf219556e3ed93e1289": {
+  "takeaway": "内质网靶向荧光分选可在单细胞克隆早期富集高产CHO细胞系。",
+  "points": [
+   "用内质网靶向染料经流式分选高/低内质网含量亚群",
+   "高内质网亚群及克隆重组蛋白产量与培养表现更优",
+   "蛋白组学显示RNA加工、翻译调控与氧化磷酸化通路激活"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T01:26:20Z"
+ },
+ "d6ccf10cc3b1ad4cd39cec3153ae26d408544cb0f5c3afac1e8f6cde8fc5f282": {
+  "takeaway": "色氨酸代谢是连接免疫、氧化应激、菌群与内分泌的糖尿病调控枢纽。",
+  "points": [
+   "证据趋同于犬尿氨酸通路过度激活、微生物吲哚减少",
+   "昼夜节律失调经受体与氧化还原敏感通路促代谢紊乱",
+   "主张恢复平衡而非单一通路增减，需多组学整合研究"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T01:26:20Z"
+ },
+ "stable:ca0bf29af8036733c0007de7b416978ba95a6070bfa89e7eb049cbef1244fc50": {
+  "takeaway": "色氨酸代谢是连接免疫、氧化应激、菌群与内分泌的糖尿病调控枢纽。",
+  "points": [
+   "证据趋同于犬尿氨酸通路过度激活、微生物吲哚减少",
+   "昼夜节律失调经受体与氧化还原敏感通路促代谢紊乱",
+   "主张恢复平衡而非单一通路增减，需多组学整合研究"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T01:26:20Z"
+ },
+ "9e808524fe1cbc422c1d5bc0892e39b71254712d67ba09f0087e224f4f6727e7": {
+  "takeaway": "利格列汀减轻大鼠肾缺血再灌注损伤，伴氧化应激与铁死亡标志物改变。",
+  "points": [
+   "利格列汀降低肌酐与肾损伤标志物，升高SOD、CAT",
+   "GPX4、SLC7A11、FTH1升高，4-HNE降低，组织损伤减轻",
+   "Exendin(9-39)部分减弱其效应，但未确立受体依赖性"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T01:26:20Z"
+ },
+ "stable:94407370c898b33b0af8f30523290fd37e38b1790c325e9d5554776f3c7b19bb": {
+  "takeaway": "利格列汀减轻大鼠肾缺血再灌注损伤，伴氧化应激与铁死亡标志物改变。",
+  "points": [
+   "利格列汀降低肌酐与肾损伤标志物，升高SOD、CAT",
+   "GPX4、SLC7A11、FTH1升高，4-HNE降低，组织损伤减轻",
+   "Exendin(9-39)部分减弱其效应，但未确立受体依赖性"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T01:26:20Z"
+ },
+ "d189d47b53d26365841ec3fe2d5d07f57e9adcd07b7b000d175b6ec4aa6feb59": {
+  "takeaway": "低氧空气使上下运动知觉阈值升高，提示前庭功能对缺氧敏感。",
+  "points": [
+   "28名受试者吸入20.9%至10.7%氧模拟8个海拔",
+   "多个低氧水平下Z轴平移阈值显著升高",
+   "血氧饱和度下降幅度与阈值升高显著相关"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T01:26:20Z"
+ },
+ "stable:9be10e64e21b96c428e78f450dd7362d3f93dde41c33c3d316b373927fe73d0e": {
+  "takeaway": "低氧空气使上下运动知觉阈值升高，提示前庭功能对缺氧敏感。",
+  "points": [
+   "28名受试者吸入20.9%至10.7%氧模拟8个海拔",
+   "多个低氧水平下Z轴平移阈值显著升高",
+   "血氧饱和度下降幅度与阈值升高显著相关"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T01:26:20Z"
+ },
+ "ff48422b3d0346771bbe1eac07d4db6e2bafc42d036c0dd402a28722bd5b684c": {
+  "takeaway": "去甲肾上腺素经TGM2共价修饰PP2Aa，重塑PP2A全酶并促胃癌生长。",
+  "points": [
+   "NE是TGM2底物，与多巴胺化、血清素化竞争同一酶池",
+   "PP2Aa Q288/Q402修饰致HEAT重复构象压缩",
+   "促进与C亚基及STRN3组装，排斥B55，驱动增殖侵袭"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T01:26:20Z"
+ },
+ "stable:23df1b61679658914d00e5af5b2f3a65a00a821e515b021c92abe59ca60a0524": {
+  "takeaway": "去甲肾上腺素经TGM2共价修饰PP2Aa，重塑PP2A全酶并促胃癌生长。",
+  "points": [
+   "NE是TGM2底物，与多巴胺化、血清素化竞争同一酶池",
+   "PP2Aa Q288/Q402修饰致HEAT重复构象压缩",
+   "促进与C亚基及STRN3组装，排斥B55，驱动增殖侵袭"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T01:26:20Z"
+ },
+ "528bb47b6a5d6c8cd8a5667d11da1d3d7ffaf22af55efe1b9d9474fd340253e3": {
+  "takeaway": "SunRiSE 96孔方案用流式检测嘌呤霉素信号衰减以测翻译延伸速率。",
+  "points": [
+   "适用于悬浮BJAB与贴壁HeLa细胞",
+   "哈灵顿碱阻断起始后定时嘌呤霉素脉冲标记新生肽",
+   "固定透化后抗嘌呤霉素抗体检测，信号衰减反映核糖体跑出"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T01:26:20Z"
+ },
+ "stable:4643a7c8e0159ec427dee2d1e13008b262b8ee02fdb73bdc6b98e8f0916a46a5": {
+  "takeaway": "SunRiSE 96孔方案用流式检测嘌呤霉素信号衰减以测翻译延伸速率。",
+  "points": [
+   "适用于悬浮BJAB与贴壁HeLa细胞",
+   "哈灵顿碱阻断起始后定时嘌呤霉素脉冲标记新生肽",
+   "固定透化后抗嘌呤霉素抗体检测，信号衰减反映核糖体跑出"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T01:26:20Z"
+ },
+ "bc295123ae608d92dcb5ebc6dad643e53ee3eb15db9218cafd4659c589a6d943": {
+  "takeaway": "Mettl16以非m6A依赖方式稳定Rps6，驱动斑马鱼腺泡细胞发育。",
+  "points": [
+   "跨物种单细胞整合发现人鱼保守的早期腺泡发育程序",
+   "Mettl16缺失致Rps6经蛋白酶体降解，细胞分裂转录翻译受损",
+   "Rps6过表达可完全挽救翻译活性与腺泡发育缺陷"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T01:26:20Z"
+ },
+ "stable:967cf27f8c0145aff515809afc7da4ccb298e0dc3ee800082d2b4655fe59baaa": {
+  "takeaway": "Mettl16以非m6A依赖方式稳定Rps6，驱动斑马鱼腺泡细胞发育。",
+  "points": [
+   "跨物种单细胞整合发现人鱼保守的早期腺泡发育程序",
+   "Mettl16缺失致Rps6经蛋白酶体降解，细胞分裂转录翻译受损",
+   "Rps6过表达可完全挽救翻译活性与腺泡发育缺陷"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T01:26:20Z"
+ },
+ "848cdb3912aef78137e9d9002801efe0b6e04f49c93facb8ac4cdff0f8c6e2ed": {
+  "takeaway": "人脑岛亚细胞蛋白质组揭示酒精使用障碍的剪接、翻译与线粒体改变。",
+  "points": [
+   "核富集组分剪接体蛋白上调，胞质线粒体代谢改变",
+   "核糖体蛋白胞质下调而突触体上调，提示翻译机器重分布",
+   "cGMP-PKG信号上调，与ACSS3、HNRNPH1等风险位点重叠"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T01:26:20Z"
+ },
+ "stable:6f2bca37f0966b666cfff78be53a9f9f37c65d9f0e07c81b642725d5549711f4": {
+  "takeaway": "人脑岛亚细胞蛋白质组揭示酒精使用障碍的剪接、翻译与线粒体改变。",
+  "points": [
+   "核富集组分剪接体蛋白上调，胞质线粒体代谢改变",
+   "核糖体蛋白胞质下调而突触体上调，提示翻译机器重分布",
+   "cGMP-PKG信号上调，与ACSS3、HNRNPH1等风险位点重叠"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T01:26:20Z"
+ },
+ "e881b6c79ad31a9af2e119563a7ef7b88e423b0ff41e475affab6b4c2012bcc1": {
+  "takeaway": "开源本地LLM流程将兽医病理档案结构化并支持检索，精度优于基线。",
+  "points": [
+   "28,339例档案中98.95%生成可解析结构化记录",
+   "Qwen3.6-27B字段提取准确率86.5%，高于Llama基线67.6%",
+   "前10检索精度90.7%，优于向量相似度50.0%与关键词44.0%"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T01:26:20Z"
+ },
+ "stable:149eb09b899c04a666afb927c4ea99272e5ac78592aea8a8514716893df99bcc": {
+  "takeaway": "开源本地LLM流程将兽医病理档案结构化并支持检索，精度优于基线。",
+  "points": [
+   "28,339例档案中98.95%生成可解析结构化记录",
+   "Qwen3.6-27B字段提取准确率86.5%，高于Llama基线67.6%",
+   "前10检索精度90.7%，优于向量相似度50.0%与关键词44.0%"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T01:26:20Z"
+ },
+ "6fae22491f290867facb19efa5bd30935db86f76308f73781ef9d6d0cd7c7337": {
+  "takeaway": "吡维铵靶向CPT2并阻断CAF向肿瘤线粒体转移，抑制食管鳞癌。",
+  "points": [
+   "经2D、3D球体与类器官筛选鉴定PP为抗ESCC药物",
+   "PP经AFG3L2依赖途径促CPT2降解，损伤脂肪酸β氧化",
+   "抑制CAF中Wnt/β-catenin/SP1致Miro1下调，阻断线粒体转移"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T01:26:20Z"
+ },
+ "stable:9bfd3d9b91ca4f6dd6e696bf926eb603750ff0f3b42df513643d64c0e99866ee": {
+  "takeaway": "吡维铵靶向CPT2并阻断CAF向肿瘤线粒体转移，抑制食管鳞癌。",
+  "points": [
+   "经2D、3D球体与类器官筛选鉴定PP为抗ESCC药物",
+   "PP经AFG3L2依赖途径促CPT2降解，损伤脂肪酸β氧化",
+   "抑制CAF中Wnt/β-catenin/SP1致Miro1下调，阻断线粒体转移"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T01:26:20Z"
+ },
+ "5db61160ccdea1985923ba772d681f335d847b67c39341afafc0d4e31a7da230": {
+  "takeaway": "单宁酸修饰线粒体靶向心脏成纤维细胞移植，改善心肌梗死后纤维化。",
+  "points": [
+   "心肌梗死后活化心脏成纤维细胞线粒体相关基因下调",
+   "外源线粒体降低α-SMA、胶原I与III表达",
+   "TANN化线粒体对成纤维细胞特异性增强，静脉给药改善心功能"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T01:26:20Z"
+ },
+ "stable:186a63eb6e0c50103da023b044393bad2c24104e49bbc8c0453969b38d0a11ab": {
+  "takeaway": "单宁酸修饰线粒体靶向心脏成纤维细胞移植，改善心肌梗死后纤维化。",
+  "points": [
+   "心肌梗死后活化心脏成纤维细胞线粒体相关基因下调",
+   "外源线粒体降低α-SMA、胶原I与III表达",
+   "TANN化线粒体对成纤维细胞特异性增强，静脉给药改善心功能"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-29T01:26:20Z"
  }
 }
