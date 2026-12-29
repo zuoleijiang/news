@@ -1985,3 +1985,7 @@
 [2026-12-28 07:50:46] lilab push-only: False
 [2026-12-28 07:50:46] feishu zhang_daily skipped: already pushed today
 [2026-12-28 07:50:46] zhang push-only: False
+[2026-12-29 02:14:02] feishu[stable] push ok
+[2026-12-29 02:14:02] lilab push-only: True
+[2026-12-29 02:14:02] zhang stable feishu skipped: no latest-date articles
+[2026-12-29 02:14:02] zhang push-only: False
