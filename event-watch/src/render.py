@@ -348,6 +348,17 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .hot-section .ev .m{line-height:1.45;font-size:11px}
 .hot-section .region-more-btn{padding:1px 6px;margin:0 2px;font-size:11px;line-height:1.55;border-radius:6px}
 @media (max-width:700px){.hot-section{grid-template-columns:1fr}}
+.logic-tree{margin:10px 0 14px;padding:10px 12px;border:1px solid #e2e8f0;border-radius:10px;background:#fbfdff}
+.logic-tree h3{margin:0 0 8px;font-size:13px;color:#0f172a}
+.logic-tree .lt{margin-left:6px;padding-left:16px;border-left:2px solid #99f6e4}
+.logic-tree .lt-node{position:relative;padding:0 0 12px}
+.logic-tree .lt-node:last-child{padding-bottom:0}
+.logic-tree .lt-node::before{content:"";position:absolute;left:-22px;top:4px;width:10px;height:10px;border-radius:50%;background:#0f766e;border:2px solid #fff;box-shadow:0 0 0 2px #99f6e4}
+.logic-tree .lt-date{font-size:11px;color:#0f766e;font-weight:700;margin-bottom:2px}
+.logic-tree .lt-title{font-size:13px;font-weight:700;color:#0f172a;margin-bottom:2px}
+.logic-tree .lt-summary{font-size:12px;line-height:1.6;color:#475569}
+.logic-tree .lt-ev{font-size:11px;color:#64748b;margin-top:4px;line-height:1.5}
+.logic-tree .lt-ev a{color:#0f766e}
 .topic-terms{margin-top:4px;line-height:1.6;overflow-wrap:anywhere}
 .topic-edit{margin-top:4px}
 .topic-edit summary{cursor:pointer;font-size:12px;color:#0f766e;font-weight:600}
@@ -930,6 +941,9 @@ def _action_ui_script() -> str:
         return;
       }}
       status(doneMsg + '；已完成，请刷新页面核对最新状态', '#0f766e');
+      if (action === 'topic-analyze' || action === 'analyze-event') {{
+        setTimeout(function(){{ location.reload(); }}, 1400);
+      }}
       if (action === 'follow-topic') {{
         btn.dataset.action = 'unfollow-topic'; btn.textContent = '取消关注专题'; btn.className = 'follow-btn ghost topic-follow-btn';
       }} else if (action === 'unfollow-topic') {{
@@ -1066,6 +1080,41 @@ def _timeline_groups(articles):
     return kept, rep_counts
 
 
+def _logic_tree_html(target_type: str, target_id: str) -> str:
+    """进展逻辑树：重要节点时间、摘要与可点击证据来源。"""
+    try:
+        from .common import db as _tree_db
+        row = _tree_db().execute(
+            "SELECT tree FROM analysis_trees WHERE target_type = ? AND target_id = ?",
+            (target_type, target_id)).fetchone()
+        nodes = json.loads(row["tree"] or "[]") if row else []
+    except Exception:  # noqa: BLE001
+        nodes = []
+    if not isinstance(nodes, list) or not nodes:
+        return ""
+    items = []
+    for n in nodes:
+        if not isinstance(n, dict):
+            continue
+        ev_html = []
+        for e in (n.get("evidence") or [])[:3]:
+            label = f"{e.get('source') or '来源'} · {e.get('title') or ''}"[:100]
+            if e.get("url"):
+                ev_html.append(f'<a href="{esc(e.get("url"))}" target="_blank" rel="noopener">{esc(label)}</a>')
+            else:
+                ev_html.append(esc(label))
+        items.append(
+            f'<div class="lt-node"><div class="lt-date">{esc(n.get("date") or "未注明日期")}</div>'
+            f'<div class="lt-title">{esc(n.get("title") or "")}</div>'
+            f'<div class="lt-summary">{esc(n.get("summary") or "")}</div>'
+            + (f'<div class="lt-ev">证据：{" / ".join(ev_html)}</div>' if ev_html else "")
+            + '</div>')
+    if not items:
+        return ""
+    return ('<section class="logic-tree"><h3>进展逻辑树</h3>'
+            '<div class="lt">' + "".join(items) + '</div></section>')
+
+
 def _event_ai_html(ev: dict) -> str:
     text = ""
     try:
@@ -1200,7 +1249,7 @@ def render_event(ev: dict, members: list[dict], sources: dict, followed_id: int 
             f'<header id="overview"><h1>{esc(ev["title"])}</h1>{_zh_line(ev.get("title_zh"), "zh-title")}'
             f'<div class="sub">{ev["n_articles"]} 篇报道 · {ev["n_sources"]} 个独立来源 · 转载 {ev.get("n_reposts", 0)} 篇 · 热度 {ev["heat"]:.2f} · {esc(dom)}</div>'
             f'<div class="stats">发生地：{country_chips or "未识别"} {tag_html}</div></header>'
-            + _event_ai_html(ev)
+            + _event_ai_html(ev) + _logic_tree_html("event", ev["id"])
             + _local_map_html(occ[:1], mcodes, occ_links={c: f'{ev["id"]}.html' for c in occ[:1]})
             + f'<h2 id="matrix">媒体报道矩阵</h2>{matrix or "<div class=empty>无</div>"}'
             f'<h2 id="timeline">时间线（北京时间 · 新→旧）</h2><ul class="tl">{"".join(tl)}</ul>'
@@ -2273,7 +2322,7 @@ def render_topic(tp: dict, events: list[dict], sources: dict) -> str:
               + _manual_topic_terms_html(tp)
               + f'<div class="stats topic-actions" style="margin-top:8px">{_topic_follow_controls(tp)}{_topic_manage_controls(tp)}</div></header>'
             + _local_map_html(occ, mcodes, "相关事件发生地与媒体点阵", occ_links=occ_links)
-            + brief_html + top_html + ev_html
+            + brief_html + _logic_tree_html("topic", tp.get("id")) + top_html + ev_html
             + '<h2>出版方分布</h2><div>'
             + "".join(f'<span class="chip">{esc(str(k))} {v}</span>' for k, v in pcounts.most_common(12))
             + '</div><h2>语言分布</h2><div>'
