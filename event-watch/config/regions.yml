@@ -21,8 +21,8 @@ regions:
     sources: [vnexpress, vnexpress_vn, cna, bangkokpost, thediplomat, nikkei_asia, straits_gn, jakarta_gn, rappler]
   - id: russia_cis
     name: 俄罗斯与中亚
-    countries: [RU, UA]
-    sources: [tass_ru, meduza_ru, rt_ru, rt_en]
+    countries: [RU, UA, KZ, UZ, KG, TJ, TM]
+    sources: [tass_ru, meduza_ru, rt_ru, rt_en, astanatimes, gazetauz, kursiv_kz]
   - id: east_asia
     name: 东亚
     countries: [CN, HK, MO, TW, JP, KR]

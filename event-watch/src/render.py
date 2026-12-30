@@ -1594,9 +1594,10 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
             if not key or key in seen_rg:
                 continue
             src = it.get("source_name") or it.get("source_id") or "未知来源"
-            if src_seen[src] >= 2:  # 单一媒体在本区域最多展示 2 条
+            pub = it.get("publisher") or it.get("source_id") or src
+            if src_seen[pub] >= 1:  # 同一出版方（含多语言子站）每个地区最多 1 条
                 continue
-            src_seen[src] += 1
+            src_seen[pub] += 1
             seen_rg.add(key)
             items.append({
                 "title": it.get("title") or "", "url": it.get("url") or "",
@@ -1610,8 +1611,21 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
             codes = [c.strip() for c in (ev.get("countries") or "").split(",") if c.strip()]
             if codes and codes[0] in rcodes:
                 hot_events.append(ev)
-        hot_events.sort(key=lambda e: (float(e.get("heat") or 0) + 0.05 * float(e.get("community_heat") or 0)), reverse=True)
-        hot_events = hot_events[:6]
+        def _ev_w(e):
+            return float(e.get("heat") or 0) + 0.05 * float(e.get("community_heat") or 0)
+        hot_events.sort(key=_ev_w, reverse=True)
+        # 地区热点事件按主要发生国轮流取，避免俄罗斯等单一国家占满整个地区卡片
+        by_cty = defaultdict(list)
+        for ev in hot_events:
+            code = (ev.get("countries") or "").split(",")[0].strip()
+            by_cty[code].append(ev)
+        cty_order = sorted(by_cty, key=lambda c: _ev_w(by_cty[c][0]), reverse=True)
+        balanced = []
+        while len(balanced) < 6 and any(by_cty[c] for c in cty_order):
+            for c in cty_order:
+                if by_cty[c] and len(balanced) < 6:
+                    balanced.append(by_cty[c].pop(0))
+        hot_events = balanced
         if items or hot_events:
             global_groups.append({
                 "name": rg.get("name") or "其他", "items": items, "visible": 5,

@@ -455,6 +455,43 @@ sources:
     mtype: 网络媒体
     weight: 0.70
 
+  # 中亚（实测可达 RSS）
+  - id: astanatimes
+    name: The Astana Times
+    publisher: The Astana Times
+    url: https://astanatimes.com/feed/
+    lang: en
+    country: KZ
+    city: Astana
+    lat: 51.17
+    lon: 71.45
+    mtype: 网络媒体
+    weight: 0.65
+
+  - id: gazetauz
+    name: Gazeta.uz (EN)
+    publisher: Gazeta.uz
+    url: https://www.gazeta.uz/en/rss/
+    lang: en
+    country: UZ
+    city: Tashkent
+    lat: 41.30
+    lon: 69.24
+    mtype: 网络媒体
+    weight: 0.65
+
+  - id: kursiv_kz
+    name: Kursiv.kz (RU)
+    publisher: Kursiv.kz
+    url: https://kz.kursiv.media/feed/
+    lang: ru
+    country: KZ
+    city: Almaty
+    lat: 43.24
+    lon: 76.89
+    mtype: 网络媒体
+    weight: 0.60
+
   # 非洲
   - id: africanews
     name: Africanews

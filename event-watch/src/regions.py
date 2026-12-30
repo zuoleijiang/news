@@ -67,6 +67,7 @@ def build_regions(conn, days: int = 2, limit: int = 6) -> list[dict]:
                     "summary": a.get("summary") or "",
                     "source_id": sid,
                     "source_name": src.get("name") or sid,
+                    "publisher": src.get("publisher") or sid,
                     "lang": a.get("lang") or "",
                     "published": a.get("published") or "",
                 }
@@ -80,16 +81,19 @@ def build_regions(conn, days: int = 2, limit: int = 6) -> list[dict]:
 
         # 每轮先从每个仍有硬新闻的媒体各取一条，再补下一条；这样软新闻/小稿不会占满候选池，
         # 也不会让更新更频繁的单一媒体挤掉同区域其他媒体。
-        max_per_source = 2  # 同一家媒体在本区域最多保留 2 条，避免单一来源刷屏
-        src_used = defaultdict(int)
+        # 同一出版方（含多语言子站）本区域最多保留 1 条，优先让不同媒体/国家轮流上榜
+        max_per_publisher = 1
+        pub_used = defaultdict(int)
         for _round in range(6):
             round_items = []
             for sid in src_ids:
-                if src_used[sid] >= max_per_source:
+                src = src_by_id.get(sid, {})
+                pub = src.get("publisher") or sid
+                if pub_used[pub] >= max_per_publisher:
                     continue
                 it = next_allowed(sid)
                 if it:
-                    src_used[sid] += 1
+                    pub_used[it.get("publisher") or sid] += 1
                     round_items.append(it)
             if not round_items:
                 break
@@ -106,7 +110,7 @@ def build_regions(conn, days: int = 2, limit: int = 6) -> list[dict]:
             continue
         out.append({
             "id": rid, "name": rg.get("name"), "countries": rg.get("countries") or [],
-            "n_sources": len({x["source_id"] for x in items}),
+            "n_sources": len({x.get("publisher") or x["source_id"] for x in items}),
             "n_langs": len({x["lang"] for x in items if x["lang"]}),
             "items": items,
         })
