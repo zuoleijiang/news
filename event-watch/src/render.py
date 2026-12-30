@@ -128,35 +128,32 @@ h2[id],header[id]{scroll-margin-top:58px}
 body.page-wide{max-width:1180px}
 body.page-medium{max-width:980px}
 .home-page .topnav{position:static}
-@keyframes hotPulse{0%{r:4;opacity:.95}50%{r:7;opacity:.68}100%{r:4;opacity:.92}}
-.global-map{margin:14px 0 20px;padding:16px 18px 12px;border:1px solid rgba(125,211,252,.38);border-radius:18px;
-            background:linear-gradient(135deg,#0b2545 0%,#123b5d 38%,#0f766e 100%);color:#e2e8f0;
-            box-shadow:0 16px 40px rgba(15,23,42,.22);position:relative;overflow:hidden}
-.global-map::before{content:"";position:absolute;inset:-40% -10%;background:radial-gradient(circle at 20% 20%,rgba(56,189,248,.22),transparent 35%),radial-gradient(circle at 85% 70%,rgba(251,146,60,.18),transparent 32%);pointer-events:none}
-.global-map>*{position:relative}
-.global-map .map-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 6px}
-.global-map .map-head h2{margin:0;font-size:22px;letter-spacing:.6px;background:linear-gradient(90deg,#fff,#a5f3fc,#fed7aa);-webkit-background-clip:text;background-clip:text;color:transparent}
-.global-map .map-head .stats{color:#cbd5e1}
-.global-map .map-tools{margin:5px 0 9px;color:#dbeafe}
-.global-map .map-tools label{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22)}
-.global-map .map-layout{grid-template-columns:minmax(0,1fr) 260px}
-.global-map .map-layout>div:first-child{position:relative;border-radius:14px;overflow:hidden;border:1px solid rgba(125,211,252,.4);box-shadow:inset 0 0 36px rgba(56,189,248,.2)}
-.global-map .map{filter:saturate(1.25) contrast(1.08) brightness(1.03);border-radius:0;display:block}
-.global-map .map-layout>div:first-child::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(14,165,233,.16),transparent 36%,rgba(249,115,22,.14));pointer-events:none}
-.global-map .map-side{max-height:460px;background:rgba(248,252,255,.95);border:1px solid rgba(125,211,252,.5);border-radius:14px;box-shadow:0 10px 26px rgba(2,6,23,.2);color:#0f172a}
-.global-map .region-btn{background:linear-gradient(135deg,#fff,#f0f9ff);border:1px solid #bae6fd;color:#0f172a;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;box-shadow:0 1px 2px rgba(14,165,233,.08)}
-.global-map .region-btn:hover{transform:translateY(-1px);border-color:#38bdf8;box-shadow:0 4px 12px rgba(14,165,233,.25);color:#0369a1}
-.global-map .region-btn.active{background:linear-gradient(135deg,#0f766e,#0284c7);color:#fff;border-color:transparent;box-shadow:0 5px 15px rgba(2,132,199,.32)}
-.global-map .map-panel{max-height:200px;overflow:auto;min-height:36px;border-bottom:1px solid rgba(148,163,184,.35);padding-bottom:4px}
-.global-map .map-panel .ev-link{display:block;padding:5px 7px;margin:3px 0;border-radius:8px;background:#f8fafc;border-left:3px solid #38bdf8;color:#0f172a;font-size:12.5px;line-height:1.45}
-.global-map .map-panel .ev-link:hover{background:#e0f2fe;color:#075985}
-.global-map .hot-marker{filter:drop-shadow(0 0 5px rgba(249,115,22,.95));animation:hotPulse 2.8s ease-in-out infinite}
-.global-map .hot-country:hover .hot-marker{filter:drop-shadow(0 0 10px #fb923c)}
-.global-map .ev-label{fill:#fff7ed;font-weight:700;paint-order:stroke;stroke:#9a3412;stroke-width:2px}
-.map-event-link .ev-marker{cursor:pointer;transition:transform .18s ease,opacity .18s ease}
-.map-event-link:hover .ev-marker{opacity:1;transform:scale(1.35)}
-.map-event-link:focus .ev-marker{outline:none;stroke:#fff;stroke-width:2px}
-@media (prefers-reduced-motion:reduce){.global-map .hot-marker{animation:none}}
+.global-map{margin:14px 0 20px;padding:14px 16px 10px;border:1px solid #e2e8f0;border-radius:14px;
+            background:#fff;color:#0f172a;box-shadow:0 1px 2px rgba(15,23,42,.03)}
+.global-map .map-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 4px}
+.global-map .map-head h2{margin:0;font-size:18px;color:#0f172a}
+.global-map .map-tools{margin:5px 0 8px}
+.global-map .map-layout{grid-template-columns:minmax(0,1fr) 270px}
+.global-map .map-layout>div:first-child{border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;background:#f8fafc}
+.global-map .map{display:block;border-radius:10px}
+.global-map .map-side{max-height:460px;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:8px;color:#0f172a}
+.global-map .region-btn{background:#fff;border:1px solid #cbd5e1;color:#334155;border-radius:999px;padding:3px 9px;font-size:12px;cursor:pointer;transition:background .12s,border-color .12s,color .12s}
+.global-map .region-btn:hover{background:#f0fdfa;border-color:#5eead4;color:#0f766e}
+.global-map .region-btn.active{background:#0f766e;color:#fff;border-color:#0f766e}
+.global-map .map-panel{max-height:200px;overflow:auto;min-height:36px;border-bottom:1px solid #e2e8f0;padding-bottom:4px}
+.global-map .map-panel .ev-link{display:block;padding:4px 6px;margin:2px 0;border-radius:6px;color:#1e293b;font-size:12.5px;line-height:1.45}
+.global-map .map-panel .ev-link:hover{background:#f0fdfa;color:#0f766e;text-decoration:underline}
+.global-map .hot-country{cursor:pointer;outline:none}
+.global-map .hot-marker{transition:fill .12s,stroke .12s}
+.global-map .hot-country:hover .hot-marker{fill:#ea580c;stroke:#9a3412;stroke-width:1.5}
+.global-map .hot-country.selected .hot-marker{fill:#dc2626;stroke:#7c2d12;stroke-width:2}
+.global-map .hot-label{font-size:10.5px;fill:#334155;font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round;pointer-events:none}
+.global-map .hot-label.secondary{opacity:0;transition:opacity .12s}
+.global-map .hot-country:hover .hot-label.secondary,.global-map .hot-country.selected .hot-label.secondary,.global-map .hot-country:focus .hot-label.secondary{opacity:1}
+.global-map .ev-label{fill:#334155;font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:2px}
+.map-event-link .ev-marker{cursor:pointer;transition:opacity .12s}
+.map-event-link:hover .ev-marker{opacity:1}
+.map-event-link:focus .ev-marker{outline:none;stroke:#0f766e;stroke-width:2px}
 .home-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:16px;align-items:start;margin:16px 0 4px}
 .home-col{min-width:0}
 .panel{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px 16px;
@@ -1325,27 +1322,24 @@ def _hot_map_svg(events: list[dict], base: str = "world.svg", events_prefix: str
     parts = [f'<svg class="map" viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="全球事件发生地地图" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px">',
              f'<image href="{base}" x="0" y="0" width="{W}" height="{H}" preserveAspectRatio="none"/>']
     maxc = max((len(v) for v in by_country.values()), default=1)
-    label_codes = {code for code, _ in sorted(by_country.items(), key=lambda kv: -len(kv[1]))[:3]}
+    label_codes = {code for code, _ in sorted(by_country.items(), key=lambda kv: -len(kv[1]))[:6]}
     for code, evs in sorted(by_country.items(), key=lambda kv: -len(kv[1])):
         p = xy(code)
         if not p:
             continue
         n = len(evs)
-        r = 3.0 + 8.0 * ((n / maxc) ** 0.5)
+        r = 3.0 + 9.0 * ((n / maxc) ** 0.5)  # 半径按事件数量单调递增
         zh = _country_zh(code)
-        if code in label_codes:
-            if p[0] <= W * 0.72:
-                lx, anchor = p[0] + r + 2, "start"
-            else:
-                lx, anchor = p[0] - r - 2, "end"
-            label = (f'<text class="hot-label" data-layer="hot" x="{lx:.1f}" y="{p[1] + 3:.1f}" '
-                     f'text-anchor="{anchor}">{esc(zh)} {n}</text>')
-        else:
-            label = ""
+        lx = p[0] + r + 4 if p[0] <= W * 0.72 else p[0] - r - 4
+        anchor = "start" if p[0] <= W * 0.72 else "end"
+        label_cls = "hot-label" if code in label_codes else "hot-label secondary"
+        label = (f'<text class="{label_cls}" data-layer="hot" x="{lx:.1f}" y="{p[1] + 3.5:.1f}" '
+                 f'text-anchor="{anchor}">{esc(zh)} {n}</text>')
         parts.append(
-            f'<g class="hot-country" data-country="{esc(code)}" tabindex="0" role="button" '
+            f'<g class="hot-country" data-country="{esc(code)}" tabindex="0" role="button" aria-pressed="false" '
             f'aria-label="{esc(zh)}，{n} 个事件，点击查看事件列表">'
-            f'<circle class="hot-marker" data-layer="hot" cx="{p[0]:.1f}" cy="{p[1]:.1f}" r="{r:.1f}" fill="#f97316" opacity="0.8">'
+            f'<circle class="hot-marker" data-layer="hot" cx="{p[0]:.1f}" cy="{p[1]:.1f}" r="{r:.1f}" '
+            f'fill="#f97316" fill-opacity="0.86" stroke="#fff" stroke-width="1">'
             f'<title>{esc(zh)} · {n} 个事件（点击查看事件）</title></circle>{label}</g>')
     parts.append("</svg>")
 
@@ -1356,15 +1350,15 @@ def _hot_map_svg(events: list[dict], base: str = "world.svg", events_prefix: str
         data[code] = {"name": _country_zh(code), "total": len(evs), "events": top_events}
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     buttons = "".join(
-        f'<button type="button" class="region-btn" data-country="{esc(code)}">{esc(_country_zh(code))} {len(evs)}</button>'
+        f'<button type="button" class="region-btn" data-country="{esc(code)}" aria-pressed="false">{esc(_country_zh(code))} {len(evs)}</button>'
         for code, evs in sorted(by_country.items(), key=lambda kv: -len(kv[1])))
     out = (
         f'<section class="global-map" id="map" data-events-prefix="{esc(events_prefix)}">'
         f'<div class="map-head"><h2>{esc(heading)}</h2>'
-        f'<div class="stats">共 {total} 个事件 · 按主要发生地统计（每个事件只计一次）· 覆盖 {covered} 个国家/地区 · 标注仅显示事件数前 3 的地区</div></div>'
+        f'<div class="stats">共 {total} 个事件 · 按主要发生地统计（每个事件只计一次）· 覆盖 {covered} 个国家/地区 · 圆点越大事件越多；默认标注前 6，悬停或选中显示地区名</div></div>'
         '<div class="map-tools">'
         '<label><input type="checkbox" checked data-layer-toggle="hot"> 显示事件发生地</label>'
-        '<span>点击圆点或右侧区域列表查看事件（不刷新页面）</span></div>'
+        '<span>圆点越大表示事件越多；点击圆点或右侧地区按钮，圆点和列表会联动高亮（不刷新页面）</span></div>'
         '<div class="map-layout"><div>' + "".join(parts) + '</div>'
         '<aside class="map-side">'
         '<div class="side-title">区域事件列表 <span class="side-hint">点击地区切换</span></div>'
@@ -1393,7 +1387,8 @@ def _hot_map_svg(events: list[dict], base: str = "world.svg", events_prefix: str
         'var tb=document.createElement("button");tb.type="button";tb.className="tr-btn gtr-btn";tb.setAttribute("data-global-translate","");tb.textContent="点击翻译";'
         'row.appendChild(box);row.appendChild(tb);panel.appendChild(row);}'
         'var m=document.createElement("div");m.className="stats";m.textContent=ev.n_sources+" 个出版方 · 热度 "+ev.heat;panel.appendChild(m);});'
-        'document.querySelectorAll(".region-btn").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-country")===code);});}'
+        'document.querySelectorAll(".region-btn").forEach(function(b){var on=b.getAttribute("data-country")===code;b.classList.toggle("active",on);b.setAttribute("aria-pressed",on?"true":"false");});'
+        'document.querySelectorAll(".hot-country").forEach(function(g){var on=g.getAttribute("data-country")===code;g.classList.toggle("selected",on);g.setAttribute("aria-pressed",on?"true":"false");});}'
         'document.querySelectorAll(".hot-country").forEach(function(g){g.addEventListener("click",function(){show(g.getAttribute("data-country"));});'
         'g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();show(g.getAttribute("data-country"));}});});'
         'document.querySelectorAll(".region-btn").forEach(function(b){b.addEventListener("click",function(){show(b.getAttribute("data-country"));});});'
