@@ -1,6 +1,6 @@
 # 事件观察台
 
-> 更新时间：2026-12-30 09:23（北京时间）｜文章 53098 · 事件 5581 · 来源 118 · 社区 200
+> 更新时间：2026-12-30 09:37（北京时间）｜文章 53135 · 事件 5596 · 来源 118 · 社区 200
 
 事件观察台是一个独立的全球热点观察项目：按标题相似度聚合多源新闻事件，并提供全事件地图、媒体/社区热点、全球头条、政治/经济/军事/外交领域头条、专题和关注事件流。
 
@@ -32,21 +32,21 @@
 
 ### 撒哈拉以南非洲
 
-- [INEC issues presidential election notice](https://punchng.com/inec-issues-presidential-election-notice/?utm_source=rss.punchng.com&utm_medium=web) — Punch (Nigeria)｜中文：尼日利亚独立国家选举委员会发布总统选举公告
-- [Central Africa: Eastern DRC - Why International Accountability Must Go Beyond Blaming Rwanda](https://allafrica.com/stories/202612290503.html) — AllAfrica｜中文：中非：刚果民主共和国东部——为何国际问责必须超越对卢旺达的指责
+- [INEC issues presidential election notice](https://punchng.com/inec-issues-presidential-election-notice/?utm_source=rss.punchng.com&utm_medium=web) — Punch (Nigeria)｜中文：尼日利亚独立国家选举委员会发布总统选举通知
+- [Central Africa: Eastern DRC - Why International Accountability Must Go Beyond Blaming Rwanda](https://allafrica.com/stories/202612290503.html) — AllAfrica｜中文：中非：刚果民主共和国东部——为何国际问责必须超越指责卢旺达
 - [RDC: où sont passés les présumés détenus du Palais de marbre?](https://www.rfi.fr/fr/afrique/20261229-rdc-o%C3%B9-sont-pass%C3%A9s-les-pr%C3%A9sum%C3%A9s-d%C3%A9tenus-du-palais-de-marbre) — RFI Afrique｜中文：刚果民主共和国：大理石宫的疑似被拘留者去了哪里？
 
 ### 拉丁美洲
 
-- [Trump: "Nosotros manejamos el negocio petrolero de Venezuela"](https://actualidad-rt.com/actualidad/645362-trump-manejamos-negocio-petrolero-venezuela?utm_source=rss&utm_medium=rss&utm_campaign=all) — RT en Español｜中文：特朗普：“我们掌控着委内瑞拉的石油生意”
-- [Brasília terá dois pontos facultativos por causa da posse presidencial](https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/brasilia-tera-dois-pontos-facultativos-por-causa-da-posse-presidencial) — Agência Brasil｜中文：因总统就职典礼，巴西利亚将有两天调休
-- [Por qué los expertos concluyen que el ataque de EE.UU. a Cuba es ilegal bajo el derecho internacional](https://www.bbc.com/mundo/articles/cmkgg1y2vxgeo?at_medium=RSS&at_campaign=rss) — BBC Mundo｜中文：为何专家得出结论认为美国对古巴的袭击违反国际法
+- ["Lo compraron por 1 dólar": Trump y Mulino chocan por el canal de Panamá en plena cumbre](https://actualidad-rt.com/actualidad/645364-compraron-1-dolar-trump-mulino-panama?utm_source=rss&utm_medium=rss&utm_campaign=all) — RT en Español｜中文：“他们以1美元的价格买下了它”：特朗普和穆利诺在峰会期间就巴拿马运河问题发生争执
+- [Brasília terá dois pontos facultativos por causa da posse presidencial](https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/brasilia-tera-dois-pontos-facultativos-por-causa-da-posse-presidencial) — Agência Brasil｜中文：因总统就职典礼，巴西利亚将有两天为非工作日
+- [Por qué los expertos concluyen que el ataque de EE.UU. a Cuba es ilegal bajo el derecho internacional](https://www.bbc.com/mundo/articles/cmkgg1y2vxgeo?at_medium=RSS&at_campaign=rss) — BBC Mundo｜中文：为何专家认为美国对古巴的袭击根据国际法属于非法行为
 
 ### 南亚
 
+- [U.S. President Donald Trump says Rubio having ‘extremely good talks’ with Cuba](https://www.thehindu.com/news/international/us-strikes-on-cuba-donald-trump-marco-rubio/article71871118.ece) — The Hindu｜中文：美国总统唐纳德·特朗普表示，鲁比奥与古巴进行了“非常愉快的会谈”
 - [Government eyes foreign asset disclosures of Rs 25k crore](https://timesofindia.indiatimes.com/business/india-business/government-eyes-foreign-asset-disclosures-of-rs-25000-crore/articleshow/137155235.cms) — Times of India｜中文：政府关注2.5万亿卢比的海外资产披露
-- [Trump likely violates Constitution with Truth Social posts fed first to Wall Street, says Judge](https://www.thehindu.com/news/international/trump-likely-violates-constitution-with-truth-social-posts-fed-first-to-wall-street-says-judge/article71870410.ece) — The Hindu｜中文：法官表示，特朗普很可能因先向华尔街推送Truth Social帖子而违反宪法
-- [Teenage boy burnt in suspected honour-related attack - Dawn](https://news.google.com/rss/articles/CBMijwFBVV95cUxOSWd5VGJwSlZCOEZRcFRQU0pUdTNUX0R5OU1PVlZZenZHRzM4UDJTQnE5T1I2TWJpdlNzUlBxb1BfRVQ1NU1VS3c4Wmg3Y1NFN2s4dWtFOTNtYzBqVmg4cU91eHhsVVVvUUxOalVuMmpWckQwNFJ0MENRWUNpT2Mtc0t5ck5DNHBMNnV6RlRKMA?oc=5) — Dawn（Google News 聚合）｜中文：疑似因名誉相关袭击，一名少年被烧伤 - 《黎明报》
+- [Teenage boy burnt in suspected honour-related attack - Dawn](https://news.google.com/rss/articles/CBMijwFBVV95cUxOSWd5VGJwSlZCOEZRcFRQU0pUdTNUX0R5OU1PVlZZenZHRzM4UDJTQnE5T1I2TWJpdlNzUlBxb1BfRVQ1NU1VS3c4Wmg3Y1NFN2s4dWtFOTNtYzBqVmg4cU91eHhsVVVvUUxOalVuMmpWckQwNFJ0MENRWUNpT2Mtc0t5ck5DNHBMNnV6RlRKMA?oc=5) — Dawn（Google News 聚合）｜中文：疑似因名誉相关袭击，一名少年被烧伤 - Dawn
 
 ### 东南亚
 
@@ -56,27 +56,27 @@
 
 ### 俄罗斯与中亚
 
-- [Rutube выплатил авторам контента почти 2,8 млрд рублей за два года](https://tass.ru/ekonomika/28465863) — ТАСС (TASS)｜中文：Rutube在两年内向内容创作者支付了近28亿卢布。
-- [Трамп положительно оценил переговоры Рубио с представителями Кубы](https://russiatoday.ru/world/news/1730631-tramp-rubio-peregovory-kuba?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском｜中文：特朗普对鲁比奥与古巴代表的会谈给予正面评价
+- [ТАСС: сотрудники ТЦК продолжают вывозить людей в незаконные пыточные](https://tass.ru/obschestvo/28465883) — ТАСС (TASS)｜中文：塔斯社：征兵中心的工作人员继续将人员带到非法酷刑场所。
+- [Трамп положительно оценил переговоры Рубио с представителями Кубы](https://russiatoday.ru/world/news/1730631-tramp-rubio-peregovory-kuba?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском｜中文：特朗普对鲁比奥与古巴代表的会谈给予了积极评价
 - [Cuba strike is least popular US intervention in history – poll](https://rt-english.com/news/650801-trump-cuba-attack-poll/?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT (English)｜中文：民意调查显示，古巴罢工是美国历史上最不受欢迎的干预行动
 
 ### 东亚
 
-- [Furore over ‘daily life monitors’ plan for foreigners in Japan’s Miyazaki](https://www.scmp.com/news/asia/east-asia/article/3379739/furore-over-daily-life-monitors-plan-foreigners-japans-miyazaki) — South China Morning Post｜中文：日本宫崎县针对外国人的“日常生活监视员”计划引发轩然大波
+- [Furore over ‘daily life monitors’ plan for foreigners in Japan’s Miyazaki](https://www.scmp.com/news/asia/east-asia/article/3379739/furore-over-daily-life-monitors-plan-foreigners-japans-miyazaki) — South China Morning Post｜中文：日本宫崎县针对外国人的“日常生活监视器”计划引发轩然大波
 - [北朝鮮の金総書記、キューバ攻撃を非難 トランプ氏には「良い感情」](http://www.asahi.com/articles/ASVDZ004ZVDZUHBI008M.html?ref=rss) — 朝日新聞｜中文：朝鲜金正恩总书记谴责对古巴的袭击，对特朗普表示“好感”
 - [(EDITORIAL from Korea Times on Dec. 30)](https://en.yna.co.kr/view/AEN20261230000800320) — Yonhap News｜中文：（12月30日《韩国时报》社论）
 
 ### 欧洲
 
-- [Russian missile attack hits Kyiv hours before New Year ceasefire](https://www.france24.com/en/europe/20261230-russian-missile-attack-hits-kyiv-hours-before-new-year-ceasefire) — France 24 (EN)｜中文：俄罗斯导弹袭击基辅，距新年停火仅数小时
-- [EN DIRECT - Frappes américaines à Cuba : Trump juge «extrêmement bonnes» les discussions menées par Rubio avec La Havane](https://www.lefigaro.fr/international/en-direct-frappes-americaines-a-cuba-l-ile-communiste-sous-la-menace-de-nouvelles-attaques-20261229) — Le Figaro｜中文：直播 - 美国对古巴的打击：特朗普认为鲁比奥与哈瓦那的讨论“非常好”
-- [FAA eases Cuba airspace restrictions for US airlines after military strikes - Reuters](https://news.google.com/rss/articles/CBMiugFBVV95cUxPd0wtYlZfX2FqM3NyRG96M204YmtJY2pSTzFRZmF1M2t4YXpCVVVzdEJLWlZWUk5QdlRDX0JvZ2VMVEltWDNNZTd2R0tFMXhDUVJpU0wtM3otYmx5djdSYXVRQ0ZObmVJbzNLR2cySmotY2dOQ1dLUkNTdjJxU214bTNBTDh2X1ZsM25faUVjNVNWMnJ6ZVRqOXUtT3JPS21jS1VXUkd1R2dMWFhtTlRFaVMxUWtESXl0Ymc?oc=5) — Reuters（Google News 聚合）｜中文：美国联邦航空管理局在军事打击后放宽对美国航空公司飞越古巴领空的限制 - 路透社
+- [US defends attack on Cuba after fierce criticism from China and Russia at emergency UN meeting](https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss) — BBC World｜中文：在联合国紧急会议上遭到中国和俄罗斯的严厉批评后，美国为对古巴的袭击进行辩护
+- [Russian missile attack hits Kyiv hours before New Year ceasefire](https://www.france24.com/en/europe/20261230-russian-missile-attack-hits-kyiv-hours-before-new-year-ceasefire) — France 24 (EN)｜中文：俄罗斯导弹袭击基辅，距新年停火仅剩数小时
+- [EN DIRECT - Frappes américaines à Cuba : Trump juge «extrêmement bonnes» les discussions menées par Rubio avec La Havane](https://www.lefigaro.fr/international/en-direct-frappes-americaines-a-cuba-l-ile-communiste-sous-la-menace-de-nouvelles-attaques-20261229) — Le Figaro｜中文：直播 - 美国对古巴发动袭击：特朗普认为鲁比奥与哈瓦那进行的讨论“非常好”
 
 ### 北美
 
-- [Live Updates: U.S. and Cuba Spar at U.N. Meeting](https://www.nytimes.com/live/2026/12/29/world/cuba-us-strikes-trump) — New York Times World｜中文：实时更新：美国和古巴在联合国会议上交锋
+- [Live Updates: U.S. and Cuba Spar at U.N. Meeting](https://www.nytimes.com/live/2026/12/29/world/cuba-us-strikes-trump) — New York Times World｜中文：实时更新：美国和古巴在联合国会议上针锋相对
+- [Oil Steadies With Mideast Ship Attacks and Stockpiles in Focus - Bloomberg](https://news.google.com/rss/articles/CBMingFBVV95cUxNMENIbXRqMlpVMTZOSTFHbnMwX2JzNk9VY3IyRmRtRzNBYjRJdEhwTXRTTDFpcUtWZHdtRUZMNE01Z2V5T1RscFd2ei1HdEVKOVJFX0t5aklURUVXM3pPcG5FV1FpSWNlV1NqeGxCbXBSSURXWTE0UmlzeDJ0QnlOV2tETGFYdDR0Z1A3S1g4ci1JNl9oOUppVDJqZmxuQQ?oc=5) — Bloomberg（Google News 聚合）
 - [Democrat plans to probe Trump’s Red Cross deal as head of Senate committee - The Washington Post](https://news.google.com/rss/articles/CBMitwFBVV95cUxPUXF6aTNlQVFZblh6TXJMWVMwejFrdFRFWWtCQVZWN0hMYnQ0ckFwRVNLRTZiWGRlNEdjS01CTzhQUmxhS1laWHlUWkZQUE1iY2hRQUZWZzdLa3J5ZEUtQjBjNkkwY1l1b19saUxXb2N6ZzcwZDJOb3pVVzFnc1hRYXEtLUszSWdWU1NQLWxPMTJtSGROeUNWVnFaTG5nb1dRY2RpNnJRMF9ndUJDd3kzV2NQZEhOWjQ?oc=5) — The Washington Post（Google News 聚合）
-- [China's stock market is headed for its worst year since 2022. Here’s what to expect in 2027](https://www.cnbc.com/2026/12/30/china-stock-slump-ai-2027.html) — CNBC World
 
 ## 领域头条
 
@@ -86,7 +86,7 @@
 - [US launches ‘precision strike’ against Cuba, Trump says - The Guardian](https://news.google.com/rss/articles/CBMihAFBVV95cUxNZ3pObTVMUzJuYlZ6c0dZaVZPZ2FwTzhxQzYwdWRrOVAwcVZGeU9YTWdyR1o2YzRXVm9QUnlNbUpaTmVJQ3Z3X1FiVzJ2cEF6dUJXU1p2Z0txMWhTYjlxNUppazFGdUkyRmFNT3g0Y1VwdGphX3pkTUxlb3BhQk9LUUNnX2I?oc=5) — The Guardian（Google News 聚合）
 - [US launches strike on Cuba: What we know](https://www.aljazeera.com/news/2026/12/28/us-launches-strike-on-cuba-what-we-know?traffic_source=rss) — Al Jazeera
 - ['Chance to free Cuba': Trump announces US 'precision' strike on the Port of Havana](https://www.france24.com/en/americas/20261228-chance-to-free-cuba-trump-announces-us-precision-strike-on-the-port-of-havana) — France 24 (EN)
-- [Cuba calls for emergency meeting of UN Security Council after US strikes - Reuters](https://news.google.com/rss/articles/CBMitwFBVV95cUxNb2hrd1dRSmM3bFBpaXJYLU9QR1BjTUZtUXhVOUs4bjRhNDh5eTBPVkhocU1oTGpSTUpnZzV6X1liSVVUZ3ZhREhYMGdqZzZtYW5YbTJ1Q1N3emFJeVUxQnhEamthUkxyLVFEVHpKUFJoLU1Qd2RFYWFYVmlMZldnWWFrbEdScXplUlI3OGFLNWtVc2w1dEg4clA0Z2pYdXFQU0pHM1lrdmp5WURJRldrQW1fYk1vQ2s?oc=5) — Reuters（Google News 聚合）｜中文：美国空袭后，古巴呼吁召开联合国安理会紧急会议——路透社
+- [Cuba calls for emergency meeting of UN Security Council after US strikes - Reuters](https://news.google.com/rss/articles/CBMitwFBVV95cUxNb2hrd1dRSmM3bFBpaXJYLU9QR1BjTUZtUXhVOUs4bjRhNDh5eTBPVkhocU1oTGpSTUpnZzV6X1liSVVUZ3ZhREhYMGdqZzZtYW5YbTJ1Q1N3emFJeVUxQnhEamthUkxyLVFEVHpKUFJoLU1Qd2RFYWFYVmlMZldnWWFrbEdScXplUlI3OGFLNWtVc2w1dEg4clA0Z2pYdXFQU0pHM1lrdmp5WURJRldrQW1fYk1vQ2s?oc=5) — Reuters（Google News 聚合）｜中文：美国空袭后，古巴呼吁召开联合国安理会紧急会议 - 路透社
 - [U.S. attack on Cuba updates on December 29, 2026: Top U.S., Cuban diplomats spar over airstrikes at emergency UN Security Council meeting](https://www.thehindu.com/news/international/us-attacks-cuba-strikes-protest-donald-trump-news-december-29-2026-live-updates/article71867271.ece) — The Hindu
 - [Death toll from Saudi strike on Yemen's Red Sea port city rises to 37, says health ministry](https://www.middleeasteye.net/live-blog/live-blog-update/death-toll) — Middle East Eye
 - [Musk, Zuckerberg, Altman and others to face US Congress AI hearing](https://www.scmp.com/news/us/economy-trade-business/article/3379733/musk-zuckerberg-altman-and-others-face-us-congress-ai-hearing) — South China Morning Post
@@ -100,7 +100,7 @@
 - [Oil prices drift lower - Dawn](https://news.google.com/rss/articles/CBMiZ0FVX3lxTE91aUZEOEhRQ2tjZ01xa3BOMFJIVnZWQ3R6eFgwamY2dzg0NHVBQWRwcU1fVGNZUzZPVkhGc1J2U2hObnZvNlNHNFY2VXFqU3NRMnVjU3FRaVg1elZiUExGLVNIRVB0QU0?oc=5) — Dawn（Google News 聚合）
 - [Gunmen in Mozambique kill at least 8 in Christmas Day attack on market](https://www.scmp.com/news/world/africa/article/3379585/gunmen-mozambique-kill-least-8-christmas-day-attack-market) — South China Morning Post
 - [Qatari gas carrier struck by unidentified objects in Strait of Hormuz](https://www.aljazeera.com/news/2026/12/29/qatari-gas-carrier-struck-by-unidentified-objects-in-strait-of-hormuz?traffic_source=rss) — Al Jazeera
-- [我国将延续并优化实施财政金融协同促内需政策“组合拳” - 央视网](https://news.google.com/rss/articles/CBMieEFVX3lxTE1YWWJWZDZmTXY4SjdhX0xFZzVNOWZuVnZrS0VacFRoMkJCbVlzQlNGdGZoRGE5bFAwbEZyZ25CTXRDNzJ5b1N1NXBtLXZubXliYlRCeEdWaTFkeHVxZVVIVlh6QUlCUENpOEVsT255dlg1d3NxYUdkUw?oc=5) — 央视网（Google News 聚合）
+- [Oil prices steady, though Hormuz tanker attacks revive some supply concerns - Dawn](https://news.google.com/rss/articles/CBMirAFBVV95cUxONW9QbGRBUmFOUVZEbGdva09TZ2NUTUN2WWdMampMMl9vSzhLdzQ1dkxycEw5azZPQUJCdFlGNThyUU1LR1JzZ08tMmlVQ2pDUHFEU3I1ZFdlSUJsbFAtVlhIWm1memdCWDZPR1FTVlNwVkpUc3pvSWcxV09TNy0tY0R6QWFESjFpeVhXaThqVXBTRXljbV9fTG95LUIzNER1SEZ4cG9rc1diS0Z0?oc=5) — Dawn（Google News 聚合）
 
 ### 军事
 
@@ -127,12 +127,12 @@
 ## 专题
 
 - [美国袭击古巴](https://zuoleijiang.github.io/news/a/topics/custom-774f0bfd6b.html) — 62 篇报道，24 个来源
-- [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 554 篇报道，63 个来源
+- [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 557 篇报道，63 个来源
 - [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 474 篇报道，41 个来源
 - [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 126 篇报道，27 个来源
 - [美国对古巴发动袭击，并警告不要报复 - AFP.com](https://zuoleijiang.github.io/news/a/topics/auto-7b771d8074eab922.html) — 23 篇报道，17 个来源
-- [美国空袭后，古巴呼吁召开联合国安理会紧急会议——路透社](https://zuoleijiang.github.io/news/a/topics/auto-d3373e461e72439e.html) — 14 篇报道，12 个来源
-- [加州锡克教寺庙发生枪击事件，造成一人死亡，五人受伤 - 路透社](https://zuoleijiang.github.io/news/a/topics/auto-a5e5a9c6df5f955b.html) — 11 篇报道，9 个来源
+- [美国空袭后，古巴呼吁召开联合国安理会紧急会议 - 路透社](https://zuoleijiang.github.io/news/a/topics/auto-d3373e461e72439e.html) — 14 篇报道，12 个来源
+- [加利福尼亚州锡克教寺庙发生枪击事件，造成一人死亡，五人受伤 - 路透社](https://zuoleijiang.github.io/news/a/topics/auto-a5e5a9c6df5f955b.html) — 11 篇报道，9 个来源
 - [世界对美国对古巴的军事打击做出反应 - 路透社](https://zuoleijiang.github.io/news/a/topics/auto-1a18e8d6690c7928.html) — 7 篇报道，5 个来源
-- [联合国秘书长古特雷斯谴责美国对古巴的袭击，呼吁缓和局势 - 路透社](https://zuoleijiang.github.io/news/a/topics/auto-804f61a85219d5d8.html) — 4 篇报道，4 个来源
+- [联合国秘书长古特雷斯谴责美国对古巴的袭击，呼吁缓和局势——路透社](https://zuoleijiang.github.io/news/a/topics/auto-804f61a85219d5d8.html) — 4 篇报道，4 个来源
 - [数千人在欧洲集会，抗议美国对古巴的袭击 - AFP.com](https://zuoleijiang.github.io/news/a/topics/auto-a9753484c33bddf8.html) — 3 篇报道，4 个来源
