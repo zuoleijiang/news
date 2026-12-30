@@ -275,6 +275,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .hot-badge.media{background:#0f766e}
 .hot-badge.community{background:#b45309}
 .hot-desc{font-size:12px;color:#64748b;line-height:1.5;margin:0 0 4px}
+.topic-terms{margin-top:4px;line-height:1.6;overflow-wrap:anywhere}
+.topic-edit{margin-top:4px}
+.topic-edit summary{cursor:pointer;font-size:12px;color:#0f766e;font-weight:600}
+.topic-terms-input{display:block;width:100%;box-sizing:border-box;margin:5px 0;padding:6px 8px;border:1px solid #cbd5e1;border-radius:6px;font:inherit;font-size:12px;line-height:1.5;resize:vertical;min-height:48px}
+.topic-edit-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .topic-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .follow-state{display:inline-flex;align-items:center;padding:6px 12px;border-radius:18px;background:#e2e8f0;color:#334155;font-size:13px;font-weight:600}
 .follow-cancelled{display:inline-flex;align-items:center;padding:6px 12px;border-radius:18px;background:#fff7ed;color:#b45309;font-size:13px;font-weight:600}
@@ -630,6 +635,28 @@ def _topic_follow_controls(tp: dict) -> str:
     return state + btn + fallback
 
 
+def _manual_topic_terms_html(tp: dict) -> str:
+    """手动专题的关键词展示 + 内联编辑（保存后由云端 issue 更新）。"""
+    if tp.get("source") != "手动创建":
+        return ""
+    tid = str(tp.get("id") or "")
+    if not tid:
+        return ""
+    terms = [str(x).strip() for x in (tp.get("terms") or []) if str(x).strip()]
+    shown = " · ".join(terms) if terms else "暂无关键词"
+    input_id = "topic-terms-" + tid
+    return (
+        f'<div class="m topic-terms"><span class="topic-manage-label">关键词</span> {esc(shown)}</div>'
+        f'<details class="topic-edit"><summary>编辑关键词</summary>'
+        f'<textarea id="{esc(input_id)}" rows="2" class="topic-terms-input" '
+        f'placeholder="关键词或别名，用逗号或换行分隔">{esc(chr(10).join(terms))}</textarea>'
+        f'<div class="topic-edit-actions">'
+        f'<button type="button" class="follow-btn" data-action="topic-edit" data-id="{esc(tid)}">保存关键词</button>'
+        f'<span class="follow-note">最多 12 个，逗号/换行分隔；只影响后续匹配和展示</span>'
+        f'</div></details>'
+    )
+
+
 def _topic_manage_controls(tp: dict) -> str:
     tid = tp.get("id")
     if not tid:
@@ -732,14 +759,26 @@ def _action_ui_script() -> str:
     if (btn.dataset.completed === '1') {{ status('操作已完成，请刷新页面查看最新状态'); return; }}
     var action = btn.dataset.action, id = btn.dataset.id;
     var issueTitle, issueBody;
-    if (action === 'topic-add') {{
+    if (action === 'topic-add' || action === 'topic-suggest') {{
       var nameEl = document.getElementById('new-topic-name');
       var termsEl = document.getElementById('new-topic-terms');
       var name = (nameEl && nameEl.value || '').trim();
       var terms = (termsEl && termsEl.value || '').trim();
-      if (!name) {{ status('请填写专题名称', '#b45309'); return; }}
-      issueTitle = '[topic-add] ' + name;
-      issueBody = 'terms: ' + terms;
+      if (!name) {{ status('请先填写专题名称', '#b45309'); return; }}
+      if (action === 'topic-suggest') {{
+        issueTitle = '[topic-suggest] ' + name;
+        issueBody = '页面请求 AI 关键词建议';
+      }} else {{
+        issueTitle = '[topic-add] ' + name;
+        issueBody = 'terms: ' + terms;
+      }}
+    }} else if (action === 'topic-edit') {{
+      if (!id) {{ status('缺少专题 ID', '#b45309'); return; }}
+      var editEl = document.getElementById('topic-terms-' + id);
+      var editTerms = (editEl && editEl.value || '').trim();
+      if (!editTerms) {{ status('请至少保留一个关键词或别名', '#b45309'); return; }}
+      issueTitle = '[topic-edit] ' + id;
+      issueBody = 'terms: ' + editTerms;
     }} else {{
       if (!id) {{ status('缺少目标 ID', '#b45309'); return; }}
       issueTitle = '[' + action + '] ' + id;
@@ -751,7 +790,7 @@ def _action_ui_script() -> str:
     var orig = {{action: action, text: btn.textContent, cls: btn.className}};
     busy = true;
     btn.disabled = true;
-    var pendingMsg = {{'follow':'正在提交关注…','unfollow':'正在提交取消关注…','follow-topic':'正在提交关注专题…','unfollow-topic':'正在提交取消关注专题…','topic-add':'正在创建专题…','topic-remove':'正在停用专题…','topic-restore':'正在恢复专题…','refresh':'正在提交事件更新…','update-event':'正在更新事件…','update-topic':'正在更新专题…'}}[action] || '正在提交…';
+    var pendingMsg = {{'follow':'正在提交关注…','unfollow':'正在提交取消关注…','follow-topic':'正在提交关注专题…','unfollow-topic':'正在提交取消关注专题…','topic-add':'正在创建专题…','topic-suggest':'正在生成关键词建议…','topic-edit':'正在保存关键词…','topic-remove':'正在停用专题…','topic-restore':'正在恢复专题…','refresh':'正在提交事件更新…','update-event':'正在更新事件…','update-topic':'正在更新专题…'}}[action] || '正在提交…';
     // 先给即时的关注状态反馈；若云端提交失败，catch 中回滚。
     if (action === 'follow-topic') {{
       btn.dataset.action = 'unfollow-topic'; btn.textContent = '取消关注专题'; btn.className = 'follow-btn ghost topic-follow-btn';
@@ -765,6 +804,8 @@ def _action_ui_script() -> str:
       else if (action === 'refresh') btn.textContent = '更新中…';
       else if (action === 'update-event') btn.textContent = '事件更新中…';
       else if (action === 'update-topic') btn.textContent = '专题更新中…';
+      else if (action === 'topic-suggest') btn.textContent = '生成中…';
+      else if (action === 'topic-edit') btn.textContent = '保存中…';
       else if (action === 'topic-remove') btn.textContent = '停用中…';
       else if (action === 'topic-restore') btn.textContent = '恢复中…';
       status(pendingMsg);
@@ -788,6 +829,18 @@ def _action_ui_script() -> str:
       }}
       var doneMsg = await waitIssue(issueNum, tok);
       writePending(null);
+      if (action === 'topic-suggest') {{
+        var mm = String(doneMsg || '').match(/关键词建议[：:]\\s*([\\s\\S]+)/);
+        var suggested = mm ? mm[1].trim() : '';
+        var outEl = document.getElementById('new-topic-terms');
+        if (suggested && outEl) {{
+          outEl.value = suggested;
+          status('已生成关键词建议并填入文本框，可修改后点击“提交创建专题”', '#0f766e');
+        }} else {{
+          status(doneMsg || '未获取到关键词建议，请重试或手动填写', '#b45309');
+        }}
+        return;
+      }}
       status(doneMsg + '；已完成，请刷新页面核对最新状态', '#0f766e');
       if (action === 'follow-topic') {{
         btn.dataset.action = 'unfollow-topic'; btn.textContent = '取消关注专题'; btn.className = 'follow-btn ghost topic-follow-btn';
@@ -800,6 +853,8 @@ def _action_ui_script() -> str:
         else if (action === 'refresh') btn.textContent = '已更新（刷新查看）';
         else if (action === 'update-event') btn.textContent = '已更新（刷新查看）';
         else if (action === 'update-topic') btn.textContent = '已更新（刷新查看）';
+        else if (action === 'topic-edit') btn.textContent = '已保存（刷新查看）';
+        else if (action === 'topic-suggest') btn.textContent = '已生成';
         else if (action === 'topic-remove') btn.textContent = '已停用（刷新查看）';
         else if (action === 'topic-restore') btn.textContent = '已恢复（刷新查看）';
         else if (action === 'topic-add') btn.textContent = '已提交创建';
@@ -830,7 +885,7 @@ def _action_ui_script() -> str:
     var p = readPending();
     if (p && p.num && (Date.now() - (p.ts || 0)) < 600000) {{
       var a = String(p.key || '').split('|')[0];
-      var names = {{'follow':'关注事件','unfollow':'取消关注事件','follow-topic':'关注专题','unfollow-topic':'取消关注专题','update-event':'更新事件','update-topic':'更新专题','refresh':'更新事件','topic-add':'创建专题','topic-remove':'停用专题','topic-restore':'恢复专题'}};
+      var names = {{'follow':'关注事件','unfollow':'取消关注事件','follow-topic':'关注专题','unfollow-topic':'取消关注专题','update-event':'更新事件','update-topic':'更新专题','refresh':'更新事件','topic-add':'创建专题','topic-suggest':'生成关键词','topic-edit':'编辑关键词','topic-remove':'停用专题','topic-restore':'恢复专题'}};
       status('云端处理中：' + (names[a] || '关注操作') + '（issue #' + p.num + '）…完成后刷新查看', '#b45309');
     }}
   }})();
@@ -1582,11 +1637,12 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
         source_line = (f'{esc(ctry)} · ' if ctry else "") + esc(tp.get("source") or "配置")
         if tp.get("last_ts"):
             source_line += f' · 最后更新 {esc(_fmt_local(tp.get("last_ts")))}'
+        terms_html = _manual_topic_terms_html(tp)
         return (
             f'<div class="ev topic-card"><div><span class="rank">◆</span>'
             f'<a class="t" href="topics/{esc(tp.get("id"))}.html">{esc(tp.get("name"))}</a></div>'
             f'<div class="m">{meta_line}</div><div class="m">{source_line}</div>'
-            f'{reason}{heads}<div class="topic-actions" style="margin-top:6px">{follow_btn}{manage_btn}</div></div>')
+            f'{terms_html}{reason}{heads}<div class="topic-actions" style="margin-top:6px">{follow_btn}{manage_btn}</div></div>')
 
     # 已停用专题不进入任何活动专题列表，统一归入下方“历史专题”
     from .common import db as _follow_db
@@ -1614,8 +1670,10 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
         'style="width:100%;padding:7px;border:1px solid #cbd5e1;border-radius:6px;margin:4px 0">'
         '<textarea id="new-topic-terms" rows="2" placeholder="关键词或别名，可留空由系统自动生成" '
         'style="width:100%;padding:7px;border:1px solid #cbd5e1;border-radius:6px;margin:4px 0"></textarea>'
-        '<button class="follow-btn" data-action="topic-add">提交创建专题</button>'
-        '<span class="follow-note">可只填专题名称，关键词留空会自动生成候选；创建后可像其他专题一样关注/取消关注</span>'
+        '<div class="topic-actions" style="margin:6px 0">'
+        '<button type="button" class="follow-btn ghost" data-action="topic-suggest">获取 AI 关键词建议</button>'
+        '<button class="follow-btn" data-action="topic-add">提交创建专题</button></div>'
+        '<span class="follow-note">先填专题名称，点“获取 AI 关键词建议”可预览并修改；也可留空直接创建，系统会自动生成关键词</span>'
         '</div></details>')
 
     parts.append(f'<h3 class="topic-group-title" id="auto-topics">自动发现专题 '
@@ -1990,7 +2048,8 @@ def render_topic(tp: dict, events: list[dict], sources: dict) -> str:
               + (f' · 最后更新 {esc(_fmt_local(tp.get("last_ts")))}（北京时间）' if tp.get("last_ts") else '')
               + f'</div>{reason}'
               f'<div class="stats">{countries}</div>'
-              f'<div class="stats topic-actions" style="margin-top:8px">{_topic_follow_controls(tp)}{_topic_manage_controls(tp)}</div></header>'
+              + _manual_topic_terms_html(tp)
+              + f'<div class="stats topic-actions" style="margin-top:8px">{_topic_follow_controls(tp)}{_topic_update_controls(tp)}{_topic_manage_controls(tp)}</div></header>'
             + _local_map_html(occ, mcodes, "相关事件发生地与媒体点阵")
             + brief_html + top_html + ev_html
             + '<h2>出版方分布</h2><div>'

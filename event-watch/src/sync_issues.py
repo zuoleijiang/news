@@ -237,6 +237,35 @@ def sync() -> int:
                     (tid, name, now))
                 conn.commit()
                 msg = f"已创建并关注手动专题「{name}」（{len(terms)} 个关键词）{auto_note}。"
+        elif low.startswith("[topic-suggest]"):
+            name = re.sub(r"^\[topic-suggest\]\s*", "", title, flags=re.I).strip()
+            if not name:
+                msg = "生成关键词失败：缺少专题名称。"
+            else:
+                try:
+                    from .topics import suggest_topic_terms
+                    terms = suggest_topic_terms(conn, name, [])
+                    msg = ("关键词建议：" + "，".join(terms)) if terms else "关键词建议生成失败，请稍后重试或手动填写。"
+                except Exception as e:  # noqa: BLE001
+                    log(f"topic suggest failed {name}: {e}")
+                    msg = f"关键词建议生成失败：{e}"
+        elif low.startswith("[topic-edit]"):
+            m = re.search(r"\[topic-edit\]\s+([A-Za-z0-9_-]+)", title, re.I)
+            tid = m.group(1) if m else ""
+            body = iss.get("body") or ""
+            mt = re.search(r"terms\s*[:：]\s*(.*)", body, re.S | re.I)
+            raw_terms = mt.group(1) if mt else body
+            terms = [t.strip() for t in re.split(r"[,，\n;；]+", raw_terms) if t.strip()][:12]
+            row = conn.execute("SELECT name FROM custom_topics WHERE id = ?", (tid,)).fetchone() if tid else None
+            if row is None:
+                msg = "编辑关键词失败：只支持编辑手动创建的专题。"
+            elif not terms:
+                msg = "编辑关键词失败：请至少保留一个关键词或别名。"
+            else:
+                conn.execute("UPDATE custom_topics SET terms = ? WHERE id = ?",
+                             (json.dumps(terms, ensure_ascii=False), tid))
+                conn.commit()
+                msg = f"已更新手动专题「{row['name']}」的关键词（{len(terms)} 个）。"
         elif low.startswith("[topic-remove]"):
             m = re.search(r"\[topic-remove\]\s+([A-Za-z0-9_-]+)", title, re.I)
             tid = m.group(1) if m else ""

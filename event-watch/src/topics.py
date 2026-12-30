@@ -238,6 +238,7 @@ def build_topics(conn, days: int = 2, limit: int = 10) -> list[dict]:
             "follow_canceled": tp.get("id") in canceled_ids and tp.get("id") not in followed_ids,
             "source": tp.get("source") or "配置",
             "reason": tp.get("reason") or "",
+            "terms": terms,
             "last_ts": last_ts,
             "articles": sorted(matched, key=lambda x: x.get("published") or "", reverse=True),
         })
