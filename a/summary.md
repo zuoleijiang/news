@@ -1,6 +1,6 @@
 # 事件观察台
 
-> 更新时间：2026-12-30 14:53（北京时间）｜文章 54840 · 事件 6623 · 来源 121 · 社区 200
+> 更新时间：2026-12-30 15:03（北京时间）｜文章 54891 · 事件 6643 · 来源 121 · 社区 200
 
 事件观察台是一个独立的全球热点观察项目：按标题相似度聚合多源新闻事件，并提供全事件地图、媒体/社区热点、全球头条、政治/经济/军事/外交领域头条、专题和关注事件流。
 
@@ -26,13 +26,13 @@
 
 ### 中东与北非
 
-- [بعد ضرب كوبا.. الدين الأمريكي يسجل رقما قياسيا جديدا](https://rtarabic.com/business/1869288-%D8%A8%D8%B9%D8%AF-%D8%B6%D8%B1%D8%A8-%D9%83%D9%88%D8%A8%D8%A7-%D8%A7%D9%84%D8%AF%D9%8A%D9%86-%D8%A7%D9%84%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D9%8A-%D9%8A%D8%B3%D8%AC%D9%84-%D8%B1%D9%82%D9%85%D8%A7-%D9%82%D9%8A%D8%A7%D8%B3%D9%8A%D8%A7-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A7/) — RT Arabic｜中文：古巴遇袭后美国债务创历史新高
+- [مفكر روسي يحذر من سيناريو يتجاوز مخاطر الحرب الباردة في 2027](https://rtarabic.com/russia/1869305-%D9%85%D9%81%D9%83%D8%B1-%D8%B1%D9%88%D8%B3%D9%8A-%D9%8A%D8%AD%D8%B0%D8%B1-%D9%85%D9%86-%D8%B3%D9%8A%D9%86%D8%A7%D8%B1%D9%8A%D9%88-%D9%8A%D8%AA%D8%AC%D8%A7%D9%88%D8%B2-%D9%85%D8%AE%D8%A7%D8%B7%D8%B1-%D8%A7%D9%84%D8%AD%D8%B1%D8%A8-%D8%A7%D9%84%D8%A8%D8%A7%D8%B1%D8%AF%D8%A9-%D9%81%D9%8A-2027/) — RT Arabic｜中文：一位俄罗斯思想家警告说，2027 年的情况将超过冷战时期的危险
+- [Trump vows ‘free Cuba’ as he defends attack at summit of Latin American allies - Al Arabiya English](https://news.google.com/rss/articles/CBMixwFBVV95cUxPU0dVRkxaQUdZMkRoelFaSWxPN1BkN1FQNDg2UHVLSEdVUXd4MDlSOE5Wb2xHT21nOVRZdTlxckV0anpkX3NzNE5kNzlRa202eDFSTV9rRElxa2VmcV9rWEdpWmRzZlozeG9fSVpUc0tLZmprdzdqcmQxMnZHdmhLVExzdFZQZjdBUjZQc1VHaE5Qd1A0UE1wazB3REdDSWpERkVyQnYyZHpSMVJBbFZLSVhUemZsaFFKUmdXZ0p5RG9LOGE2blRR0gHMAUFVX3lxTE5ZTFpmOXV0WXJlWnE4MVlET1Z1al9pZ1NMbXlJX3Y2UUE1M1Qxekg4b0R6SWk2V1cxaHZGOFpxR1BFZWJvVWJybDN4TWVmOGxLTzdNZGdDZS1aV3ZqMHdnaFh3U1RFel9JNUhoRmR0WTVTbG84RVhYajJSZ0dSVks2dHJpQWNidnVLQzRtM2Exd2hDanBwWGFPRHpncXZJQTVXaDJfdEYtVXB1TUFxR2xQTUV1djltYWF6eHBua29nODRsUTRjbUU3MFZndw?oc=5) — Al Arabiya English（Google News 聚合）｜中文：特朗普在拉丁美洲盟友峰会上为袭击事件辩护时誓言“自由古巴” - 阿拉伯电视台
 - [Residents in India’s Lakshadweep protest as cargo curbs empty shop shelves](https://www.aljazeera.com/news/2026/12/30/residents-in-indias-lakshadweep-protest-as-cargo-curbs-empty-shop-shelves?traffic_source=rss) — Al Jazeera｜中文：印度拉克沙群岛的居民抗议，因为货物挤满了空荡荡的商店货架
-- [از جنگ ایران تا سقوط بیت‌کوین؛ سال پرآشوب اقتصاد جهان](https://www.bbc.com/persian/articles/cr0qqwy28l0qo?at_medium=RSS&at_campaign=rss) — BBC فارسی｜中文：从伊朗战争到比特币的没落；世界经济动荡的一年
 
 ### 撒哈拉以南非洲
 
-- [How Lagos’ N4.2bn Mile 12 market relocation project collapsed](https://punchng.com/how-lagos-n4-2bn-mile-12-market-relocation-project-collapsed/?utm_source=rss.punchng.com&utm_medium=web) — Punch (Nigeria)｜中文：拉各斯 42 亿奈拉 12 英里市场搬迁项目如何失败
+- [Ex-army general urges soldiers to sustain operations in Oyo](https://punchng.com/ex-army-general-urges-soldiers-to-sustain-operations-in-oyo/?utm_source=rss.punchng.com&utm_medium=web) — Punch (Nigeria)｜中文：前陆军将军敦促士兵维持奥约行动
 - [Nigeria: Nigerian Opposition Party Appeals Ruling Against Presidential Candidate](https://allafrica.com/stories/202612300103.html) — AllAfrica｜中文：尼日利亚：尼日利亚反对党对总统候选人的裁决提出上诉
 - [Blackout traps 223 miners underground after Russian strike on Zelensky’s hometown - News24](https://news.google.com/rss/articles/CBMiuwFBVV95cUxQTWxvQVFOZFBZTHhaNHVGTlFuNVlNZW0xbm02Z3dLT3VBYzJtSG5OQ2Y1US1iVGdZcWFPVjRlWm1YS0xNSkZzRTl5MzJsTU4xb0lsYTYzc3M5V2pYTmdzYk1vbG9ScUhfVWRxdmdiRGRrTEZrTkFTaVpMVEpmVW4wNk9IYnR0bks1WENOcFlqc2h3V0VwTGJ6MmdyQjBVemtmNUlNR2FXRVB6cnZvNFdoMGhjcldTQjFKakJz?oc=5) — News24（Google News 聚合）｜中文：俄罗斯袭击泽连斯基家乡后停电导致 223 名矿工被困井下 - News24
 
@@ -45,7 +45,7 @@
 ### 南亚
 
 - [U.S. envoy says there's no date yet for next Syria-Israel talks as he pushes for constructive dialogue](https://www.thehindu.com/news/international/us-envoy-says-theres-no-date-yet-for-next-syria-israel-talks-as-he-pushes-for-constructive-dialogue/article71871531.ece) — The Hindu｜中文：美国特使表示，目前尚无下一次叙利亚与以色列会谈的日期，他力促建设性对话
-- ['Oppn's lies exposed': PM Modi reacts to high-voltage Parliament debate on tribal welfare](https://timesofindia.indiatimes.com/india/oppositions-lies-exposed-pm-modi-reacts-to-high-voltage-parliament-debate-on-tribal-welfare/articleshow/137158937.cms) — Times of India｜中文：“奥普恩的谎言被揭露”：莫迪总理对议会关于部落福利的高压辩论作出反应
+- [SP-Congress seat-sharing deadlock to end today? Priyanka meets Akhilesh again](https://timesofindia.indiatimes.com/india/up-elections-sp-congress-seat-sharing-deadlock-to-end-today-priyanka-gandhi-meets-sp-leaders-again/articleshow/137160444.cms) — Times of India｜中文：SP-国会席位分配僵局今天结束？ Priyanka 再次遇见 Akhilesh
 - [Economic optimism - Dawn](https://news.google.com/rss/articles/CBMiSEFVX3lxTE5XdW5tN1RhZ2RpMk5MUkRLVWtUaXppTm5UNWQ1dnlnOVY4ZE5uZEhQV2QtVlpnd05PUmI3NVU5UUI3YUdKUXViaw?oc=5) — Dawn（Google News 聚合）｜中文：经济乐观——黎明
 
 ### 东南亚
@@ -56,21 +56,21 @@
 
 ### 俄罗斯与中亚
 
-- [Закрывать часть ипотеки при рождении детей предложили в Курултае](https://kz.kursiv.media/2026-12-30/zhki-zakryvat-chast-ipoteki-pri-rozhdenii-detey-predlozhili-v-kurultae/?utm_source=rss&utm_medium=rss&utm_campaign=zhki-zakryvat-chast-ipoteki-pri-rozhdenii-detey-predlozhili-v-kurultae) — Kursiv.kz (RU)｜中文：库鲁泰提议在孩子出生后关闭部分抵押贷款
-- [ВС РФ поразили судно с грузами военного назначения в Черном море](https://tass.ru/armiya-i-opk/28466467) — ТАСС (TASS)｜中文：俄罗斯武装部队在黑海击中一艘运载军用货物的船只
+- [Казахстан обошел почти все страны бывшего СССР по покупательной способности зарплат](https://kz.kursiv.media/2026-12-30/svan-kazahstan-zanyal-35-e-mesto-po-pokupatelnoj-sposobnosti-zarplat/?utm_source=rss&utm_medium=rss&utm_campaign=svan-kazahstan-zanyal-35-e-mesto-po-pokupatelnoj-sposobnosti-zarplat) — Kursiv.kz (RU)｜中文：哈萨克斯坦的工资购买力几乎超过了所有前苏联国家
+- [В Горловке при атаке ВСУ поврежден пассажирский автобус](https://tass.ru/proisshestviya/28466511) — ТАСС (TASS)｜中文：在戈尔洛夫卡，一辆客车在乌克兰武装部队的袭击中受损
 - [Россия ударила по Украине. Кривой Рог и Харьков остались без света, в Киеве четверо пострадавших](https://meduza.io/news/2026/12/30/rossiya-udarila-po-ukraine-krivoy-rog-i-harkov-ostalis-bez-sveta-v-kieve-chetvero-postradavshih) — Meduza (RU)｜中文：俄罗斯袭击了乌克兰。克里沃罗格和哈尔科夫断电，基辅有四人遇难
 
 ### 东亚
 
-- [Lee rejects criticism of 'tiny' tweak to income tax brackets](https://en.yna.co.kr/view/AEN20261230005700315) — Yonhap News｜中文：李拒绝对所得税等级“微小”调整的批评
-- [After Cuba, North Korea’s nuclear ‘renewal’ raises US deterrence doubts](https://www.scmp.com/week-asia/politics/article/3379784/after-cuba-north-koreas-nuclear-renewal-raises-us-deterrence-doubts) — South China Morning Post｜中文：继古巴之后，朝鲜的核“复兴”引发美国威慑力质疑
-- [李, 청와대 직원 200여 명과 도시락 오찬](https://www.chosun.com/politics/politics_general/2026/12/30/RVKHXS4GHZCC5NPNQL3QLVCOGU/) — Chosun Ilbo｜中文：李明博与青瓦台约200名员工一起享用盒饭
+- [Trump’s Cuba strike tests tariff-wary Southeast Asia after Venezuela and Iran](https://www.scmp.com/week-asia/politics/article/3379788/trumps-cuba-strike-tests-tariff-wary-southeast-asia-after-venezuela-and-iran) — South China Morning Post｜中文：继委内瑞拉和伊朗之后，特朗普的古巴打击考验了对关税持谨慎态度的东南亚
+- [석 달 넘게 공석 국민통합위원장… 靑 “비정치인으로 1월 임명”](https://www.chosun.com/politics/politics_general/2026/12/30/76T4UYDVWFC6XAIPNSBNF3ZWJI/) — Chosun Ilbo｜中文：民族融合委员会主席，空缺逾三个月……靑“1月以非政治人物身份被任命”
+- [S. Korea voices hope for peaceful resolution after U.S. strikes on Cuba](https://en.yna.co.kr/view/AEN20261230005500315) — Yonhap News｜中文：韩国表示希望在美国袭击古巴后和平解决问题
 
 ### 欧洲
 
 - [Rilke ‒ ein russischer Dichter auf Deutsch](https://de-rt.com/meinung/302846-rilke-ein-russischer-dichter-auf-deutsch/) — RT Deutsch｜中文：里尔克 - 俄罗斯德语诗人
 - [Trump suggests Iran could have supplied weaponry to Cuba after US faces criticism at UN](https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss) — BBC World｜中文：特朗普暗示，在美国在联合国受到批评后，伊朗可能向古巴提供武器
-- [North Korea's Kim calls US Cuba strike 'barbaric' despite 'good feelings' for Trump - Reuters](https://news.google.com/rss/articles/CBMiywFBVV95cUxNWnptMDFja1FrNzBCRVdka2RWMi1MdV9udU03bUctcWw5amFSTEE3NXp1SUJ4RG9yXzRPRXhmSE1iWGF0REN1Nl9XQ2l5TEJPZEpwV2hfOThRdnI2bnNTWElNTmxidW5ZWWVTNTNGRkVHTE1aX3JlS0I5eWdlVEZXTm9FaUp0ODZrTGhWVTEzZGVvT3RfekljMVNibER5dzVWalppSkdYN3MxdkdyeEpJQ2N3eTRBX1VaS1dwa2NjenZDQmlMXzBFdnVLMA?oc=5) — Reuters（Google News 聚合）｜中文：朝鲜金正恩称美国对古巴的打击是“野蛮的”，尽管他对特朗普“有好感” - 路透中文网
+- [Trump pressured to justify Cuba attack as US vows to drive out communism - Reuters](https://news.google.com/rss/articles/CBMivwFBVV95cUxNZHBqYWV3SklKbU53TC10N1R2RU5pYldDVTRHUHpiVl9MSllwRWRSa0Roa190WVA5ZTROQUYySHE0TmxoemVadVhsQ19kWnFteDhmclNtX05mQ3h1a0Z6NUo5N3Y5ZkhJM1VubDZOMWpLR2dXSFowU0paQ3JSMDVFVzNjYmlybVEyX1JiUDRRcVhzOGppRWdzVnV0Sm9Pb1k2M0JKV0h1TlhsLXhrSEtsNHNYek56cEk0NnBoRGF1Zw?oc=5) — Reuters（Google News 聚合）｜中文：美国誓言驱逐共产主义，特朗普被迫为古巴袭击辩护 - 路透中文网
 
 ### 北美
 
@@ -82,42 +82,42 @@
 
 ### 政治
 
-- [Trump announces US strike on Cuba, warns against retaliation - AFP.com](https://news.google.com/rss/articles/CBMihgFBVV95cUxPNFVXekxnVk5JNzV5eFlSb1BzWDlReXB2b3daTHdQREYzN2t1Vy1OdHMyUzU3OW9aZVlyVHRqWXlWS0xnSm5Xd0tseWRsR0ZpczNnUWFrNUFKWlFqd0FOdGlMZmhVTFFrb0t1MlZwcGJKWHBwWF82VjNNSklKc1RCMjdGVmJkQQ?oc=5) — AFP（Google News 聚合）｜中文：特朗普宣布美国对古巴发动打击，警告不要报复 - 法新社
-- [US launches ‘precision strike’ against Cuba, Trump says - The Guardian](https://news.google.com/rss/articles/CBMihAFBVV95cUxNZ3pObTVMUzJuYlZ6c0dZaVZPZ2FwTzhxQzYwdWRrOVAwcVZGeU9YTWdyR1o2YzRXVm9QUnlNbUpaTmVJQ3Z3X1FiVzJ2cEF6dUJXU1p2Z0txMWhTYjlxNUppazFGdUkyRmFNT3g0Y1VwdGphX3pkTUxlb3BhQk9LUUNnX2I?oc=5) — The Guardian（Google News 聚合）｜中文：特朗普称美国对古巴发动“精确打击” - 卫报
-- [US launches strike on Cuba: What we know](https://www.aljazeera.com/news/2026/12/28/us-launches-strike-on-cuba-what-we-know?traffic_source=rss) — Al Jazeera｜中文：美国对古巴发动袭击：我们所知道的
-- ['Chance to free Cuba': Trump announces US 'precision' strike on the Port of Havana](https://www.france24.com/en/americas/20261228-chance-to-free-cuba-trump-announces-us-precision-strike-on-the-port-of-havana) — France 24 (EN)｜中文：“解放古巴的机会”：特朗普宣布美国对哈瓦那港进行“精确”打击
+- [Trump announces US strike on Cuba, warns against retaliation - AFP.com](https://news.google.com/rss/articles/CBMihgFBVV95cUxPNFVXekxnVk5JNzV5eFlSb1BzWDlReXB2b3daTHdQREYzN2t1Vy1OdHMyUzU3OW9aZVlyVHRqWXlWS0xnSm5Xd0tseWRsR0ZpczNnUWFrNUFKWlFqd0FOdGlMZmhVTFFrb0t1MlZwcGJKWHBwWF82VjNNSklKc1RCMjdGVmJkQQ?oc=5) — AFP（Google News 聚合）
+- [US launches ‘precision strike’ against Cuba, Trump says - The Guardian](https://news.google.com/rss/articles/CBMihAFBVV95cUxNZ3pObTVMUzJuYlZ6c0dZaVZPZ2FwTzhxQzYwdWRrOVAwcVZGeU9YTWdyR1o2YzRXVm9QUnlNbUpaTmVJQ3Z3X1FiVzJ2cEF6dUJXU1p2Z0txMWhTYjlxNUppazFGdUkyRmFNT3g0Y1VwdGphX3pkTUxlb3BhQk9LUUNnX2I?oc=5) — The Guardian（Google News 聚合）
+- [US launches strike on Cuba: What we know](https://www.aljazeera.com/news/2026/12/28/us-launches-strike-on-cuba-what-we-know?traffic_source=rss) — Al Jazeera
+- ['Chance to free Cuba': Trump announces US 'precision' strike on the Port of Havana](https://www.france24.com/en/americas/20261228-chance-to-free-cuba-trump-announces-us-precision-strike-on-the-port-of-havana) — France 24 (EN)
 - [Cuba calls for emergency meeting of UN Security Council after US strikes - Reuters](https://news.google.com/rss/articles/CBMitwFBVV95cUxNb2hrd1dRSmM3bFBpaXJYLU9QR1BjTUZtUXhVOUs4bjRhNDh5eTBPVkhocU1oTGpSTUpnZzV6X1liSVVUZ3ZhREhYMGdqZzZtYW5YbTJ1Q1N3emFJeVUxQnhEamthUkxyLVFEVHpKUFJoLU1Qd2RFYWFYVmlMZldnWWFrbEdScXplUlI3OGFLNWtVc2w1dEg4clA0Z2pYdXFQU0pHM1lrdmp5WURJRldrQW1fYk1vQ2s?oc=5) — Reuters（Google News 聚合）｜中文：美国空袭后古巴呼吁召开联合国安理会紧急会议 - 路透中文网
-- [US isolated as UN security council members condemn attack on Cuba - The Guardian](https://news.google.com/rss/articles/CBMipgFBVV95cUxPOVhOTXozeERDd3F1UnVZamN4WEc2ZU9BUE9UYVJmRjJLRV9BYm9XN25Qa3k3by0xMnNlWjdhWFZYY0wzQkNhT0h6NDViT3YzXzZLUFRDMTBIVEdfVGF3MXQ2MlRmWlFCUVhiSnV1WTd0VDZiTFNrRmU5MjEzVkloWkxuazhFTnk2ZXNjWlZjeFFtNzhoMVZwOEJqMjFkNHRaVTV3SXpn?oc=5) — The Guardian（Google News 聚合）｜中文：联合国安理会成员谴责对古巴的袭击，美国陷入孤立 - 卫报
-- [UN Security Council members spar over US strike on Cuba, international law](https://www.aljazeera.com/news/2026/12/29/un-security-council-members-spar-over-us-strike-on-cuba-international-law?traffic_source=rss) — Al Jazeera｜中文：联合国安理会成员就美国袭击古巴和国际法争论不休
-- [U.S. attack on Cuba updates on December 29, 2026: Top U.S., Cuban diplomats spar over airstrikes at emergency UN Security Council meeting](https://www.thehindu.com/news/international/us-attacks-cuba-strikes-protest-donald-trump-news-december-29-2026-live-updates/article71867271.ece) — The Hindu｜中文：2026 年 12 月 29 日美国对古巴的袭击最新情况：美国和古巴高级外交官在联合国安理会紧急会议上就空袭问题发生争执
+- [US isolated as UN security council members condemn attack on Cuba - The Guardian](https://news.google.com/rss/articles/CBMipgFBVV95cUxPOVhOTXozeERDd3F1UnVZamN4WEc2ZU9BUE9UYVJmRjJLRV9BYm9XN25Qa3k3by0xMnNlWjdhWFZYY0wzQkNhT0h6NDViT3YzXzZLUFRDMTBIVEdfVGF3MXQ2MlRmWlFCUVhiSnV1WTd0VDZiTFNrRmU5MjEzVkloWkxuazhFTnk2ZXNjWlZjeFFtNzhoMVZwOEJqMjFkNHRaVTV3SXpn?oc=5) — The Guardian（Google News 聚合）
+- [UN Security Council members spar over US strike on Cuba, international law](https://www.aljazeera.com/news/2026/12/29/un-security-council-members-spar-over-us-strike-on-cuba-international-law?traffic_source=rss) — Al Jazeera
+- [U.S. attack on Cuba updates on December 29, 2026: Top U.S., Cuban diplomats spar over airstrikes at emergency UN Security Council meeting](https://www.thehindu.com/news/international/us-attacks-cuba-strikes-protest-donald-trump-news-december-29-2026-live-updates/article71867271.ece) — The Hindu
 
 ### 经济
 
-- [Yemen's Houthis say they attacked energy facilities across Saudi Arabia - Reuters](https://news.google.com/rss/articles/CBMiwgFBVV95cUxQVUdSSkk2elVkYTRmY29uYjdSQ3ZON0FWdWJ0RFhWRmNpZ0RhODRyVmpla1U0TWNNLWt0R1FpNVBEdml5aWwwcmczTzVySm9oT0V4bXNOQi1qOFR2bXJrR21udnBEY3hMNTJ2YlpIbGY4SGV4LWNwcUZOUmkwVTNiUXVxME5JbTRydjhQQ1prWDNaRmNhNFc3RHMybUlwaVV3Skk5dngwM1RCcHIzZU40dnUzSVhQUlhyNkZ0bWw5N2Y5UQ?oc=5) — Reuters（Google News 聚合）｜中文：也门胡塞武装称他们袭击了沙特阿拉伯各地的能源设施 - 路透社
-- [Oil prices dip despite Gulf tanker attacks - Reuters](https://news.google.com/rss/articles/CBMiogFBVV95cUxPc2lIcTZLdTJpUDFtQ2JUTlp0LThNbUVjZ094RHE1X2ZmSmJ1LS16ZFNoYkFRZjFIelpYaEpMYmlIVkxsZ2RVLUNuazFSc0FWRDdrYnpTMDBTQ2dSMWFrc3NHY0tSNjNwQ0RLZGdyLXZONkJsV3dHX1NQdU1LSU5Gd2w1SFQyWTdBREs0OVBGX0I0VjJZVFNZYkhyVmljYTZ5ZEE?oc=5) — Reuters（Google News 聚合）｜中文：尽管海湾油轮遇袭，油价仍下跌 - 路透中文网
+- [Yemen's Houthis say they attacked energy facilities across Saudi Arabia - Reuters](https://news.google.com/rss/articles/CBMiwgFBVV95cUxQVUdSSkk2elVkYTRmY29uYjdSQ3ZON0FWdWJ0RFhWRmNpZ0RhODRyVmpla1U0TWNNLWt0R1FpNVBEdml5aWwwcmczTzVySm9oT0V4bXNOQi1qOFR2bXJrR21udnBEY3hMNTJ2YlpIbGY4SGV4LWNwcUZOUmkwVTNiUXVxME5JbTRydjhQQ1prWDNaRmNhNFc3RHMybUlwaVV3Skk5dngwM1RCcHIzZU40dnUzSVhQUlhyNkZ0bWw5N2Y5UQ?oc=5) — Reuters（Google News 聚合）
+- [Oil prices dip despite Gulf tanker attacks - Reuters](https://news.google.com/rss/articles/CBMiogFBVV95cUxPc2lIcTZLdTJpUDFtQ2JUTlp0LThNbUVjZ094RHE1X2ZmSmJ1LS16ZFNoYkFRZjFIelpYaEpMYmlIVkxsZ2RVLUNuazFSc0FWRDdrYnpTMDBTQ2dSMWFrc3NHY0tSNjNwQ0RLZGdyLXZONkJsV3dHX1NQdU1LSU5Gd2w1SFQyWTdBREs0OVBGX0I0VjJZVFNZYkhyVmljYTZ5ZEE?oc=5) — Reuters（Google News 聚合）
+- [Oil prices drift lower - Dawn](https://news.google.com/rss/articles/CBMiZ0FVX3lxTE91aUZEOEhRQ2tjZ01xa3BOMFJIVnZWQ3R6eFgwamY2dzg0NHVBQWRwcU1fVGNZUzZPVkhGc1J2U2hObnZvNlNHNFY2VXFqU3NRMnVjU3FRaVg1elZiUExGLVNIRVB0QU0?oc=5) — Dawn（Google News 聚合）
+- [Trump to Let China Chip Curbs Become Law, Testing Trade Truce - Bloomberg.com](https://news.google.com/rss/articles/CBMitgFBVV95cUxOeDA4TGhRNGtXcEhCYjhaOEFOVUtTRXBjYTBqQk9UQlZzRjBjNWhFbjlrbWlPWDZob3NQU2tfUHlOMmgyNjZWUlczU29XclFkczNzcHAzT1V2T2hQQ1ZjejI5UmJjUkhLSGZYU05vVDhDNFpncHVZS3JKOEFnbFZtT2txS2xobTJQcU96Nm1iWEh3RlNPZVZ1VVB2TFpJZ1BCREV0S0FLUnZraG5URk5vNkZValpyUQ?oc=5) — Bloomberg（Google News 聚合）
 - [2025年全国数字经济核心产业增加值占GDP比重为11.0% - 人民网财经](https://news.google.com/rss/articles/CBMibkFVX3lxTE5odHNTc1prZGVZZjdxQ3FDMzdsSjhLeVdDMWQ3MW5hT2VZQV9KT21yWEx0eDJtN01kcTdnd3ljVjB2c1pQNnl3VkJ5MmJ0WFlveHBhWHNqaU1PbWhYSkNnNWR3aHhZbmpTRllXWDZ3?oc=5) — 人民网（Google News 聚合）
 - [2025年全国农业及相关产业增加值占GDP比重为14.98% - 新华网](https://news.google.com/rss/articles/CBMiggFBVV95cUxOUGxYUDZQcG1YeGxyalBNbnJuRDB1X29NUkZrSVF6Y3k5WlZaTkNwMDB1dWw4aWFPRTBJTHBlZllDVXpDWUZyU0VpenZFVHltTDJELUtzYS1NaDV1aVpBVDZTek94RjlQd0RwWjkzQ1JvV1g0a2w0dWxaZjdNNW9JMHN3?oc=5) — 中国官方要闻（Google News 聚合）
-- [Trump to Let China Chip Curbs Become Law, Testing Trade Truce - Bloomberg.com](https://news.google.com/rss/articles/CBMitgFBVV95cUxOeDA4TGhRNGtXcEhCYjhaOEFOVUtTRXBjYTBqQk9UQlZzRjBjNWhFbjlrbWlPWDZob3NQU2tfUHlOMmgyNjZWUlczU29XclFkczNzcHAzT1V2T2hQQ1ZjejI5UmJjUkhLSGZYU05vVDhDNFpncHVZS3JKOEFnbFZtT2txS2xobTJQcU96Nm1iWEh3RlNPZVZ1VVB2TFpJZ1BCREV0S0FLUnZraG5URk5vNkZValpyUQ?oc=5) — Bloomberg（Google News 聚合）｜中文：特朗普将让中国芯片限制成为法律，测试贸易休战 - Bloomberg.com
-- [Gunmen in Mozambique kill at least 8 in Christmas Day attack on market](https://www.scmp.com/news/world/africa/article/3379585/gunmen-mozambique-kill-least-8-christmas-day-attack-market) — South China Morning Post｜中文：莫桑比克圣诞节期间枪手袭击市场，造成至少8人死亡
-- [Nigeria: 10 Major Takeaways From Tinubu's 2027 Budget Presentation](https://allafrica.com/stories/202612300032.html) — AllAfrica｜中文：尼日利亚：Tinubu 2027 年预算报告的 10 个主要要点
-- [Qatari gas carrier struck by unidentified objects in Strait of Hormuz](https://www.aljazeera.com/news/2026/12/29/qatari-gas-carrier-struck-by-unidentified-objects-in-strait-of-hormuz?traffic_source=rss) — Al Jazeera｜中文：卡塔尔天然气运输船在霍尔木兹海峡被不明物体击中
+- [Gunmen in Mozambique kill at least 8 in Christmas Day attack on market](https://www.scmp.com/news/world/africa/article/3379585/gunmen-mozambique-kill-least-8-christmas-day-attack-market) — South China Morning Post
+- [Nigeria: 10 Major Takeaways From Tinubu's 2027 Budget Presentation](https://allafrica.com/stories/202612300032.html) — AllAfrica
 
 ### 军事
 
-- [US launches military attack on Cuba, in what Trump calls ‘precision strikes’](https://breakingdefense.com/2026/12/us-launches-military-strikes-on-cuba-in-what-trump-calls-precision-strikes/) — Breaking Defense｜中文：美国对古巴发动军事攻击，特朗普称之为“精确打击”
-- [U.S. launches military strike on Cuba, warns against retaliation](https://www.thehindu.com/news/international/usa-military-strikes-on-cuba-donald-trump-december-28-2026/article71864336.ece) — The Hindu｜中文：美国对古巴发动军事打击 警告不要报复
+- [US launches military attack on Cuba, in what Trump calls ‘precision strikes’](https://breakingdefense.com/2026/12/us-launches-military-strikes-on-cuba-in-what-trump-calls-precision-strikes/) — Breaking Defense
+- [U.S. launches military strike on Cuba, warns against retaliation](https://www.thehindu.com/news/international/usa-military-strikes-on-cuba-donald-trump-december-28-2026/article71864336.ece) — The Hindu
 - [Yemen's Houthis say Saudi airstrike kills 28 in Mocha - Reuters](https://news.google.com/rss/articles/CBMiyAFBVV95cUxOV21raHNRM2VLTFpoX2h1MWhSc2FsdGRzc2lCMG5ra0JBM1lpMTk1Y3djNXBoVjNxeDVEVHVfeGg5bDR4elkyM29kamJMbHF5cVJIMUFOeVFYNC11aHE1S1gxcld6LXhJNjJ5cXd2UWwxY2U3ejJLb0xzNTdQelhjSlZreWpJS25WQ0M4Z1JaMjBoZXpsNUZZbURhUmdVeUd3MGV1dTd6WV9ZckpyWjZ1aThMQ1dNbGZqWWtibE9na3dXQmxheGtGcg?oc=5) — Reuters（Google News 聚合）｜中文：也门胡塞武装称沙特空袭造成摩卡28人死亡 - 路透中文网
-- [Russia's Putin admits Finland missile incursion, blames technical fault - Reuters](https://news.google.com/rss/articles/CBMiyAFBVV95cUxNc09QNjA0eG9LaGZTbVUyRkhtZ3NIMF9UZ090Ny1MS2xPTnY5ZUNJVFc1RGplM19DU0NQS2hRbjNZREZuWThxUmhBeWdxSU5IOE9JZGh1QnNyN0ZkeGhuVzRxQlpRdjhFRGM2MzViOFJ6Ny1UMzVEMnFDc01TbzBiR054UTZ1cy1xR2F0cElYY1RoYjVpRHVLMFpPWEFmWHlIVjFUVHdWelNqa3lXZFhMdkFjOEVBOXdoNlg5ZEN6LUU2MC0tS3Zfbw?oc=5) — Reuters（Google News 聚合）｜中文：俄罗斯普京承认芬兰导弹入侵，归咎于技术故障 - 路透中文网
-- [Putin tells Finland’s president a malfunction sent missile into Finnish territory - The Washington Post](https://news.google.com/rss/articles/CBMixgFBVV95cUxNT2VqZ242c2tiNDc1V1hKbjI5RkRKS0RWTFNkWjFXRVFiVUxEWnM4UlY4Zm4tTzNwVC1EVG4wbE1XMzN0Y3k2QVBsY1RMN0NhNUt2b2Z2TmdGYTI1WnBJLU1kNzVORFdOWGNFT2dRQ1I4N3NHYUlabjgzNVRJMlZTX3g5V2N4LTZGZ1R1a01pOWJqNTFQOWtOV1pISnIydmF6VTVHQTNvOGs5UnJuZ2FuWGxnM3p5Sm51cDI2Qk1BRldfdzY0aFE?oc=5) — The Washington Post（Google News 聚合）｜中文：普京告诉芬兰总统，导弹射入芬兰境内发生故障 - 《华盛顿邮报》
+- [Russia's Putin admits Finland missile incursion, blames technical fault - Reuters](https://news.google.com/rss/articles/CBMiyAFBVV95cUxNc09QNjA0eG9LaGZTbVUyRkhtZ3NIMF9UZ090Ny1MS2xPTnY5ZUNJVFc1RGplM19DU0NQS2hRbjNZREZuWThxUmhBeWdxSU5IOE9JZGh1QnNyN0ZkeGhuVzRxQlpRdjhFRGM2MzViOFJ6Ny1UMzVEMnFDc01TbzBiR054UTZ1cy1xR2F0cElYY1RoYjVpRHVLMFpPWEFmWHlIVjFUVHdWelNqa3lXZFhMdkFjOEVBOXdoNlg5ZEN6LUU2MC0tS3Zfbw?oc=5) — Reuters（Google News 聚合）
+- [Putin tells Finland’s president a malfunction sent missile into Finnish territory - The Washington Post](https://news.google.com/rss/articles/CBMixgFBVV95cUxNT2VqZ242c2tiNDc1V1hKbjI5RkRKS0RWTFNkWjFXRVFiVUxEWnM4UlY4Zm4tTzNwVC1EVG4wbE1XMzN0Y3k2QVBsY1RMN0NhNUt2b2Z2TmdGYTI1WnBJLU1kNzVORFdOWGNFT2dRQ1I4N3NHYUlabjgzNVRJMlZTX3g5V2N4LTZGZ1R1a01pOWJqNTFQOWtOV1pISnIydmF6VTVHQTNvOGs5UnJuZ2FuWGxnM3p5Sm51cDI2Qk1BRldfdzY0aFE?oc=5) — The Washington Post（Google News 聚合）
 - [2 Taiwanese military jets catch fire after colliding on the ground at Tucson International Airport - AP News](https://news.google.com/rss/articles/CBMinAFBVV95cUxPLXNXNnExSTVLejA2NFNpaHFiTF84ZkZOdVY5b2Z3UktaRll1WHYxampHaGI2UVRhLUw4czFUTDlzRXZFUGFBa0RYYXV0OWRYZTdYblFzVmFtdkwyQ1lhRUpvWTlRQWExZ09fTXdTakVLS0NBcTJ6emthaFZPZ3A4UTlVZmlYdGJwTVRUU2xOcVl1TEFYZE5lOTl4Rlo?oc=5) — AP（Google News 聚合）｜中文：两架台湾军用飞机在图森国际机场相撞后起火 - 美联社新闻
-- [Were Cuba’s Drones Really A Threat?](https://www.twz.com/news-features/were-cubas-drones-really-a-threat) — The War Zone｜中文：古巴的无人机真的构成威胁吗？
-- [Trump was briefed on Israeli intelligence asserting a Cuba drone threat, sources say - The Straits Times](https://news.google.com/rss/articles/CBMizAFBVV95cUxQQnZnQ1RLbnlaYS1zOElJSUdPQUg5WDBYSnREWWNUbV9sai1hSlZyeFVySXlDMm5jYVJVQVczVXd4aEtsTFVheklfRUVxcWlHakZNS0xtRWZJUW94eC1DYWJNVHRja0wyVnQ0WkZQQlQ0NDAzNE8zMWR0bV9YaU9LTVJ1SEN4TElVeC02bS1yek42S1h6LXRzMmFPeHZmYlROZGZIdVdHSkVyQjNJZGZPWkQ5Z1Q4LWtCVEhpS1VuaG9rVjMxRkJjdUFDcXI?oc=5) — The Straits Times（Google News 聚合）｜中文：消息人士称，特朗普听取了以色列情报机构关于古巴无人机威胁的简报 - 海峡时报
+- [Were Cuba’s Drones Really A Threat?](https://www.twz.com/news-features/were-cubas-drones-really-a-threat) — The War Zone
+- [Trump was briefed on Israeli intelligence asserting a Cuba drone threat, sources say - The Straits Times](https://news.google.com/rss/articles/CBMizAFBVV95cUxQQnZnQ1RLbnlaYS1zOElJSUdPQUg5WDBYSnREWWNUbV9sai1hSlZyeFVySXlDMm5jYVJVQVczVXd4aEtsTFVheklfRUVxcWlHakZNS0xtRWZJUW94eC1DYWJNVHRja0wyVnQ0WkZQQlQ0NDAzNE8zMWR0bV9YaU9LTVJ1SEN4TElVeC02bS1yek42S1h6LXRzMmFPeHZmYlROZGZIdVdHSkVyQjNJZGZPWkQ5Z1Q4LWtCVEhpS1VuaG9rVjMxRkJjdUFDcXI?oc=5) — The Straits Times（Google News 聚合）
 
 ### 外交
 
-- [Trump hails 'extremely good' Cuba talks as world warns against more strikes - AFP.com](https://news.google.com/rss/articles/CBMimAFBVV95cUxON1N4SUxLWkJTX010VTNQZGU0R00zQTY5OTFTVlNZUkJJUVdyeEpWaUlvVEQwSk5jTllIUnVCVnRUeTVIeGVKMExfcUY1aWVXODhYaFdZVGdGamN0UE5aZWF4TFVCTWVIY0l3MUJldzVnaE1TUTVDb3NBaHoyZDJLQmdJTnlYN1JuekM1QUhsSnVhak1IN0NWUg?oc=5) — AFP（Google News 聚合）｜中文：世界警告不要发动更多袭击，特朗普称赞古巴谈判“非常好” - AFP.com
+- [Trump hails 'extremely good' Cuba talks as world warns against more strikes - AFP.com](https://news.google.com/rss/articles/CBMimAFBVV95cUxON1N4SUxLWkJTX010VTNQZGU0R00zQTY5OTFTVlNZUkJJUVdyeEpWaUlvVEQwSk5jTllIUnVCVnRUeTVIeGVKMExfcUY1aWVXODhYaFdZVGdGamN0UE5aZWF4TFVCTWVIY0l3MUJldzVnaE1TUTVDb3NBaHoyZDJLQmdJTnlYN1JuekM1QUhsSnVhak1IN0NWUg?oc=5) — AFP（Google News 聚合）
 - [联合国安理会就古巴局势举行紧急会议 - 新华网](https://news.google.com/rss/articles/CBMif0FVX3lxTFBKTjFFSWZxT3plUWNCbkhjeWpmYkFBVUltcXFPVFV1S2lDRDNweE5QWkVYblpKZUdnY2JPTGZreG4wQzlsVVhmWE9nNmZaVEhrUFlxSFNwMUJJNUFORkhoeTVtYjFZRG1ETjh5dUhhUGVGNml4OE5fNnp1UHRIUEE?oc=5) — 中国官方要闻（Google News 聚合）
-- [Chinese Foreign Minister Wang Yi hails ‘historic’ year in US ties - The Straits Times](https://news.google.com/rss/articles/CBMiqwFBVV95cUxOdDBZR01jUGZnZ00wWmpzUmJCQThEcTVCSmpOQkxaVDJUdWVMeVlQZG93OHZhdk0tQk02dEpUejZUa0FrS3daYkQySnRnekViMFZFczFCUHJkWU15WnJpNjN0a1dkQmMxQkMzX1hEUXNGb014RzBvWUItUEkxTVlZWDlhLUJ0NFF2LUJaOVJ5Q1NuTGx3VXhpNk1Ba055dFVKTHN4Z1JfczNRUGs?oc=5) — The Straits Times（Google News 聚合）｜中文：中国外交部长王毅赞扬中美关系“历史性”一年 - 海峡时报
+- [Chinese Foreign Minister Wang Yi hails ‘historic’ year in US ties - The Straits Times](https://news.google.com/rss/articles/CBMiqwFBVV95cUxOdDBZR01jUGZnZ00wWmpzUmJCQThEcTVCSmpOQkxaVDJUdWVMeVlQZG93OHZhdk0tQk02dEpUejZUa0FrS3daYkQySnRnekViMFZFczFCUHJkWU15WnJpNjN0a1dkQmMxQkMzX1hEUXNGb014RzBvWUItUEkxTVlZWDlhLUJ0NFF2LUJaOVJ5Q1NuTGx3VXhpNk1Ba055dFVKTHN4Z1JfczNRUGs?oc=5) — The Straits Times（Google News 聚合）
 - [Cuba breaks off diplomatic ties with US: Foreign minister - Al Arabiya English](https://news.google.com/rss/articles/CBMirAFBVV95cUxQV3RJcW5EZUFwdkpoa1J3UW1PMmlpd01rNTFOSExyT2dsemZrRnZGaUc0YTFiaGlOb0tXTWdlbE55bjdDS3dtTXI3V3B3SFY5RU9uYldSTk9mN3BuSkVTT3hMbGlUM0Z1c2tBd1N5bHpJRWx3SEtwY0FsVjJFS0p2MzJTYUp2WEZMb0pwS0dXN0NzYW5XdXZFQVduWjBKMXJ0LW5ZcG8tc0llOWJW0gGyAUFVX3lxTE5jT2F1YXdvdE4wcXVjQ1R2a0dDY3k0bl9fRmxINWtkaEZrc3d3ekUxV0RRc00zaURsZWljb21IYkJSa2s1aFVsNTZ3R2RnNG9mZVFwcTE4SXczMzF6dUdJTVlYcDJ2T2ZuWmJjcERGeGF5ZllvUDlSSHpjQUU2NllseFcwTnMxSDRia29xcFdqTnl0UXFRUDk1bFZheFNUazF3Y05oc2J2MTdtb2JYTU0wbVE?oc=5) — Al Arabiya English（Google News 聚合）
 - [大国外交2026｜多边主义- 中国日报网 - China Daily](https://news.google.com/rss/articles/CBMigAFBVV95cUxPbW1POTlwM0hxekJhTV9MUVZPdGIwRTNvV2RnYXBJRjdNRTVzZDgzUFJwTXVCVlNxT0RiaGlvQ1V2ME92NjhGWmpid2RldWhoM296bUo4aWwzaXZNOVZOUG5pc0VoR0M2Q29TQWQ0VVVwN0ZRckIwOG9KQ2M4ajJVbg?oc=5) — 中国日报网（Google News 聚合）
 - [Cuba’s ambassador to Qatar strongly condemns US attack on Cuba](https://www.aljazeera.com/video/newsfeed/2026/12/28/cubas-ambassador-to-qatar-strongly-condemns-us-attack-on-cuba?traffic_source=rss) — Al Jazeera
@@ -127,12 +127,12 @@
 ## 专题
 
 - [美国袭击古巴](https://zuoleijiang.github.io/news/a/topics/custom-774f0bfd6b.html) — 72 篇报道，25 个来源
-- [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 607 篇报道，64 个来源
-- [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 494 篇报道，46 个来源
-- [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 157 篇报道，33 个来源
+- [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 610 篇报道，64 个来源
+- [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 491 篇报道，44 个来源
+- [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 158 篇报道，33 个来源
 - [美国袭击古巴，警告不要报复 - 法新社](https://zuoleijiang.github.io/news/a/topics/auto-7b771d8074eab922.html) — 26 篇报道，17 个来源
 - [美国空袭后古巴呼吁召开联合国安理会紧急会议 - 路透中文网](https://zuoleijiang.github.io/news/a/topics/auto-d3373e461e72439e.html) — 19 篇报道，14 个来源
 - [谷歌称黑客在数据泄露中窃取了两个 Gemini AI 模型的代码 - 路透中文网](https://zuoleijiang.github.io/news/a/topics/auto-57584012971f3361.html) — 10 篇报道，10 个来源
-- [圣周！教皇利奥欢迎新小狗麦克斯进入他的家 - 路透中文网](https://zuoleijiang.github.io/news/a/topics/auto-3555df53683f6f22.html) — 8 篇报道，8 个来源
-- [世界对美国对古巴的军事打击作出反应 - 路透中文网](https://zuoleijiang.github.io/news/a/topics/auto-1a18e8d6690c7928.html) — 7 篇报道，5 个来源
-- [联合国秘书长古特雷斯谴责美国对古巴的袭击并呼吁缓和局势 - 路透中文网](https://zuoleijiang.github.io/news/a/topics/auto-804f61a85219d5d8.html) — 4 篇报道，4 个来源
+- [圣周！教皇利奥欢迎新小狗麦克斯来到他的家中 - 路透中文网](https://zuoleijiang.github.io/news/a/topics/auto-3555df53683f6f22.html) — 8 篇报道，8 个来源
+- [世界对美国对古巴的军事打击做出反应 - 路透中文网](https://zuoleijiang.github.io/news/a/topics/auto-1a18e8d6690c7928.html) — 7 篇报道，5 个来源
+- [联合国秘书长古特雷斯谴责美国对古巴的袭击，呼吁缓和局势 - 路透中文网](https://zuoleijiang.github.io/news/a/topics/auto-804f61a85219d5d8.html) — 4 篇报道，4 个来源
