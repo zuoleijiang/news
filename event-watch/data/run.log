@@ -1124,3 +1124,17 @@
 [2026-12-30 06:17:51] classify: {'total': 6542, 'cached': 0, 'classified': 0, 'rule_kept': 6542, 'todo': 6542}
 [2026-12-30 06:18:39] done: {'articles': 54687, 'events': 6542, 'sources': 121, 'community': 200}
 [2026-12-30 06:18:40] event-watch Feishu push disabled: project A is independent
+[2026-12-30 06:29:26] feed fail bangkokpost: GET failed https://www.bangkokpost.com/rss/data/most-recent.xml: HTTP 451
+[2026-12-30 06:29:27] feed fail allafrica: GET failed https://allafrica.com/tools/headlines/rdf/latest/headlines.rdf: HTTPSConnectionPool(host='allafrica.com', port=443): Max retries exceeded with url: /tools/headlines/rdf/latest/headlines.rdf (Caused by NewConnectionError("HTTPSConnection(host='allafrica.com', port=443): Failed to establish a new connection: [Errno 111] Connection refused"))
+[2026-12-30 06:29:44] feed fail rt_ar: GET failed https://arabic.rt.com/rss/: HTTPSConnectionPool(host='arabic.rt.com', port=443): Max retries exceeded with url: /rss/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='arabic.rt.com', port=443) at 0x7f5890c1ae40>, 'Connection to arabic.rt.com timed out. (connect timeout=10)'))
+[2026-12-30 06:29:44] feed fail rt_fr: GET failed https://francais.rt.com/rss/: HTTPSConnectionPool(host='francais.rt.com', port=443): Max retries exceeded with url: /rss/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='francais.rt.com', port=443) at 0x7f5890c1ba10>, 'Connection to francais.rt.com timed out. (connect timeout=10)'))
+[2026-12-30 06:29:44] feed fail rt_es: GET failed https://actualidad.rt.com/rss: HTTPSConnectionPool(host='actualidad-rt.com', port=443): Max retries exceeded with url: /rss (Caused by ConnectTimeoutError(<HTTPSConnection(host='actualidad-rt.com', port=443) at 0x7f5890c1bc50>, 'Connection to actualidad-rt.com timed out. (connect timeout=10)'))
+[2026-12-30 06:30:05] feed fail rt_de: GET failed https://deutsch.rt.com/rss/: HTTPSConnectionPool(host='deutsch.rt.com', port=443): Max retries exceeded with url: /rss/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='deutsch.rt.com', port=443) at 0x7f5890c1ab70>, 'Connection to deutsch.rt.com timed out. (connect timeout=10)'))
+[2026-12-30 06:30:05] media fetched: 2946 from 121 sources
+[2026-12-30 06:30:07] community fetched: 198 from 6 sources
+[2026-12-30 06:30:07] cluster input: 7833 articles
+[2026-12-30 06:30:07] noise dropped: 73, kept: 7664
+[2026-12-30 06:35:01] events built: 6586
+[2026-12-30 06:35:03] classify: {'total': 6586, 'cached': 0, 'classified': 0, 'rule_kept': 6586, 'todo': 6586}
+[2026-12-30 06:35:29] done: {'articles': 54768, 'events': 6586, 'sources': 121, 'community': 200}
+[2026-12-30 06:35:29] event-watch Feishu push disabled: project A is independent
