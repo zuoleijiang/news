@@ -80,11 +80,16 @@ def build_regions(conn, days: int = 2, limit: int = 6) -> list[dict]:
 
         # 每轮先从每个仍有硬新闻的媒体各取一条，再补下一条；这样软新闻/小稿不会占满候选池，
         # 也不会让更新更频繁的单一媒体挤掉同区域其他媒体。
+        max_per_source = 2  # 同一家媒体在本区域最多保留 2 条，避免单一来源刷屏
+        src_used = defaultdict(int)
         for _round in range(6):
             round_items = []
             for sid in src_ids:
+                if src_used[sid] >= max_per_source:
+                    continue
                 it = next_allowed(sid)
                 if it:
+                    src_used[sid] += 1
                     round_items.append(it)
             if not round_items:
                 break
@@ -95,12 +100,12 @@ def build_regions(conn, days: int = 2, limit: int = 6) -> list[dict]:
         items = items[:limit]
         if not items:
             out.append({
-                "id": rid, "name": rg.get("name"),
+                "id": rid, "name": rg.get("name"), "countries": rg.get("countries") or [],
                 "n_sources": 0, "n_langs": 0, "items": [], "empty": True,
             })
             continue
         out.append({
-            "id": rid, "name": rg.get("name"),
+            "id": rid, "name": rg.get("name"), "countries": rg.get("countries") or [],
             "n_sources": len({x["source_id"] for x in items}),
             "n_langs": len({x["lang"] for x in items if x["lang"]}),
             "items": items,

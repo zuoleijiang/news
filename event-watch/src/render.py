@@ -185,6 +185,10 @@ body.page-medium{max-width:980px}
 .global-region{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px}
 .region-badge{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:#0f766e;border-radius:999px;padding:2px 8px;white-space:nowrap}
 .global-group.official .region-badge{background:#b45309}
+.region-subhead{font-size:11.5px;font-weight:700;letter-spacing:.2px;margin:7px 0 2px;padding:2px 6px;border-radius:6px;display:inline-block}
+.region-subhead.media-sub{color:#0f766e;background:#ccfbf1}
+.region-subhead.event-sub{color:#9a3412;background:#ffedd5}
+.global-item.event-hot{border-left:3px solid #f97316;padding-left:7px;margin:4px 0;background:#fffaf5;border-radius:0 8px 8px 0}
 .region-meta{font-size:10.5px;color:#94a3b8;white-space:nowrap}
 .global-item{padding:5px 0;border-bottom:1px dashed #e2e8f0}
 .global-item:last-child{border-bottom:0}
@@ -1522,6 +1526,15 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
             f'{esc(_fmt_local(it.get("published")))} 北京时间</div>'
             f'{_gtr_html(it.get("zh_t") or "", it.get("title") or "")}</div>')
 
+    def _global_event_item_html(ev: dict) -> str:
+        title = ev.get("title") or ""
+        zh = ev.get("title_zh") or ev.get("zh_title") or ev.get("zh_t") or ""
+        return (f'<div class="global-item event-hot" data-tr-skip="1">'
+                f'<div class="gt"><a href="events/{esc(ev.get("id"))}.html">{esc(title, 160)}</a></div>'
+                f'{_gtr_html(zh, title)}'
+                f'<div class="gm">当地热点 · {ev.get("n_sources", 0)} 个出版方 · '
+                f'{ev.get("n_articles", 0)} 篇报道 · 热度 {float(ev.get("heat") or 0):.2f}</div></div>')
+
     global_groups = []
     off_items, seen_off = [], set()
     for it in official:
@@ -1543,21 +1556,36 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
         })
     for rg in regions:
         items, seen_rg = [], set()
+        src_seen = Counter()
         for it in rg.get("items") or []:
             key = (it.get("title") or "").strip().lower()
             if not key or key in seen_rg:
                 continue
+            src = it.get("source_name") or it.get("source_id") or "未知来源"
+            if src_seen[src] >= 2:  # 单一媒体在本区域最多展示 2 条
+                continue
+            src_seen[src] += 1
             seen_rg.add(key)
             items.append({
                 "title": it.get("title") or "", "url": it.get("url") or "",
-                "source": it.get("source_name") or "", "published": it.get("published") or "",
+                "source": src, "published": it.get("published") or "",
                 "zh_t": it.get("zh_title") or "", "aggregate": False,
             })
         items.sort(key=lambda x: x.get("published") or "", reverse=True)
-        if items:
+        rcodes = {str(c).strip() for c in (rg.get("countries") or []) if str(c).strip()}
+        hot_events = []
+        for ev in events:
+            codes = [c.strip() for c in (ev.get("countries") or "").split(",") if c.strip()]
+            if codes and codes[0] in rcodes:
+                hot_events.append(ev)
+        hot_events.sort(key=lambda e: (float(e.get("heat") or 0) + 0.05 * float(e.get("community_heat") or 0)), reverse=True)
+        hot_events = hot_events[:6]
+        if items or hot_events:
             global_groups.append({
-                "name": rg.get("name") or "其他", "items": items, "visible": 1,
+                "name": rg.get("name") or "其他", "items": items, "visible": 2,
+                "events": hot_events, "visible_events": 3,
                 "n_sources": rg.get("n_sources", 0), "n_langs": rg.get("n_langs", 0),
+                "media_count": len(items), "event_count": len(hot_events),
                 "official": False,
             })
     official_groups = [g for g in global_groups if g.get("official")]
@@ -1567,24 +1595,41 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
     global_groups = official_groups + other_groups
 
     right = ['<section class="home-col panel">', '<h2 id="global-headlines">全球头条</h2>',
-             '<div class="stats">按区域划分；每条标注媒体来源，外文标题附中文翻译。</div>']
+             '<div class="stats">按区域划分，分开查看「当地媒体头条」和「当地热点事件」；外文标题附中文翻译。</div>']
     if global_groups:
         right.append('<div class="global-regions">')
         for gi, g in enumerate(global_groups):
             cls = "global-group official" if g.get("official") else "global-group"
+            if g.get("official"):
+                gmeta = f'{len(g["items"])} 条 · {g.get("n_sources", 0)} 个来源'
+            else:
+                gmeta = f'媒体 {g.get("media_count", len(g["items"]))} 条 · 当地事件 {g.get("event_count", 0)} 个'
             right.append(f'<div class="{cls}"><div class="global-region">'
                          f'<span class="region-badge">{esc(g["name"])}</span>'
-                         f'<span class="region-meta">{len(g["items"])} 条 · {g.get("n_sources", 0)} 个来源</span></div>')
-            visible_n = g.get("visible", 1)
+                         f'<span class="region-meta">{esc(gmeta)}</span></div>')
+            right.append('<div class="region-subhead media-sub">' + ('官方发布' if g.get("official") else '当地媒体头条') + '</div>')
+            visible_n = g.get("visible", 2)
             for it in g["items"][:visible_n]:
                 right.append(_global_item_html(it))
             if len(g["items"]) > visible_n:
-                rid = f"region-more-{gi}"
-                right.append(f'<button type="button" class="region-more-btn" data-region-more="{rid}">'
-                             f'查看全部 {len(g["items"])} 条</button>')
+                rid = f"region-more-{gi}-media"
+                right.append(f'<button type="button" class="region-more-btn" data-region-more="{rid}" '
+                             f'data-modal-title="{esc(g["name"])} · 媒体头条">查看全部 {len(g["items"])} 条媒体头条</button>')
                 # 弹窗展示完整列表（含主页已直接显示的首条），不再只放剩余条目。
                 right.append(f'<div class="region-more-data" id="{rid}" hidden>'
                              + "".join(_global_item_html(it) for it in g["items"]) + '</div>')
+            evs_g = g.get("events") or []
+            if evs_g:
+                right.append('<div class="region-subhead event-sub">当地热点事件</div>')
+                visible_ev = g.get("visible_events", 3)
+                for ev in evs_g[:visible_ev]:
+                    right.append(_global_event_item_html(ev))
+                if len(evs_g) > visible_ev:
+                    rid = f"region-more-{gi}-events"
+                    right.append(f'<button type="button" class="region-more-btn event-more" data-region-more="{rid}" '
+                                 f'data-modal-title="{esc(g["name"])} · 当地热点事件">查看全部 {len(evs_g)} 个当地事件</button>')
+                    right.append(f'<div class="region-more-data" id="{rid}" hidden>'
+                                 + "".join(_global_event_item_html(ev) for ev in evs_g) + '</div>')
             right.append('</div>')
         right.append('</div>')
     else:
