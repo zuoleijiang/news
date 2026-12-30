@@ -183,12 +183,18 @@ body.page-medium{max-width:980px}
 .global-regions{display:block;margin-top:0}
 .global-group{border:1px solid #e2e8f0;border-left:3px solid #14b8a6;border-radius:10px;padding:9px 10px;background:#fbfdff}
 .region-panel[hidden]{display:none}
-.region-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.region-split.single{grid-template-columns:1fr}
-.region-col{min-width:0}
-.region-events-col{border-left:1px solid #e2e8f0;padding-left:10px}
-.region-col .global-item .gt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-@media (max-width:700px){.region-split{grid-template-columns:1fr}.region-events-col{border-left:0;border-top:1px solid #e2e8f0;padding-left:0;padding-top:8px}}
+.region-flow{display:block}
+.region-media-block{min-width:0}
+.region-media-block .global-item .gt{font-size:13px;line-height:1.5}
+.region-events-block{margin-top:10px;padding-top:8px;border-top:1px solid #e2e8f0}
+.local-events-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+.local-events-head .region-subhead{margin:0}
+.local-events-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.local-events-strip .global-item.event-hot{margin:0;padding:8px 9px;border:1px solid #fed7aa;border-left:3px solid #f97316;border-radius:8px;background:#fffaf5}
+.local-events-strip .global-item .gt{font-size:12.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.local-events-strip .global-item .gm{font-size:10.5px}
+.local-events-strip .gtr-row{margin-top:2px}
+@media (max-width:520px){.local-events-strip{grid-template-columns:1fr}}
 .global-group.official{border-left-color:#d97706}
 .global-region{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px}
 .region-badge{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:#0f766e;border-radius:999px;padding:2px 8px;white-space:nowrap}
@@ -1455,7 +1461,7 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
             f'<button type="button" class="tr-btn gtr-btn" data-global-translate>点击翻译</button></div>')
 
     top_hot = sorted([e for e in events if (e.get("n_sources") or 0) >= 2],
-                     key=lambda e: e.get("heat") or 0, reverse=True)[:4]
+                     key=lambda e: e.get("heat") or 0, reverse=True)[:6]
     top_hot_ids = {e.get("id") for e in top_hot}
     left = ['<section class="home-col panel">', '<h2 id="hot">媒体 / 社区热点</h2>']
     left.append('<div class="hot-section hot-media"><h3><span class="hot-badge media">媒体</span>媒体热点 · 多源事件</h3>'
@@ -1477,7 +1483,7 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
         left.append('<div class="empty">暂无多源事件。</div>')
     left.append('</div>')
     comm_evs = sorted([e for e in events if (e.get("community_heat") or 0) > 0 and e.get("id") not in top_hot_ids],
-                      key=lambda e: e.get("community_heat") or 0, reverse=True)[:4]
+                      key=lambda e: e.get("community_heat") or 0, reverse=True)[:5]
     left.append('<div class="hot-section hot-community"><h3><span class="hot-badge community">社区</span>社区热点</h3>'
                 '<div class="hot-desc">按 HN / Lobsters / Mastodon / Lemmy / V2EX 的归一化讨论分排序；仅代表社区讨论，不等于事实。</div>')
     if comm_evs:
@@ -1566,8 +1572,8 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
         cn_hot.sort(key=lambda e: (float(e.get("heat") or 0) + 0.05 * float(e.get("community_heat") or 0)), reverse=True)
         cn_hot = cn_hot[:4]
         global_groups.append({
-            "name": "中国官方发布", "items": off_items, "visible": 2,
-            "events": cn_hot, "visible_events": 3,
+            "name": "中国官方发布", "items": off_items, "visible": 5,
+            "events": cn_hot, "visible_events": 4,
             "media_count": len(off_items), "event_count": len(cn_hot),
             "n_sources": len({x.get("source") for x in off_items if x.get("source")}),
             "n_langs": 1, "official": True,
@@ -1600,8 +1606,8 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
         hot_events = hot_events[:6]
         if items or hot_events:
             global_groups.append({
-                "name": rg.get("name") or "其他", "items": items, "visible": 2,
-                "events": hot_events, "visible_events": 3,
+                "name": rg.get("name") or "其他", "items": items, "visible": 5,
+                "events": hot_events, "visible_events": 4,
                 "n_sources": rg.get("n_sources", 0), "n_langs": rg.get("n_langs", 0),
                 "media_count": len(items), "event_count": len(hot_events),
                 "official": False,
@@ -1634,12 +1640,11 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
                          f'<span class="region-badge">{esc(g["name"])}</span>'
                          f'<span class="region-meta">{esc(gmeta)}</span></div>')
             evs_g = g.get("events") or []
-            split_cls = "region-split single" if not evs_g else "region-split"
-            right.append(f'<div class="{split_cls}">')
-            # 左列/单列：当地媒体头条
-            right.append('<div class="region-col region-media-col">')
+            right.append('<div class="region-flow">')
+            # 主体：当地媒体头条（纵向编辑式列表）
+            right.append('<div class="region-media-block">')
             right.append('<div class="region-subhead media-sub">' + ('官方发布' if g.get("official") else '当地媒体头条') + '</div>')
-            visible_n = min(3, g.get("visible", 3))
+            visible_n = min(5, g.get("visible", 5))
             for it in g["items"][:visible_n]:
                 right.append(_global_item_html(it))
             if len(g["items"]) > visible_n:
@@ -1649,13 +1654,16 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
                 right.append(f'<div class="region-more-data" id="{rid}" hidden>'
                              + "".join(_global_item_html(it) for it in g["items"]) + '</div>')
             right.append('</div>')
-            # 右列：当地热点事件
+            # 下方：当地正在发生（独立的紧凑卡片带）
             if evs_g:
-                right.append('<div class="region-col region-events-col">')
-                right.append('<div class="region-subhead event-sub">当地热点事件</div>')
-                visible_ev = min(3, g.get("visible_events", 3))
+                right.append('<div class="region-events-block">')
+                right.append('<div class="local-events-head"><span class="region-subhead event-sub">当地正在发生</span>'
+                             '<span class="region-meta">按事件发生地筛选</span></div>')
+                right.append('<div class="local-events-strip">')
+                visible_ev = min(4, g.get("visible_events", 4))
                 for ev in evs_g[:visible_ev]:
                     right.append(_global_event_item_html(ev))
+                right.append('</div>')
                 if len(evs_g) > visible_ev:
                     rid = f"region-more-{gi}-events"
                     right.append(f'<button type="button" class="region-more-btn event-more" data-region-more="{rid}" '
