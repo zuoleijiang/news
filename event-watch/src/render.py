@@ -2049,7 +2049,7 @@ def render_topic(tp: dict, events: list[dict], sources: dict) -> str:
               + f'</div>{reason}'
               f'<div class="stats">{countries}</div>'
               + _manual_topic_terms_html(tp)
-              + f'<div class="stats topic-actions" style="margin-top:8px">{_topic_follow_controls(tp)}{_topic_update_controls(tp)}{_topic_manage_controls(tp)}</div></header>'
+              + f'<div class="stats topic-actions" style="margin-top:8px">{_topic_follow_controls(tp)}{_topic_manage_controls(tp)}</div></header>'
             + _local_map_html(occ, mcodes, "相关事件发生地与媒体点阵")
             + brief_html + top_html + ev_html
             + '<h2>出版方分布</h2><div>'
