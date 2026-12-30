@@ -414,6 +414,16 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .panel.dash-panel .hot-list .ev .m{font-size:11px;line-height:1.45}
 .panel.dash-panel .global-list .global-item{padding:7px 0}
 .panel.dash-panel .global-list .global-item .gt{font-size:13px;line-height:1.5}
+.hot-list,.global-list{display:flex;flex-direction:column}
+.hot-list .ev,.global-list .global-item{height:146px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start}
+.hot-list .ev .t,.global-list .global-item .gt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hot-list .ev .m,.global-list .global-item .gm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.domain-grid{align-items:stretch;grid-auto-rows:1fr}
+.domain-card{display:flex;flex-direction:column;height:100%;min-height:420px}
+.domain-grid>.domain-card:nth-child(odd){background:#f0fdfa;border-color:#99f6e4}
+.domain-grid>.domain-card:nth-child(even){background:#fff7ed;border-color:#fed7aa}
+.topic-grid.manual-topic-grid .ev{background:#f0fdfa;border-color:#99f6e4}
+.topic-grid.auto-topic-grid .ev{background:#fff7ed;border-color:#fed7aa}
 """
 
 
@@ -1596,14 +1606,19 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
                     for it in c_items[:12] if it.get("url"))
                 c_detail = (f' <button type="button" class="region-more-btn" data-region-more="{rid}" data-modal-title="社区来源详情">来源详情 {len(c_items)}</button>'
                             f'<div class="region-more-data" id="{rid}" hidden>{rows}</div>')
+            badge_names = {"hn": "HN", "lobsters": "Lobsters", "reddit": "Reddit", "mastodon": "Mastodon",
+                           "lemmy": "Lemmy", "v2ex": "V2EX", "bluesky": "Bluesky", "devto": "dev.to"}
+            badge_items = [x.strip() for x in (ev.get("community_sources") or "").split(",") if x.strip()]
+            badge_html = "".join(f' <span class="src-tag">{esc(badge_names.get(x.lower(), x))}</span>' for x in badge_items[:4])
+            if len(badge_items) > 4:
+                badge_html += f' <span class="src-tag">+{len(badge_items)-4}</span>'
             comm_rows.append(
                 f'<div class="ev" data-tr-skip="1"><div><span class="rank">{i}</span>'
                 f'<a class="t" href="events/{esc(ev["id"])}.html">{esc(ev_title, 150)}</a></div>'
                 f'{_gtr_html(ev_zh, ev_title)}'
                 f'<div class="m">{src_line}讨论分 {float(ev.get("community_heat") or 0):.0f} · '
                 f'出版方 {ev.get("n_sources", 0)} · 报道 {ev.get("n_articles", 0)}'
-                + "".join(f' <span class="src-tag">{esc({"hn":"HN","lobsters":"Lobsters","reddit":"Reddit","mastodon":"Mastodon","lemmy":"Lemmy","v2ex":"V2EX","bluesky":"Bluesky","devto":"dev.to"}.get(x.strip().lower(), x.strip()))}</span>' for x in (ev.get("community_sources") or "").split(",") if x.strip())
-                + c_detail + '</div></div>')
+                + badge_html + c_detail + '</div></div>')
     elif community:
         for i, c in enumerate(sorted(community, key=lambda x: (x.get("points") or 0) + 2 * (x.get("comments") or 0),
                                      reverse=True)[:6], 1):
@@ -1922,7 +1937,7 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
     parts.append(f'<h3 class="topic-group-title" id="manual-topics">手动与配置专题 '
                  f'<span class="stats">{len(manual_topics)} 个</span></h3>')
     if manual_topics:
-        parts.append('<div class="topic-grid">' + "".join(topic_card(tp) for tp in manual_topics) + '</div>')
+        parts.append('<div class="topic-grid manual-topic-grid">' + "".join(topic_card(tp) for tp in manual_topics) + '</div>')
     else:
         parts.append('<div class="empty">暂无手动或配置专题。</div>')
     parts.append(
@@ -1941,7 +1956,7 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
     parts.append(f'<h3 class="topic-group-title" id="auto-topics">自动发现专题 '
                  f'<span class="stats">{len(auto_topics)} 个</span></h3>')
     if auto_topics:
-        parts.append('<div class="topic-grid">' + "".join(topic_card(tp) for tp in auto_topics) + '</div>')
+        parts.append('<div class="topic-grid auto-topic-grid">' + "".join(topic_card(tp) for tp in auto_topics) + '</div>')
     else:
         parts.append('<div class="empty">暂无自动发现专题。</div>')
     parts.append('<div class="stats" style="margin-top:10px">自动专题由近期高频实体生成，仅作候选；'
