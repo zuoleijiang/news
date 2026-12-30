@@ -262,6 +262,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .hot-badge.media{background:#0f766e}
 .hot-badge.community{background:#b45309}
 .hot-desc{font-size:12px;color:#64748b;line-height:1.5;margin:0 0 4px}
+.topic-terms{margin-top:4px;line-height:1.6;overflow-wrap:anywhere}
+.topic-edit{margin-top:4px}
+.topic-edit summary{cursor:pointer;font-size:12px;color:#0f766e;font-weight:600}
+.topic-terms-input{display:block;width:100%;box-sizing:border-box;margin:5px 0;padding:6px 8px;border:1px solid #cbd5e1;border-radius:6px;font:inherit;font-size:12px;line-height:1.5;resize:vertical;min-height:48px}
+.topic-edit-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .topic-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .follow-state{display:inline-flex;align-items:center;padding:6px 12px;border-radius:18px;background:#e2e8f0;color:#334155;font-size:13px;font-weight:600}
 .follow-cancelled{display:inline-flex;align-items:center;padding:6px 12px;border-radius:18px;background:#fff7ed;color:#b45309;font-size:13px;font-weight:600}
@@ -468,14 +473,26 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
     if (btn.dataset.completed === '1') { status('操作已完成，请刷新页面查看最新状态'); return; }
     var action = btn.dataset.action, id = btn.dataset.id;
     var issueTitle, issueBody;
-    if (action === 'topic-add') {
+    if (action === 'topic-add' || action === 'topic-suggest') {
       var nameEl = document.getElementById('new-topic-name');
       var termsEl = document.getElementById('new-topic-terms');
       var name = (nameEl && nameEl.value || '').trim();
       var terms = (termsEl && termsEl.value || '').trim();
-      if (!name) { status('请填写专题名称', '#b45309'); return; }
-      issueTitle = '[topic-add] ' + name;
-      issueBody = 'terms: ' + terms;
+      if (!name) { status('请先填写专题名称', '#b45309'); return; }
+      if (action === 'topic-suggest') {
+        issueTitle = '[topic-suggest] ' + name;
+        issueBody = '页面请求 AI 关键词建议';
+      } else {
+        issueTitle = '[topic-add] ' + name;
+        issueBody = 'terms: ' + terms;
+      }
+    } else if (action === 'topic-edit') {
+      if (!id) { status('缺少专题 ID', '#b45309'); return; }
+      var editEl = document.getElementById('topic-terms-' + id);
+      var editTerms = (editEl && editEl.value || '').trim();
+      if (!editTerms) { status('请至少保留一个关键词或别名', '#b45309'); return; }
+      issueTitle = '[topic-edit] ' + id;
+      issueBody = 'terms: ' + editTerms;
     } else {
       if (!id) { status('缺少目标 ID', '#b45309'); return; }
       issueTitle = '[' + action + '] ' + id;
@@ -487,7 +504,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
     var orig = {action: action, text: btn.textContent, cls: btn.className};
     busy = true;
     btn.disabled = true;
-    var pendingMsg = {'follow':'正在提交关注…','unfollow':'正在提交取消关注…','follow-topic':'正在提交关注专题…','unfollow-topic':'正在提交取消关注专题…','topic-add':'正在创建专题…','topic-remove':'正在停用专题…','topic-restore':'正在恢复专题…','refresh':'正在提交事件更新…','update-event':'正在更新事件…','update-topic':'正在更新专题…'}[action] || '正在提交…';
+    var pendingMsg = {'follow':'正在提交关注…','unfollow':'正在提交取消关注…','follow-topic':'正在提交关注专题…','unfollow-topic':'正在提交取消关注专题…','topic-add':'正在创建专题…','topic-suggest':'正在生成关键词建议…','topic-edit':'正在保存关键词…','topic-remove':'正在停用专题…','topic-restore':'正在恢复专题…','refresh':'正在提交事件更新…','update-event':'正在更新事件…','update-topic':'正在更新专题…'}[action] || '正在提交…';
     // 先给即时的关注状态反馈；若云端提交失败，catch 中回滚。
     if (action === 'follow-topic') {
       btn.dataset.action = 'unfollow-topic'; btn.textContent = '取消关注专题'; btn.className = 'follow-btn ghost topic-follow-btn';
@@ -501,6 +518,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
       else if (action === 'refresh') btn.textContent = '更新中…';
       else if (action === 'update-event') btn.textContent = '事件更新中…';
       else if (action === 'update-topic') btn.textContent = '专题更新中…';
+      else if (action === 'topic-suggest') btn.textContent = '生成中…';
+      else if (action === 'topic-edit') btn.textContent = '保存中…';
       else if (action === 'topic-remove') btn.textContent = '停用中…';
       else if (action === 'topic-restore') btn.textContent = '恢复中…';
       status(pendingMsg);
@@ -524,6 +543,18 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
       }
       var doneMsg = await waitIssue(issueNum, tok);
       writePending(null);
+      if (action === 'topic-suggest') {
+        var mm = String(doneMsg || '').match(/关键词建议[：:]\s*([\s\S]+)/);
+        var suggested = mm ? mm[1].trim() : '';
+        var outEl = document.getElementById('new-topic-terms');
+        if (suggested && outEl) {
+          outEl.value = suggested;
+          status('已生成关键词建议并填入文本框，可修改后点击“提交创建专题”', '#0f766e');
+        } else {
+          status(doneMsg || '未获取到关键词建议，请重试或手动填写', '#b45309');
+        }
+        return;
+      }
       status(doneMsg + '；已完成，请刷新页面核对最新状态', '#0f766e');
       if (action === 'follow-topic') {
         btn.dataset.action = 'unfollow-topic'; btn.textContent = '取消关注专题'; btn.className = 'follow-btn ghost topic-follow-btn';
@@ -536,6 +567,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
         else if (action === 'refresh') btn.textContent = '已更新（刷新查看）';
         else if (action === 'update-event') btn.textContent = '已更新（刷新查看）';
         else if (action === 'update-topic') btn.textContent = '已更新（刷新查看）';
+        else if (action === 'topic-edit') btn.textContent = '已保存（刷新查看）';
+        else if (action === 'topic-suggest') btn.textContent = '已生成';
         else if (action === 'topic-remove') btn.textContent = '已停用（刷新查看）';
         else if (action === 'topic-restore') btn.textContent = '已恢复（刷新查看）';
         else if (action === 'topic-add') btn.textContent = '已提交创建';
@@ -566,7 +599,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
     var p = readPending();
     if (p && p.num && (Date.now() - (p.ts || 0)) < 600000) {
       var a = String(p.key || '').split('|')[0];
-      var names = {'follow':'关注事件','unfollow':'取消关注事件','follow-topic':'关注专题','unfollow-topic':'取消关注专题','update-event':'更新事件','update-topic':'更新专题','refresh':'更新事件','topic-add':'创建专题','topic-remove':'停用专题','topic-restore':'恢复专题'};
+      var names = {'follow':'关注事件','unfollow':'取消关注事件','follow-topic':'关注专题','unfollow-topic':'取消关注专题','update-event':'更新事件','update-topic':'更新专题','refresh':'更新事件','topic-add':'创建专题','topic-suggest':'生成关键词','topic-edit':'编辑关键词','topic-remove':'停用专题','topic-restore':'恢复专题'};
       status('云端处理中：' + (names[a] || '关注操作') + '（issue #' + p.num + '）…完成后刷新查看', '#b45309');
     }
   })();
