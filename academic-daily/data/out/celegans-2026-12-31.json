@@ -1,0 +1,238 @@
+{
+ "day": "2026-12-31",
+ "items": [
+  {
+   "source": "europepmc",
+   "external_id": "43255155",
+   "doi": "10.1093/genetics/iyag385",
+   "title": "Using sperm competition genes in Caenorhabditis nematodes to identify novel cis-regulatory sequences that mediate gene expression bistability.",
+   "abstract": "Highly specialized sperm define male reproduction, and their development is tightly regulated transcriptionally. Several transcription factors (TFs) essential for normal Caenorhabditis elegans sperm development have been identified, but others likely remain undiscovered. We examined the transcriptional control of spermatogenesis using the male secreted short (mss) genes, which are expressed in sperm of outcrossing (male-female) Caenorhabditis but lost completely in all three known self-fertile (male-hermaphrodite) lineages. Successful restoration of mss to self-fertile species via a transgene indicates these species retain the trans-acting factors required for mss function and expression. We found that the 5' regulatory regions of all four mss paralogs in C. remanei contain a novel motif with a pseudopalindrome and hypothesized that it is a cis-regulatory element (CRE) that contributes to sperm expression. Using a C. remanei mss-1 (Cre-mss-1) transcriptional reporter in C. elegans, we show that the palindromic motif acts as an enhancer and works additively with a second novel CRE and a likely chromatin-modulating repeat element to promote sperm-specific expression. Mutant analysis suggests that neither novel CRE binds SPE-44, a regulator of spermatogenesis in C. elegans with a yet-unknown recognition site. To shed light on the control of sperm-specific expression, we inserted individual CREs found in Cre-mss-1 into a neuron-specific reporter. We observed no ectopic expression, but the novel palindrome uniquely silenced the reporter. Thus, it may play opposite roles in spermatogenic and somatic cells and contribute to the bistable on/off regulation typical of sexually dimorphic genes.",
+   "journal": "Genetics",
+   "pub_date": "2026-12-30",
+   "pub_type": "IM,Journal Article",
+   "authors": "Turdiev A, Thomas CG, Haag ES.",
+   "affiliation": "Biological Sciences Graduate Program, University of Maryland, College Park, MD 20742.",
+   "url": "https://europepmc.org/article/MED/43255155",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.40249999999999997,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "mss基因5'区含新型回文基序，作为增强子与另两个元件协同驱动精子特异表达。",
+   "points": [
+    "C. remanei四个mss旁系同源基因5'区均含带假回文的新型基序",
+    "Cre-mss-1报告基因显示该回文基序为增强子，与第二CRE及重复元件加性作用",
+    "该基序在神经元报告基因中特异沉默，可能参与双稳态开关调控"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "43253391",
+   "doi": "10.1073/pnas.2624189124",
+   "title": "Programmed DNA elimination was present in the last common ancestor of <i>Caenorhabditis</i> nematodes.",
+   "abstract": "In most organisms, all cells inherit the same genome, and many mechanisms exist to preserve genome integrity across cell divisions. Programmed DNA elimination (PDE), the targeted removal of specific genomic regions from somatic cell lineages during early embryogenesis, is a striking exception. Since its discovery in parasitic nematodes over a century ago, PDE has been observed in diverse eukaryotes, including ciliates, arthropods, and vertebrates. However, the mechanisms, functions, and evolutionary origins of PDE remain poorly understood. Here, we describe PDE in three species of the free-living nematode genus Caenorhabditis. Multiple genomic regions are precisely eliminated from somatic cells during early embryogenesis, resulting in chromosome fragmentation and the loss of genes that have key germline functions in Caenorhabditis elegans. The sites of elimination are strongly associated with conserved sequence motifs that likely direct DNA breakage. Comparative analyses indicate that PDE was present in the last common ancestor of Caenorhabditis and subsequently lost early during the evolution of a large clade comprising the best-studied species, including C. elegans. The presence of PDE in the ancestors of one of biology's most important model organisms, together with recent discoveries in other eukaryotic lineages, reveals PDE to be a far more widespread and significant feature of eukaryotic evolution and development than previously recognized.",
+   "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+   "pub_date": "2026-12-29",
+   "pub_type": "IM,Journal Article",
+   "authors": "Stevens L, Sun S, Haruta N, Maeda Y, Xiao L, Uwatoko N, Kieninger M, Sato K, Yoshida A, Absolon D, Collins J, Sugimoto A, Kikuchi T, Blaxter M.",
+   "affiliation": "Tree of Life, Wellcome Sanger Institute, Hinxton CB10 1SA, United Kingdom.",
+   "url": "https://europepmc.org/article/MED/43253391",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.44449999999999995,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "三种自由生活线虫中发现程序性DNA消除，提示其存在于Caenorhabditis最后共同祖先。",
+   "points": [
+    "早期胚胎中多个基因组区段从体细胞精确消除，致染色体断裂",
+    "消除位点与保守序列基序强相关，可能指导DNA断裂",
+    "比较分析显示PDE存在于祖先，后在含C. elegans的大分支早期丢失"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "43251674",
+   "doi": "10.1093/gbe/evag322",
+   "title": "Hidden in the genomic bycatch: recovering parasite genomes and population structure from host sequencing datasets.",
+   "abstract": "Whole-genome sequencing projects frequently capture DNA from host-associated organisms, creating an opportunity to study parasites without targeted sampling. Insect-parasitic nematodes are widespread and often substantially reduce host fitness, yet the biology and evolutionary dynamics of most species remain poorly understood, in part because of their cryptic lifestyles and the lack of genomic resources. Contortylenchus reversus is a hemocoel-inhabiting parasitic nematode that infects Dendroctonus bark beetles, notably impacting host mobility and fecundity. During a sequencing project of a host, Dendroctonus ponderosae, we serendipitously recovered two C. reversus genome assemblies, the primary assembly yielding a 79.4 Mb genome resolved into nine linkage groups with 11,244 protein-coding genes. Synteny comparisons with the closest relatives for which complete assemblies are available reveal extensive chromosomal rearrangements and extreme loss of gene collinearity, suggesting that these insect-parasitic nematodes may have exceptionally malleable genomes. Using this genome assembly and repurposed reduced-representation genomic data from 705 D. ponderosae individuals, we investigated infection frequencies and population structure, identifying infection rates ranging from 0% to 50% across 35 geographically widespread collection sites. Population structure in C. reversus appears broadly concordant with that of its host beetle, suggesting a shared evolutionary history, while nucleotide diversity in the parasitic nematode is markedly reduced. Together, these results provide new insights into the population genetics and host associations of an ecologically important nematode and illustrate the broader potential of whole-genome sequencing of parasitized hosts to generate parasite genome assemblies and unlock population genomic information from previously published host sequencing datasets.",
+   "journal": "Genome biology and evolution",
+   "pub_date": "2026-12-29",
+   "pub_type": "Journal Article",
+   "authors": "Campusano YJ, Lagunas-Robles G, Stevens L, Ragsdale EJ, Bracewell RR.",
+   "affiliation": "Department of Biology, Indiana University, 1001 E 3rd St, Bloomington, Indiana 47405.",
+   "url": "https://europepmc.org/article/MED/43251674",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.44449999999999995,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "从宿主测序数据中意外获得寄生线虫基因组，揭示其基因组可塑性与种群结构。",
+   "points": [
+    "从松小蠹测序数据中回收两个C. reversus基因组，主组装79.4 Mb、9个连锁群、11244个蛋白编码基因",
+    "与近缘种比较显示广泛染色体重排和共线性极度丧失，提示基因组高度可塑",
+    "利用705头宿主重测序数据，35个地点感染率0%–50%，线虫种群结构与宿主大致一致且核苷酸多样性明显降低"
+   ]
+  },
+  {
+   "source": "pubmed",
+   "external_id": "43251655",
+   "doi": "10.1111/acel.70919",
+   "title": "Alpha-Ketobutyrate Attenuates Skin Photoaging by Suppressing the Senescence-Associated Secretory Phenotype Through Peroxisomes.",
+   "abstract": "Alpha-ketobutyrate (α-KB), an intermediate of the transsulfuration pathway, has been demonstrated to extend lifespan in the nematode Caenorhabditis elegans and reduce senescence in fibroblasts by promoting peroxisomal function. However, it remains unclear whether α-KB exerts protective effects against aging and age-related diseases in mammals. In this study, we investigated the protective effect of α-KB against skin photoaging. We found that α-KB supplementation alleviated skin photoaging phenotypes and pathologies and suppressed the expression of senescence-associated secretory phenotype (SASP) factors in the skin of photoaged mice. α-KB supplementation increased peroxisome abundance in the skin of photoaged mice, accompanied by activation of nuclear factor erythroid 2-related factor 2 (NRF2) and autophagy. Mechanistically, we demonstrated that α-KB restored NRF2 activity in a peroxisome-dependent manner in photoaged mice, thereby suppressing the SASP while also enhancing autophagy. These findings uncover a novel role for α-KB in attenuating skin photoaging through peroxisome-nuclear crosstalk.",
+   "journal": "Aging cell",
+   "pub_date": "2026-12-29",
+   "pub_type": "Journal Article",
+   "authors": "Lu KJ, Tang XY, Ma YC, Gao Y, Wei DY, Zhang XY, Wang FF, He L, Zou CG",
+   "affiliation": "Southwest United Graduate School, Yunnan University, Kunming, Yunnan, China.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43251655/",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "A4",
+   "score": 0.40950000000000003,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "α-酮丁酸通过过氧化物酶体依赖的NRF2激活抑制SASP，减轻小鼠皮肤光老化。",
+   "points": [
+    "α-KB补充缓解光老化小鼠皮肤表型与病理，抑制SASP因子表达",
+    "α-KB增加皮肤过氧化物酶体数量，伴随NRF2激活与自噬增强",
+    "机制上α-KB以过氧化物酶体依赖方式恢复NRF2活性，抑制SASP并增强自噬"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "43253370",
+   "doi": "10.1073/pnas.2629603124",
+   "title": "Neuron-intrinsic and glial pathways regulate sensory cilia regeneration in adult <i>Caenorhabditis elegans</i>.",
+   "abstract": "Primary cilia are microtubule-based organelles that mediate cellular responses to environmental cues. Although cilia disassemble and reassemble upon cell cycle entry and exit, respectively, it remains unclear whether postmitotic cells such as neurons can regenerate these structures in vivo following injury to restore function, and whether this process recapitulates developmental ciliogenesis. Here we show that a subset of sensory neuron cilia in adult Caenorhabditis elegans regrows following conditional truncation or cilia damage and restores sensory functions. This regeneration is regulated by both cell-intrinsic and extrinsic mechanisms that are in part distinct from those employed during embryonic ciliogenesis. We find that the conserved ciliogenic DAF-19 RFX transcription factor may be dispensable for cilia maintenance in the adult but is essential for regeneration, in part via transcriptional upregulation of a subset of ciliary intraflagellar transport (IFT) genes. We further identify the DLK-1 dual leucine-zipper kinase and the CEBP-1 C/EBP transcription factor, previously implicated in axon regeneration, as necessary for efficient cilia regrowth but not for developmental ciliogenesis. We show that cebp-1 expression is induced during cilia truncation and regrowth and that this induction is also DAF-19-dependent. Finally, we show that cilia truncation and regeneration dynamics vary in a neuron type-specific manner and are modulated by surrounding glia. Our results establish that the cilia of mature neurons can regenerate and recover functions in vivo and identify conserved pathways that regulate this process in adult animals.",
+   "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+   "pub_date": "2026-12-29",
+   "pub_type": "IM,Journal Article",
+   "authors": "Judge K, Philbrook A, Nurrish S, Leslie S, Grunenkovaite L, Lu YM, Sengupta P.",
+   "affiliation": "Department of Biology, Brandeis University, Waltham, MA 02454.",
+   "url": "https://europepmc.org/article/MED/43253370",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.3185,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "成年线虫部分感觉神经元纤毛可损伤后再生并恢复功能，机制部分不同于胚胎纤毛发生。",
+   "points": [
+    "DAF-19 RFX对成年纤毛维持可能非必需，但对再生必需",
+    "DLK-1激酶与CEBP-1转录因子为纤毛再生所需，非发育性纤毛发生所需",
+    "再生动态具神经元类型特异性，并受周围胶质细胞调节"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "43253854",
+   "doi": "10.1016/j.ecoenv.2026.121244",
+   "title": "77PD quinone causes reproductive toxicity by activating DNA damage checkpoints and modulating germline nuclear hormone receptors in Caenorhabditis elegans.",
+   "abstract": "77PD quinone (77PDQ) is a tire-derived pollutant frequently detected in the environment. Bioavailability of 77PDQ suggests its potential damage on organisms. In Caenorhabditis elegans, reproductive decline indicated by reduction of brood size was induced by 77PDQ. The 77PDQ-induced reproductive decline was accompanied with decrease in mitotic cell number and germline apoptosis. Meanwhile, 77PDQ increased pro-apoptotic gene expression and decreased anti-apoptotic gene expression. 77PDQ-caused reproductive decline and germline apoptosis were inhibited by germline RNAi of pro-apoptotic genes and aggravated by germline RNAi of anti-apoptotic gene. Moreover, DNA damage checkpoint gene expression was elevated by 77PDQ, and 77PDQ-induced germline apoptosis was inhibited by germline RNAi of DNA damage checkpoint genes. Furthermore, among germline nuclear hormone receptor (NHR) genes, 77PDQ exposure inhibited 7 of them, and activated 5 of them. Additionally, 77PDQ-induced germline apoptosis and activation of DNA damage checkpoint genes were modulated by germline RNAi of these 12 NHR genes. Therefore, the risk of 77PDQ in the range of μg/L in causing reproductive damage was suggested, and modulation of DNA damage checkpoints and NHRs were linked to this toxicity induction.",
+   "journal": "Ecotoxicology and environmental safety",
+   "pub_date": "2026-12-29",
+   "pub_type": "IM,Journal Article",
+   "authors": "Li L, Chen S, Wang Y, Wang D.",
+   "affiliation": "Key Laboratory of Environmental Medicine Engineering of Ministry of Education, Medical School, Southeast University, Nanjing, China; Shenzhen Ruipuxun Academy for Stem Cell & Regenerative Medicine, Shenzhen, China. Electronic address: dayongw@seu.edu.cn.",
+   "url": "https://europepmc.org/article/MED/43253854",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.3185,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "77PDQ通过激活DNA损伤检查点和调控生殖系核激素受体诱导线虫生殖毒性。",
+   "points": [
+    "77PDQ降低产仔数，伴分裂细胞数减少与生殖系凋亡",
+    "促凋亡基因表达升高、抗凋亡基因降低，DNA损伤检查点基因表达升高",
+    "12个生殖系NHR基因受调控，其RNAi可调节凋亡与检查点激活"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "43252895",
+   "doi": "10.1002/jat.70553",
+   "title": "Acrylamide and Cationic Polyacrylamide Induce Neurotoxicity in Caenorhabditis elegans Involving Concurrent Disruption of Dopaminergic and Cholinergic Signaling and Activation of Oxidative-ER Stress Responses.",
+   "abstract": "Acrylamide (AM), a food-processing contaminant, and polyacrylamide (PAM), widely used in water treatment and industry, are environmental pollutants whose toxic mechanisms remain insufficiently elucidated. Using Caenorhabditis elegans as a model, we systematically investigated the acute, developmental, reproductive and neurotoxic effects of both compounds, as well as their impact on oxidative stress and proteostasis. Both AM and cationic polyacrylamide (CPAM) reduced survival in a concentration- and time-dependent manner, inhibited growth (reduced body length and width), impaired locomotor behaviour (decreased head thrashes and body bends) and caused reproductive deficits (reduced in utero egg number and egg hatchability). Transgenic reporter strains showed that AM and CPAM exposure was accompanied by increased dat-1::GFP fluorescence in dopaminergic neurons and decreased unc-17::GFP fluorescence in cholinergic neurons. Furthermore, both compounds induced reactive oxygen species (ROS) accumulation and activated the endoplasmic reticulum unfolded protein response (UPR ER ), indicating oxidative stress and proteostasis imbalance. Analysis of antioxidant enzyme activities showed that AM significantly inhibited both superoxide dismutase (SOD) and catalase (CAT), whereas CPAM significantly suppressed only SOD. These findings demonstrate that the neurotoxicity of AM and CPAM is associated with combined disruption of dopaminergic and cholinergic neurotransmission, along with activation of oxidative-ER stress responses, thus providing experimental evidence for the environmental health risk assessment of these pollutants.",
+   "journal": "Journal of applied toxicology : JAT",
+   "pub_date": "2026-12-29",
+   "pub_type": "Journal Article",
+   "authors": "Zhang L, Wang Y, Gai T, Ma M, Chen Z, Liao Z, Wu Q.",
+   "affiliation": "Anhui Provincial Key Laboratory of Advanced Catalysis and Energy Materials, Anqing Normal University, Anqing, People's Republic of China.",
+   "url": "https://europepmc.org/article/MED/43252895",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.3185,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "丙烯酰胺与阳离子聚丙烯酰胺经多巴胺能与胆碱能信号紊乱及氧化-内质网应激致线虫神经毒性。",
+   "points": [
+    "AM与CPAM浓度和时间依赖地降低存活，抑制生长、运动并造成生殖缺陷",
+    "转基因报告显示多巴胺能神经元dat-1::GFP升高、胆碱能神经元unc-17::GFP降低",
+    "两者诱导ROS积累并激活UPRER；AM抑制SOD和CAT，CPAM仅抑制SOD"
+   ]
+  },
+  {
+   "source": "pubmed",
+   "external_id": "43252321",
+   "doi": "10.1002/vms3.71396",
+   "title": "Development and Evaluation of Copro-Antigen Capture ELISA for the Detection of the Nematode, Teladorsagia circumcincta in Sheep.",
+   "abstract": "BACKGROUND: Immunological methods have been considered for detecting prevalent gastrointestinal nematode infections in small ruminants. The antigen detection by the ELISA assay has been investigated and the excretory/secretory (ES) products appear to be promising targets. In this study, a copro-antigen capture ELISA method was developed to detect the ES antigens of Teladorsagia circumcincta in the faecal samples of sheep. MATERIALS AND METHODS: The ES material was recovered from adult T. circumcincta, and polyclonal antisera were obtained by immunising a rabbit and a sheep. Then, an antigen capture ELISA was conducted on faecal elutes from 30 sheep harbouring the worm in their abomasa, 20 negative animals and 10 samples to test cross-reactivity. The faecal egg count (FEC) was also determined using the modified McMaster technique. RESULTS: According to the optical density (OD) levels and the estimated cut-off value, the test results were fully consistent with the actual infection status in the abomasum. Additionally, no cross-reactivity was observed. The test detected infections in animals with a minimum of 100 eggs per gram of faeces; However, the obtained OD values did not show a significant correlation with the FEC. CONCLUSIONS: In this study, a heat treatment of the faecal supernatants at 80°C appeared to improve antigen detection. Future studies are needed to demonstrate the effectiveness of this method in sheep with early or low-intensity infections. Overall, measuring the ES products in faecal samples may provide a promising approach but requires further validation in larger samples and external populations.",
+   "journal": "Veterinary medicine and science",
+   "pub_date": "2026-12-29",
+   "pub_type": "Journal Article",
+   "authors": "Asl NS, Rakhshandehroo E, Yektaseresht A, Alavi AM, Golvajouei MS",
+   "affiliation": "Department of Pathobiology, School of Veterinary Medicine, Shiraz University, Shiraz, Iran.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43252321/",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.3185,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "建立检测绵羊环纹背带线虫ES抗原的粪便抗原捕获ELISA，结果与感染状态一致。",
+   "points": [
+    "从成虫回收ES材料，用兔和羊制备多抗，建立抗原捕获ELISA",
+    "30只感染羊、20只阴性羊及10份交叉反应样本检测结果与实际感染状态完全一致，无交叉反应",
+    "最低可检出100 eggs/g粪便；80°C热处理粪便上清似可改善抗原检测，OD值与FEC无显著相关"
+   ]
+  }
+ ],
+ "stats": {
+  "received": 515,
+  "kept": 10,
+  "selected": 8,
+  "dropped_no_anchor": 0,
+  "dropped_no_match": 249,
+  "dropped_admission": 0,
+  "dropped_insitu": 0
+ }
+}

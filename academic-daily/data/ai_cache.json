@@ -5729,5 +5729,291 @@
   "model": "deepseek-chat",
   "prompt_version": "academic-daily-v2-batch",
   "ts": "2026-12-29T23:00:03Z"
+ },
+ "c8b6ef9ec1bd0d2e34c75f1232d8493f53da84a7dad80e8e9fbd66d13ee146a7": {
+  "takeaway": "米诺地尔负载山药细胞外囊泡复合微针可协同改善毛囊微环境，促进毛发生长。",
+  "points": [
+   "HA/PVA可溶微针机械强度好，可穿透角质层并在真皮内快速溶解控释。",
+   "M@YEVs清除ROS、抑制炎症与衰老、促进血管生成，改善毛囊微环境。",
+   "转录组显示调控Wnt/β-catenin与MAPK通路，促毛囊由休止期进入生长期。"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-30T23:12:20Z"
+ },
+ "stable:827d2da4b8a72cfdfae2eef0c4ac7c8a98d766d104afc0d0555df99cca037ec6": {
+  "takeaway": "米诺地尔负载山药细胞外囊泡复合微针可协同改善毛囊微环境，促进毛发生长。",
+  "points": [
+   "HA/PVA可溶微针机械强度好，可穿透角质层并在真皮内快速溶解控释。",
+   "M@YEVs清除ROS、抑制炎症与衰老、促进血管生成，改善毛囊微环境。",
+   "转录组显示调控Wnt/β-catenin与MAPK通路，促毛囊由休止期进入生长期。"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-30T23:12:20Z"
+ },
+ "8cf88dcfd95fc6ca7bef49bdabf047968c8c5f6a64af6de0b2c1b1d85b9fb43b": {
+  "takeaway": "仿外泌体脂质纳米粒共载miRNA与抗氧化酶，可减轻小鼠肝脂肪变性。",
+  "points": [
+   "单步微流控组装共载三种miRNA与SOD、过氧化氢酶，胶体稳定性好。",
+   "酶催化活性可保持30天以上，体内选择性蓄积于肝脏。",
+   "改善脂肪变性、血脂与肝功能，涉及AGE-RAGE、MAPK、PI3K-Akt通路。"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-30T23:12:20Z"
+ },
+ "stable:d4f86a4a61aba8afdab393454ed4a22721df09e78209c609819354ebf9d92f55": {
+  "takeaway": "仿外泌体脂质纳米粒共载miRNA与抗氧化酶，可减轻小鼠肝脂肪变性。",
+  "points": [
+   "单步微流控组装共载三种miRNA与SOD、过氧化氢酶，胶体稳定性好。",
+   "酶催化活性可保持30天以上，体内选择性蓄积于肝脏。",
+   "改善脂肪变性、血脂与肝功能，涉及AGE-RAGE、MAPK、PI3K-Akt通路。"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-30T23:12:20Z"
+ },
+ "438c09fe663091482f474a84d01e9b3eb4f09e660c1e262941803d117d5e0bb6": {
+  "takeaway": "综述指出微生物可通过三大功能域缓解盐碱胁迫，但田间转化仍受多因素制约。",
+  "points": [
+   "功能域包括养分活化、改良土壤理化性质、调控植物胁迫响应。",
+   "培养性状与基因组预测不能证明土壤中实际活性，植物耐性不等于土壤功能改善。",
+   "需区分盐度、碱度与钠质化，并在代表性田间条件下验证效益持续性。"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-30T23:12:20Z"
+ },
+ "stable:fef5b6bacdfcff5424a37e463beed9f803cbbb8c3dfc564c89859cdf75fb72b3": {
+  "takeaway": "综述指出微生物可通过三大功能域缓解盐碱胁迫，但田间转化仍受多因素制约。",
+  "points": [
+   "功能域包括养分活化、改良土壤理化性质、调控植物胁迫响应。",
+   "培养性状与基因组预测不能证明土壤中实际活性，植物耐性不等于土壤功能改善。",
+   "需区分盐度、碱度与钠质化，并在代表性田间条件下验证效益持续性。"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-30T23:12:20Z"
+ },
+ "e8fc5c92a4f0ece951d2e31ecd132c520514831abd34ea5848434344dfc08f76": {
+  "takeaway": "circMED13L通过阻断USP10介导的PURA去泛素化，加重肥胖相关骨关节炎。",
+  "points": [
+   "脂质应激下circMED13L上调，在细胞、小鼠模型及超重OA患者软骨中升高。",
+   "circMED13L结合PURA，阻断USP10对其K239位去泛素化，促其蛋白酶体降解。",
+   "关节内AAV9沉默circMED13L减轻软骨退变，同时敲低PURA则保护作用消失。"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-30T23:12:20Z"
+ },
+ "stable:9738c75778b44944816d479dbec7e78b378f4e92d6b5eb697d2113335925b576": {
+  "takeaway": "circMED13L通过阻断USP10介导的PURA去泛素化，加重肥胖相关骨关节炎。",
+  "points": [
+   "脂质应激下circMED13L上调，在细胞、小鼠模型及超重OA患者软骨中升高。",
+   "circMED13L结合PURA，阻断USP10对其K239位去泛素化，促其蛋白酶体降解。",
+   "关节内AAV9沉默circMED13L减轻软骨退变，同时敲低PURA则保护作用消失。"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-30T23:12:20Z"
+ },
+ "70dc523d50c5956b0fb47b2ca41b2ced3e67ce3905c270fa0c9c15b44b9be2f0": {
+  "takeaway": "慢性EE2暴露下调幼年海马多数tlr基因及gapdh、α-tubulin表达。",
+  "points": [
+   "2月龄幼体暴露于21 ng/L EE2共30天，采用连续流水系统。",
+   "多数tlr基因、gapdh与α-tubulin显著下调，hsp70表达不变。",
+   "tlr与gapdh表达是区分暴露组与对照组的主要贡献因素。"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-30T23:12:20Z"
+ },
+ "stable:dfaa793cc3e43003c6c337428c12cd0151f75e99bbbdd9e9273aee194cf1fe5e": {
+  "takeaway": "慢性EE2暴露下调幼年海马多数tlr基因及gapdh、α-tubulin表达。",
+  "points": [
+   "2月龄幼体暴露于21 ng/L EE2共30天，采用连续流水系统。",
+   "多数tlr基因、gapdh与α-tubulin显著下调，hsp70表达不变。",
+   "tlr与gapdh表达是区分暴露组与对照组的主要贡献因素。"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-30T23:12:20Z"
+ },
+ "8c86bf2d6931eb56a1dcd757ffb40711684c0ea2d64b260c83c928f4e8efd8c8": {
+  "takeaway": "线粒体大亚基核糖体蛋白基因共表达模式改变与阿尔茨海默病相关。",
+  "points": [
+   "MRPL基因在多个AD相关数据集中表达模式改变。",
+   "MRPL基因间协同表达关系被破坏，AD进展中变化明显。",
+   "MRPL17-MRPL42基因对在多数据集与机器学习模型中具一致判别力。"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-30T23:12:20Z"
+ },
+ "stable:83b3f2b356541ef404b3ccd3e9c05095601495c5c3c7479836a7a0cc5c826d20": {
+  "takeaway": "线粒体大亚基核糖体蛋白基因共表达模式改变与阿尔茨海默病相关。",
+  "points": [
+   "MRPL基因在多个AD相关数据集中表达模式改变。",
+   "MRPL基因间协同表达关系被破坏，AD进展中变化明显。",
+   "MRPL17-MRPL42基因对在多数据集与机器学习模型中具一致判别力。"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-30T23:12:20Z"
+ },
+ "364b1f4977465755e8705f6879040962e799d1dd14de7e5d31b671271172545a": {
+  "takeaway": "古菌蛋白质组中广泛存在功能性NLS，提示importin-NLS识别网络可能早于真核生物。",
+  "points": [
+   "用蛋白语言模型与双轨筛选在Ocean和Asgard古菌中鉴定高置信NLS型片段。",
+   "11个测试片段中8个在植物细胞中促进核定位，量热证实与真核importin直接结合。",
+   "Ocean古菌中发现类importin蛋白，Asgard谱系中NLS型信号富集明显。"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-30T23:12:20Z"
+ },
+ "stable:0ef6cd4ffe2fb9b22e8e9338a586c5336b8ea0620659705d292c435f3a33c690": {
+  "takeaway": "古菌蛋白质组中广泛存在功能性NLS，提示importin-NLS识别网络可能早于真核生物。",
+  "points": [
+   "用蛋白语言模型与双轨筛选在Ocean和Asgard古菌中鉴定高置信NLS型片段。",
+   "11个测试片段中8个在植物细胞中促进核定位，量热证实与真核importin直接结合。",
+   "Ocean古菌中发现类importin蛋白，Asgard谱系中NLS型信号富集明显。"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-30T23:12:20Z"
+ },
+ "5ce26a5cd66a8cd7de38d4cb2ad2ffb72d8bf95416c185e10b5710ec84e91c78": {
+  "takeaway": "细菌核糖开关数量与基线细胞状态相关，高负荷者细胞周期与分裂基因表达更高。",
+  "points": [
+   "分析8499个细菌基因组核糖开关与364个物种公开RNA-seq基线转录组。",
+   "核糖开关富集基因组携带更多辅因子与氨基酸生物合成基因。",
+   "高负荷下细胞周期与分裂、信号转导、细胞包膜及转录基因表达升高。"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-30T23:12:20Z"
+ },
+ "stable:545af68f0c66c208e3bd370359bb4303f0d82e89f8f7ee9665c977b074e92056": {
+  "takeaway": "细菌核糖开关数量与基线细胞状态相关，高负荷者细胞周期与分裂基因表达更高。",
+  "points": [
+   "分析8499个细菌基因组核糖开关与364个物种公开RNA-seq基线转录组。",
+   "核糖开关富集基因组携带更多辅因子与氨基酸生物合成基因。",
+   "高负荷下细胞周期与分裂、信号转导、细胞包膜及转录基因表达升高。"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-30T23:12:20Z"
+ },
+ "dccbdf5f44da6a94dbf95d3a06fe3b117031f4be0a3ce08f4904d2b2610c58c7": {
+  "takeaway": "CryoLithe用变换域局部深度学习直接从对齐倾转序列重建冷冻电镜断层像，速度快两个数量级。",
+  "points": [
+   "端到端网络直接由对齐倾转序列估计体积，内存高效。",
+   "以先进流程生成的高质量代理目标训练，蒸馏昂贵工作流。",
+   "去噪与缺失楔校正效果可比自监督方法，且无需重训练即适用于真实数据。"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-30T23:12:20Z"
+ },
+ "stable:f0fcc353dc8a1ec7a1ad8c50c76e9ba15ef110323cf6eec76002dc69cb4c725e": {
+  "takeaway": "CryoLithe用变换域局部深度学习直接从对齐倾转序列重建冷冻电镜断层像，速度快两个数量级。",
+  "points": [
+   "端到端网络直接由对齐倾转序列估计体积，内存高效。",
+   "以先进流程生成的高质量代理目标训练，蒸馏昂贵工作流。",
+   "去噪与缺失楔校正效果可比自监督方法，且无需重训练即适用于真实数据。"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-30T23:12:20Z"
+ },
+ "a618f5349f8c6f37c904759ba019e3f28adef8874517ed3a90b3b94fd1ae2668": {
+  "takeaway": "mss基因5'区含新型回文基序，作为增强子与另两个元件协同驱动精子特异表达。",
+  "points": [
+   "C. remanei四个mss旁系同源基因5'区均含带假回文的新型基序",
+   "Cre-mss-1报告基因显示该回文基序为增强子，与第二CRE及重复元件加性作用",
+   "该基序在神经元报告基因中特异沉默，可能参与双稳态开关调控"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-30T23:12:38Z"
+ },
+ "stable:90a99bc6875cb8064c9029c91b9815e895824d4a2469a3b1c2e5a1ebe51d3de8": {
+  "takeaway": "mss基因5'区含新型回文基序，作为增强子与另两个元件协同驱动精子特异表达。",
+  "points": [
+   "C. remanei四个mss旁系同源基因5'区均含带假回文的新型基序",
+   "Cre-mss-1报告基因显示该回文基序为增强子，与第二CRE及重复元件加性作用",
+   "该基序在神经元报告基因中特异沉默，可能参与双稳态开关调控"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-30T23:12:38Z"
+ },
+ "528347eec99f278e59c4c3d79f84801b778e5415a0b90b628950c3d551f5cfa9": {
+  "takeaway": "三种自由生活线虫中发现程序性DNA消除，提示其存在于Caenorhabditis最后共同祖先。",
+  "points": [
+   "早期胚胎中多个基因组区段从体细胞精确消除，致染色体断裂",
+   "消除位点与保守序列基序强相关，可能指导DNA断裂",
+   "比较分析显示PDE存在于祖先，后在含C. elegans的大分支早期丢失"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-30T23:12:38Z"
+ },
+ "stable:ed86b72e4d2ff0b19adc67d8f6fd59e4368d0377a9ed812cff187778a6e591ce": {
+  "takeaway": "三种自由生活线虫中发现程序性DNA消除，提示其存在于Caenorhabditis最后共同祖先。",
+  "points": [
+   "早期胚胎中多个基因组区段从体细胞精确消除，致染色体断裂",
+   "消除位点与保守序列基序强相关，可能指导DNA断裂",
+   "比较分析显示PDE存在于祖先，后在含C. elegans的大分支早期丢失"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-30T23:12:38Z"
+ },
+ "ad9d0ed992b3f8dfd57e3ec734f01fa852e8e013b3b1d4d1fe4ac09288cf485f": {
+  "takeaway": "成年线虫部分感觉神经元纤毛可损伤后再生并恢复功能，机制部分不同于胚胎纤毛发生。",
+  "points": [
+   "DAF-19 RFX对成年纤毛维持可能非必需，但对再生必需",
+   "DLK-1激酶与CEBP-1转录因子为纤毛再生所需，非发育性纤毛发生所需",
+   "再生动态具神经元类型特异性，并受周围胶质细胞调节"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-30T23:12:38Z"
+ },
+ "stable:e91225dd80a37b48201b710c8229b21c2935b8dcd24a6db341266faf66405663": {
+  "takeaway": "成年线虫部分感觉神经元纤毛可损伤后再生并恢复功能，机制部分不同于胚胎纤毛发生。",
+  "points": [
+   "DAF-19 RFX对成年纤毛维持可能非必需，但对再生必需",
+   "DLK-1激酶与CEBP-1转录因子为纤毛再生所需，非发育性纤毛发生所需",
+   "再生动态具神经元类型特异性，并受周围胶质细胞调节"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-30T23:12:38Z"
+ },
+ "32a0934354bf699c14cd8885572e5d68ba9a3163ac56278d18044be54b18c0c5": {
+  "takeaway": "77PDQ通过激活DNA损伤检查点和调控生殖系核激素受体诱导线虫生殖毒性。",
+  "points": [
+   "77PDQ降低产仔数，伴分裂细胞数减少与生殖系凋亡",
+   "促凋亡基因表达升高、抗凋亡基因降低，DNA损伤检查点基因表达升高",
+   "12个生殖系NHR基因受调控，其RNAi可调节凋亡与检查点激活"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-30T23:12:38Z"
+ },
+ "stable:10b4ecc575550820a3485d5b83e44b02fb31c5736e40b1622b7b0e666bf54fdf": {
+  "takeaway": "77PDQ通过激活DNA损伤检查点和调控生殖系核激素受体诱导线虫生殖毒性。",
+  "points": [
+   "77PDQ降低产仔数，伴分裂细胞数减少与生殖系凋亡",
+   "促凋亡基因表达升高、抗凋亡基因降低，DNA损伤检查点基因表达升高",
+   "12个生殖系NHR基因受调控，其RNAi可调节凋亡与检查点激活"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-30T23:12:38Z"
  }
 }
