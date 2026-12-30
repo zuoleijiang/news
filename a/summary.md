@@ -1,6 +1,6 @@
 # 事件观察台
 
-> 更新时间：2026-12-30 09:49（北京时间）｜文章 53194 · 事件 5641 · 来源 118 · 社区 200
+> 更新时间：2026-12-30 09:59（北京时间）｜文章 53251 · 事件 5687 · 来源 118 · 社区 200
 
 事件观察台是一个独立的全球热点观察项目：按标题相似度聚合多源新闻事件，并提供全事件地图、媒体/社区热点、全球头条、政治/经济/军事/外交领域头条、专题和关注事件流。
 
@@ -26,55 +26,55 @@
 
 ### 中东与北非
 
-- [Democratic lawmakers say Israel should release Palestinian US citizen Hatem Mohtaseb](https://www.al-monitor.com/originals/2026/12/democratic-lawmakers-say-israel-should-release-palestinian-us-citizen-hatem) — Al-Monitor｜中文：民主党议员表示，以色列应释放巴勒斯坦裔美国公民Hatem Mohtaseb
-- [‘Keeps hope alive’: A year of seeking accountability for US foreign policy](https://www.aljazeera.com/news/2026/12/30/keeps-hope-alive-a-year-of-seeking-accountability-for-us-foreign-policy?traffic_source=rss) — Al Jazeera｜中文：“让希望之火不灭”：追究美国外交政策责任的一年
-- [زعيم كوريا الشمالية يتعهد بتوسيع ترسانة بلاده النووية](https://rtarabic.com/world/1869259-%D8%B2%D8%B9%D9%8A%D9%85-%D9%83%D9%88%D8%B1%D9%8A%D8%A7-%D8%A7%D9%84%D8%B4%D9%85%D8%A7%D9%84%D9%8A%D8%A9-%D9%8A%D8%AA%D8%B9%D9%87%D8%AF-%D8%A8%D8%AA%D9%88%D8%B3%D9%8A%D8%B9-%D8%AA%D8%B1%D8%B3%D8%A7%D9%86%D8%A9-%D8%A8%D9%84%D8%A7%D8%AF%D9%87-%D8%A7%D9%84%D9%86%D9%88%D9%88%D9%8A%D8%A9/) — RT Arabic｜中文：朝鲜领导人誓言扩大该国的核武库
+- [Trump to Panama’s president on canal handover: ‘You wouldn’t have made that deal with me’](https://www.jpost.com/international/article-919762) — The Jerusalem Post｜中文：特朗普就运河移交问题向巴拿马总统表示：“你不会与我达成这项协议”
+- [Iraq's Kataib Hezbollah reaffirms commitment to weapons agreement with government amid tensions](https://www.al-monitor.com/originals/2026/12/iraqs-kataib-hezbollah-reaffirms-commitment-weapons-agreement-government-amid) — Al-Monitor｜中文：伊拉克卡塔布真主党在紧张局势中重申对与政府达成武器协议的承诺
+- [‘Keeps hope alive’: A year of seeking accountability for US foreign policy](https://www.aljazeera.com/news/2026/12/30/keeps-hope-alive-a-year-of-seeking-accountability-for-us-foreign-policy?traffic_source=rss) — Al Jazeera｜中文：“保持希望”：寻求美国外交政策问责的一年
 
 ### 撒哈拉以南非洲
 
-- [Gas cylinder explosion kills four in Niger auto workshop](https://punchng.com/gas-cylinder-explosion-kills-four-in-niger-auto-workshop/?utm_source=rss.punchng.com&utm_medium=web) — Punch (Nigeria)｜中文：尼日尔汽车修理厂发生煤气罐爆炸，造成4人死亡
-- [Central Africa: Eastern DRC - Why International Accountability Must Go Beyond Blaming Rwanda](https://allafrica.com/stories/202612290503.html) — AllAfrica｜中文：中非：刚果民主共和国东部——为什么国际问责必须超越对卢旺达的指责
-- [RDC: où sont passés les présumés détenus du Palais de marbre?](https://www.rfi.fr/fr/afrique/20261229-rdc-o%C3%B9-sont-pass%C3%A9s-les-pr%C3%A9sum%C3%A9s-d%C3%A9tenus-du-palais-de-marbre) — RFI Afrique｜中文：刚果民主共和国：大理石宫的疑似被拘留者去了哪里？
+- [Gas cylinder explosion kills four in Niger auto workshop](https://punchng.com/gas-cylinder-explosion-kills-four-in-niger-auto-workshop/?utm_source=rss.punchng.com&utm_medium=web) — Punch (Nigeria)｜中文：尼日尔汽车车间气瓶爆炸造成四人死亡
+- [Central Africa: Eastern DRC - Why International Accountability Must Go Beyond Blaming Rwanda](https://allafrica.com/stories/202612290503.html) — AllAfrica｜中文：中部非洲：刚果民主共和国东部 - 为什么国际责任不能仅限于指责卢旺达
+- [RDC: où sont passés les présumés détenus du Palais de marbre?](https://www.rfi.fr/fr/afrique/20261229-rdc-o%C3%B9-sont-pass%C3%A9s-les-pr%C3%A9sum%C3%A9s-d%C3%A9tenus-du-palais-de-marbre) — RFI Afrique｜中文：刚果民主共和国：大理石宫的涉嫌被拘留者去了哪里？
 
 ### 拉丁美洲
 
-- [Voluntad de vivir en paz: Nicaragua condena el ataque contra Cuba y defiende la soberanía regional](https://actualidad-rt.com/actualidad/645358-voluntad-vivir-paz-nicaragua-condena?utm_source=rss&utm_medium=rss&utm_campaign=all) — RT en Español｜中文：渴望和平生活：尼加拉瓜谴责对古巴的袭击，捍卫地区主权
-- [Brasília terá dois pontos facultativos por causa da posse presidencial](https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/brasilia-tera-dois-pontos-facultativos-por-causa-da-posse-presidencial) — Agência Brasil｜中文：因总统就职典礼，巴西利亚将有两天放假
-- [Por qué los expertos concluyen que el ataque de EE.UU. a Cuba es ilegal bajo el derecho internacional](https://www.bbc.com/mundo/articles/cmkgg1y2vxgeo?at_medium=RSS&at_campaign=rss) — BBC Mundo｜中文：为何专家认为美国对古巴的袭击根据国际法属于非法行为
+- [Trump afirma que Irán podría haber entregado equipo militar a Cuba](https://actualidad-rt.com/actualidad/645359-trump-iran-supuesto-arsenal-cubano?utm_source=rss&utm_medium=rss&utm_campaign=all) — RT en Español｜中文：特朗普声称伊朗本可以向古巴运送军事装备
+- [Brasília terá dois pontos facultativos por causa da posse presidencial](https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/brasilia-tera-dois-pontos-facultativos-por-causa-da-posse-presidencial) — Agência Brasil｜中文：由于总统就职典礼，巴西利亚将有两个可选点
+- [Por qué los expertos concluyen que el ataque de EE.UU. a Cuba es ilegal bajo el derecho internacional](https://www.bbc.com/mundo/articles/cmkgg1y2vxgeo?at_medium=RSS&at_campaign=rss) — BBC Mundo｜中文：为什么专家得出结论认为美国对古巴的袭击根据国际法是非法的
 
 ### 南亚
 
-- [Trump says he wants ‘a free Cuba’; not clear if the country has a leader who agrees with him](https://www.thehindu.com/news/international/trump-says-he-wants-a-free-cuba-not-clear-if-the-country-has-a-leader-who-agrees-with-him/article71871104.ece) — The Hindu｜中文：特朗普表示他希望看到“一个自由的古巴”；目前尚不清楚该国是否有领导人赞同他的观点。
-- [Government eyes foreign asset disclosures of Rs 25k crore](https://timesofindia.indiatimes.com/business/india-business/government-eyes-foreign-asset-disclosures-of-rs-25000-crore/articleshow/137155235.cms) — Times of India｜中文：政府关注2.5万亿卢比的海外资产披露
-- [Teenage boy burnt in suspected honour-related attack - Dawn](https://news.google.com/rss/articles/CBMijwFBVV95cUxOSWd5VGJwSlZCOEZRcFRQU0pUdTNUX0R5OU1PVlZZenZHRzM4UDJTQnE5T1I2TWJpdlNzUlBxb1BfRVQ1NU1VS3c4Wmg3Y1NFN2s4dWtFOTNtYzBqVmg4cU91eHhsVVVvUUxOalVuMmpWckQwNFJ0MENRWUNpT2Mtc0t5ck5DNHBMNnV6RlRKMA?oc=5) — Dawn（Google News 聚合）｜中文：疑似因名誉相关袭击，一名少年被烧伤 - Dawn
+- [Delhi government on ‘cloud mine’ over Monday’s rain, experts disagree](https://timesofindia.indiatimes.com/city/delhi/delhi-govt-on-cloud-mine-over-mondays-rain-experts-disagree/articleshow/137155538.cms) — Times of India｜中文：德里政府对周一的降雨表示“云雷”，但专家们意见不一
+- [Trump says he wants ‘a free Cuba’; not clear if the country has a leader who agrees with him](https://www.thehindu.com/news/international/trump-says-he-wants-a-free-cuba-not-clear-if-the-country-has-a-leader-who-agrees-with-him/article71871104.ece) — The Hindu｜中文：特朗普表示他想要“一个自由的古巴”；不清楚该国是否有同意他观点的领导人
+- [Teenage boy burnt in suspected honour-related attack - Dawn](https://news.google.com/rss/articles/CBMijwFBVV95cUxOSWd5VGJwSlZCOEZRcFRQU0pUdTNUX0R5OU1PVlZZenZHRzM4UDJTQnE5T1I2TWJpdlNzUlBxb1BfRVQ1NU1VS3c4Wmg3Y1NFN2s4dWtFOTNtYzBqVmg4cU91eHhsVVVvUUxOalVuMmpWckQwNFJ0MENRWUNpT2Mtc0t5ck5DNHBMNnV6RlRKMA?oc=5) — Dawn（Google News 聚合）｜中文：十几岁的男孩在涉嫌与荣誉有关的袭击中被烧伤 - 黎明
 
 ### 东南亚
 
-- [Russian tour agency says Vietnam poses challenge to Thailand](https://www.bangkokpost.com/business/general/3379873/russian-tour-agency-says-vietnam-poses-challenge-to-thailand) — Bangkok Post｜中文：俄罗斯旅行社表示，越南对泰国构成挑战
-- [Yemen's Houthis say they attacked energy facilities across Saudi Arabia - The Straits Times](https://news.google.com/rss/articles/CBMiuAFBVV95cUxNN0dSNHBQcEY4YkY2OUlhRUJPUHpsZDdCMDhOVk5TM0o3VERidzJpSFR6T2VrUDhFQzc2MEVYV2JiMGhZQ3R4WnI0eW5lTTVBWGhRSzF4eXFmRkJaMFJIbm1LbDZ0cEdJZjY0ME9nbnppdldfU0UxbG5LQW5WNUVtZU51RmtQRXB5M3daR05EdFB1czZTT0FSM2dKSDZaQ0lTVUZuT0VFM0ItLWNIbno2WjVQR0FrTExn?oc=5) — The Straits Times（Google News 聚合）｜中文：也门胡塞武装称其袭击了沙特阿拉伯各地的能源设施 - 《海峡时报》
-- [South Korean parliament approves expanded naval mission near Hormuz, draws Iranian ire](https://www.channelnewsasia.com/east-asia/south-korea-approve-expanded-naval-mission-hormuz-6742151) — CNA (Channel NewsAsia)｜中文：韩国议会批准扩大霍尔木兹海峡附近的海军任务，引发伊朗不满
+- [Russian tour agency says Vietnam poses challenge to Thailand](https://www.bangkokpost.com/business/general/3379873/russian-tour-agency-says-vietnam-poses-challenge-to-thailand) — Bangkok Post｜中文：俄罗斯旅行社称越南对泰国构成挑战
+- [Yemen's Houthis say they attacked energy facilities across Saudi Arabia - The Straits Times](https://news.google.com/rss/articles/CBMiuAFBVV95cUxNN0dSNHBQcEY4YkY2OUlhRUJPUHpsZDdCMDhOVk5TM0o3VERidzJpSFR6T2VrUDhFQzc2MEVYV2JiMGhZQ3R4WnI0eW5lTTVBWGhRSzF4eXFmRkJaMFJIbm1LbDZ0cEdJZjY0ME9nbnppdldfU0UxbG5LQW5WNUVtZU51RmtQRXB5M3daR05EdFB1czZTT0FSM2dKSDZaQ0lTVUZuT0VFM0ItLWNIbno2WjVQR0FrTExn?oc=5) — The Straits Times（Google News 聚合）｜中文：也门胡塞武装称他们袭击了沙特阿拉伯各地的能源设施 - 海峡时报
+- [South Korean parliament approves expanded naval mission near Hormuz, draws Iranian ire](https://www.channelnewsasia.com/east-asia/south-korea-approve-expanded-naval-mission-hormuz-6742151) — CNA (Channel NewsAsia)｜中文：韩国议会批准扩大霍尔木兹附近的海军任务，引起伊朗愤怒
 
 ### 俄罗斯与中亚
 
-- [Trump assembles ‘Americas Shield’ after Cuba strikes (VIDEO)](https://rt-english.com/news/650808-trump-cuba-communism-our-hemisphere/?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT (English)｜中文：特朗普在古巴袭击后召集“美洲盾牌”（视频）
-- [При отражении атаки на Севастополь предварительно сбили пять беспилотников](https://russiatoday.ru/ussr/news/1730638-sevastopol-ataka-bespilotnikov-pvo?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском｜中文：在挫败对塞瓦斯托波尔的袭击时，初步击落了五架无人机。
-- [В Севастополе отражают атаку БПЛА ВСУ](https://tass.ru/proisshestviya/28465885) — ТАСС (TASS)｜中文：塞瓦斯托波尔击退了乌克兰武装部队无人机的袭击。
+- [Президент Мулино напомнил Трампу, кому принадлежит Панамский канал](https://tass.ru/mezhdunarodnaya-panorama/28465905) — ТАСС (TASS)｜中文：穆利诺总统提醒特朗普谁拥有巴拿马运河
+- [Trump assembles ‘Americas Shield’ after Cuba strikes (VIDEO)](https://rt-english.com/news/650808-trump-cuba-communism-our-hemisphere/?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT (English)｜中文：特朗普在古巴袭击后组建“美洲之盾”（视频）
+- [При отражении атаки на Севастополь предварительно сбили пять беспилотников](https://russiatoday.ru/ussr/news/1730638-sevastopol-ataka-bespilotnikov-pvo?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском｜中文：在击退对塞瓦斯托波尔的攻击时，此前有五架无人机被击落
 
 ### 东亚
 
-- [Furore over ‘daily life monitors’ plan for foreigners in Japan’s Miyazaki](https://www.scmp.com/news/asia/east-asia/article/3379739/furore-over-daily-life-monitors-plan-foreigners-japans-miyazaki) — South China Morning Post｜中文：日本宫崎县针对外国人的“日常生活监视器”计划引发轩然大波
-- [北朝鮮の金総書記、キューバ攻撃を非難 トランプ氏には「良い感情」](http://www.asahi.com/articles/ASVDZ004ZVDZUHBI008M.html?ref=rss) — 朝日新聞｜中文：朝鲜金正恩总书记谴责对古巴的袭击，对特朗普表示“好感”
-- [(EDITORIAL from Korea Times on Dec. 30)](https://en.yna.co.kr/view/AEN20261230000800320) — Yonhap News｜中文：（12月30日《韩国时报》社论）
+- [美 “中, 서해 핵잠수함 활동 확대 추진… 美본토 겨냥 선택지 늘어”](https://www.chosun.com/international/us/2026/12/30/LM5DV2YPNBHMZDTCDHQFMMVZPQ/) — Chosun Ilbo｜中文：美国“中国寻求扩大在西海的核潜艇活动……增加针对美国大陆的选择”
+- [Furore over ‘daily life monitors’ plan for foreigners in Japan’s Miyazaki](https://www.scmp.com/news/asia/east-asia/article/3379739/furore-over-daily-life-monitors-plan-foreigners-japans-miyazaki) — South China Morning Post｜中文：日本宫崎市针对外国人的“日常生活监控”计划引起轩然大波
+- [北朝鮮の金総書記、キューバ攻撃を非難 トランプ氏には「良い感情」](http://www.asahi.com/articles/ASVDZ004ZVDZUHBI008M.html?ref=rss) — 朝日新聞｜中文：朝鲜金正日谴责古巴袭击，称特朗普“感情很好”
 
 ### 欧洲
 
-- [US defends attack on Cuba after fierce criticism from China and Russia at emergency UN meeting](https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss) — BBC World｜中文：在联合国紧急会议上遭到中国和俄罗斯的严厉批评后，美国为对古巴的袭击进行辩护
-- [Russian missile attack hits Kyiv hours before New Year ceasefire](https://www.france24.com/en/europe/20261230-russian-missile-attack-hits-kyiv-hours-before-new-year-ceasefire) — France 24 (EN)｜中文：俄罗斯导弹袭击在新年停火前数小时袭击基辅
-- [EN DIRECT - Frappes américaines à Cuba : Trump juge «extrêmement bonnes» les discussions menées par Rubio avec La Havane](https://www.lefigaro.fr/international/en-direct-frappes-americaines-a-cuba-l-ile-communiste-sous-la-menace-de-nouvelles-attaques-20261229) — Le Figaro｜中文：直播 - 美国对古巴发动袭击：特朗普认为鲁比奥与哈瓦那进行的讨论“非常好”
+- [Congo-Brazzaville : deux figures de l'opposition, Mokoko et Okombi Salissa, libérées](https://www.france24.com/fr/afrique/20261230-congo-brazzaville-deux-figures-opposition-jean-marie-michel-mokoko-okombi-andre-okombi-salissa-liberees-sassou-guesso-prison) — France 24 (FR)｜中文：刚果-布拉柴维尔：两名反对派人物莫科科和奥孔比·萨利萨获释
+- [US defends attack on Cuba after fierce criticism from China and Russia at emergency UN meeting](https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss) — BBC World｜中文：在联合国紧急会议上遭到中国和俄罗斯的猛烈批评后，美国为对古巴的袭击进行辩护
+- [Russian missile attack hits Kyiv hours before New Year ceasefire](https://www.france24.com/en/europe/20261230-russian-missile-attack-hits-kyiv-hours-before-new-year-ceasefire) — France 24 (EN)｜中文：新年停火前几小时，俄罗斯导弹袭击基辅
 
 ### 北美
 
-- [Live Updates: U.S. and Cuba Spar at U.N. Meeting](https://www.nytimes.com/live/2026/12/29/world/cuba-us-strikes-trump) — New York Times World｜中文：实时更新：美国和古巴在联合国会议上针锋相对
+- [Live Updates: U.S. and Cuba Spar at U.N. Meeting](https://www.nytimes.com/live/2026/12/29/world/cuba-us-strikes-trump) — New York Times World｜中文：实时更新：美国和古巴在联合国会议上发生争执
 - [US strike on Cuba shipyard crushed Iran-style drone blockade in Florida Strait, expert says](https://www.foxnews.com/world/us-strike-cuba-shipyard-crushed-iran-style-drone-blockade-florida-strait-expert-says) — Fox News World
 - [Oil Steadies With Mideast Ship Attacks and Stockpiles in Focus - Bloomberg](https://news.google.com/rss/articles/CBMingFBVV95cUxNMENIbXRqMlpVMTZOSTFHbnMwX2JzNk9VY3IyRmRtRzNBYjRJdEhwTXRTTDFpcUtWZHdtRUZMNE01Z2V5T1RscFd2ei1HdEVKOVJFX0t5aklURUVXM3pPcG5FV1FpSWNlV1NqeGxCbXBSSURXWTE0UmlzeDJ0QnlOV2tETGFYdDR0Z1A3S1g4ci1JNl9oOUppVDJqZmxuQQ?oc=5) — Bloomberg（Google News 聚合）
 
@@ -86,7 +86,7 @@
 - [US launches ‘precision strike’ against Cuba, Trump says - The Guardian](https://news.google.com/rss/articles/CBMihAFBVV95cUxNZ3pObTVMUzJuYlZ6c0dZaVZPZ2FwTzhxQzYwdWRrOVAwcVZGeU9YTWdyR1o2YzRXVm9QUnlNbUpaTmVJQ3Z3X1FiVzJ2cEF6dUJXU1p2Z0txMWhTYjlxNUppazFGdUkyRmFNT3g0Y1VwdGphX3pkTUxlb3BhQk9LUUNnX2I?oc=5) — The Guardian（Google News 聚合）
 - [US launches strike on Cuba: What we know](https://www.aljazeera.com/news/2026/12/28/us-launches-strike-on-cuba-what-we-know?traffic_source=rss) — Al Jazeera
 - ['Chance to free Cuba': Trump announces US 'precision' strike on the Port of Havana](https://www.france24.com/en/americas/20261228-chance-to-free-cuba-trump-announces-us-precision-strike-on-the-port-of-havana) — France 24 (EN)
-- [Cuba calls for emergency meeting of UN Security Council after US strikes - Reuters](https://news.google.com/rss/articles/CBMitwFBVV95cUxNb2hrd1dRSmM3bFBpaXJYLU9QR1BjTUZtUXhVOUs4bjRhNDh5eTBPVkhocU1oTGpSTUpnZzV6X1liSVVUZ3ZhREhYMGdqZzZtYW5YbTJ1Q1N3emFJeVUxQnhEamthUkxyLVFEVHpKUFJoLU1Qd2RFYWFYVmlMZldnWWFrbEdScXplUlI3OGFLNWtVc2w1dEg4clA0Z2pYdXFQU0pHM1lrdmp5WURJRldrQW1fYk1vQ2s?oc=5) — Reuters（Google News 聚合）｜中文：美国空袭后，古巴呼吁召开联合国安理会紧急会议 - 路透社
+- [Cuba calls for emergency meeting of UN Security Council after US strikes - Reuters](https://news.google.com/rss/articles/CBMitwFBVV95cUxNb2hrd1dRSmM3bFBpaXJYLU9QR1BjTUZtUXhVOUs4bjRhNDh5eTBPVkhocU1oTGpSTUpnZzV6X1liSVVUZ3ZhREhYMGdqZzZtYW5YbTJ1Q1N3emFJeVUxQnhEamthUkxyLVFEVHpKUFJoLU1Qd2RFYWFYVmlMZldnWWFrbEdScXplUlI3OGFLNWtVc2w1dEg4clA0Z2pYdXFQU0pHM1lrdmp5WURJRldrQW1fYk1vQ2s?oc=5) — Reuters（Google News 聚合）｜中文：美国空袭后古巴呼吁召开联合国安理会紧急会议 - 路透中文网
 - [U.S. attack on Cuba updates on December 29, 2026: Top U.S., Cuban diplomats spar over airstrikes at emergency UN Security Council meeting](https://www.thehindu.com/news/international/us-attacks-cuba-strikes-protest-donald-trump-news-december-29-2026-live-updates/article71867271.ece) — The Hindu
 - [Death toll from Saudi strike on Yemen's Red Sea port city rises to 37, says health ministry](https://www.middleeasteye.net/live-blog/live-blog-update/death-toll) — Middle East Eye
 - [Musk, Zuckerberg, Altman and others to face US Congress AI hearing](https://www.scmp.com/news/us/economy-trade-business/article/3379733/musk-zuckerberg-altman-and-others-face-us-congress-ai-hearing) — South China Morning Post
@@ -126,13 +126,13 @@
 
 ## 专题
 
-- [美国袭击古巴](https://zuoleijiang.github.io/news/a/topics/custom-774f0bfd6b.html) — 62 篇报道，24 个来源
-- [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 559 篇报道，63 个来源
-- [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 479 篇报道，41 个来源
-- [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 126 篇报道，27 个来源
-- [美国对古巴发动袭击，并警告不要报复 - AFP.com](https://zuoleijiang.github.io/news/a/topics/auto-7b771d8074eab922.html) — 23 篇报道，17 个来源
-- [美国空袭后，古巴呼吁召开联合国安理会紧急会议 - 路透社](https://zuoleijiang.github.io/news/a/topics/auto-d3373e461e72439e.html) — 14 篇报道，12 个来源
-- [加州锡克教寺庙发生枪击事件，造成一人死亡，五人受伤——路透社](https://zuoleijiang.github.io/news/a/topics/auto-a5e5a9c6df5f955b.html) — 11 篇报道，9 个来源
-- [世界对美国对古巴的军事打击做出反应 - 路透社](https://zuoleijiang.github.io/news/a/topics/auto-1a18e8d6690c7928.html) — 7 篇报道，5 个来源
-- [联合国秘书长古特雷斯谴责美国对古巴的袭击，呼吁缓和局势——路透社](https://zuoleijiang.github.io/news/a/topics/auto-804f61a85219d5d8.html) — 4 篇报道，4 个来源
-- [数千人在欧洲集会，抗议美国对古巴的袭击 - AFP.com](https://zuoleijiang.github.io/news/a/topics/auto-a9753484c33bddf8.html) — 3 篇报道，4 个来源
+- [美国袭击古巴](https://zuoleijiang.github.io/news/a/topics/custom-774f0bfd6b.html) — 63 篇报道，24 个来源
+- [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 569 篇报道，63 个来源
+- [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 482 篇报道，41 个来源
+- [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 128 篇报道，27 个来源
+- [美国袭击古巴，警告不要报复 - 法新社](https://zuoleijiang.github.io/news/a/topics/auto-7b771d8074eab922.html) — 23 篇报道，17 个来源
+- [美国空袭后古巴呼吁召开联合国安理会紧急会议 - 路透中文网](https://zuoleijiang.github.io/news/a/topics/auto-d3373e461e72439e.html) — 14 篇报道，12 个来源
+- [加州锡克教寺庙发生枪击事件，造成一死五伤 - 路透中文网](https://zuoleijiang.github.io/news/a/topics/auto-a5e5a9c6df5f955b.html) — 11 篇报道，9 个来源
+- [世界对美国对古巴的军事打击做出反应 - 路透中文网](https://zuoleijiang.github.io/news/a/topics/auto-1a18e8d6690c7928.html) — 7 篇报道，5 个来源
+- [联合国秘书长古特雷斯谴责美国对古巴的袭击，呼吁缓和局势 - 路透中文网](https://zuoleijiang.github.io/news/a/topics/auto-804f61a85219d5d8.html) — 4 篇报道，4 个来源
+- [欧洲数千人集会反对美国袭击古巴 - 法新社](https://zuoleijiang.github.io/news/a/topics/auto-a9753484c33bddf8.html) — 3 篇报道，4 个来源
