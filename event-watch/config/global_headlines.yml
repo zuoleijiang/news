@@ -39,6 +39,9 @@ allowed_sources:
   - meduza_ru
   - rt_ru
   - rt_en
+  - astanatimes
+  - gazetauz
+  - kursiv_kz
   - nhk_ja
   - asahi_ja
   - yonhap_en
