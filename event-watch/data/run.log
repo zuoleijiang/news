@@ -1071,3 +1071,14 @@
 [2026-12-30 03:21:34] classify: {'total': 6061, 'cached': 0, 'classified': 0, 'rule_kept': 6061, 'todo': 6061}
 [2026-12-30 03:23:01] done: {'articles': 53835, 'events': 6061, 'sources': 121, 'community': 200}
 [2026-12-30 03:23:01] event-watch Feishu push disabled: project A is independent
+[2026-12-30 03:28:32] feed fail rt_ru: GET failed https://russian.rt.com/rss/: HTTP 403
+[2026-12-30 03:28:33] feed fail rt_ar: GET failed https://arabic.rt.com/rss/: HTTP 403
+[2026-12-30 03:28:33] feed fail indianexpress: GET failed https://indianexpress.com/section/india/feed/: HTTP 403
+[2026-12-30 03:28:34] media fetched: 2965 from 121 sources
+[2026-12-30 03:28:37] community fetched: 191 from 6 sources
+[2026-12-30 03:28:37] cluster input: 7252 articles
+[2026-12-30 03:28:37] noise dropped: 68, kept: 7101
+[2026-12-30 03:32:30] events built: 6100
+[2026-12-30 03:32:32] classify: {'total': 6100, 'cached': 0, 'classified': 0, 'rule_kept': 6100, 'todo': 6100}
+[2026-12-30 03:33:56] done: {'articles': 53895, 'events': 6100, 'sources': 121, 'community': 200}
+[2026-12-30 03:33:57] event-watch Feishu push disabled: project A is independent
