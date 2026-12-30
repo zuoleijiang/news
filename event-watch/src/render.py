@@ -424,6 +424,26 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .domain-grid>.domain-card:nth-child(even){background:#fff7ed;border-color:#fed7aa}
 .topic-grid.manual-topic-grid .ev{background:#f0fdfa;border-color:#99f6e4}
 .topic-grid.auto-topic-grid .ev{background:#fff7ed;border-color:#fed7aa}
+.global-map .map-layout{grid-template-columns:minmax(0,1fr) 350px;align-items:stretch}
+.global-map .map-layout>div:first-child{display:flex;align-items:center}
+.global-map .map-side{max-height:560px;padding:0;overflow:hidden;border:1px solid #99f6e4;border-radius:14px;display:flex;flex-direction:column;gap:0;background:#fff}
+.map-side-head{padding:12px 14px 10px;background:#0f766e;color:#fff}
+.map-side-head .side-title{font-size:16px;color:#fff;font-weight:700;margin:0;display:flex;align-items:center;gap:6px}
+.map-side-head .side-hint{color:#ccfbf1;font-weight:500;font-size:11px;background:rgba(255,255,255,.14);padding:1px 6px;border-radius:999px;margin-left:0}
+.map-side-head .side-desc{font-size:11.5px;line-height:1.5;color:#d1fae5;margin-top:4px}
+.global-map .map-side .region-btns{max-height:126px;overflow:auto;display:flex;flex-wrap:wrap;gap:5px;padding:8px 10px;margin:0;background:#f0fdfa;border-bottom:1px solid #ccfbf1}
+.global-map .map-side .map-panel{max-height:390px;overflow:auto;padding:6px 12px 8px;border-bottom:0;min-height:120px}
+.map-panel-title{font-size:14px;font-weight:700;color:#0f172a;margin:2px 0 1px}
+.map-panel-sub{font-size:11px;color:#64748b;margin-bottom:2px}
+.region-event-row{padding:8px 0;border-bottom:1px dashed #e2e8f0}
+.region-event-row:last-child{border-bottom:0}
+.region-event-title{display:flex;align-items:flex-start;gap:7px}
+.region-event-rank{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;margin-top:1px;border-radius:50%;background:#ccfbf1;color:#0f766e;font-size:11px;font-weight:700}
+.global-map .map-side .region-event-row .ev-link{display:inline;padding:0;margin:0;font-size:13px;line-height:1.45;font-weight:600;color:#1e293b}
+.region-event-row .ev-link:hover{color:#0f766e}
+.region-event-meta{font-size:11px;color:#94a3b8;margin-top:2px;padding-left:26px}
+.region-event-row .compact-gtr{margin-top:2px;padding-left:26px}
+@media (max-width:900px){.global-map .map-layout{grid-template-columns:1fr}.global-map .map-side{max-height:none}.global-map .map-side .map-panel{max-height:420px}}
 """
 
 
@@ -1481,9 +1501,10 @@ def _hot_map_svg(events: list[dict], base: str = "world.svg", events_prefix: str
         '<span>圆点越大表示事件越多；点击圆点或右侧地区按钮，圆点和列表会联动高亮（不刷新页面）</span></div>'
         '<div class="map-layout"><div>' + "".join(parts) + '</div>'
         '<aside class="map-side">'
-        '<div class="side-title">区域事件列表 <span class="side-hint">点击地区切换</span></div>'
-        '<div id="map-event-panel" class="map-panel"><div class="stats">点击地图圆点或区域按钮查看事件列表。</div></div>'
+        '<div class="map-side-head"><div class="side-title">区域事件列表 <span class="side-hint">核心视图</span></div>'
+        '<div class="side-desc">选择地区或点击地图圆点，查看该地区热点事件；点击标题进入事件页追踪。</div></div>'
         f'<div class="region-btns">{buttons}</div>'
+        '<div id="map-event-panel" class="map-panel"><div class="stats">点击地图圆点或区域按钮查看事件列表。</div></div>'
         '</aside></div>'
         f'<script type="application/json" id="map-events-data" data-events-prefix="{esc(events_prefix)}">{payload}</script>'
         '<script>(function(){var meta=document.getElementById("map-events-data");var data={};'
@@ -1493,20 +1514,20 @@ def _hot_map_svg(events: list[dict], base: str = "world.svg", events_prefix: str
         'if(/\\/(topics|follows|archive)\\/[^/]+$/.test(path))prefix="../events/";'
         'var panel=document.getElementById("map-event-panel");'
         'function show(code){var item=data[code];if(!panel||!item)return;'
-        'panel.innerHTML="";var h=document.createElement("div");h.className="side-title";'
+        'panel.innerHTML="";var h=document.createElement("div");h.className="map-panel-title";'
         'h.textContent=item.name+" · "+item.total+" 个事件";panel.appendChild(h);'
-        'if(item.total>item.events.length){var s=document.createElement("div");s.className="stats";'
-        's.textContent="显示热度前 "+item.events.length+" 条";panel.appendChild(s);}'
+        'var sub=document.createElement("div");sub.className="map-panel-sub";sub.textContent=item.total>item.events.length?("按热度显示前 "+item.events.length+" 条"):"按事件热度排序";panel.appendChild(sub);'
         'if(!item.events.length){var e=document.createElement("div");e.className="stats";e.textContent="暂无事件";panel.appendChild(e);}'
-        'item.events.forEach(function(ev){var a=document.createElement("a");a.className="ev-link";'
-        'a.href=prefix+ev.id+".html";a.textContent=ev.title;panel.appendChild(a);'
+        'item.events.forEach(function(ev,idx){var wrap=document.createElement("div");wrap.className="region-event-row";'
+        'var tl=document.createElement("div");tl.className="region-event-title";var num=document.createElement("span");num.className="region-event-rank";num.textContent=(idx+1);tl.appendChild(num);'
+        'var a=document.createElement("a");a.className="ev-link";a.href=prefix+ev.id+".html";a.textContent=ev.title;tl.appendChild(a);wrap.appendChild(tl);'
         'if(!/[\u4e00-\u9fff]/.test(ev.title||"")){'
         'var z=window.EWTr&&window.EWTr.cached(ev.title);'
-        'var row=document.createElement("div");row.className="gtr-row";'
-        'var box=document.createElement("div");box.className="gtr";box.setAttribute("data-source-title",ev.title);box.textContent=z?("中文："+z):"中文翻译暂缺，请点击点击翻译";'
-        'var tb=document.createElement("button");tb.type="button";tb.className="tr-btn gtr-btn";tb.setAttribute("data-global-translate","");tb.textContent="点击翻译";'
-        'row.appendChild(box);row.appendChild(tb);panel.appendChild(row);}'
-        'var m=document.createElement("div");m.className="stats";m.textContent=ev.n_sources+" 个出版方 · 热度 "+ev.heat;panel.appendChild(m);});'
+        'var row=document.createElement("div");row.className="gtr-row compact-gtr";'
+        'var box=document.createElement("div");box.className="gtr";box.setAttribute("data-source-title",ev.title);box.textContent=z?("中文："+z):"";'
+        'var tb=document.createElement("button");tb.type="button";tb.className="tr-btn gtr-btn";tb.setAttribute("data-global-translate","");tb.title="点击翻译";tb.textContent="翻译";'
+        'row.appendChild(box);row.appendChild(tb);wrap.appendChild(row);}'
+        'var m=document.createElement("div");m.className="region-event-meta";m.textContent="出版方 "+ev.n_sources+" · 热度 "+ev.heat;wrap.appendChild(m);panel.appendChild(wrap);});'
         'document.querySelectorAll(".region-btn").forEach(function(b){var on=b.getAttribute("data-country")===code;b.classList.toggle("active",on);b.setAttribute("aria-pressed",on?"true":"false");});'
         'document.querySelectorAll(".hot-country").forEach(function(g){var on=g.getAttribute("data-country")===code;g.classList.toggle("selected",on);g.setAttribute("aria-pressed",on?"true":"false");});}'
         'document.querySelectorAll(".hot-country").forEach(function(g){g.addEventListener("click",function(){show(g.getAttribute("data-country"));});'
