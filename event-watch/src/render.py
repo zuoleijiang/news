@@ -1628,7 +1628,7 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
         hot_events = balanced
         if items or hot_events:
             global_groups.append({
-                "name": rg.get("name") or "其他", "items": items, "visible": 5,
+                "name": rg.get("name") or "其他", "items": items, "visible": 6,
                 "events": hot_events, "visible_events": 4,
                 "n_sources": rg.get("n_sources", 0), "n_langs": rg.get("n_langs", 0),
                 "media_count": len(items), "event_count": len(hot_events),
@@ -1666,7 +1666,7 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
             # 主体：当地媒体头条（纵向编辑式列表）
             right.append('<div class="region-media-block">')
             right.append('<div class="region-subhead media-sub">' + ('官方发布' if g.get("official") else '当地媒体头条') + '</div>')
-            visible_n = min(5, g.get("visible", 5))
+            visible_n = min(6, g.get("visible", 6))
             for it in g["items"][:visible_n]:
                 right.append(_global_item_html(it))
             if len(g["items"]) > visible_n:
