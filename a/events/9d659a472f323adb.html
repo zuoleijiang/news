@@ -279,6 +279,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .gtr-row{display:flex;align-items:flex-start;gap:6px;flex-wrap:wrap;margin-top:3px}
 .gtr-row .gtr{flex:1 1 150px;min-width:0;margin-top:0}
 .gtr-row .gtr-btn{flex:0 0 auto;margin-left:0;font-size:12px;padding:3px 8px;white-space:nowrap}
+.gtr-row.compact-gtr{align-items:center;gap:4px;margin-top:2px}
+.gtr-row.compact-gtr .gtr{flex:1 1 auto;font-size:11px;line-height:1.4}
+.gtr-row.compact-gtr .gtr:empty{display:none}
+.gtr-row.compact-gtr .gtr-btn{font-size:11px;padding:1px 7px;line-height:1.55;border-radius:6px;color:#0f766e;background:#fff;border:1px solid #cbd5e1}
+.gtr-row.compact-gtr:has(.gtr:empty){justify-content:flex-end}
 .topic-source{font-size:12px;line-height:1.5;color:var(--meta);margin-top:2px}
 .topic-source .src-name{font-weight:600}
 .domain-more{margin-top:6px;border-top:1px dashed #e2e8f0;padding-top:4px}
@@ -304,6 +309,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .hot-section .ev{padding:6px 0}
 .hot-section .gtr-row{margin-top:1px}
 .hot-section .ev .m{line-height:1.45}
+.hot-section .region-more-btn{padding:1px 6px;margin:0 2px;font-size:11px;line-height:1.55;border-radius:6px}
 .topic-terms{margin-top:4px;line-height:1.6;overflow-wrap:anywhere}
 .topic-edit{margin-top:4px}
 .topic-edit summary{cursor:pointer;font-size:12px;color:#0f766e;font-weight:600}
