@@ -12,7 +12,7 @@ from .entities import entity_anchors, should_merge_anchors
 
 # 区域/地区：中文名、英文名、坐标（用于发生地标注与地图）
 COUNTRIES = {
-    "CN": (["中国", "我国", "北京", "上海", "广东", "香港"], ["China", "Chinese", "Beijing", "Shanghai", "Hong Kong"], 35.0, 105.0),
+    "CN": (["中国", "我国", "北京", "上海", "广东"], ["China", "Chinese", "Beijing", "Shanghai"], 35.0, 105.0),
     "US": (["美国", "华盛顿", "纽约", "加州"], ["United States", "U.S.", "US ", "America", "American", "Washington", "New York", "California"], 39.0, -98.0),
     "RU": (["俄罗斯", "莫斯科"], ["Russia", "Russian", "Moscow", "Kremlin"], 61.0, 105.0),
     "UA": (["乌克兰", "基辅"], ["Ukraine", "Ukrainian", "Kyiv", "Kiev"], 49.0, 32.0),
@@ -24,7 +24,7 @@ COUNTRIES = {
     "JP": (["日本", "东京"], ["Japan", "Japanese", "Tokyo"], 36.2, 138.3),
     "KR": (["韩国", "首尔"], ["South Korea", "Korean", "Seoul"], 36.5, 127.9),
     "IN": (["印度", "新德里"], ["India", "Indian", "New Delhi", "Mumbai"], 22.0, 79.0),
-    "TW": (["台湾", "台北"], ["Taiwan", "Taipei"], 23.7, 121.0),
+    "TW": (["中国台湾", "台湾", "台北"], ["Taiwan", "Taipei"], 23.7, 121.0),
     "PK": (["巴基斯坦", "伊斯兰堡"], ["Pakistan", "Islamabad"], 30.4, 69.3),
     "AF": (["阿富汗", "喀布尔"], ["Afghanistan", "Kabul"], 33.9, 67.7),
     "SY": (["叙利亚", "大马士革"], ["Syria", "Syrian", "Damascus"], 34.8, 39.0),
@@ -49,7 +49,8 @@ COUNTRIES = {
     "ET": (["埃塞俄比亚"], ["Ethiopia"], 9.1, 40.5),
     "EU": (["欧盟", "布鲁塞尔"], ["European Union", "EU ", "Brussels"], 50.85, 4.35),
     "INT": (["联合国"], ["United Nations", " UN ", "Geneva"], 46.2, 6.1),
-    "HK": (["香港"], ["Hong Kong"], 22.32, 114.17),
+    "HK": (["中国香港", "香港"], ["Hong Kong"], 22.32, 114.17),
+    "MO": (["中国澳门", "澳门"], ["Macau", "Macao"], 22.20, 113.55),
     "ES": (["西班牙", "马德里"], ["Spain", "Spanish", "Madrid"], 40.42, -3.70),
     "LV": (["拉脱维亚", "里加"], ["Latvia", "Riga"], 56.95, 24.11),
     "CG": (["刚果"], ["Congo"], -4.78, 11.86),
@@ -64,7 +65,13 @@ def detect_countries(text: str) -> list[str]:
     t = (text or "")
     hits = []
     for code, (zh, en, _, _) in COUNTRIES.items():
-        if any(k.lower() in t.lower() for k in zh) or any(k.lower() in t.lower() for k in en):
+        if code == "INT":
+            continue  # 联合国/国际组织是行为主体或场域，不作为事件“发生国”
+        probe = t
+        if code == "CN":
+            for region in ("中国香港", "中国澳门", "中国台湾"):
+                probe = probe.replace(region, " ")
+        if any(k.lower() in probe.lower() for k in zh) or any(k.lower() in probe.lower() for k in en):
             hits.append(code)
     return hits
 
@@ -81,6 +88,8 @@ def detect_primary_country(title: str, summary: str = "") -> str | None:
         low = (text or "").lower()
         best = None
         for code, (zh, en, _, _) in COUNTRIES.items():
+            if code == "INT":
+                continue  # 联合国等国际组织不作为主要发生国
             keys = list(zh) + list(en)
             for key in keys:
                 k = str(key).strip().lower()
@@ -92,6 +101,9 @@ def detect_primary_country(title: str, summary: str = "") -> str | None:
                     if pos < 0:
                         break
                     start = pos + max(1, len(k))
+                    # 中国香港/中国澳门/中国台湾整体归属特别行政区/地区标签，不再重复计入中国
+                    if code == "CN" and any(low.startswith(x, pos) for x in ("中国香港", "中国澳门", "中国台湾")):
+                        continue
                     prefix = low[:pos]
                     # avoid substring hits inside an unrelated Latin word
                     if re.match(r"[a-z]", k) and pos > 0 and low[pos - 1].isalnum() and low[pos - 1].isascii():
