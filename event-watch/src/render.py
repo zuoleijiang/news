@@ -188,14 +188,11 @@ body.page-medium{max-width:980px}
 .region-media-block{min-width:0}
 .region-media-block .global-item .gt{font-size:13px;line-height:1.5}
 .region-events-block{margin-top:10px;padding-top:8px;border-top:1px solid #e2e8f0}
-.local-events-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
-.local-events-head .region-subhead{margin:0}
-.local-events-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.local-events-strip .global-item.event-hot{margin:0;padding:8px 9px;border:1px solid #fed7aa;border-left:3px solid #f97316;border-radius:8px;background:#fffaf5}
-.local-events-strip .global-item .gt{font-size:12.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.local-events-strip .global-item .gm{font-size:10.5px}
-.local-events-strip .gtr-row{margin-top:2px}
-@media (max-width:520px){.local-events-strip{grid-template-columns:1fr}}
+.local-events-list{display:block}
+.local-events-list .global-item.event-hot{margin:0;padding:5px 0;border:0;border-bottom:1px dashed #e2e8f0;border-radius:0;background:transparent}
+.local-events-list .global-item.event-hot:last-child{border-bottom:0}
+.local-events-list .global-item.event-hot .gt{font-size:13px;line-height:1.5;display:block;overflow:visible}
+.local-events-list .global-item.event-hot .gm{font-size:10.8px;color:#94a3b8;line-height:1.45}
 .global-group.official{border-left-color:#d97706}
 .global-region{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px}
 .region-badge{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:#0f766e;border-radius:999px;padding:2px 8px;white-space:nowrap}
@@ -1587,7 +1584,7 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
         cn_hot = cn_hot[:4]
         global_groups.append({
             "name": "中国官方发布", "items": off_items, "visible": 5,
-            "events": cn_hot, "visible_events": 4,
+            "events": cn_hot, "visible_events": 6,
             "media_count": len(off_items), "event_count": len(cn_hot),
             "n_sources": len({x.get("source") for x in off_items if x.get("source")}),
             "n_langs": 1, "official": True,
@@ -1635,7 +1632,7 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
         if items or hot_events:
             global_groups.append({
                 "name": rg.get("name") or "其他", "items": items, "visible": 6,
-                "events": hot_events, "visible_events": 4,
+                "events": hot_events, "visible_events": 6,
                 "n_sources": rg.get("n_sources", 0), "n_langs": rg.get("n_langs", 0),
                 "media_count": len(items), "event_count": len(hot_events),
                 "official": False,
@@ -1685,10 +1682,9 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
             # 下方：当地正在发生（独立的紧凑卡片带）
             if evs_g:
                 right.append('<div class="region-events-block">')
-                right.append('<div class="local-events-head"><span class="region-subhead event-sub">当地正在发生</span>'
-                             '<span class="region-meta">按事件发生地筛选</span></div>')
-                right.append('<div class="local-events-strip">')
-                visible_ev = min(4, g.get("visible_events", 4))
+                right.append('<div class="region-subhead event-sub">当地正在发生</div>')
+                right.append('<div class="local-events-list">')
+                visible_ev = min(6, g.get("visible_events", 6))
                 for ev in evs_g[:visible_ev]:
                     right.append(_global_event_item_html(ev))
                 right.append('</div>')
