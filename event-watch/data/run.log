@@ -1114,3 +1114,13 @@
 [2026-12-30 05:20:35] classify: {'total': 6353, 'cached': 0, 'classified': 0, 'rule_kept': 6353, 'todo': 6353}
 [2026-12-30 05:21:26] done: {'articles': 54380, 'events': 6353, 'sources': 121, 'community': 200}
 [2026-12-30 05:21:26] event-watch Feishu push disabled: project A is independent
+[2026-12-30 06:12:35] feed fail allafrica: GET failed https://allafrica.com/tools/headlines/rdf/latest/headlines.rdf: HTTPSConnectionPool(host='allafrica.com', port=443): Max retries exceeded with url: /tools/headlines/rdf/latest/headlines.rdf (Caused by NewConnectionError("HTTPSConnection(host='allafrica.com', port=443): Failed to establish a new connection: [Errno 111] Connection refused"))
+[2026-12-30 06:12:53] feed fail rt_es: GET failed https://actualidad.rt.com/rss: HTTPSConnectionPool(host='actualidad-rt.com', port=443): Max retries exceeded with url: /rss (Caused by ConnectTimeoutError(<HTTPSConnection(host='actualidad-rt.com', port=443) at 0x7fbdb4404ce0>, 'Connection to actualidad-rt.com timed out. (connect timeout=10)'))
+[2026-12-30 06:12:53] media fetched: 3103 from 121 sources
+[2026-12-30 06:12:55] community fetched: 198 from 6 sources
+[2026-12-30 06:12:55] cluster input: 7786 articles
+[2026-12-30 06:12:55] noise dropped: 74, kept: 7617
+[2026-12-30 06:17:49] events built: 6542
+[2026-12-30 06:17:51] classify: {'total': 6542, 'cached': 0, 'classified': 0, 'rule_kept': 6542, 'todo': 6542}
+[2026-12-30 06:18:39] done: {'articles': 54687, 'events': 6542, 'sources': 121, 'community': 200}
+[2026-12-30 06:18:40] event-watch Feishu push disabled: project A is independent
