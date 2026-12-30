@@ -176,8 +176,19 @@ body.page-medium{max-width:980px}
 .topic-grid .ev{border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;background:#fff;border-bottom:1px solid #e2e8f0}
 .topic-grid .ev .t{font-size:15px}
 .topic-grid .ev .m{line-height:1.6}
-.global-regions{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px;margin-top:8px}
+.region-tabs{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 10px}
+.region-tab{border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:999px;padding:4px 9px;font-size:12px;line-height:1.4;cursor:pointer;font-family:inherit}
+.region-tab:hover{background:#f0fdfa;border-color:#5eead4;color:#0f766e}
+.region-tab.active{background:#0f766e;color:#fff;border-color:#0f766e}
+.global-regions{display:block;margin-top:0}
 .global-group{border:1px solid #e2e8f0;border-left:3px solid #14b8a6;border-radius:10px;padding:9px 10px;background:#fbfdff}
+.region-panel[hidden]{display:none}
+.region-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.region-split.single{grid-template-columns:1fr}
+.region-col{min-width:0}
+.region-events-col{border-left:1px solid #e2e8f0;padding-left:10px}
+.region-col .global-item .gt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:700px){.region-split{grid-template-columns:1fr}.region-events-col{border-left:0;border-top:1px solid #e2e8f0;padding-left:0;padding-top:8px}}
 .global-group.official{border-left-color:#d97706}
 .global-region{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px}
 .region-badge{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:#0f766e;border-radius:999px;padding:2px 8px;white-space:nowrap}
@@ -1592,40 +1603,55 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
     right = ['<section class="home-col panel">', '<h2 id="global-headlines">全球头条</h2>',
              '<div class="stats">按区域划分，分开查看「当地媒体头条」和「当地热点事件」；外文标题附中文翻译。</div>']
     if global_groups:
-        right.append('<div class="global-regions">')
+        default_gi = next((i for i, g in enumerate(global_groups) if not g.get("official")), 0)
+        right.append('<div class="region-tabs" role="tablist" aria-label="全球头条区域">')
+        for gi, g in enumerate(global_groups):
+            active = " active" if gi == default_gi else ""
+            right.append(f'<button type="button" class="region-tab{active}" data-region-tab="{gi}" '
+                         f'role="tab" aria-selected="{"true" if gi == default_gi else "false"}">{esc(g["name"])}</button>')
+        right.append('</div><div class="global-regions">')
         for gi, g in enumerate(global_groups):
             cls = "global-group official" if g.get("official") else "global-group"
+            hidden_attr = "" if gi == default_gi else " hidden"
             if g.get("official"):
                 gmeta = f'{len(g["items"])} 条 · {g.get("n_sources", 0)} 个来源'
             else:
                 gmeta = f'媒体 {g.get("media_count", len(g["items"]))} 条 · 当地事件 {g.get("event_count", 0)} 个'
-            right.append(f'<div class="{cls}"><div class="global-region">'
+            right.append(f'<div class="{cls} region-panel" data-region-panel="{gi}" role="tabpanel"{hidden_attr}>')
+            right.append('<div class="global-region">'
                          f'<span class="region-badge">{esc(g["name"])}</span>'
                          f'<span class="region-meta">{esc(gmeta)}</span></div>')
+            evs_g = g.get("events") or []
+            split_cls = "region-split single" if (g.get("official") or not evs_g) else "region-split"
+            right.append(f'<div class="{split_cls}">')
+            # 左列/单列：当地媒体头条
+            right.append('<div class="region-col region-media-col">')
             right.append('<div class="region-subhead media-sub">' + ('官方发布' if g.get("official") else '当地媒体头条') + '</div>')
-            visible_n = g.get("visible", 2)
+            visible_n = min(3, g.get("visible", 3))
             for it in g["items"][:visible_n]:
                 right.append(_global_item_html(it))
             if len(g["items"]) > visible_n:
                 rid = f"region-more-{gi}-media"
                 right.append(f'<button type="button" class="region-more-btn" data-region-more="{rid}" '
-                             f'data-modal-title="{esc(g["name"])} · 媒体头条">查看全部 {len(g["items"])} 条媒体头条</button>')
-                # 弹窗展示完整列表（含主页已直接显示的首条），不再只放剩余条目。
+                             f'data-modal-title="{esc(g["name"])} · 媒体头条">全部 {len(g["items"])} 条头条</button>')
                 right.append(f'<div class="region-more-data" id="{rid}" hidden>'
                              + "".join(_global_item_html(it) for it in g["items"]) + '</div>')
-            evs_g = g.get("events") or []
+            right.append('</div>')
+            # 右列：当地热点事件
             if evs_g:
+                right.append('<div class="region-col region-events-col">')
                 right.append('<div class="region-subhead event-sub">当地热点事件</div>')
-                visible_ev = g.get("visible_events", 3)
+                visible_ev = min(3, g.get("visible_events", 3))
                 for ev in evs_g[:visible_ev]:
                     right.append(_global_event_item_html(ev))
                 if len(evs_g) > visible_ev:
                     rid = f"region-more-{gi}-events"
                     right.append(f'<button type="button" class="region-more-btn event-more" data-region-more="{rid}" '
-                                 f'data-modal-title="{esc(g["name"])} · 当地热点事件">查看全部 {len(evs_g)} 个当地事件</button>')
+                                 f'data-modal-title="{esc(g["name"])} · 当地热点事件">全部 {len(evs_g)} 个事件</button>')
                     right.append(f'<div class="region-more-data" id="{rid}" hidden>'
                                  + "".join(_global_event_item_html(ev) for ev in evs_g) + '</div>')
-            right.append('</div>')
+                right.append('</div>')
+            right.append('</div></div>')
         right.append('</div>')
     else:
         right.append('<div class="empty">暂无全球头条。</div>')
@@ -1667,6 +1693,20 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
   if(closeBtn) closeBtn.addEventListener('click',closeModal);
   modal.addEventListener('click',function(e){ if(e.target===modal) closeModal(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!modal.hidden) closeModal(); });
+})();
+</script>""")
+    parts.append("""<script>
+(function(){
+  var tabs=document.querySelectorAll('[data-region-tab]');
+  var panels=document.querySelectorAll('[data-region-panel]');
+  if(!tabs.length) return;
+  tabs.forEach(function(tab){
+    tab.addEventListener('click',function(){
+      var id=tab.getAttribute('data-region-tab');
+      tabs.forEach(function(t){var on=t===tab;t.classList.toggle('active',on);t.setAttribute('aria-selected',on?'true':'false');});
+      panels.forEach(function(p){p.hidden=p.getAttribute('data-region-panel')!==id;});
+    });
+  });
 })();
 </script>""")
 
