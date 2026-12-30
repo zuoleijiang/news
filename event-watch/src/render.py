@@ -153,6 +153,9 @@ body.page-medium{max-width:980px}
 .global-map .hot-marker{filter:drop-shadow(0 0 5px rgba(249,115,22,.95));animation:hotPulse 2.8s ease-in-out infinite}
 .global-map .hot-country:hover .hot-marker{filter:drop-shadow(0 0 10px #fb923c)}
 .global-map .ev-label{fill:#fff7ed;font-weight:700;paint-order:stroke;stroke:#9a3412;stroke-width:2px}
+.map-event-link .ev-marker{cursor:pointer;transition:transform .18s ease,opacity .18s ease}
+.map-event-link:hover .ev-marker{opacity:1;transform:scale(1.35)}
+.map-event-link:focus .ev-marker{outline:none;stroke:#fff;stroke-width:2px}
 @media (prefers-reduced-motion:reduce){.global-map .hot-marker{animation:none}}
 .home-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:16px;align-items:start;margin:16px 0 4px}
 .home-col{min-width:0}
@@ -430,7 +433,7 @@ _TR_SCRIPT = r"""
     el.insertAdjacentElement('afterend',btn); btn.insertAdjacentElement('afterend',box);
   }
   function process(){
-    var nodes=document.querySelectorAll('a[target="_blank"][rel="noopener"], li > a, #overview h1');
+    var nodes=document.querySelectorAll('a[target="_blank"][rel="noopener"], li > a, #overview h1, .rel-ev a.t');
     nodes.forEach(function(el){
       if(el.closest('.tr-btn,.tr-box,.back,.follow-btn,.follow-fallback,[data-tr-skip],.ai-li,.ai-sources,a.chip,code')) return;
       var text=(el.textContent||'').trim();
@@ -498,7 +501,8 @@ def _country_zh(code: str) -> str:
     return v[0][0] if v else code
 
 
-def _map_svg(occ: list[str], media: list[str], base: str = "../world.svg") -> str:
+def _map_svg(occ: list[str], media: list[str], base: str = "../world.svg",
+             occ_links: dict[str, str] | None = None) -> str:
     W, H = 660, 340
 
     def xy(code):
@@ -518,8 +522,12 @@ def _map_svg(occ: list[str], media: list[str], base: str = "../world.svg") -> st
             p = xy(code)
             if not p:
                 continue
-            tip = label + "：" + _country_zh(code)
-            parts.append(f'<circle class="{cls}" data-layer="{layer}" cx="{p[0]:.1f}" cy="{p[1]:.1f}" r="{rr}" fill="{color}" opacity="0.85"><title>{esc(tip)}</title></circle>')
+            href = (occ_links or {}).get(code) if layer == "ev" else ""
+            tip = label + "：" + _country_zh(code) + ("（点击打开事件）" if href else "")
+            circle = f'<circle class="{cls}" data-layer="{layer}" cx="{p[0]:.1f}" cy="{p[1]:.1f}" r="{rr}" fill="{color}" opacity="0.85"><title>{esc(tip)}</title></circle>'
+            if href:
+                circle = f'<a class="map-event-link" href="{esc(href)}" aria-label="{esc(_country_zh(code) + "事件")}">{circle}</a>'
+            parts.append(circle)
     for code in set(occ):
         p = xy(code)
         if p:
@@ -528,18 +536,19 @@ def _map_svg(occ: list[str], media: list[str], base: str = "../world.svg") -> st
     return "".join(parts)
 
 
-def _local_map_html(occ: list[str], media: list[str], heading: str = "事件发生地与媒体点阵") -> str:
-    """事件/专题/关注页顶部的局部地图：发生地橙点 + 媒体所在区域蓝点。"""
+def _local_map_html(occ: list[str], media: list[str], heading: str = "事件发生地与媒体点阵",
+                    occ_links: dict[str, str] | None = None) -> str:
+    """事件/专题/关注页顶部的局部地图：发生地橙点 + 媒体所在区域蓝点；橙点可链接事件页。"""
     return (
         f'<section class="global-map local-map" id="event-map">'
         f'<div class="map-head"><h2>{esc(heading)}</h2></div>'
         '<div class="stats map-legend">'
         '<span class="legend-item"><i class="legend-dot ev-dot" aria-hidden="true"></i>事件发生地</span>'
         '<span class="legend-item"><i class="legend-dot media-dot" aria-hidden="true"></i>媒体所在区域</span>'
-        '<span class="legend-note">取消连线，避免视觉拥挤（可用复选框显示/隐藏）</span></div>'
+        '<span class="legend-note">取消连线，避免视觉拥挤；点击橙色发生点可打开对应事件</span></div>'
         '<div class="map-tools"><label><input type="checkbox" checked data-layer-toggle="ev"> 显示事件发生地</label>'
         '<label><input type="checkbox" checked data-layer-toggle="media"> 显示媒体所在区域</label></div>'
-        + _map_svg(occ, media) + _map_toggle_script() + '</section>')
+        + _map_svg(occ, media, occ_links=occ_links) + _map_toggle_script() + '</section>')
 
 
 def _github_issue_url(event_id: str, title: str) -> str:
@@ -1109,7 +1118,7 @@ def render_event(ev: dict, members: list[dict], sources: dict, followed_id: int 
             f'<header id="overview"><h1>{esc(ev["title"])}</h1>{_zh_line(ev.get("title_zh"), "zh-title")}'
             f'<div class="sub">{ev["n_articles"]} 篇报道 · {ev["n_sources"]} 个独立来源 · 转载 {ev.get("n_reposts", 0)} 篇 · 热度 {ev["heat"]:.2f} · {esc(dom)}</div>'
             f'<div class="stats">发生地：{country_chips or "未识别"} {tag_html}</div></header>'
-            + _local_map_html(occ, mcodes)
+            + _local_map_html(occ, mcodes, occ_links={c: f'{ev["id"]}.html' for c in occ})
             + f'<h2 id="matrix">媒体报道矩阵</h2>{matrix or "<div class=empty>无</div>"}'
             f'<h2 id="timeline">时间线（北京时间 · 新→旧）</h2><ul class="tl">{"".join(tl)}</ul>'
             + comm_html + net_html +
@@ -2013,10 +2022,10 @@ def render_topic(tp: dict, events: list[dict], sources: dict) -> str:
     ev_rows = []
     for ev in evs[:12]:
         ev_rows.append(
-            f'<a class="ev" href="../events/{esc(ev["id"])}.html">'
-            f'<div><span class="t">{esc(ev.get("title"), 150)}</span></div>'
+            f'<div class="ev rel-ev">'
+            f'<div><a class="t" href="../events/{esc(ev["id"])}.html">{esc(ev.get("title"), 150)}</a></div>'
             f'<div class="m">{ev.get("n_articles", 0)} 篇报道 · {ev.get("n_sources", 0)} 个独立来源 · '
-            f'热度 {float(ev.get("heat") or 0):.2f}</div></a>')
+            f'热度 {float(ev.get("heat") or 0):.2f}</div></div>')
     ev_html = (f'<h2>相关事件（{len(evs)}）</h2>' + "".join(ev_rows)) if ev_rows else \
         '<h2>相关事件</h2><div class="empty">当前没有可展示的事件。</div>'
 
@@ -2057,6 +2066,13 @@ def render_topic(tp: dict, events: list[dict], sources: dict) -> str:
     occ = [c for c, _ in occ_counter.most_common(6)]
     media_counter = Counter(sources.get(a.get("source_id"), {}).get("country") for a in arts)
     mcodes = [c for c, _ in media_counter.most_common() if c in COUNTRIES]
+    # 同一发生地点可能对应多个事件：按热度取首个事件作为橙点跳转目标
+    occ_links: dict[str, str] = {}
+    for ev in evs:
+        for c in (ev.get("countries") or "").split(","):
+            c = c.strip()
+            if c in occ:
+                occ_links.setdefault(c, f'../events/{ev["id"]}.html')
     return (_head(f'{tp.get("name")} · 专题', "page-medium",
                   canonical=f'https://zuoleijiang.github.io/news/a/topics/{tp.get("id")}.html',
                   description=f'事件观察台专题：{tp.get("name")}，包含当前头条、相关事件、最新报道与出版方分布。')
@@ -2068,7 +2084,7 @@ def render_topic(tp: dict, events: list[dict], sources: dict) -> str:
               f'<div class="stats">{countries}</div>'
               + _manual_topic_terms_html(tp)
               + f'<div class="stats topic-actions" style="margin-top:8px">{_topic_follow_controls(tp)}{_topic_manage_controls(tp)}</div></header>'
-            + _local_map_html(occ, mcodes, "相关事件发生地与媒体点阵")
+            + _local_map_html(occ, mcodes, "相关事件发生地与媒体点阵", occ_links=occ_links)
             + brief_html + top_html + ev_html
             + '<h2>出版方分布</h2><div>'
             + "".join(f'<span class="chip">{esc(str(k))} {v}</span>' for k, v in pcounts.most_common(12))
@@ -2406,7 +2422,9 @@ def render_follow(f: dict, articles: list, sources: dict) -> str:
             f'<div class="sub">{len(articles)} 篇报道 · {src_count} 个独立来源 · {len(lang_counts)} 种语言</div>'
             f'<div class="stats">发生地：{occ_chips or "未识别"}｜关注于 {esc(_fmt_local(f.get("created")))}（北京时间） · '
             f'最后更新 {esc(_fmt_local(f.get("last_refresh")))}（北京时间）</div></header>'
-            + _local_map_html(occ, mcodes, "事件发生地与媒体点阵")
+            + _local_map_html(occ, mcodes, "事件发生地与媒体点阵",
+                              occ_links=({c: f'../events/{f["seed_event_id"]}.html' for c in occ}
+                                         if f.get("seed_event_id") else None))
             + ai_html +
             f'<h2>语言分布</h2><div>{lang_chips or "无"}</div>'
             f'<h2>媒体报道矩阵（跨语种）</h2>{matrix or "<div class=empty>无</div>"}'

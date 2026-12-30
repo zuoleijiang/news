@@ -33,6 +33,7 @@ COUNTRIES = {
     "EG": (["埃及", "开罗"], ["Egypt", "Cairo"], 26.8, 30.8),
     "BR": (["巴西", "巴西利亚"], ["Brazil", "Brazilian", "Brasilia"], -10.0, -55.0),
     "MX": (["墨西哥"], ["Mexico", "Mexican"], 23.6, -102.5),
+    "CU": (["古巴", "哈瓦那"], ["Cuba", "Cuban", "Havana"], 23.1, -82.4),
     "CA": (["加拿大", "渥太华"], ["Canada", "Canadian", "Ottawa"], 56.1, -106.3),
     "AU": (["澳大利亚", "悉尼", "堪培拉"], ["Australia", "Australian", "Sydney", "Canberra"], -25.3, 133.8),
     "ID": (["印尼", "印度尼西亚", "雅加达"], ["Indonesia", "Jakarta"], -2.5, 118.0),
