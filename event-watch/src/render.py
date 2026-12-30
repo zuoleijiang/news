@@ -817,7 +817,7 @@ def _action_ui_script() -> str:
     var orig = {{action: action, text: btn.textContent, cls: btn.className}};
     busy = true;
     btn.disabled = true;
-    var pendingMsg = {{'follow':'正在提交关注…','unfollow':'正在提交取消关注…','follow-topic':'正在提交关注专题…','unfollow-topic':'正在提交取消关注专题…','topic-add':'正在创建专题…','topic-suggest':'正在生成关键词建议…','topic-edit':'正在保存关键词…','topic-remove':'正在停用专题…','topic-restore':'正在恢复专题…','refresh':'正在提交事件更新…','update-event':'正在更新事件…','update-topic':'正在更新专题…'}}[action] || '正在提交…';
+    var pendingMsg = {{'follow':'正在提交关注…','unfollow':'正在提交取消关注…','follow-topic':'正在提交关注专题…','unfollow-topic':'正在提交取消关注专题…','topic-add':'正在创建专题…','topic-suggest':'正在生成关键词建议…','topic-edit':'正在保存关键词…','topic-remove':'正在停用专题…','topic-restore':'正在恢复专题…','refresh':'正在提交事件更新…','update-event':'正在更新事件…','update-topic':'正在更新专题…','topic-analyze':'正在生成专题 AI 分析…','analyze-event':'正在生成事件 AI 分析…'}}[action] || '正在提交…';
     // 先给即时的关注状态反馈；若云端提交失败，catch 中回滚。
     if (action === 'follow-topic') {{
       btn.dataset.action = 'unfollow-topic'; btn.textContent = '取消关注专题'; btn.className = 'follow-btn ghost topic-follow-btn';
@@ -831,6 +831,7 @@ def _action_ui_script() -> str:
       else if (action === 'refresh') btn.textContent = '更新中…';
       else if (action === 'update-event') btn.textContent = '事件更新中…';
       else if (action === 'update-topic') btn.textContent = '专题更新中…';
+      else if (action === 'topic-analyze' || action === 'analyze-event') btn.textContent = 'AI 分析中…';
       else if (action === 'topic-suggest') btn.textContent = '生成中…';
       else if (action === 'topic-edit') btn.textContent = '保存中…';
       else if (action === 'topic-remove') btn.textContent = '停用中…';
@@ -880,6 +881,7 @@ def _action_ui_script() -> str:
         else if (action === 'refresh') btn.textContent = '已更新（刷新查看）';
         else if (action === 'update-event') btn.textContent = '已更新（刷新查看）';
         else if (action === 'update-topic') btn.textContent = '已更新（刷新查看）';
+        else if (action === 'topic-analyze' || action === 'analyze-event') btn.textContent = '分析已生成（刷新查看）';
         else if (action === 'topic-edit') btn.textContent = '已保存（刷新查看）';
         else if (action === 'topic-suggest') btn.textContent = '已生成';
         else if (action === 'topic-remove') btn.textContent = '已停用（刷新查看）';
@@ -912,7 +914,7 @@ def _action_ui_script() -> str:
     var p = readPending();
     if (p && p.num && (Date.now() - (p.ts || 0)) < 600000) {{
       var a = String(p.key || '').split('|')[0];
-      var names = {{'follow':'关注事件','unfollow':'取消关注事件','follow-topic':'关注专题','unfollow-topic':'取消关注专题','update-event':'更新事件','update-topic':'更新专题','refresh':'更新事件','topic-add':'创建专题','topic-suggest':'生成关键词','topic-edit':'编辑关键词','topic-remove':'停用专题','topic-restore':'恢复专题'}};
+      var names = {{'follow':'关注事件','unfollow':'取消关注事件','follow-topic':'关注专题','unfollow-topic':'取消关注专题','update-event':'更新事件','update-topic':'更新专题','topic-analyze':'专题 AI 分析','analyze-event':'事件 AI 分析','refresh':'更新事件','topic-add':'创建专题','topic-suggest':'生成关键词','topic-edit':'编辑关键词','topic-remove':'停用专题','topic-restore':'恢复专题'}};
       status('云端处理中：' + (names[a] || '关注操作') + '（issue #' + p.num + '）…完成后刷新查看', '#b45309');
     }}
   }})();
@@ -1002,6 +1004,26 @@ def _timeline_groups(articles):
             continue
         kept.append(a)
     return kept, rep_counts
+
+
+def _event_ai_html(ev: dict) -> str:
+    text = ""
+    try:
+        from .common import db as _ai_db
+        row = _ai_db().execute("SELECT analysis FROM event_analyses WHERE event_id = ?",
+                               (ev.get("id"),)).fetchone()
+        if row and row["analysis"]:
+            text = str(row["analysis"])
+    except Exception:  # noqa: BLE001
+        text = ""
+    btn_label = "重新生成 AI 分析" if text else "获取 AI 分析"
+    body = (f'<div class="ai-summary" style="margin:8px 0;padding:10px 12px;border-radius:8px;'
+            f'background:#f0fdfa;border-left:3px solid #0f766e;line-height:1.75">{esc(text)}</div>'
+            if text else '<div class="stats">尚未生成事件 AI 分析；点击按钮按当前报道生成简要分析。</div>')
+    return ('<section id="event-ai" style="margin:14px 0">'
+            '<h2>AI 分析</h2>'
+            f'<button type="button" class="follow-btn" data-action="analyze-event" data-id="{esc(ev.get("id"))}">{btn_label}</button>'
+            f'{body}</section>')
 
 
 def render_event(ev: dict, members: list[dict], sources: dict, followed_id: int | None = None,
@@ -1118,7 +1140,8 @@ def render_event(ev: dict, members: list[dict], sources: dict, followed_id: int 
             f'<header id="overview"><h1>{esc(ev["title"])}</h1>{_zh_line(ev.get("title_zh"), "zh-title")}'
             f'<div class="sub">{ev["n_articles"]} 篇报道 · {ev["n_sources"]} 个独立来源 · 转载 {ev.get("n_reposts", 0)} 篇 · 热度 {ev["heat"]:.2f} · {esc(dom)}</div>'
             f'<div class="stats">发生地：{country_chips or "未识别"} {tag_html}</div></header>'
-            + _local_map_html(occ, mcodes, occ_links={c: f'{ev["id"]}.html' for c in occ})
+            + _event_ai_html(ev)
+            + _local_map_html(occ[:1], mcodes, occ_links={c: f'{ev["id"]}.html' for c in occ[:1]})
             + f'<h2 id="matrix">媒体报道矩阵</h2>{matrix or "<div class=empty>无</div>"}'
             f'<h2 id="timeline">时间线（北京时间 · 新→旧）</h2><ul class="tl">{"".join(tl)}</ul>'
             + comm_html + net_html +
@@ -2041,10 +2064,13 @@ def render_topic(tp: dict, events: list[dict], sources: dict) -> str:
         '<h2>最新报道</h2><div class="empty">暂无报道。</div>'
 
     brief = tp.get("brief") or ""
+    brief_btn = (f'<button type="button" class="follow-btn" data-action="topic-analyze" data-id="{esc(tp.get("id"))}">'
+                 + ('重新生成 AI 分析' if brief else '获取 AI 分析') + '</button>')
+    brief_body = (f'<div style="font-size:14px;line-height:1.8;background:#f8fafc;padding:10px 12px;border-radius:8px">{esc(brief)}</div>'
+                  if brief else '<div class="empty">暂无 AI 简要分析；点击按钮按当前专题内容生成。</div>')
     brief_html = (
         '<h2>专题简要分析</h2><div class="stats">AI 基于当前标题样本生成，仅辅助理解，不构成事实确认。</div>'
-        f'<div style="font-size:14px;line-height:1.8;background:#f8fafc;padding:10px 12px;border-radius:8px">{esc(brief)}</div>'
-        if brief else '<h2>专题简要分析</h2><div class="empty">暂无 AI 简要分析。</div>')
+        f'<div style="margin:6px 0">{brief_btn}</div>{brief_body}')
     reason = (f'<div class="stats">推荐理由：{esc(tp.get("reason"))}</div>' if tp.get("reason") else "")
     meta = (f'{tp.get("n_articles", 0)} 篇报道 · {tp.get("n_sources", 0)} 个出版方 · '
             f'{tp.get("n_langs", 0)} 种语言 · {tp.get("n_events", 0)} 个事件 · '
@@ -2054,10 +2080,9 @@ def render_topic(tp: dict, events: list[dict], sources: dict) -> str:
     # 专题局部地图：相关事件发生地 + 报道媒体所在区域
     occ_counter = Counter()
     for ev in evs:
-        for c in (ev.get("countries") or "").split(","):
-            c = c.strip()
-            if c in COUNTRIES:
-                occ_counter[c] += 1
+        codes = [c.strip() for c in (ev.get("countries") or "").split(",") if c.strip()]
+        if codes and codes[0] in COUNTRIES:
+            occ_counter[codes[0]] += 1  # 只按主要发生国统计，避免把他国提及当作发生地
     if not occ_counter:
         for c in (tp.get("countries") or "").split(","):
             c = c.strip()

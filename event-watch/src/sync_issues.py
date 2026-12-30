@@ -237,6 +237,32 @@ def sync() -> int:
                     (tid, name, now))
                 conn.commit()
                 msg = f"已创建并关注手动专题「{name}」（{len(terms)} 个关键词）{auto_note}。"
+        elif low.startswith("[analyze-event]"):
+            m = re.search(r"\[analyze-event\]\s*([0-9a-fA-F]{16})", title, re.I)
+            eid = m.group(1).lower() if m else ""
+            if not eid:
+                msg = "AI 分析失败：缺少事件 ID。"
+            else:
+                try:
+                    from . import adhoc_analysis
+                    res = adhoc_analysis.analyze_event(conn, eid)
+                    msg = "事件 AI 分析已生成，刷新事件页查看。" if res.get("ok") else f"事件 AI 分析失败：{res.get('error') or '未知错误'}"
+                except Exception as e:  # noqa: BLE001
+                    log(f"analyze-event failed {eid}: {e}")
+                    msg = f"事件 AI 分析失败：{e}"
+        elif low.startswith("[topic-analyze]"):
+            m = re.search(r"\[topic-analyze\]\s+([A-Za-z0-9_-]+)", title, re.I)
+            tid = m.group(1) if m else ""
+            if not tid:
+                msg = "AI 分析失败：缺少专题 ID。"
+            else:
+                try:
+                    from . import adhoc_analysis
+                    res = adhoc_analysis.analyze_topic(conn, tid)
+                    msg = "专题 AI 分析已生成，刷新专题页查看。" if res.get("ok") else f"专题 AI 分析失败：{res.get('error') or '未知错误'}"
+                except Exception as e:  # noqa: BLE001
+                    log(f"topic-analyze failed {tid}: {e}")
+                    msg = f"专题 AI 分析失败：{e}"
         elif low.startswith("[topic-suggest]"):
             name = re.sub(r"^\[topic-suggest\]\s*", "", title, flags=re.I).strip()
             if not name:
