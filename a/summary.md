@@ -1,6 +1,6 @@
 # 事件观察台
 
-> 更新时间：2026-12-30 15:03（北京时间）｜文章 54891 · 事件 6643 · 来源 121 · 社区 200
+> 更新时间：2026-12-30 15:14（北京时间）｜文章 54989 · 事件 6698 · 来源 121 · 社区 200
 
 事件观察台是一个独立的全球热点观察项目：按标题相似度聚合多源新闻事件，并提供全事件地图、媒体/社区热点、全球头条、政治/经济/军事/外交领域头条、专题和关注事件流。
 
@@ -19,58 +19,58 @@
 - [中关村科学城管理委员会关于印发《海淀区支持高水平创新创业活动政策措施》的通知](https://news.google.com/rss/articles/CBMicEFVX3lxTE93WnR3RjAzLUJGcll4S1ZkRk1PUG1PTzFTbDB1TjVyemJYMy1mUkEyUHE2bWJfOFdNLURLeVdBbTZsSHA3bURVVGRZb1g0azNPQS0zbUotZG5KOTY4ZlQxUms0U2NMM3YtY0pab1RhblU?oc=5) — 国际科技创新中心（时政）
 - [古巴国家主席感谢巴西总统声援](https://news.google.com/rss/articles/CBMid0FVX3lxTFA3b0VUaFlSY3NNRF81OXFHeHhZel9HUkxyckpzZE9EWnMxWWJZOWsxaEVUdmV1bUdESVoyazU2OUV4WVlqUEpnbThCOWIxd3JVZ181QlpoM3AxaEM3WWNBMW5MTTRpcVNXR1Z5ZnN1YUwwV2NkTHE0?oc=5) — 新华网（时政）
 - [不惧美国军事打击和封锁 古巴驻华大使说胜利属于我们](https://news.google.com/rss/articles/CBMifEFVX3lxTE1aWmtONGJkaTU3U3hfUFVKcVRCZ3lISEhnRE15SXZfSTdNYVpya245TXZEUnFrMThacmN4bFUzbG9fRGlrQ1hzQ1VIclp0MW9VaERScEhzZHdpY0JnVFRVT196VE8yVnlsVVVvY2hsT3R1MTBsMzJjd1lsNGc?oc=5) — 中国日报网（国际）
-- [我国平台经济领域首个强制性国家标准发布](https://news.google.com/rss/articles/CBMieEFVX3lxTE1iVlg3NU9RbGNiNUp0UVgtRjlxdnZGek95clgzRnVpdk9CeWRpTzl2M1ZlNHNVZ0ZVVFh3bjJ5ZXNjYnRMNFY2NHR3a0xQZ0J0anRyNmkwMkE3LUJWekNjVFItZTlBTDREWldxQUtfY2I3eW9zWHNpbg?oc=5) — 央视网（经济）
-- [2026航天记忆：“十五五”开局，这些时刻值得回味](https://news.google.com/rss/articles/CBMibEFVX3lxTE9KR0FINHoyZ01ETnR5SjZ3bDMybUliam1mV2dldzlkUDJsQ0d3dThpVi00NVlBelBvUEstcV9RLUVDcWswWkhjUVFJVUotUjBlc3pMSjJUTndGZnJXcEg1NWVla2RPMGFIUFhFRw?oc=5) — 人民网（科技）
+- [让历史经典产业焕发时代新韵](https://news.google.com/rss/articles/CBMickFVX3lxTE5CVERWZnFOeVBtb3NzSE5xVUl3WVNMeTk1MHVnMFROZndQalNhLVhKMzRYNG5YTlNadEUxVkhJQ2laNUJLQnhuZXQ0bVJ5SUhkWXZCQ0dVejRnTzRlOTdSQnVXZHZkcS1KS29LRk5KV1ROZw?oc=5) — 人民网财经（经济）
+- [科技赋能精准发现问题](https://news.google.com/rss/articles/CBMibEFVX3lxTE1xc1NvOTFSUWxnZ18wcVFBaEpFakJjclRBNXhHXzktZGZ5TkRMa0I4OWUxV1lfMTctSXRSVnI2VW9HcVF0b0FlOFBWazVjM0R6NW5iYUlSVDdYaDFLbGgtM3ptVmZ0aEQ2aUFIbA?oc=5) — 反腐倡廉（科技）
 - [中央军委表彰全军军事训练先进单位和先进个人](https://news.google.com/rss/articles/CBMiakFVX3lxTE5zeUZtdkZ2WEVUUHZ4eEo0QzNxZXpWQ3NOd215OEZMTmROMEZOY01UemdSTzk2bjZ3aGtCaFhsejJwcjNmeTgtTTZaT3ZkenFIU0NWOUpiejk2OEVxcFBHWXFQdDdGN29YV1E?oc=5) — 中国共产党新闻网（军事）
-- [蓄势起笔写新篇](https://news.google.com/rss/articles/CBMib0FVX3lxTE9UREh6V3VmeFpvX1JPR25LM1hzWGgtTG5TdGlYTHFHZk0wbnRmRzUxTVM1aGk2Zm9iQTlqQmQ1ZFpIWVhxRTNRUElVRTZWZU9YaGNyT1A1bmlfeWhZUXpBVkpNMDkwelRDck1SeDlUZw?oc=5) — 人民网军事（军事）
+- [考核场迎来“编外考官” 信息支援部队某部探索训练考评新机制](https://news.google.com/rss/articles/CBMifkFVX3lxTE1ldEtQd1ZQRGFqYjYyWDdkNFlqNnVzSmNxZkxQenFEZGFKcWJBWlhmaDI3M3dNdC0xMWs0UHVKeUtVdnpGRmROWlRpYWdtdnE0c2FHb2pfOHNUbk9kdGJTYVhHTHg5aENUNU5IVWdtTkVlci1YSHNFRjFXNXRLZw?oc=5) — 央视网（军事）
 
 ### 中东与北非
 
-- [مفكر روسي يحذر من سيناريو يتجاوز مخاطر الحرب الباردة في 2027](https://rtarabic.com/russia/1869305-%D9%85%D9%81%D9%83%D8%B1-%D8%B1%D9%88%D8%B3%D9%8A-%D9%8A%D8%AD%D8%B0%D8%B1-%D9%85%D9%86-%D8%B3%D9%8A%D9%86%D8%A7%D8%B1%D9%8A%D9%88-%D9%8A%D8%AA%D8%AC%D8%A7%D9%88%D8%B2-%D9%85%D8%AE%D8%A7%D8%B7%D8%B1-%D8%A7%D9%84%D8%AD%D8%B1%D8%A8-%D8%A7%D9%84%D8%A8%D8%A7%D8%B1%D8%AF%D8%A9-%D9%81%D9%8A-2027/) — RT Arabic｜中文：一位俄罗斯思想家警告说，2027 年的情况将超过冷战时期的危险
-- [Trump vows ‘free Cuba’ as he defends attack at summit of Latin American allies - Al Arabiya English](https://news.google.com/rss/articles/CBMixwFBVV95cUxPU0dVRkxaQUdZMkRoelFaSWxPN1BkN1FQNDg2UHVLSEdVUXd4MDlSOE5Wb2xHT21nOVRZdTlxckV0anpkX3NzNE5kNzlRa202eDFSTV9rRElxa2VmcV9rWEdpWmRzZlozeG9fSVpUc0tLZmprdzdqcmQxMnZHdmhLVExzdFZQZjdBUjZQc1VHaE5Qd1A0UE1wazB3REdDSWpERkVyQnYyZHpSMVJBbFZLSVhUemZsaFFKUmdXZ0p5RG9LOGE2blRR0gHMAUFVX3lxTE5ZTFpmOXV0WXJlWnE4MVlET1Z1al9pZ1NMbXlJX3Y2UUE1M1Qxekg4b0R6SWk2V1cxaHZGOFpxR1BFZWJvVWJybDN4TWVmOGxLTzdNZGdDZS1aV3ZqMHdnaFh3U1RFel9JNUhoRmR0WTVTbG84RVhYajJSZ0dSVks2dHJpQWNidnVLQzRtM2Exd2hDanBwWGFPRHpncXZJQTVXaDJfdEYtVXB1TUFxR2xQTUV1djltYWF6eHBua29nODRsUTRjbUU3MFZndw?oc=5) — Al Arabiya English（Google News 聚合）｜中文：特朗普在拉丁美洲盟友峰会上为袭击事件辩护时誓言“自由古巴” - 阿拉伯电视台
+- [مفكر روسي يحذر من سيناريو يتجاوز مخاطر الحرب الباردة في 2027](https://rtarabic.com/russia/1869305-%D9%85%D9%81%D9%83%D8%B1-%D8%B1%D9%88%D8%B3%D9%8A-%D9%8A%D8%AD%D8%B0%D8%B1-%D9%85%D9%86-%D8%B3%D9%8A%D9%86%D8%A7%D8%B1%D9%8A%D9%88-%D9%8A%D8%AA%D8%AC%D8%A7%D9%88%D8%B2-%D9%85%D8%AE%D8%A7%D8%B7%D8%B1-%D8%A7%D9%84%D8%AD%D8%B1%D8%A8-%D8%A7%D9%84%D8%A8%D8%A7%D8%B1%D8%AF%D8%A9-%D9%81%D9%8A-2027/) — RT Arabic｜中文：一位俄罗斯思想家警告称，2027 年的情况将超过冷战时期的危险
+- [Trump vows ‘free Cuba’ as he defends attack at summit of Latin American allies - Al Arabiya English](https://news.google.com/rss/articles/CBMixwFBVV95cUxPU0dVRkxaQUdZMkRoelFaSWxPN1BkN1FQNDg2UHVLSEdVUXd4MDlSOE5Wb2xHT21nOVRZdTlxckV0anpkX3NzNE5kNzlRa202eDFSTV9rRElxa2VmcV9rWEdpWmRzZlozeG9fSVpUc0tLZmprdzdqcmQxMnZHdmhLVExzdFZQZjdBUjZQc1VHaE5Qd1A0UE1wazB3REdDSWpERkVyQnYyZHpSMVJBbFZLSVhUemZsaFFKUmdXZ0p5RG9LOGE2blRR0gHMAUFVX3lxTE5ZTFpmOXV0WXJlWnE4MVlET1Z1al9pZ1NMbXlJX3Y2UUE1M1Qxekg4b0R6SWk2V1cxaHZGOFpxR1BFZWJvVWJybDN4TWVmOGxLTzdNZGdDZS1aV3ZqMHdnaFh3U1RFel9JNUhoRmR0WTVTbG84RVhYajJSZ0dSVks2dHJpQWNidnVLQzRtM2Exd2hDanBwWGFPRHpncXZJQTVXaDJfdEYtVXB1TUFxR2xQTUV1djltYWF6eHBua29nODRsUTRjbUU3MFZndw?oc=5) — Al Arabiya English（Google News 聚合）｜中文：特朗普在拉美盟友峰会上为袭击辩护时誓言“自由古巴” - 阿拉伯电视台
 - [Residents in India’s Lakshadweep protest as cargo curbs empty shop shelves](https://www.aljazeera.com/news/2026/12/30/residents-in-indias-lakshadweep-protest-as-cargo-curbs-empty-shop-shelves?traffic_source=rss) — Al Jazeera｜中文：印度拉克沙群岛的居民抗议，因为货物挤满了空荡荡的商店货架
 
 ### 撒哈拉以南非洲
 
-- [Ex-army general urges soldiers to sustain operations in Oyo](https://punchng.com/ex-army-general-urges-soldiers-to-sustain-operations-in-oyo/?utm_source=rss.punchng.com&utm_medium=web) — Punch (Nigeria)｜中文：前陆军将军敦促士兵维持奥约行动
+- [Morning recap: How Lagos Mile 12 market project collapsed, A’Court voids Adebutu’s candidacy, other stories](https://punchng.com/morning-recap-how-lagos-mile-12-market-project-collapsed-acourt-voids-adebutus-candidacy-other-stories/?utm_source=rss.punchng.com&utm_medium=web) — Punch (Nigeria)｜中文：早间回顾：拉各斯 Mile 12 市场项目如何崩溃、A'Court 使阿德布图的候选资格无效以及其他故事
+- [Madagascar: 14 personnes accusées de tentative de meurtre contre le président toujours en attente d’un procès](https://www.rfi.fr/fr/afrique/20261230-madagascar-14-personnes-accus%C3%A9es-de-tentative-de-meurtre-contre-le-pr%C3%A9sident-toujours-en-attente-d-un-proc%C3%A8s) — RFI Afrique｜中文：马达加斯加：14名被控谋杀总统未遂的人仍在等待审判
 - [Nigeria: Nigerian Opposition Party Appeals Ruling Against Presidential Candidate](https://allafrica.com/stories/202612300103.html) — AllAfrica｜中文：尼日利亚：尼日利亚反对党对总统候选人的裁决提出上诉
-- [Blackout traps 223 miners underground after Russian strike on Zelensky’s hometown - News24](https://news.google.com/rss/articles/CBMiuwFBVV95cUxQTWxvQVFOZFBZTHhaNHVGTlFuNVlNZW0xbm02Z3dLT3VBYzJtSG5OQ2Y1US1iVGdZcWFPVjRlWm1YS0xNSkZzRTl5MzJsTU4xb0lsYTYzc3M5V2pYTmdzYk1vbG9ScUhfVWRxdmdiRGRrTEZrTkFTaVpMVEpmVW4wNk9IYnR0bks1WENOcFlqc2h3V0VwTGJ6MmdyQjBVemtmNUlNR2FXRVB6cnZvNFdoMGhjcldTQjFKakJz?oc=5) — News24（Google News 聚合）｜中文：俄罗斯袭击泽连斯基家乡后停电导致 223 名矿工被困井下 - News24
 
 ### 拉丁美洲
 
+- [Trump se envuelve en el abrazo de la ultraderecha latinoamericana tras su ataque contra Cuba](https://elpais.com/us/2026-12-30/trump-se-envuelve-en-el-abrazo-de-la-ultraderecha-latinoamericana-tras-su-ataque-contra-cuba.html) — El País｜中文：特朗普在攻击古巴后立即拥抱拉丁美洲极端分子
 - [Kim Jong-un advierte de "la mayor crisis" desde la Segunda Guerra Mundial](https://actualidad-rt.com/actualidad/645380-kim-jong-advierte-mayor-crisis?utm_source=rss&utm_medium=rss&utm_campaign=all) — RT en Español｜中文：金正恩警告称，将面临“二战以来最大的危机”
 - [Cómo Marco Rubio, hijo de migrantes cubanos, influye en la dura política de Trump hacia América Latina](https://www.bbc.com/mundo/articles/cwlyyr1grdg5o?at_medium=RSS&at_campaign=rss) — BBC Mundo｜中文：古巴移民之子马可·卢比奥如何影响特朗普对拉丁美洲的强硬政策
-- [2027 está a punto de empezar y estas son sus fechas claves](https://elpais.com/eps/2026-12-30/2027-esta-a-punto-de-empezar-y-estas-son-sus-fechas-claves.html) — El País｜中文：2027 年即将开始，这些是关键日期
 
 ### 南亚
 
-- [U.S. envoy says there's no date yet for next Syria-Israel talks as he pushes for constructive dialogue](https://www.thehindu.com/news/international/us-envoy-says-theres-no-date-yet-for-next-syria-israel-talks-as-he-pushes-for-constructive-dialogue/article71871531.ece) — The Hindu｜中文：美国特使表示，目前尚无下一次叙利亚与以色列会谈的日期，他力促建设性对话
+- [U.S. envoy says there's no date yet for next Syria-Israel talks as he pushes for constructive dialogue](https://www.thehindu.com/news/international/us-envoy-says-theres-no-date-yet-for-next-syria-israel-talks-as-he-pushes-for-constructive-dialogue/article71871531.ece) — The Hindu｜中文：美国特使表示，目前尚无下一次叙利亚-以色列会谈的日期，他力促建设性对话
 - [SP-Congress seat-sharing deadlock to end today? Priyanka meets Akhilesh again](https://timesofindia.indiatimes.com/india/up-elections-sp-congress-seat-sharing-deadlock-to-end-today-priyanka-gandhi-meets-sp-leaders-again/articleshow/137160444.cms) — Times of India｜中文：SP-国会席位分配僵局今天结束？ Priyanka 再次遇见 Akhilesh
 - [Economic optimism - Dawn](https://news.google.com/rss/articles/CBMiSEFVX3lxTE5XdW5tN1RhZ2RpMk5MUkRLVWtUaXppTm5UNWQ1dnlnOVY4ZE5uZEhQV2QtVlpnd05PUmI3NVU5UUI3YUdKUXViaw?oc=5) — Dawn（Google News 聚合）｜中文：经济乐观——黎明
 
 ### 东南亚
 
 - [Man jailed for stealing from donation box using sticky rod, caught in police ambush](https://www.channelnewsasia.com/singapore/man-jailed-steal-donation-box-ambush-6742621) — CNA (Channel NewsAsia)｜中文：男子用粘棒偷窃捐款箱被警方伏击被捕
+- [Asean wary of deceptive recruitment linked to Russia-Ukraine war](https://www.bangkokpost.com/thailand/general/3379953/asean-wary-of-deceptive-recruitment-linked-to-russiaukraine-war) — Bangkok Post｜中文：东盟警惕与俄罗斯-乌克兰战争有关的欺骗性招募行为
 - [Trump vows 'free Cuba' as he defends attack at summit of Latin American allies - The Straits Times](https://news.google.com/rss/articles/CBMisAFBVV95cUxQbVNpcGI1SEhFSHBYYy1OSy04aTVSdUVMRGFaX09FWDRzUVVOMnk2cXpHajVVYjd4Rm1PZEljRFVOSUlnNjZmcmhxbFBTQVF3VHUzWklSLXFOUU83LU1McU91dU1Pb190VzFWV2RJRllfN0NjdE8tNWFBeDY5YTZ5M0lPN2tQcTBwTDQwVWlMRC1GOW9TSnMyd1dRSllKdVVFM1ctUnk2VHlTYTAtVU1SWA?oc=5) — The Straits Times（Google News 聚合）｜中文：特朗普誓言“自由古巴”，为拉丁美洲盟友峰会上的袭击辩护 - 海峡时报
-- [Trump briefed on Israeli intelligence about Cuba drone threat, sources say](https://www.rappler.com/world/us-canada/israeli-intelligence-us-trump-cuba-drone-threat/) — Rappler｜中文：消息人士称，特朗普向以色列通报了有关古巴无人机威胁的情报
 
 ### 俄罗斯与中亚
 
-- [Казахстан обошел почти все страны бывшего СССР по покупательной способности зарплат](https://kz.kursiv.media/2026-12-30/svan-kazahstan-zanyal-35-e-mesto-po-pokupatelnoj-sposobnosti-zarplat/?utm_source=rss&utm_medium=rss&utm_campaign=svan-kazahstan-zanyal-35-e-mesto-po-pokupatelnoj-sposobnosti-zarplat) — Kursiv.kz (RU)｜中文：哈萨克斯坦的工资购买力几乎超过了所有前苏联国家
-- [В Горловке при атаке ВСУ поврежден пассажирский автобус](https://tass.ru/proisshestviya/28466511) — ТАСС (TASS)｜中文：在戈尔洛夫卡，一辆客车在乌克兰武装部队的袭击中受损
-- [Россия ударила по Украине. Кривой Рог и Харьков остались без света, в Киеве четверо пострадавших](https://meduza.io/news/2026/12/30/rossiya-udarila-po-ukraine-krivoy-rog-i-harkov-ostalis-bez-sveta-v-kieve-chetvero-postradavshih) — Meduza (RU)｜中文：俄罗斯袭击了乌克兰。克里沃罗格和哈尔科夫断电，基辅有四人遇难
+- [Депутат Чаплин: с 1 января 2027 года МРОТ вырастет до 28 935 рублей в месяц](https://russiatoday.ru/russia/news/1730688-deputat-mrot-yanvar?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском｜中文：副卓别林：从2027年1月1日起，最低工资将提高至每月28,935卢布
+- [Россиянам напомнили проверить штрафы перед поездками за границу на праздники](https://tass.ru/obschestvo/28466553) — ТАСС (TASS)｜中文：俄罗斯人在出国度假前被提醒检查罚款
+- [The Guardian: в 2026 году Россия завербовала в армию более 16 тысяч иностранцев. Это рекорд за все время войны](https://meduza.io/news/2026/12/30/the-guardian-v-2026-godu-rossiya-zaverbovala-v-armiyu-bolee-16-tysyach-inostrantsev-eto-rekord-za-vse-vremya-voyny) — Meduza (RU)｜中文：《卫报》：俄罗斯2026年招募1.6万多名外国人入伍，这是整场战争的纪录
 
 ### 东亚
 
+- [(LEAD) Lee nominates acting prosecutor-general as new chief of Prosecution Service](https://en.yna.co.kr/view/AEN20261230005451315) — Yonhap News｜中文：(LEAD) 李提名代理检察长为新检察厅厅长
+- [김정은 “트럼프엔 좋은 감정”… 韓은 “무조건 배척”](https://www.chosun.com/politics/north_korea/2026/12/30/XPWJZMISUNATVHPQ2WLD5YANQI/) — Chosun Ilbo｜中文：金正恩：“我对特朗普感觉很好”……韩国“无条件拒绝”
 - [Trump’s Cuba strike tests tariff-wary Southeast Asia after Venezuela and Iran](https://www.scmp.com/week-asia/politics/article/3379788/trumps-cuba-strike-tests-tariff-wary-southeast-asia-after-venezuela-and-iran) — South China Morning Post｜中文：继委内瑞拉和伊朗之后，特朗普的古巴打击考验了对关税持谨慎态度的东南亚
-- [석 달 넘게 공석 국민통합위원장… 靑 “비정치인으로 1월 임명”](https://www.chosun.com/politics/politics_general/2026/12/30/76T4UYDVWFC6XAIPNSBNF3ZWJI/) — Chosun Ilbo｜中文：民族融合委员会主席，空缺逾三个月……靑“1月以非政治人物身份被任命”
-- [S. Korea voices hope for peaceful resolution after U.S. strikes on Cuba](https://en.yna.co.kr/view/AEN20261230005500315) — Yonhap News｜中文：韩国表示希望在美国袭击古巴后和平解决问题
 
 ### 欧洲
 
+- [Trump se envuelve en el abrazo de la ultraderecha latinoamericana tras su ataque contra Cuba](https://elpais.com/us/2026-12-30/trump-se-envuelve-en-el-abrazo-de-la-ultraderecha-latinoamericana-tras-su-ataque-contra-cuba.html) — El País｜中文：特朗普在攻击古巴后立即拥抱拉丁美洲极端分子
 - [Rilke ‒ ein russischer Dichter auf Deutsch](https://de-rt.com/meinung/302846-rilke-ein-russischer-dichter-auf-deutsch/) — RT Deutsch｜中文：里尔克 - 俄罗斯德语诗人
-- [Trump suggests Iran could have supplied weaponry to Cuba after US faces criticism at UN](https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss) — BBC World｜中文：特朗普暗示，在美国在联合国受到批评后，伊朗可能向古巴提供武器
-- [Trump pressured to justify Cuba attack as US vows to drive out communism - Reuters](https://news.google.com/rss/articles/CBMivwFBVV95cUxNZHBqYWV3SklKbU53TC10N1R2RU5pYldDVTRHUHpiVl9MSllwRWRSa0Roa190WVA5ZTROQUYySHE0TmxoemVadVhsQ19kWnFteDhmclNtX05mQ3h1a0Z6NUo5N3Y5ZkhJM1VubDZOMWpLR2dXSFowU0paQ3JSMDVFVzNjYmlybVEyX1JiUDRRcVhzOGppRWdzVnV0Sm9Pb1k2M0JKV0h1TlhsLXhrSEtsNHNYek56cEk0NnBoRGF1Zw?oc=5) — Reuters（Google News 聚合）｜中文：美国誓言驱逐共产主义，特朗普被迫为古巴袭击辩护 - 路透中文网
+- [Trump vows 'free Cuba' as he defends attack at summit of Latin American allies - Reuters](https://news.google.com/rss/articles/CBMiugFBVV95cUxQNXk2VGtpWkRqOW9GbTItMDdfRXB5cmFsVVcxMWY3dGdLRHZBSHBVNVl5SDZ3RzhPX1pGcXBEWGk5RWJ4YXpKcnk5a1ZSMW9wT1VYNmp4SEpjWjJSdjdmX25Xd21TN3NxTHpPS3cwb19lM1k4VHl2NXQzdG5EbWVMU1JZd2szUFJKdWtTeE1vb1VNZTJvR3JfTkIxazgwbE85Q0xINnMzaEF0ZHN6OUJYVWlZMktYV0gxMWc?oc=5) — Reuters（Google News 聚合）｜中文：特朗普誓言“自由古巴”，为拉丁美洲盟友峰会上的袭击辩护 - 路透中文网
 
 ### 北美
 
@@ -119,7 +119,7 @@
 - [联合国安理会就古巴局势举行紧急会议 - 新华网](https://news.google.com/rss/articles/CBMif0FVX3lxTFBKTjFFSWZxT3plUWNCbkhjeWpmYkFBVUltcXFPVFV1S2lDRDNweE5QWkVYblpKZUdnY2JPTGZreG4wQzlsVVhmWE9nNmZaVEhrUFlxSFNwMUJJNUFORkhoeTVtYjFZRG1ETjh5dUhhUGVGNml4OE5fNnp1UHRIUEE?oc=5) — 中国官方要闻（Google News 聚合）
 - [Chinese Foreign Minister Wang Yi hails ‘historic’ year in US ties - The Straits Times](https://news.google.com/rss/articles/CBMiqwFBVV95cUxOdDBZR01jUGZnZ00wWmpzUmJCQThEcTVCSmpOQkxaVDJUdWVMeVlQZG93OHZhdk0tQk02dEpUejZUa0FrS3daYkQySnRnekViMFZFczFCUHJkWU15WnJpNjN0a1dkQmMxQkMzX1hEUXNGb014RzBvWUItUEkxTVlZWDlhLUJ0NFF2LUJaOVJ5Q1NuTGx3VXhpNk1Ba055dFVKTHN4Z1JfczNRUGs?oc=5) — The Straits Times（Google News 聚合）
 - [Cuba breaks off diplomatic ties with US: Foreign minister - Al Arabiya English](https://news.google.com/rss/articles/CBMirAFBVV95cUxQV3RJcW5EZUFwdkpoa1J3UW1PMmlpd01rNTFOSExyT2dsemZrRnZGaUc0YTFiaGlOb0tXTWdlbE55bjdDS3dtTXI3V3B3SFY5RU9uYldSTk9mN3BuSkVTT3hMbGlUM0Z1c2tBd1N5bHpJRWx3SEtwY0FsVjJFS0p2MzJTYUp2WEZMb0pwS0dXN0NzYW5XdXZFQVduWjBKMXJ0LW5ZcG8tc0llOWJW0gGyAUFVX3lxTE5jT2F1YXdvdE4wcXVjQ1R2a0dDY3k0bl9fRmxINWtkaEZrc3d3ekUxV0RRc00zaURsZWljb21IYkJSa2s1aFVsNTZ3R2RnNG9mZVFwcTE4SXczMzF6dUdJTVlYcDJ2T2ZuWmJjcERGeGF5ZllvUDlSSHpjQUU2NllseFcwTnMxSDRia29xcFdqTnl0UXFRUDk1bFZheFNUazF3Y05oc2J2MTdtb2JYTU0wbVE?oc=5) — Al Arabiya English（Google News 聚合）
-- [大国外交2026｜多边主义- 中国日报网 - China Daily](https://news.google.com/rss/articles/CBMigAFBVV95cUxPbW1POTlwM0hxekJhTV9MUVZPdGIwRTNvV2RnYXBJRjdNRTVzZDgzUFJwTXVCVlNxT0RiaGlvQ1V2ME92NjhGWmpid2RldWhoM296bUo4aWwzaXZNOVZOUG5pc0VoR0M2Q29TQWQ0VVVwN0ZRckIwOG9KQ2M4ajJVbg?oc=5) — 中国日报网（Google News 聚合）
+- [大国外交2026｜多边主义- 中国日报网 - China Daily](https://news.google.com/rss/articles/CBMif0FVX3lxTE9wRWpEejN4WHJIekpiMG5oMG9zQTU3RGtkVGRpcnp6WmExb1hTNnp2cGR4Um83eF90aUlDYzJXV3lWa0hJOEFqeGNvaWVLbkpGUFBTc0pnWWdXYW5kTGtjUlJrLWIyMk9jbmRfQ1lKZHBfLUJ4UzZ3ajFlLUxybnM?oc=5) — 中国日报网（Google News 聚合）
 - [Cuba’s ambassador to Qatar strongly condemns US attack on Cuba](https://www.aljazeera.com/video/newsfeed/2026/12/28/cubas-ambassador-to-qatar-strongly-condemns-us-attack-on-cuba?traffic_source=rss) — Al Jazeera
 - [U.S. President Donald Trump says Rubio having ‘extremely good talks’ with Cuba](https://www.thehindu.com/news/international/us-strikes-on-cuba-donald-trump-marco-rubio/article71871118.ece) — The Hindu
 - [Iran says no talks with US unless sanctions lifted, naval blockade ended - Reuters](https://news.google.com/rss/articles/CBMiwwFBVV95cUxQV2NoR0FWcDU3VlM0RDZZTllLRmNYWHJpTnhzWTdOMXF0VlVhWS1IU2JXYXlFUm1kNU0zSnd5aTZ6VlFfTk9WUHBBZkdIeU05OE9GNFdncnY0ME1XTFVaVlRsWlFrYnlQYnZsbkVjMGZmdXFnUnhnWnlybmcwZmFKNjBJUmlXQWRoWE5uSVQ2WTIwOWpZV0h5T0tBTnd4QnBPUFQ5LVhKUmdRN1FXRmUzLTNobUJrc3FmcUROY1VDVkpjODQ?oc=5) — Reuters（Google News 聚合）
@@ -127,12 +127,12 @@
 ## 专题
 
 - [美国袭击古巴](https://zuoleijiang.github.io/news/a/topics/custom-774f0bfd6b.html) — 72 篇报道，25 个来源
-- [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 610 篇报道，64 个来源
-- [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 491 篇报道，44 个来源
-- [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 158 篇报道，33 个来源
+- [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 612 篇报道，64 个来源
+- [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 489 篇报道，45 个来源
+- [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 164 篇报道，33 个来源
 - [美国袭击古巴，警告不要报复 - 法新社](https://zuoleijiang.github.io/news/a/topics/auto-7b771d8074eab922.html) — 26 篇报道，17 个来源
 - [美国空袭后古巴呼吁召开联合国安理会紧急会议 - 路透中文网](https://zuoleijiang.github.io/news/a/topics/auto-d3373e461e72439e.html) — 19 篇报道，14 个来源
-- [谷歌称黑客在数据泄露中窃取了两个 Gemini AI 模型的代码 - 路透中文网](https://zuoleijiang.github.io/news/a/topics/auto-57584012971f3361.html) — 10 篇报道，10 个来源
-- [圣周！教皇利奥欢迎新小狗麦克斯来到他的家中 - 路透中文网](https://zuoleijiang.github.io/news/a/topics/auto-3555df53683f6f22.html) — 8 篇报道，8 个来源
+- [谷歌称黑客在数据泄露中窃取了两个 Gemini AI 模型的代码 - 路透中文网](https://zuoleijiang.github.io/news/a/topics/auto-57584012971f3361.html) — 9 篇报道，10 个来源
 - [世界对美国对古巴的军事打击做出反应 - 路透中文网](https://zuoleijiang.github.io/news/a/topics/auto-1a18e8d6690c7928.html) — 7 篇报道，5 个来源
-- [联合国秘书长古特雷斯谴责美国对古巴的袭击，呼吁缓和局势 - 路透中文网](https://zuoleijiang.github.io/news/a/topics/auto-804f61a85219d5d8.html) — 4 篇报道，4 个来源
+- [联合国秘书长古特雷斯谴责美国对古巴的袭击并呼吁缓和局势 - 路透中文网](https://zuoleijiang.github.io/news/a/topics/auto-804f61a85219d5d8.html) — 4 篇报道，4 个来源
+- [Meta AI 首席执行官 Wang 在“人类是如此愚蠢”泄露后为语言道歉](https://zuoleijiang.github.io/news/a/topics/auto-22f2191f142ceefe.html) — 1 篇报道，2 个来源

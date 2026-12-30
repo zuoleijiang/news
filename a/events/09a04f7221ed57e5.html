@@ -411,6 +411,26 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .domain-grid>.domain-card:nth-child(even){background:#fff7ed;border-color:#fed7aa}
 .topic-grid.manual-topic-grid .ev{background:#f0fdfa;border-color:#99f6e4}
 .topic-grid.auto-topic-grid .ev{background:#fff7ed;border-color:#fed7aa}
+.global-map .map-layout{grid-template-columns:minmax(0,1fr) 350px;align-items:stretch}
+.global-map .map-layout>div:first-child{display:flex;align-items:center}
+.global-map .map-side{max-height:560px;padding:0;overflow:hidden;border:1px solid #99f6e4;border-radius:14px;display:flex;flex-direction:column;gap:0;background:#fff}
+.map-side-head{padding:12px 14px 10px;background:#0f766e;color:#fff}
+.map-side-head .side-title{font-size:16px;color:#fff;font-weight:700;margin:0;display:flex;align-items:center;gap:6px}
+.map-side-head .side-hint{color:#ccfbf1;font-weight:500;font-size:11px;background:rgba(255,255,255,.14);padding:1px 6px;border-radius:999px;margin-left:0}
+.map-side-head .side-desc{font-size:11.5px;line-height:1.5;color:#d1fae5;margin-top:4px}
+.global-map .map-side .region-btns{max-height:126px;overflow:auto;display:flex;flex-wrap:wrap;gap:5px;padding:8px 10px;margin:0;background:#f0fdfa;border-bottom:1px solid #ccfbf1}
+.global-map .map-side .map-panel{max-height:390px;overflow:auto;padding:6px 12px 8px;border-bottom:0;min-height:120px}
+.map-panel-title{font-size:14px;font-weight:700;color:#0f172a;margin:2px 0 1px}
+.map-panel-sub{font-size:11px;color:#64748b;margin-bottom:2px}
+.region-event-row{padding:8px 0;border-bottom:1px dashed #e2e8f0}
+.region-event-row:last-child{border-bottom:0}
+.region-event-title{display:flex;align-items:flex-start;gap:7px}
+.region-event-rank{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;margin-top:1px;border-radius:50%;background:#ccfbf1;color:#0f766e;font-size:11px;font-weight:700}
+.global-map .map-side .region-event-row .ev-link{display:inline;padding:0;margin:0;font-size:13px;line-height:1.45;font-weight:600;color:#1e293b}
+.region-event-row .ev-link:hover{color:#0f766e}
+.region-event-meta{font-size:11px;color:#94a3b8;margin-top:2px;padding-left:26px}
+.region-event-row .compact-gtr{margin-top:2px;padding-left:26px}
+@media (max-width:900px){.global-map .map-layout{grid-template-columns:1fr}.global-map .map-side{max-height:none}.global-map .map-side .map-panel{max-height:420px}}
 </style>
 <script>
 (function(){
