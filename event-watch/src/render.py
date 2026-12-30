@@ -292,6 +292,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .gtr-row{display:flex;align-items:flex-start;gap:6px;flex-wrap:wrap;margin-top:3px}
 .gtr-row .gtr{flex:1 1 150px;min-width:0;margin-top:0}
 .gtr-row .gtr-btn{flex:0 0 auto;margin-left:0;font-size:12px;padding:3px 8px;white-space:nowrap}
+.gtr-row.compact-gtr{align-items:center;gap:4px;margin-top:2px}
+.gtr-row.compact-gtr .gtr{flex:1 1 auto;font-size:11px;line-height:1.4}
+.gtr-row.compact-gtr .gtr:empty{display:none}
+.gtr-row.compact-gtr .gtr-btn{font-size:11px;padding:1px 7px;line-height:1.55;border-radius:6px;color:#0f766e;background:#fff;border:1px solid #cbd5e1}
+.gtr-row.compact-gtr:has(.gtr:empty){justify-content:flex-end}
 .topic-source{font-size:12px;line-height:1.5;color:var(--meta);margin-top:2px}
 .topic-source .src-name{font-weight:600}
 .domain-more{margin-top:6px;border-top:1px dashed #e2e8f0;padding-top:4px}
@@ -317,6 +322,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .hot-section .ev{padding:6px 0}
 .hot-section .gtr-row{margin-top:1px}
 .hot-section .ev .m{line-height:1.45}
+.hot-section .region-more-btn{padding:1px 6px;margin:0 2px;font-size:11px;line-height:1.55;border-radius:6px}
 .topic-terms{margin-top:4px;line-height:1.6;overflow-wrap:anywhere}
 .topic-edit{margin-top:4px}
 .topic-edit summary{cursor:pointer;font-size:12px;color:#0f766e;font-weight:600}
@@ -1208,6 +1214,8 @@ def _event_source_summary(ev: dict, sources: dict | None, limit: int = 3) -> str
     names = []
     for m in ev.get("members") or []:
         name = _source_name(m.get("source_id"), sources)
+        import re as _re
+        name = _re.sub(r"\s*[（(]Google News 聚合[)）]\s*", "", name)
         if name not in names:
             names.append(name)
     return _format_source_names(names, limit)
@@ -1455,10 +1463,10 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
     def _gtr_html(zh: str, title: str) -> str:
         if _has_cjk(title):
             return ""
-        label = f'中文：{esc(zh)}' if zh else '中文翻译暂缺，请点击“点击翻译”'
+        label = f'中文：{esc(zh)}' if zh else ''
         return (
-            f'<div class="gtr-row"><div class="gtr" data-source-title="{esc(title)}">{label}</div>'
-            f'<button type="button" class="tr-btn gtr-btn" data-global-translate>点击翻译</button></div>')
+            f'<div class="gtr-row compact-gtr"><div class="gtr" data-source-title="{esc(title)}">{label}</div>'
+            f'<button type="button" class="tr-btn gtr-btn" data-global-translate title="点击翻译">翻译</button></div>')
 
     top_hot = sorted([e for e in events if (e.get("n_sources") or 0) >= 2],
                      key=lambda e: e.get("heat") or 0, reverse=True)[:6]
@@ -1509,8 +1517,8 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
                 f'<div class="ev" data-tr-skip="1"><div><span class="rank">{i}</span>'
                 f'<a class="t" href="events/{esc(ev["id"])}.html">{esc(ev_title, 150)}</a></div>'
                 f'{_gtr_html(ev_zh, ev_title)}'
-                f'<div class="m">{src_line}社区讨论分 {float(ev.get("community_heat") or 0):.0f} · '
-                f'{ev.get("n_sources", 0)} 个出版方 · {ev.get("n_articles", 0)} 篇'
+                f'<div class="m">{src_line}讨论分 {float(ev.get("community_heat") or 0):.0f} · '
+                f'出版方 {ev.get("n_sources", 0)} · 报道 {ev.get("n_articles", 0)}'
                 + "".join(f' <span class="src-tag">{esc({"hn":"HN","lobsters":"Lobsters","reddit":"Reddit","mastodon":"Mastodon","lemmy":"Lemmy","v2ex":"V2EX","bluesky":"Bluesky","devto":"dev.to"}.get(x.strip().lower(), x.strip()))}</span>' for x in (ev.get("community_sources") or "").split(",") if x.strip())
                 + c_detail + '</div></div>')
     elif community:
@@ -1547,8 +1555,8 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
         return (f'<div class="global-item event-hot" data-tr-skip="1">'
                 f'<div class="gt"><a href="events/{esc(ev.get("id"))}.html">{esc(title, 160)}</a></div>'
                 f'{_gtr_html(zh, title)}'
-                f'<div class="gm">当地热点 · {ev.get("n_sources", 0)} 个出版方 · '
-                f'{ev.get("n_articles", 0)} 篇报道 · 热度 {float(ev.get("heat") or 0):.2f}</div></div>')
+                f'<div class="gm">当地 · 出版方 {ev.get("n_sources", 0)} · '
+                f'报道 {ev.get("n_articles", 0)} · 热度 {float(ev.get("heat") or 0):.2f}</div></div>')
 
     global_groups = []
     off_items, seen_off = [], set()
@@ -2096,7 +2104,7 @@ a.style.display=(!t||ts.split(',').indexOf(t)>=0)?'':'none';});});});});
     if(btn.dataset.loading==='1')return;
     if(!window.EWTr){ btn.textContent='翻译服务不可用'; return; }
     btn.dataset.loading='1'; btn.disabled=true; btn.textContent='翻译中...';
-    window.EWTr.translate(text).then(function(z){ apply(btn,z); btn.dataset.loading=''; btn.disabled=false; btn.textContent='点击翻译'; })
+    window.EWTr.translate(text).then(function(z){ apply(btn,z); btn.dataset.loading=''; btn.disabled=false; btn.textContent='翻译'; })
       .catch(function(){ btn.dataset.loading=''; btn.disabled=false; btn.textContent='翻译失败，重试'; });
   });
   initCachedButtons();
