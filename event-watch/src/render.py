@@ -308,6 +308,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .hot-badge.media{background:#0f766e}
 .hot-badge.community{background:#b45309}
 .hot-desc{font-size:12px;color:#64748b;line-height:1.5;margin:0 0 4px}
+.hot-section .ev{padding:6px 0}
+.hot-section .gtr-row{margin-top:1px}
+.hot-section .ev .m{line-height:1.45}
 .topic-terms{margin-top:4px;line-height:1.6;overflow-wrap:anywhere}
 .topic-edit{margin-top:4px}
 .topic-edit summary{cursor:pointer;font-size:12px;color:#0f766e;font-weight:600}
@@ -1452,14 +1455,14 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
             f'<button type="button" class="tr-btn gtr-btn" data-global-translate>点击翻译</button></div>')
 
     top_hot = sorted([e for e in events if (e.get("n_sources") or 0) >= 2],
-                     key=lambda e: e.get("heat") or 0, reverse=True)[:6]
+                     key=lambda e: e.get("heat") or 0, reverse=True)[:4]
     top_hot_ids = {e.get("id") for e in top_hot}
     left = ['<section class="home-col panel">', '<h2 id="hot">媒体 / 社区热点</h2>']
     left.append('<div class="hot-section hot-media"><h3><span class="hot-badge media">媒体</span>媒体热点 · 多源事件</h3>'
                 '<div class="hot-desc">按媒体覆盖数、出版方数量与报道热度排序；看的是媒体报道广度。</div>')
     if top_hot:
         for i, ev in enumerate(top_hot, 1):
-            src_sum = _event_source_summary(ev, sources)
+            src_sum = _event_source_summary(ev, sources, limit=2)
             src_line = f'来源：{esc(src_sum)} · ' if src_sum else ""
             ev_title = ev.get("title") or ""
             ev_zh = ev.get("title_zh") or ev.get("zh_title") or ev.get("zh_t") or ""
@@ -1468,18 +1471,18 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
                 f'<a class="t" href="events/{esc(ev["id"])}.html">{esc(ev_title, 150)}</a></div>'
                 f'{_gtr_html(ev_zh, ev_title)}'
                 f'<div class="m">{src_line}{esc(dlabel.get(ev.get("domain") or "society", ev.get("domain") or ""))} · '
-                f'{ev.get("n_sources", 0)} 个出版方 · {ev.get("n_articles", 0)} 篇 · '
+                f'出版方 {ev.get("n_sources", 0)} · 报道 {ev.get("n_articles", 0)} · '
                 f'媒体热度 {float(ev.get("heat") or 0):.2f}</div></div>')
     else:
         left.append('<div class="empty">暂无多源事件。</div>')
     left.append('</div>')
     comm_evs = sorted([e for e in events if (e.get("community_heat") or 0) > 0 and e.get("id") not in top_hot_ids],
-                      key=lambda e: e.get("community_heat") or 0, reverse=True)[:5]
+                      key=lambda e: e.get("community_heat") or 0, reverse=True)[:4]
     left.append('<div class="hot-section hot-community"><h3><span class="hot-badge community">社区</span>社区热点</h3>'
                 '<div class="hot-desc">按 HN / Lobsters / Mastodon / Lemmy / V2EX 的归一化讨论分排序；仅代表社区讨论，不等于事实。</div>')
     if comm_evs:
         for i, ev in enumerate(comm_evs, 1):
-            src_sum = _event_source_summary(ev, sources)
+            src_sum = _event_source_summary(ev, sources, limit=2)
             src_line = f'来源：{esc(src_sum)} · ' if src_sum else ""
             ev_title = ev.get("title") or ""
             ev_zh = ev.get("title_zh") or ev.get("zh_title") or ev.get("zh_t") or ""
@@ -1554,9 +1557,18 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
             "zh_t": it.get("zh_t") or it.get("zh_title") or "", "aggregate": bool(it.get("aggregate")),
         })
     off_items.sort(key=lambda x: x.get("published") or "", reverse=True)
-    if off_items:
+    if off_items or events:
+        cn_hot = []
+        for ev in events:
+            codes = [c.strip() for c in (ev.get("countries") or "").split(",") if c.strip()]
+            if codes and codes[0] == "CN":
+                cn_hot.append(ev)
+        cn_hot.sort(key=lambda e: (float(e.get("heat") or 0) + 0.05 * float(e.get("community_heat") or 0)), reverse=True)
+        cn_hot = cn_hot[:4]
         global_groups.append({
             "name": "中国官方发布", "items": off_items, "visible": 2,
+            "events": cn_hot, "visible_events": 3,
+            "media_count": len(off_items), "event_count": len(cn_hot),
             "n_sources": len({x.get("source") for x in off_items if x.get("source")}),
             "n_langs": 1, "official": True,
         })
@@ -1614,7 +1626,7 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
             cls = "global-group official" if g.get("official") else "global-group"
             hidden_attr = "" if gi == default_gi else " hidden"
             if g.get("official"):
-                gmeta = f'{len(g["items"])} 条 · {g.get("n_sources", 0)} 个来源'
+                gmeta = f'官方发布 {len(g["items"])} 条 · 中国当地事件 {g.get("event_count", 0)} 个'
             else:
                 gmeta = f'媒体 {g.get("media_count", len(g["items"]))} 条 · 当地事件 {g.get("event_count", 0)} 个'
             right.append(f'<div class="{cls} region-panel" data-region-panel="{gi}" role="tabpanel"{hidden_attr}>')
@@ -1622,7 +1634,7 @@ def render_index(events: list[dict], community: list[dict], meta: dict, follows:
                          f'<span class="region-badge">{esc(g["name"])}</span>'
                          f'<span class="region-meta">{esc(gmeta)}</span></div>')
             evs_g = g.get("events") or []
-            split_cls = "region-split single" if (g.get("official") or not evs_g) else "region-split"
+            split_cls = "region-split single" if not evs_g else "region-split"
             right.append(f'<div class="{split_cls}">')
             # 左列/单列：当地媒体头条
             right.append('<div class="region-col region-media-col">')
