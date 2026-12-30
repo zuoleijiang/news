@@ -163,8 +163,19 @@ body.page-medium{max-width:980px}
 .topic-grid .ev{border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;background:#fff;border-bottom:1px solid #e2e8f0}
 .topic-grid .ev .t{font-size:15px}
 .topic-grid .ev .m{line-height:1.6}
-.global-regions{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px;margin-top:8px}
+.region-tabs{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 10px}
+.region-tab{border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:999px;padding:4px 9px;font-size:12px;line-height:1.4;cursor:pointer;font-family:inherit}
+.region-tab:hover{background:#f0fdfa;border-color:#5eead4;color:#0f766e}
+.region-tab.active{background:#0f766e;color:#fff;border-color:#0f766e}
+.global-regions{display:block;margin-top:0}
 .global-group{border:1px solid #e2e8f0;border-left:3px solid #14b8a6;border-radius:10px;padding:9px 10px;background:#fbfdff}
+.region-panel[hidden]{display:none}
+.region-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.region-split.single{grid-template-columns:1fr}
+.region-col{min-width:0}
+.region-events-col{border-left:1px solid #e2e8f0;padding-left:10px}
+.region-col .global-item .gt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:700px){.region-split{grid-template-columns:1fr}.region-events-col{border-left:0;border-top:1px solid #e2e8f0;padding-left:0;padding-top:8px}}
 .global-group.official{border-left-color:#d97706}
 .global-region{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px}
 .region-badge{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:#0f766e;border-radius:999px;padding:2px 8px;white-space:nowrap}

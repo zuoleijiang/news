@@ -1,6 +1,6 @@
 # 事件观察台
 
-> 更新时间：2026-12-30 09:59（北京时间）｜文章 53251 · 事件 5687 · 来源 118 · 社区 200
+> 更新时间：2026-12-30 10:09（北京时间）｜文章 53301 · 事件 5710 · 来源 118 · 社区 200
 
 事件观察台是一个独立的全球热点观察项目：按标题相似度聚合多源新闻事件，并提供全事件地图、媒体/社区热点、全球头条、政治/经济/军事/外交领域头条、专题和关注事件流。
 
@@ -33,8 +33,8 @@
 ### 撒哈拉以南非洲
 
 - [Gas cylinder explosion kills four in Niger auto workshop](https://punchng.com/gas-cylinder-explosion-kills-four-in-niger-auto-workshop/?utm_source=rss.punchng.com&utm_medium=web) — Punch (Nigeria)｜中文：尼日尔汽车车间气瓶爆炸造成四人死亡
+- [OPINION | How social protection spending can boost the economy - News24](https://news.google.com/rss/articles/CBMirwFBVV95cUxPVnlDVHE1WHo4VFFXWTJuYzA4cTlUbHBXVnNYeklfV0JIZGxfNWNHRjd3aHpSQlNyaktxRDJ1ejV0c3ZwRzV2Y0FHeXFjT3NhRWEyYkpIdGduVlRUeElvcExCd0tJZmhqVzhpM3dfaDctUl90YU81TE9MU1lBOHNKT1gtZWlZU1owNHJvM1dyRU5obFRTVFppYUw4UjlkX0I1M2ppQTh1OVhzQUFkU2g0?oc=5) — News24（Google News 聚合）｜中文：意见 |社会保障支出如何提振经济 - News24
 - [Central Africa: Eastern DRC - Why International Accountability Must Go Beyond Blaming Rwanda](https://allafrica.com/stories/202612290503.html) — AllAfrica｜中文：中部非洲：刚果民主共和国东部 - 为什么国际责任不能仅限于指责卢旺达
-- [RDC: où sont passés les présumés détenus du Palais de marbre?](https://www.rfi.fr/fr/afrique/20261229-rdc-o%C3%B9-sont-pass%C3%A9s-les-pr%C3%A9sum%C3%A9s-d%C3%A9tenus-du-palais-de-marbre) — RFI Afrique｜中文：刚果民主共和国：大理石宫的涉嫌被拘留者去了哪里？
 
 ### 拉丁美洲
 
@@ -50,27 +50,27 @@
 
 ### 东南亚
 
+- [North Korea's Kim calls US strike on Cuba 'barbaric' but he has 'good feelings' toward Trump](https://www.channelnewsasia.com/east-asia/north-korea-kim-jong-un-condemns-us-cuba-strike-trump-good-feelings-6742111) — CNA (Channel NewsAsia)｜中文：朝鲜金正恩称美国对古巴的打击是“野蛮的”，但他对特朗普有“好感”
 - [Russian tour agency says Vietnam poses challenge to Thailand](https://www.bangkokpost.com/business/general/3379873/russian-tour-agency-says-vietnam-poses-challenge-to-thailand) — Bangkok Post｜中文：俄罗斯旅行社称越南对泰国构成挑战
 - [Yemen's Houthis say they attacked energy facilities across Saudi Arabia - The Straits Times](https://news.google.com/rss/articles/CBMiuAFBVV95cUxNN0dSNHBQcEY4YkY2OUlhRUJPUHpsZDdCMDhOVk5TM0o3VERidzJpSFR6T2VrUDhFQzc2MEVYV2JiMGhZQ3R4WnI0eW5lTTVBWGhRSzF4eXFmRkJaMFJIbm1LbDZ0cEdJZjY0ME9nbnppdldfU0UxbG5LQW5WNUVtZU51RmtQRXB5M3daR05EdFB1czZTT0FSM2dKSDZaQ0lTVUZuT0VFM0ItLWNIbno2WjVQR0FrTExn?oc=5) — The Straits Times（Google News 聚合）｜中文：也门胡塞武装称他们袭击了沙特阿拉伯各地的能源设施 - 海峡时报
-- [South Korean parliament approves expanded naval mission near Hormuz, draws Iranian ire](https://www.channelnewsasia.com/east-asia/south-korea-approve-expanded-naval-mission-hormuz-6742151) — CNA (Channel NewsAsia)｜中文：韩国议会批准扩大霍尔木兹附近的海军任务，引起伊朗愤怒
 
 ### 俄罗斯与中亚
 
-- [Президент Мулино напомнил Трампу, кому принадлежит Панамский канал](https://tass.ru/mezhdunarodnaya-panorama/28465905) — ТАСС (TASS)｜中文：穆利诺总统提醒特朗普谁拥有巴拿马运河
+- [Ким Чен Ын: США "пересекли черту", нанеся удар по Кубе](https://tass.ru/mezhdunarodnaya-panorama/28465957) — ТАСС (TASS)｜中文：金正恩：美国对古巴发动袭击“越过了红线”
 - [Trump assembles ‘Americas Shield’ after Cuba strikes (VIDEO)](https://rt-english.com/news/650808-trump-cuba-communism-our-hemisphere/?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT (English)｜中文：特朗普在古巴袭击后组建“美洲之盾”（视频）
-- [При отражении атаки на Севастополь предварительно сбили пять беспилотников](https://russiatoday.ru/ussr/news/1730638-sevastopol-ataka-bespilotnikov-pvo?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском｜中文：在击退对塞瓦斯托波尔的攻击时，此前有五架无人机被击落
+- [При отражении атаки на Севастополь предварительно сбили пять беспилотников](https://russiatoday.ru/ussr/news/1730638-sevastopol-ataka-bespilotnikov-pvo?utm_source=rss&utm_medium=rss&utm_campaign=RSS) — RT на русском｜中文：在击退对塞瓦斯托波尔的袭击时，此前有五架无人机被击落
 
 ### 东亚
 
+- [Cuba, Iran and Venezuela: 3 US attacks and what it means for China](https://www.scmp.com/news/china/diplomacy/article/3379699/cuba-iran-and-venezuela-3-us-attacks-and-what-it-means-china) — South China Morning Post｜中文：古巴、伊朗和委内瑞拉：美国的三起袭击及其对中国意味着什么
 - [美 “中, 서해 핵잠수함 활동 확대 추진… 美본토 겨냥 선택지 늘어”](https://www.chosun.com/international/us/2026/12/30/LM5DV2YPNBHMZDTCDHQFMMVZPQ/) — Chosun Ilbo｜中文：美国“中国寻求扩大在西海的核潜艇活动……增加针对美国大陆的选择”
-- [Furore over ‘daily life monitors’ plan for foreigners in Japan’s Miyazaki](https://www.scmp.com/news/asia/east-asia/article/3379739/furore-over-daily-life-monitors-plan-foreigners-japans-miyazaki) — South China Morning Post｜中文：日本宫崎市针对外国人的“日常生活监控”计划引起轩然大波
 - [北朝鮮の金総書記、キューバ攻撃を非難 トランプ氏には「良い感情」](http://www.asahi.com/articles/ASVDZ004ZVDZUHBI008M.html?ref=rss) — 朝日新聞｜中文：朝鲜金正日谴责古巴袭击，称特朗普“感情很好”
 
 ### 欧洲
 
 - [Congo-Brazzaville : deux figures de l'opposition, Mokoko et Okombi Salissa, libérées](https://www.france24.com/fr/afrique/20261230-congo-brazzaville-deux-figures-opposition-jean-marie-michel-mokoko-okombi-andre-okombi-salissa-liberees-sassou-guesso-prison) — France 24 (FR)｜中文：刚果-布拉柴维尔：两名反对派人物莫科科和奥孔比·萨利萨获释
 - [US defends attack on Cuba after fierce criticism from China and Russia at emergency UN meeting](https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss) — BBC World｜中文：在联合国紧急会议上遭到中国和俄罗斯的猛烈批评后，美国为对古巴的袭击进行辩护
-- [Russian missile attack hits Kyiv hours before New Year ceasefire](https://www.france24.com/en/europe/20261230-russian-missile-attack-hits-kyiv-hours-before-new-year-ceasefire) — France 24 (EN)｜中文：新年停火前几小时，俄罗斯导弹袭击基辅
+- [FAA eases Cuba airspace restrictions for US airlines after military strikes - Reuters](https://news.google.com/rss/articles/CBMiugFBVV95cUxPd0wtYlZfX2FqM3NyRG96M204YmtJY2pSTzFRZmF1M2t4YXpCVVVzdEJLWlZWUk5QdlRDX0JvZ2VMVEltWDNNZTd2R0tFMXhDUVJpU0wtM3otYmx5djdSYXVRQ0ZObmVJbzNLR2cySmotY2dOQ1dLUkNTdjJxU214bTNBTDh2X1ZsM25faUVjNVNWMnJ6ZVRqOXUtT3JPS21jS1VXUkd1R2dMWFhtTlRFaVMxUWtESXl0Ymc?oc=5) — Reuters（Google News 聚合）｜中文：军事打击后，美国联邦航空局放松了对美国航空公司的古巴领空限制 - 路透中文网
 
 ### 北美
 
@@ -100,18 +100,18 @@
 - [Oil prices drift lower - Dawn](https://news.google.com/rss/articles/CBMiZ0FVX3lxTE91aUZEOEhRQ2tjZ01xa3BOMFJIVnZWQ3R6eFgwamY2dzg0NHVBQWRwcU1fVGNZUzZPVkhGc1J2U2hObnZvNlNHNFY2VXFqU3NRMnVjU3FRaVg1elZiUExGLVNIRVB0QU0?oc=5) — Dawn（Google News 聚合）
 - [Gunmen in Mozambique kill at least 8 in Christmas Day attack on market](https://www.scmp.com/news/world/africa/article/3379585/gunmen-mozambique-kill-least-8-christmas-day-attack-market) — South China Morning Post
 - [Qatari gas carrier struck by unidentified objects in Strait of Hormuz](https://www.aljazeera.com/news/2026/12/29/qatari-gas-carrier-struck-by-unidentified-objects-in-strait-of-hormuz?traffic_source=rss) — Al Jazeera
-- [我国将延续并优化实施财政金融协同促内需政策“组合拳” - 央视网](https://news.google.com/rss/articles/CBMieEFVX3lxTE1YWWJWZDZmTXY4SjdhX0xFZzVNOWZuVnZrS0VacFRoMkJCbVlzQlNGdGZoRGE5bFAwbEZyZ25CTXRDNzJ5b1N1NXBtLXZubXliYlRCeEdWaTFkeHVxZVVIVlh6QUlCUENpOEVsT255dlg1d3NxYUdkUw?oc=5) — 央视网（Google News 聚合）
+- [Oil prices steady, though Hormuz tanker attacks revive some supply concerns - Dawn](https://news.google.com/rss/articles/CBMirAFBVV95cUxONW9QbGRBUmFOUVZEbGdva09TZ2NUTUN2WWdMampMMl9vSzhLdzQ1dkxycEw5azZPQUJCdFlGNThyUU1LR1JzZ08tMmlVQ2pDUHFEU3I1ZFdlSUJsbFAtVlhIWm1memdCWDZPR1FTVlNwVkpUc3pvSWcxV09TNy0tY0R6QWFESjFpeVhXaThqVXBTRXljbV9fTG95LUIzNER1SEZ4cG9rc1diS0Z0?oc=5) — Dawn（Google News 聚合）
 
 ### 军事
 
 - [US launches military attack on Cuba, in what Trump calls ‘precision strikes’](https://breakingdefense.com/2026/12/us-launches-military-strikes-on-cuba-in-what-trump-calls-precision-strikes/) — Breaking Defense
 - [U.S. launches military strike on Cuba, warns against retaliation](https://www.thehindu.com/news/international/usa-military-strikes-on-cuba-donald-trump-december-28-2026/article71864336.ece) — The Hindu
-- [Russia's Putin admits Finland missile incursion, blames technical fault - Reuters](https://news.google.com/rss/articles/CBMiyAFBVV95cUxNc09QNjA0eG9LaGZTbVUyRkhtZ3NIMF9UZ090Ny1MS2xPTnY5ZUNJVFc1RGplM19DU0NQS2hRbjNZREZuWThxUmhBeWdxSU5IOE9JZGh1QnNyN0ZkeGhuVzRxQlpRdjhFRGM2MzViOFJ6Ny1UMzVEMnFDc01TbzBiR054UTZ1cy1xR2F0cElYY1RoYjVpRHVLMFpPWEFmWHlIVjFUVHdWelNqa3lXZFhMdkFjOEVBOXdoNlg5ZEN6LUU2MC0tS3Zfbw?oc=5) — Reuters（Google News 聚合）
-- [Putin tells Finland’s president a malfunction sent missile into Finnish territory - The Washington Post](https://news.google.com/rss/articles/CBMixgFBVV95cUxNT2VqZ242c2tiNDc1V1hKbjI5RkRKS0RWTFNkWjFXRVFiVUxEWnM4UlY4Zm4tTzNwVC1EVG4wbE1XMzN0Y3k2QVBsY1RMN0NhNUt2b2Z2TmdGYTI1WnBJLU1kNzVORFdOWGNFT2dRQ1I4N3NHYUlabjgzNVRJMlZTX3g5V2N4LTZGZ1R1a01pOWJqNTFQOWtOV1pISnIydmF6VTVHQTNvOGs5UnJuZ2FuWGxnM3p5Sm51cDI2Qk1BRldfdzY0aFE?oc=5) — The Washington Post（Google News 聚合）
 - [Yemen's Houthis say Saudi airstrike kills 28 in Mocha - Reuters](https://news.google.com/rss/articles/CBMiyAFBVV95cUxOV21raHNRM2VLTFpoX2h1MWhSc2FsdGRzc2lCMG5ra0JBM1lpMTk1Y3djNXBoVjNxeDVEVHVfeGg5bDR4elkyM29kamJMbHF5cVJIMUFOeVFYNC11aHE1S1gxcld6LXhJNjJ5cXd2UWwxY2U3ejJLb0xzNTdQelhjSlZreWpJS25WQ0M4Z1JaMjBoZXpsNUZZbURhUmdVeUd3MGV1dTd6WV9ZckpyWjZ1aThMQ1dNbGZqWWtibE9na3dXQmxheGtGcg?oc=5) — Reuters（Google News 聚合）
 - [US strikes Cuba: Trump shares pictures of 'weapons buildup' - what we know so far](https://timesofindia.indiatimes.com/world/us/us-strikes-cuba-trump-shares-pictures-of-alleged-weapons-buildup-what-we-know-so-far/articleshow/137102021.cms) — Times of India
+- [EXCLUSIVE: Trump was briefed on Israeli intelligence asserting a Cuba drone threat, sources say - Reuters](https://news.google.com/rss/articles/CBMivAFBVV95cUxQQVhLNlBlZ2ZfYnlxZEFMVV8wUXpGTl9wQmlYZUVfZzM4NW9CN0MxU0Frc1EzOEFzNXJrSWMybWJ6N1pGc0t3X2IxNHFWT1NWaEpCQ0Z0aHN4SlY0czVTSnJkQzA0ZXF1SFRHN3VsU3BkUXlGR3RwSkNiRGlyWGx2amdjeEhvQkJmU1BoTEk1UVdTVkdodzBDMzlCYXRpa19KNGtYWGhRY0doTnFBd09fSFo2ZUZUUGU0ZDU1bQ?oc=5) — Reuters（Google News 聚合）
+- [Putin admits Russian missile crossed into Finland last week in an ‘unintentional’ incident - AP News](https://news.google.com/rss/articles/CBMikgFBVV95cUxNWWZoZ1pWZThpV09ZWmxxdTB0azBGdmd6dGJmdU16QldhVG0tcVJ4YTl3NVd2WnRwM05qTFQzdFFyTy1mYzA5ZjJXMmRmNXZsaTdWc1dKLWRnOGNYZnYzSGZvYlkyWFdRbmJkcTlpZTM5R05ORVVBcTk2QmdaQWRaaTN6VXhRZXE1cmdleTZXNXNyUQ?oc=5) — AP（Google News 聚合）
 - [Putin admits 'responsibility' for missile entering Finland - AFP.com](https://news.google.com/rss/articles/CBMigAFBVV95cUxQRDkwSnJPZnRpMkswd2thNHMwV250TVlPY2c3WjAtLVY2ZW5QN1F6ZmpMMWQ1bEp4ZFhHM2FXdzV6a1I3MHJUX3N4a3Q2SnpyUXRTM0g3RVBJU1hJM1J5UXRmVW50LTdEZmNaSXV0U3FQa0pUV1ZueW02Y2ZYWGRHTA?oc=5) — AFP（Google News 聚合）
-- [Trump was briefed on Israeli intelligence asserting a Cuba drone threat, sources say - The Straits Times](https://news.google.com/rss/articles/CBMizAFBVV95cUxQQnZnQ1RLbnlaYS1zOElJSUdPQUg5WDBYSnREWWNUbV9sai1hSlZyeFVySXlDMm5jYVJVQVczVXd4aEtsTFVheklfRUVxcWlHakZNS0xtRWZJUW94eC1DYWJNVHRja0wyVnQ0WkZQQlQ0NDAzNE8zMWR0bV9YaU9LTVJ1SEN4TElVeC02bS1yek42S1h6LXRzMmFPeHZmYlROZGZIdVdHSkVyQjNJZGZPWkQ5Z1Q4LWtCVEhpS1VuaG9rVjMxRkJjdUFDcXI?oc=5) — The Straits Times（Google News 聚合）
+- [Two military jets catch fire after colliding on ground at Tucson International Airport](https://www.thehindu.com/news/international/two-military-jets-catch-fire-after-colliding-on-ground-at-tucson-international-airport/article71871099.ece) — The Hindu
 
 ### 外交
 
@@ -126,13 +126,13 @@
 
 ## 专题
 
-- [美国袭击古巴](https://zuoleijiang.github.io/news/a/topics/custom-774f0bfd6b.html) — 63 篇报道，24 个来源
-- [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 569 篇报道，63 个来源
+- [美国袭击古巴](https://zuoleijiang.github.io/news/a/topics/custom-774f0bfd6b.html) — 65 篇报道，24 个来源
+- [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 571 篇报道，63 个来源
 - [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 482 篇报道，41 个来源
 - [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 128 篇报道，27 个来源
 - [美国袭击古巴，警告不要报复 - 法新社](https://zuoleijiang.github.io/news/a/topics/auto-7b771d8074eab922.html) — 23 篇报道，17 个来源
 - [美国空袭后古巴呼吁召开联合国安理会紧急会议 - 路透中文网](https://zuoleijiang.github.io/news/a/topics/auto-d3373e461e72439e.html) — 14 篇报道，12 个来源
 - [加州锡克教寺庙发生枪击事件，造成一死五伤 - 路透中文网](https://zuoleijiang.github.io/news/a/topics/auto-a5e5a9c6df5f955b.html) — 11 篇报道，9 个来源
-- [世界对美国对古巴的军事打击做出反应 - 路透中文网](https://zuoleijiang.github.io/news/a/topics/auto-1a18e8d6690c7928.html) — 7 篇报道，5 个来源
-- [联合国秘书长古特雷斯谴责美国对古巴的袭击，呼吁缓和局势 - 路透中文网](https://zuoleijiang.github.io/news/a/topics/auto-804f61a85219d5d8.html) — 4 篇报道，4 个来源
+- [世界对美国对古巴的军事打击作出反应 - 路透中文网](https://zuoleijiang.github.io/news/a/topics/auto-1a18e8d6690c7928.html) — 7 篇报道，5 个来源
+- [联合国秘书长古特雷斯谴责美国对古巴的袭击并呼吁缓和局势 - 路透中文网](https://zuoleijiang.github.io/news/a/topics/auto-804f61a85219d5d8.html) — 4 篇报道，4 个来源
 - [欧洲数千人集会反对美国袭击古巴 - 法新社](https://zuoleijiang.github.io/news/a/topics/auto-a9753484c33bddf8.html) — 3 篇报道，4 个来源
