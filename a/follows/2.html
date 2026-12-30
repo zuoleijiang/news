@@ -141,7 +141,8 @@ body.page-medium{max-width:980px}
 .map-event-link .ev-marker{cursor:pointer;transition:opacity .12s}
 .map-event-link:hover .ev-marker{opacity:1}
 .map-event-link:focus .ev-marker{outline:none;stroke:#0f766e;stroke-width:2px}
-.home-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:16px;align-items:start;margin:16px 0 4px}
+.home-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:16px;align-items:stretch;margin:16px 0 4px}
+.home-grid>.panel{display:flex;flex-direction:column;min-width:0;height:100%}
 .home-col{min-width:0}
 .panel{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px 16px;
        box-shadow:0 1px 2px rgba(15,23,42,.03)}
@@ -159,8 +160,8 @@ body.page-medium{max-width:980px}
            cursor:pointer;color:#334155;font-family:inherit}
 .topic-tab.active{background:#0f766e;color:#fff;border-color:#0f766e}
 .topic-pane{display:none}.topic-pane.active{display:block}
-.topic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:12px}
-.topic-grid .ev{border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;background:#fff;border-bottom:1px solid #e2e8f0}
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:12px;align-items:stretch;grid-auto-rows:1fr}
+.topic-grid .ev{border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;background:#fff;border-bottom:1px solid #e2e8f0;height:100%;display:flex;flex-direction:column;min-width:0}
 .topic-grid .ev .t{font-size:15px}
 .topic-grid .ev .m{line-height:1.6}
 .region-tabs{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 10px}
@@ -319,6 +320,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .topic-terms-input{display:block;width:100%;box-sizing:border-box;margin:5px 0;padding:6px 8px;border:1px solid #cbd5e1;border-radius:6px;font:inherit;font-size:12px;line-height:1.5;resize:vertical;min-height:48px}
 .topic-edit-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .topic-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.topic-card .topic-actions{margin-top:auto!important;padding-top:8px;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:flex-start;gap:6px;width:100%}
+.topic-card .topic-manage-bar{margin-top:2px}
 .follow-state{display:inline-flex;align-items:center;padding:6px 12px;border-radius:18px;background:#e2e8f0;color:#334155;font-size:13px;font-weight:600}
 .follow-cancelled{display:inline-flex;align-items:center;padding:6px 12px;border-radius:18px;background:#fff7ed;color:#b45309;font-size:13px;font-weight:600}
 .history-card{border:1px solid #e2e8f0;border-radius:12px;background:#fff;padding:4px 14px}
