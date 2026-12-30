@@ -1,6 +1,6 @@
 # 事件观察台
 
-> 更新时间：2026-12-30 10:26（北京时间）｜文章 53397 · 事件 5770 · 来源 118 · 社区 200
+> 更新时间：2026-12-30 10:43（北京时间）｜文章 53466 · 事件 5814 · 来源 118 · 社区 200
 
 事件观察台是一个独立的全球热点观察项目：按标题相似度聚合多源新闻事件，并提供全事件地图、媒体/社区热点、全球头条、政治/经济/军事/外交领域头条、专题和关注事件流。
 
@@ -14,8 +14,8 @@
 
 ## 全球头条 · 中国官方发布
 
+- [国台办：民进党政客刻薄评论台湾同胞善举，毫无人性](https://www.chinanews.com.cn/gn/2026/12-30/10757071.shtml) — 中国新闻网（时政）
 - [中关村科学城管理委员会关于印发《海淀区支持高水平创新创业活动政策措施》的通知](https://news.google.com/rss/articles/CBMicEFVX3lxTE93WnR3RjAzLUJGcll4S1ZkRk1PUG1PTzFTbDB1TjVyemJYMy1mUkEyUHE2bWJfOFdNLURLeVdBbTZsSHA3bURVVGRZb1g0azNPQS0zbUotZG5KOTY4ZlQxUms0U2NMM3YtY0pab1RhblU?oc=5) — 国际科技创新中心（时政）
-- [国家主席习近平将发表二〇二七年新年贺词](https://www.chinanews.com.cn/gn/2026/12-30/10757039.shtml) — 中国新闻网（时政）
 - [朱昌日被补选为朝鲜最高人民会议常任委员会委员长--国际](https://news.google.com/rss/articles/CBMia0FVX3lxTFAyZWVmaHg2M2ZoblNpcHlmZmhHLUx2SnlzQUw5Y2NERlJBbmdfUzU2MkFnc0N3OTludHlQME5WU3NXOHdwQzEwdmdpemZ6VktIWmd1cmhaR2hXbFdPWnN6RjR4Yml6LTFncXVV?oc=5) — 人民网（时政）
 - [联合国安理会就古巴局势举行紧急会议](https://news.google.com/rss/articles/CBMif0FVX3lxTFBKTjFFSWZxT3plUWNCbkhjeWpmYkFBVUltcXFPVFV1S2lDRDNweE5QWkVYblpKZUdnY2JPTGZreG4wQzlsVVhmWE9nNmZaVEhrUFlxSFNwMUJJNUFORkhoeTVtYjFZRG1ETjh5dUhhUGVGNml4OE5fNnp1UHRIUEE?oc=5) — 新华网（时政）
 - [王毅出席2026年国际形势与中国外交研讨会并作主旨发言](https://news.google.com/rss/articles/CBMiakFVX3lxTFA0clhxTTk5Z3N5czd3Z1Rremp6S216bm04a3M2MEozVUpTM0FPS2Z5QkFPam1WSXRLdmx5QVR2cDQ2ak5YdFA2bERnMmVJM29ibmR6aUVmZVJRY3liX3dEaGtFS1FqTllEd1E?oc=5) — 中国共产党新闻网（国际）
@@ -26,9 +26,9 @@
 
 ### 中东与北非
 
+- [عواقب الضربة الأمريكية على هافانا](https://rtarabic.com/press/1869051-%D8%B9%D9%88%D8%A7%D9%82%D8%A8-%D8%A7%D9%84%D8%B6%D8%B1%D8%A8%D8%A9-%D8%A7%D9%84%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D9%8A%D8%A9-%D8%B9%D9%84%D9%89-%D9%87%D8%A7%D9%81%D8%A7%D9%86%D8%A7/) — RT Arabic｜中文：美国袭击哈瓦那的后果
+- [Nigerian presidential candidate pledges to restore fuel subsidies](https://www.aljazeera.com/news/2026/12/30/nigerian-presidential-candidate-pledges-to-restore-fuel-subsidies?traffic_source=rss) — Al Jazeera｜中文：尼日利亚总统候选人承诺恢复燃料补贴
 - [Trump to Panama’s president on canal handover: ‘You wouldn’t have made that deal with me’](https://www.jpost.com/international/article-919762) — The Jerusalem Post｜中文：特朗普就运河移交问题向巴拿马总统表示：“你不会与我达成这项协议”
-- [Iraq's Kataib Hezbollah reaffirms commitment to weapons agreement with government amid tensions](https://www.al-monitor.com/originals/2026/12/iraqs-kataib-hezbollah-reaffirms-commitment-weapons-agreement-government-amid) — Al-Monitor｜中文：伊拉克卡塔布真主党在紧张局势中重申对与政府达成武器协议的承诺
-- [‘Keeps hope alive’: A year of seeking accountability for US foreign policy](https://www.aljazeera.com/news/2026/12/30/keeps-hope-alive-a-year-of-seeking-accountability-for-us-foreign-policy?traffic_source=rss) — Al Jazeera｜中文：“保持希望”：寻求美国外交政策问责的一年
 
 ### 撒哈拉以南非洲
 
@@ -44,15 +44,15 @@
 
 ### 南亚
 
-- [‘US will never seek permission to defend itself’: Trump defends Cuba strikes](https://timesofindia.indiatimes.com/world/us/us-will-never-seek-permission-to-defend-itself-never-apologise-for-using-force-trump-on-cuba-strikes/articleshow/137155558.cms) — Times of India｜中文：“美国永远不会寻求许可来保卫自己”：特朗普为古巴袭击辩护
+- [Oil prices slip despite fresh tensions; WTI falls below $80, Brent trades below $90](https://timesofindia.indiatimes.com/business/international-business/oil-prices-slip-despite-fresh-tensions-in-middle-east-wti-tumbles-below-80-brent-crude-trades-below-90/articleshow/137155846.cms) — Times of India｜中文：尽管出现新的紧张局势，但油价仍下跌； WTI跌破80美元，布伦特原油跌破90美元
 - [Trump says he wants ‘a free Cuba’; not clear if the country has a leader who agrees with him](https://www.thehindu.com/news/international/trump-says-he-wants-a-free-cuba-not-clear-if-the-country-has-a-leader-who-agrees-with-him/article71871104.ece) — The Hindu｜中文：特朗普表示他想要“一个自由的古巴”；不清楚该国是否有同意他观点的领导人
 - [Teenage boy burnt in suspected honour-related attack - Dawn](https://news.google.com/rss/articles/CBMijwFBVV95cUxOSWd5VGJwSlZCOEZRcFRQU0pUdTNUX0R5OU1PVlZZenZHRzM4UDJTQnE5T1I2TWJpdlNzUlBxb1BfRVQ1NU1VS3c4Wmg3Y1NFN2s4dWtFOTNtYzBqVmg4cU91eHhsVVVvUUxOalVuMmpWckQwNFJ0MENRWUNpT2Mtc0t5ck5DNHBMNnV6RlRKMA?oc=5) — Dawn（Google News 聚合）｜中文：十几岁的男孩在涉嫌与荣誉有关的袭击中被烧伤 - 黎明
 
 ### 东南亚
 
+- [Investment spending target raised to 21%](https://www.bangkokpost.com/business/investment/3379849/investment-spending-target-raised-to-21) — Bangkok Post｜中文：投资支出目标提高至21%
 - [Oil prices dip despite fresh Houthi strikes on Saudi energy facilities](https://www.channelnewsasia.com/business/oil-prices-dip-despite-fresh-houthi-strikes-saudi-energy-facilities-6742266) — CNA (Channel NewsAsia)｜中文：尽管胡塞武装对沙特能源设施发动新一轮袭击，油价仍下跌
 - [North Korea’s Kim calls US strike on Cuba ‘barbaric’ but he has ‘good feelings’ toward Trump](https://www.rappler.com/world/asia-pacific/north-korea-kim-jong-un-reaction-usa-strike-cuba-trump/) — Rappler｜中文：朝鲜金正恩称美国对古巴的打击是“野蛮的”，但他对特朗普有“好感”
-- [Russian tour agency says Vietnam poses challenge to Thailand](https://www.bangkokpost.com/business/general/3379873/russian-tour-agency-says-vietnam-poses-challenge-to-thailand) — Bangkok Post｜中文：俄罗斯旅行社称越南对泰国构成挑战
 
 ### 俄罗斯与中亚
 
@@ -68,15 +68,15 @@
 
 ### 欧洲
 
-- [EN DIRECT - Frappes américaines à Cuba : Trump juge «extrêmement bonnes» les discussions menées par Rubio avec La Havane](https://www.lefigaro.fr/international/en-direct-frappes-americaines-a-cuba-l-ile-communiste-sous-la-menace-de-nouvelles-attaques-20261229) — Le Figaro｜中文：直播 - 美国袭击古巴：特朗普评价卢比奥领导的与哈瓦那的讨论“非常好”
+- [EN DIRECT - Frappes américaines à Cuba : Trump juge «extrêmement bonnes» les discussions menées par Rubio avec La Havane](https://www.lefigaro.fr/international/en-direct-frappes-americaines-a-cuba-l-ile-communiste-sous-la-menace-de-nouvelles-attaques-20261229) — Le Figaro｜中文：直播 - 美国对古巴的袭击：特朗普评价卢比奥领导的与哈瓦那的讨论“非常好”
 - [Opponents of Congo President released from 20 year prison sentence](https://www.france24.com/en/africa/20261230-opponents-of-congo-president-released-from-20-year-prison-sentence) — France 24 (EN)｜中文：刚果总统反对者被判20年徒刑获释
 - [Congo-Brazzaville : deux figures de l'opposition, Mokoko et Okombi Salissa, libérées](https://www.france24.com/fr/afrique/20261230-congo-brazzaville-deux-figures-opposition-jean-marie-michel-mokoko-okombi-andre-okombi-salissa-liberees-sassou-guesso-prison) — France 24 (FR)｜中文：刚果-布拉柴维尔：两名反对派人物莫科科和奥孔比·萨利萨获释
 
 ### 北美
 
 - [Live Updates: U.S. and Cuba Spar at U.N. Meeting](https://www.nytimes.com/live/2026/12/29/world/cuba-us-strikes-trump) — New York Times World｜中文：实时更新：美国和古巴在联合国会议上发生争执
-- [US strike on Cuba shipyard crushed Iran-style drone blockade in Florida Strait, expert says](https://www.foxnews.com/world/us-strike-cuba-shipyard-crushed-iran-style-drone-blockade-florida-strait-expert-says) — Fox News World
 - [Oil Steadies With Mideast Ship Attacks and Stockpiles in Focus - Bloomberg.com](https://news.google.com/rss/articles/CBMingFBVV95cUxNMENIbXRqMlpVMTZOSTFHbnMwX2JzNk9VY3IyRmRtRzNBYjRJdEhwTXRTTDFpcUtWZHdtRUZMNE01Z2V5T1RscFd2ei1HdEVKOVJFX0t5aklURUVXM3pPcG5FV1FpSWNlV1NqeGxCbXBSSURXWTE0UmlzeDJ0QnlOV2tETGFYdDR0Z1A3S1g4ci1JNl9oOUppVDJqZmxuQQ?oc=5) — Bloomberg（Google News 聚合）
+- [US strike on Cuba shipyard crushed Iran-style drone blockade in Florida Strait, expert says](https://www.foxnews.com/world/us-strike-cuba-shipyard-crushed-iran-style-drone-blockade-florida-strait-expert-says) — Fox News World
 
 ## 领域头条
 
@@ -100,7 +100,7 @@
 - [2025年全国农业及相关产业增加值占GDP比重为14.98% - 新华网](https://news.google.com/rss/articles/CBMiggFBVV95cUxOUGxYUDZQcG1YeGxyalBNbnJuRDB1X29NUkZrSVF6Y3k5WlZaTkNwMDB1dWw4aWFPRTBJTHBlZllDVXpDWUZyU0VpenZFVHltTDJELUtzYS1NaDV1aVpBVDZTek94RjlQd0RwWjkzQ1JvV1g0a2w0dWxaZjdNNW9JMHN3?oc=5) — 中国官方要闻（Google News 聚合）
 - [Gunmen in Mozambique kill at least 8 in Christmas Day attack on market](https://www.scmp.com/news/world/africa/article/3379585/gunmen-mozambique-kill-least-8-christmas-day-attack-market) — South China Morning Post
 - [Qatari gas carrier struck by unidentified objects in Strait of Hormuz](https://www.aljazeera.com/news/2026/12/29/qatari-gas-carrier-struck-by-unidentified-objects-in-strait-of-hormuz?traffic_source=rss) — Al Jazeera
-- [我国将延续并优化实施财政金融协同促内需政策“组合拳” - 央视网](https://news.google.com/rss/articles/CBMieEFVX3lxTE1YWWJWZDZmTXY4SjdhX0xFZzVNOWZuVnZrS0VacFRoMkJCbVlzQlNGdGZoRGE5bFAwbEZyZ25CTXRDNzJ5b1N1NXBtLXZubXliYlRCeEdWaTFkeHVxZVVIVlh6QUlCUENpOEVsT255dlg1d3NxYUdkUw?oc=5) — 央视网（Google News 聚合）
+- [Oil prices steady, though Hormuz tanker attacks revive some supply concerns - Dawn](https://news.google.com/rss/articles/CBMirAFBVV95cUxONW9QbGRBUmFOUVZEbGdva09TZ2NUTUN2WWdMampMMl9vSzhLdzQ1dkxycEw5azZPQUJCdFlGNThyUU1LR1JzZ08tMmlVQ2pDUHFEU3I1ZFdlSUJsbFAtVlhIWm1memdCWDZPR1FTVlNwVkpUc3pvSWcxV09TNy0tY0R6QWFESjFpeVhXaThqVXBTRXljbV9fTG95LUIzNER1SEZ4cG9rc1diS0Z0?oc=5) — Dawn（Google News 聚合）
 
 ### 军事
 
@@ -128,11 +128,11 @@
 
 - [美国袭击古巴](https://zuoleijiang.github.io/news/a/topics/custom-774f0bfd6b.html) — 65 篇报道，24 个来源
 - [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 573 篇报道，63 个来源
-- [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 486 篇报道，41 个来源
-- [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 130 篇报道，28 个来源
+- [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 488 篇报道，41 个来源
+- [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 132 篇报道，28 个来源
 - [美国袭击古巴，警告不要报复 - 法新社](https://zuoleijiang.github.io/news/a/topics/auto-7b771d8074eab922.html) — 23 篇报道，17 个来源
 - [美国空袭后古巴呼吁召开联合国安理会紧急会议 - 路透中文网](https://zuoleijiang.github.io/news/a/topics/auto-d3373e461e72439e.html) — 14 篇报道，12 个来源
 - [加州锡克教寺庙发生枪击事件，造成一死五伤 - 路透中文网](https://zuoleijiang.github.io/news/a/topics/auto-a5e5a9c6df5f955b.html) — 11 篇报道，9 个来源
 - [世界对美国对古巴的军事打击做出反应 - 路透中文网](https://zuoleijiang.github.io/news/a/topics/auto-1a18e8d6690c7928.html) — 7 篇报道，5 个来源
 - [联合国秘书长古特雷斯谴责美国对古巴的袭击并呼吁缓和局势 - 路透中文网](https://zuoleijiang.github.io/news/a/topics/auto-804f61a85219d5d8.html) — 4 篇报道，4 个来源
-- [欧洲数千人集会反对美国袭击古巴 - 法新社](https://zuoleijiang.github.io/news/a/topics/auto-a9753484c33bddf8.html) — 3 篇报道，4 个来源
+- [欧洲数千人集会反对美国袭击古巴 - 法新社](https://zuoleijiang.github.io/news/a/topics/auto-a9753484c33bddf8.html) — 4 篇报道，4 个来源
