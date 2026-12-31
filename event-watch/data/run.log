@@ -1176,3 +1176,12 @@
 [2026-12-30 19:23:04] classify: {'total': 6532, 'cached': 0, 'classified': 0, 'rule_kept': 6532, 'todo': 6532}
 [2026-12-30 19:24:00] done: {'articles': 56733, 'events': 6532, 'sources': 121, 'community': 200}
 [2026-12-30 19:24:00] event-watch Feishu push disabled: project A is independent
+[2026-12-31 19:41:02] feed fail bangkokpost: GET failed https://www.bangkokpost.com/rss/data/most-recent.xml: HTTP 451
+[2026-12-31 19:41:08] media fetched: 3117 from 121 sources
+[2026-12-31 19:41:10] community fetched: 198 from 6 sources
+[2026-12-31 19:41:10] cluster input: 6528 articles
+[2026-12-31 19:41:10] noise dropped: 86, kept: 6353
+[2026-12-31 19:45:30] events built: 5561
+[2026-12-31 19:45:32] classify: {'total': 5561, 'cached': 0, 'classified': 0, 'rule_kept': 5561, 'todo': 5561}
+[2026-12-31 19:46:18] done: {'articles': 59155, 'events': 5561, 'sources': 121, 'community': 200}
+[2026-12-31 19:46:19] event-watch Feishu push disabled: project A is independent
