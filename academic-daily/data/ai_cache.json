@@ -6015,5 +6015,511 @@
   "model": "deepseek-chat",
   "prompt_version": "academic-daily-v2-batch",
   "ts": "2026-12-30T23:12:38Z"
+ },
+ "ef83642fa68e73660106b75573dded147e77140ccd599aeca68fcb09c2f27150": {
+  "takeaway": "FMR1敲除hESC核糖体中出现休眠核糖体亚群，并发现28S rRNA潜在差异甲基化位点。",
+  "points": [
+   "FMR1敲除hESC翻译速率升高，rRNA 2'-O-甲基化模式改变",
+   "敲除核糖体中结合SERPINE1与eEF2，具休眠核糖体特征",
+   "28S rRNA中鉴定出少数潜在差异甲基化位点"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-31T23:03:53Z"
+ },
+ "stable:3a73c9769b78c2cda3a8600a1a9b05c149262b843d7c2ac735d003f772309a54": {
+  "takeaway": "FMR1敲除hESC核糖体中出现休眠核糖体亚群，并发现28S rRNA潜在差异甲基化位点。",
+  "points": [
+   "FMR1敲除hESC翻译速率升高，rRNA 2'-O-甲基化模式改变",
+   "敲除核糖体中结合SERPINE1与eEF2，具休眠核糖体特征",
+   "28S rRNA中鉴定出少数潜在差异甲基化位点"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-31T23:03:53Z"
+ },
+ "8a1a6d6a23a6e334e91219d1989fe4b2fba5f4c581df083ac2b74af1aee6a461": {
+  "takeaway": "温和分离显示大肠杆菌休眠核糖体还结合EF-G与RRF，该特征在多种细菌中保守。",
+  "points": [
+   "传统HPF/RaiA模型基于剧烈生化分离，描述不完整",
+   "高分辨冷冻电镜显示休眠核糖体结合EF-G与RRF",
+   "该特征在巴氏杆菌、卡他莫拉菌等病原菌中保守"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-31T23:03:53Z"
+ },
+ "stable:e96757602e252fa9fb62ba83837cf36faf8af94b7661db2f85e09fd25dc6f05a": {
+  "takeaway": "温和分离显示大肠杆菌休眠核糖体还结合EF-G与RRF，该特征在多种细菌中保守。",
+  "points": [
+   "传统HPF/RaiA模型基于剧烈生化分离，描述不完整",
+   "高分辨冷冻电镜显示休眠核糖体结合EF-G与RRF",
+   "该特征在巴氏杆菌、卡他莫拉菌等病原菌中保守"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-31T23:03:53Z"
+ },
+ "40c6f2b4ea741a8b385bfc93cfd40d469a3a5bd226e7e00033e6c8d6b597be02": {
+  "takeaway": "钛颗粒暴露致hPDL细胞氧化损伤、衰老并降低成骨分化，PFI-2可部分逆转。",
+  "points": [
+   "钛颗粒增加氧化蛋白损伤与SA-β-gal活性，BrdU阳性细胞减少21.8%",
+   "单细胞测序鉴定10个基质/祖细胞群及群体特异性基因变化",
+   "PFI-2提高抗氧化与成骨基因表达，TRAP阳性细胞减少42.6%"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-31T23:03:53Z"
+ },
+ "stable:0d8cd4d5ef714e50f39862c8cff13b0f59b78121e6294bc6de95ae750d9b2e79": {
+  "takeaway": "钛颗粒暴露致hPDL细胞氧化损伤、衰老并降低成骨分化，PFI-2可部分逆转。",
+  "points": [
+   "钛颗粒增加氧化蛋白损伤与SA-β-gal活性，BrdU阳性细胞减少21.8%",
+   "单细胞测序鉴定10个基质/祖细胞群及群体特异性基因变化",
+   "PFI-2提高抗氧化与成骨基因表达，TRAP阳性细胞减少42.6%"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-31T23:03:53Z"
+ },
+ "a797d8e46b92d7044e069a95ed6a5fad77284008f66baa9382fbc7be31551ec3": {
+  "takeaway": "FOXO3敲除使TKI耐药CML细胞对伊马替尼敏感，CBX增强TKI诱导的细胞死亡。",
+  "points": [
+   "异位FOXO3激活增加ABCB1表达，敲除使耐药细胞敏感",
+   "CBX与FOXO DNA结合域相互作用，增强耐药细胞死亡",
+   "小样本、无体内及白血病起始细胞研究，结论受限"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-31T23:03:53Z"
+ },
+ "stable:e50543098219b5244b5a4c706e31021afbd966c2ed234cf4c9387d1b4c563a68": {
+  "takeaway": "FOXO3敲除使TKI耐药CML细胞对伊马替尼敏感，CBX增强TKI诱导的细胞死亡。",
+  "points": [
+   "异位FOXO3激活增加ABCB1表达，敲除使耐药细胞敏感",
+   "CBX与FOXO DNA结合域相互作用，增强耐药细胞死亡",
+   "小样本、无体内及白血病起始细胞研究，结论受限"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-31T23:03:53Z"
+ },
+ "8033081f5f3a45544013a42c50230e9068a5adf3b38012d75ab10b8b46330669": {
+  "takeaway": "3'tRFAsp(GTC)在OA软骨中上调，与炎症及翻译后重编程相关。",
+  "points": [
+   "OA软骨与LPS处理软骨细胞tRF上调重叠，水平与BMI和OA严重度正相关",
+   "沉默3'tRFAsp(GTC)减弱炎症与分解代谢反应，抑制应激颗粒组装",
+   "该tRF与AGO2等RNA结合蛋白结合，富集于含18S rRNA的轻组分"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-31T23:03:53Z"
+ },
+ "stable:eba7f730e92e4bd9e696f5e8ee0aad134140f7b72d7c628fa0715ef345c2d95d": {
+  "takeaway": "3'tRFAsp(GTC)在OA软骨中上调，与炎症及翻译后重编程相关。",
+  "points": [
+   "OA软骨与LPS处理软骨细胞tRF上调重叠，水平与BMI和OA严重度正相关",
+   "沉默3'tRFAsp(GTC)减弱炎症与分解代谢反应，抑制应激颗粒组装",
+   "该tRF与AGO2等RNA结合蛋白结合，富集于含18S rRNA的轻组分"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-31T23:03:53Z"
+ },
+ "b6af7d60ebe59ae75b11ae57fdf8fe796e92a25b1a97123f4e48f51a21cfd124": {
+  "takeaway": "过表达NSUN2重编程代谢，增强蛋白分泌与病毒载体产量。",
+  "points": [
+   "CHO高效克隆中NSUN2上调，过表达提高帕博利珠单抗产量",
+   "HEK293FT过表达富集未折叠蛋白反应与分泌通路基因",
+   "机制涉及代谢重编程、UDP-GlcNAc生成及病毒颗粒N-糖基化富集"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-31T23:03:53Z"
+ },
+ "stable:624f1297788375a9e40420c2233ae232309ee7a02f4bb30ccd58dfb9305fa802": {
+  "takeaway": "过表达NSUN2重编程代谢，增强蛋白分泌与病毒载体产量。",
+  "points": [
+   "CHO高效克隆中NSUN2上调，过表达提高帕博利珠单抗产量",
+   "HEK293FT过表达富集未折叠蛋白反应与分泌通路基因",
+   "机制涉及代谢重编程、UDP-GlcNAc生成及病毒颗粒N-糖基化富集"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-31T23:03:53Z"
+ },
+ "82818da9ff9f48e7554cd4550ab1ca05636469e9fa8804a4d4d1708d6b93902e": {
+  "takeaway": "系统综述提示牛磺酸经上调Nrf2通路发挥抗氧化、抗炎与细胞保护作用。",
+  "points": [
+   "牛磺酸上调Nrf2，增加HO-1、NQO1、GCLC等抗氧化酶",
+   "抑制炎症、氧化应激并保护线粒体完整性",
+   "安全性良好且膳食可及，但证据主要来自临床前研究"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-31T23:03:53Z"
+ },
+ "stable:23e28246b2e624495245c13a43cbab57070c675998ad6825501c4abc98ed6b2a": {
+  "takeaway": "系统综述提示牛磺酸经上调Nrf2通路发挥抗氧化、抗炎与细胞保护作用。",
+  "points": [
+   "牛磺酸上调Nrf2，增加HO-1、NQO1、GCLC等抗氧化酶",
+   "抑制炎症、氧化应激并保护线粒体完整性",
+   "安全性良好且膳食可及，但证据主要来自临床前研究"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-31T23:03:53Z"
+ },
+ "42a49a21d28bf323c39c36cecc62cfbd4ba10e8f3c04900847c41214a3c761ee": {
+  "takeaway": "甲磺隆处理下节节麦m6A修饰、转录与翻译效率呈协调变化。",
+  "points": [
+   "生长受抑、光合效率下降；m6A峰强度总体降低，1251个基因甲基化改变",
+   "577个基因同时差异甲基化与差异表达；1932个基因翻译效率改变",
+   "6个核心m6A调控因子差异表达，代谢与胁迫基因呈多样m6A/TE模式"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-31T23:03:53Z"
+ },
+ "stable:e8de584766cf9d50e185f3d0ca4baa482b8884384b951bdf51e32ee14ade4a36": {
+  "takeaway": "甲磺隆处理下节节麦m6A修饰、转录与翻译效率呈协调变化。",
+  "points": [
+   "生长受抑、光合效率下降；m6A峰强度总体降低，1251个基因甲基化改变",
+   "577个基因同时差异甲基化与差异表达；1932个基因翻译效率改变",
+   "6个核心m6A调控因子差异表达，代谢与胁迫基因呈多样m6A/TE模式"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-31T23:03:53Z"
+ },
+ "729d3d4cd1e2725d1da7c1734f02feaaf29b4d5f40c3c9da3314b7aafa0076cd": {
+  "takeaway": "综述指出腰痛分子靶点需与前瞻性疼痛表型关联，方能提升临床转化。",
+  "points": [
+   "NSAIDs与度洛西汀平均缓解有限；NGF阻断受关节毒性限制",
+   "炎症转录、感觉通道、神经免疫等靶点尚需验证临床获益",
+   "未来试验应区分轴性、根性与伤害可塑性疼痛并评估功能与持久缓解"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-31T23:03:53Z"
+ },
+ "stable:ffaf59b5cf9958ee9c026d2413d740d846c4c62cda3232ae1542aafeb047a39c": {
+  "takeaway": "综述指出腰痛分子靶点需与前瞻性疼痛表型关联，方能提升临床转化。",
+  "points": [
+   "NSAIDs与度洛西汀平均缓解有限；NGF阻断受关节毒性限制",
+   "炎症转录、感觉通道、神经免疫等靶点尚需验证临床获益",
+   "未来试验应区分轴性、根性与伤害可塑性疼痛并评估功能与持久缓解"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-31T23:03:53Z"
+ },
+ "7ddc86fdbeb8f6b095b296db6b9efafcf14b10d62a2ad501862bd966e49d3cfb": {
+  "takeaway": "纳米诊疗平台可整合OA诊断与治疗，结合生物标志物与AI推进个体化治疗。",
+  "points": [
+   "纳米颗粒改善药物稳定性、关节滞留、靶向与控释",
+   "纳米颗粒可增强MRI/CT/光声/荧光成像，监测早期软骨病变",
+   "尚无DMOAD；AI模型在模拟研究中治疗优化成功率最高79.1%"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-31T23:03:53Z"
+ },
+ "stable:8045c0794676bbefcacaafa1ab16bace1677fba24eef83ba482b85efa5806bad": {
+  "takeaway": "纳米诊疗平台可整合OA诊断与治疗，结合生物标志物与AI推进个体化治疗。",
+  "points": [
+   "纳米颗粒改善药物稳定性、关节滞留、靶向与控释",
+   "纳米颗粒可增强MRI/CT/光声/荧光成像，监测早期软骨病变",
+   "尚无DMOAD；AI模型在模拟研究中治疗优化成功率最高79.1%"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-31T23:03:53Z"
+ },
+ "b815fb23f97b610b7749e63227095083f35f492d551b2496fabede14c2e1ad47": {
+  "takeaway": "SCN基因保守altATG抑制NaV通道翻译，其突变可致通道功能获得。",
+  "points": [
+   "几乎所有SCN基因含保守CAGGATG元件，作为替代起始位点抑制下游翻译",
+   "altATG突变普遍增加NaV翻译，患者表型符合功能获得",
+   "SCN5A altATG敲入小鼠NaV1.5蛋白与钠电流升高，心律失常易感"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-31T23:03:53Z"
+ },
+ "stable:500093588175a121c74ffa8119d221269ef6f2169029d7a982d41b695aaed6d1": {
+  "takeaway": "SCN基因保守altATG抑制NaV通道翻译，其突变可致通道功能获得。",
+  "points": [
+   "几乎所有SCN基因含保守CAGGATG元件，作为替代起始位点抑制下游翻译",
+   "altATG突变普遍增加NaV翻译，患者表型符合功能获得",
+   "SCN5A altATG敲入小鼠NaV1.5蛋白与钠电流升高，心律失常易感"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-31T23:03:53Z"
+ },
+ "0d5a3a29157bea158abea411e34e76337bb7e9014f90f7965f29e4f6b69647f0": {
+  "takeaway": "circIRESMap以深度学习实现环状RNA中IRES的核苷酸分辨率预测。",
+  "points": [
+   "整合一维卷积与双分支架构：距离感知多尺度保留模块+双向GRU",
+   "采用分区集成策略缓解类别不平衡，高斯平滑与双阈值滞后二值化",
+   "独立测试集预测谱与候选IRES区域与人工注释一致"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-31T23:03:53Z"
+ },
+ "stable:144c296391c8c21bafc85e0f07d2a220e8312dfe337bc8aeb8fdaa2610b82d59": {
+  "takeaway": "circIRESMap以深度学习实现环状RNA中IRES的核苷酸分辨率预测。",
+  "points": [
+   "整合一维卷积与双分支架构：距离感知多尺度保留模块+双向GRU",
+   "采用分区集成策略缓解类别不平衡，高斯平滑与双阈值滞后二值化",
+   "独立测试集预测谱与候选IRES区域与人工注释一致"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-31T23:03:53Z"
+ },
+ "6770785ea8ab1482be597b5c7cabd72722174dfa00f9479c6e619b6c562ca742": {
+  "takeaway": "古菌aRqc2–50S冷冻电镜结构揭示RQC保守架构与谱系特异特征。",
+  "points": [
+   "捕获肽酰-tRNA的P位样与A/P位样构象，NFACT域结合tRNA",
+   "uL16保守环在P位样状态有序化，邻近tRNA 3'-CCA端",
+   "aIF6与复合物结合，FKBP26定位于出口通道"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-31T23:03:53Z"
+ },
+ "stable:b6641711e5da072d700d92f98fcd3107ae3ec7b2c0a363fcf3c143a6a2b3b691": {
+  "takeaway": "古菌aRqc2–50S冷冻电镜结构揭示RQC保守架构与谱系特异特征。",
+  "points": [
+   "捕获肽酰-tRNA的P位样与A/P位样构象，NFACT域结合tRNA",
+   "uL16保守环在P位样状态有序化，邻近tRNA 3'-CCA端",
+   "aIF6与复合物结合，FKBP26定位于出口通道"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-31T23:03:53Z"
+ },
+ "c6791aaccc547b7dfb2612b958de3c9250042d6ad93675e0a68e78716d4e28dd": {
+  "takeaway": "OptrA通过ATP门控的PtIM构象转换扰动P位tRNA并释放抗生素。",
+  "points": [
+   "apo OptrA呈L形PtIM，AlphaFold3模型为延伸构象且ATP下稳定",
+   "仅延伸PtIM状态扰动P位tRNA并使利奈唑胺远离肽基转移酶中心",
+   "PtIM功能与ATPase活性为翻译拯救及氟苯尼考耐药所必需"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-31T23:03:53Z"
+ },
+ "stable:8ebd9c2488694b114daab7fe0ddb06228286fd2e622f10a3b5bf50077f5b8b77": {
+  "takeaway": "OptrA通过ATP门控的PtIM构象转换扰动P位tRNA并释放抗生素。",
+  "points": [
+   "apo OptrA呈L形PtIM，AlphaFold3模型为延伸构象且ATP下稳定",
+   "仅延伸PtIM状态扰动P位tRNA并使利奈唑胺远离肽基转移酶中心",
+   "PtIM功能与ATPase活性为翻译拯救及氟苯尼考耐药所必需"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-31T23:03:53Z"
+ },
+ "87a1d38bec43f9a196a94cad221ba4aefaed420a96e3bfe3041318fd1147936c": {
+  "takeaway": "DeRep与DeRepS由同一mRNA经替代翻译起始产生，均具抗MVM活性。",
+  "points": [
+   "Western blot与体外翻译证实同一mRNA表达两种蛋白",
+   "5'UTR含102 nt上游开放阅读框，提示漏扫描与终止-再起始机制",
+   "两种蛋白均可单独限制MVM复制，为EPV利用替代起始的首例证据"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-31T23:03:53Z"
+ },
+ "stable:0f1700d1f1de7df7c0973e29fb6afd1d3649a1abb57f088ca78fcafbe90f8537": {
+  "takeaway": "DeRep与DeRepS由同一mRNA经替代翻译起始产生，均具抗MVM活性。",
+  "points": [
+   "Western blot与体外翻译证实同一mRNA表达两种蛋白",
+   "5'UTR含102 nt上游开放阅读框，提示漏扫描与终止-再起始机制",
+   "两种蛋白均可单独限制MVM复制，为EPV利用替代起始的首例证据"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-31T23:03:53Z"
+ },
+ "509a83de954ebe57b29164f24f17a9fb96d3a58ff6de82e66f6ddf9aa5be5a3d": {
+  "takeaway": "全细胞物理模型显示生长依赖的拟核重塑使rrn启动子进入RNAP富集区。",
+  "points": [
+   "模型在三种生长速率下显式表示染色体、RNAP、核糖体等物理对象",
+   "生长依赖拟核重塑扩大周边孔隙，RNAP经尺寸依赖相互作用优先定位",
+   "重塑同时将rrn启动子置于RNAP富集区，无需启动子特异识别"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-31T23:03:53Z"
+ },
+ "stable:cdd6e762569f55bbbe671f0bdb84dd6f36ca13b8b374fe561bf052fb7b7e4b8e": {
+  "takeaway": "全细胞物理模型显示生长依赖的拟核重塑使rrn启动子进入RNAP富集区。",
+  "points": [
+   "模型在三种生长速率下显式表示染色体、RNAP、核糖体等物理对象",
+   "生长依赖拟核重塑扩大周边孔隙，RNAP经尺寸依赖相互作用优先定位",
+   "重塑同时将rrn启动子置于RNAP富集区，无需启动子特异识别"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-31T23:03:53Z"
+ },
+ "3090777f3be9b10ac983398712bdfb4d10d70b982d56a0396f6d462ed5971e20": {
+  "takeaway": "斑马鱼vGAF敲除显示早期胚胎存活以母源需求为主，并存在跨代补偿。",
+  "points": [
+   "约90%胚胎在1-2 hpf停滞，出现卵裂缺陷与染色质碎裂",
+   "转录组显示染色质组织、DNA修复、有丝分裂基因下调",
+   "存活逃逸者发育正常，连续世代存活率逐步改善"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-31T23:03:53Z"
+ },
+ "stable:cd44b93d38a54a77bfbc0d56a3412bb00ae4056d8d13e3e08b934c07219fdc0a": {
+  "takeaway": "斑马鱼vGAF敲除显示早期胚胎存活以母源需求为主，并存在跨代补偿。",
+  "points": [
+   "约90%胚胎在1-2 hpf停滞，出现卵裂缺陷与染色质碎裂",
+   "转录组显示染色质组织、DNA修复、有丝分裂基因下调",
+   "存活逃逸者发育正常，连续世代存活率逐步改善"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-31T23:03:53Z"
+ },
+ "541c65e4365a6b3a6608cc496289a3c1a9f3e7cf00123dec1c25cde0ef6fa932": {
+  "takeaway": "LLM迭代改进HiGHS搜索规则，在MIPLIB 2017上优于原始求解器。",
+  "points": [
+   "暴露分支、节点选择、割平面等8个决策为可替换C++函数",
+   "四阶段课程逐步扩展搜索空间，以树规模与LP工作量作反馈",
+   "240实例上截断求解时间几何均值降4.88%，适应集外降6.30%"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-31T23:03:53Z"
+ },
+ "stable:6f22baa5d5f7231b38da8a293ca1e4477d34a8670dda963293c301d4ec26a9a0": {
+  "takeaway": "LLM迭代改进HiGHS搜索规则，在MIPLIB 2017上优于原始求解器。",
+  "points": [
+   "暴露分支、节点选择、割平面等8个决策为可替换C++函数",
+   "四阶段课程逐步扩展搜索空间，以树规模与LP工作量作反馈",
+   "240实例上截断求解时间几何均值降4.88%，适应集外降6.30%"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-31T23:03:53Z"
+ },
+ "22fad826fedbb9b5f62bcc298ad0f59a6e25aba5449cb5e55ec9813438464795": {
+  "takeaway": "热纤梭菌外蛋白组随碳源变化，冷冻电镜鉴定AdhE螺旋体与PilA菌毛。",
+  "points": [
+   "纤维二糖培养中约4 Å重构鉴定AdhE螺旋体，支持NAD+与铁结合",
+   "Avicel培养中约2.5 Å重构揭示未表征的PilA IV型菌毛",
+   "外蛋白组组织呈碳源依赖差异，PilA富集提示参与不溶性纤维素利用"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-31T23:03:53Z"
+ },
+ "stable:fe27e8dd88c9cb3d9093781cb44c8d52a82b333630b5a29ede851042f6968018": {
+  "takeaway": "热纤梭菌外蛋白组随碳源变化，冷冻电镜鉴定AdhE螺旋体与PilA菌毛。",
+  "points": [
+   "纤维二糖培养中约4 Å重构鉴定AdhE螺旋体，支持NAD+与铁结合",
+   "Avicel培养中约2.5 Å重构揭示未表征的PilA IV型菌毛",
+   "外蛋白组组织呈碳源依赖差异，PilA富集提示参与不溶性纤维素利用"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-31T23:03:53Z"
+ },
+ "52f9454dc0494b0968c3ca5fbf798788bf0eea090368a62b2a2ec479f7d35648": {
+  "takeaway": "T-Audio直接从语音生成结构化工具调用，内部基准准确率93.75%。",
+  "points": [
+   "基于Qwen3-Omni-30B-A3B微调，405k中文语音交互样本",
+   "内部基准超最强商业语音基线5.25个百分点，方言与多指令提升明显",
+   "相比级联ASR-LLM，首token中位时间最多降44.6%"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-31T23:03:53Z"
+ },
+ "stable:479687e348914cf4acf8f95ef0c5e5d13fe8ff9134beb5361b335ea26198bc8a": {
+  "takeaway": "T-Audio直接从语音生成结构化工具调用，内部基准准确率93.75%。",
+  "points": [
+   "基于Qwen3-Omni-30B-A3B微调，405k中文语音交互样本",
+   "内部基准超最强商业语音基线5.25个百分点，方言与多指令提升明显",
+   "相比级联ASR-LLM，首token中位时间最多降44.6%"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-31T23:03:53Z"
+ },
+ "90a122b00f39015c1625c8b00edd44be9f9c2dbb47e661d38637ec52a035469f": {
+  "takeaway": "食品防腐剂在秀丽隐杆线虫中抑制生殖，网络毒理学提示NOS3介导的氧化还原调控可能参与男性不育。",
+  "points": [
+   "苯甲酸和丙酸在0.1与0.05 g剂量下完全抑制生殖，硝酸钠和焦亚硫酸钠仅部分抑制",
+   "网络毒理学识别NOS3为苯甲酸和硝酸钠与男性不育通路的唯一共享基因",
+   "分子对接显示苯甲酸与NOS3潜在结合(-6.5 kcal/mol)，分子动力学提示结构扰动"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-31T23:04:10Z"
+ },
+ "stable:9c194693235ef07e9aaec24ff0b11c8df254f6044e4c123ef546ad0d0e2d8f3a": {
+  "takeaway": "食品防腐剂在秀丽隐杆线虫中抑制生殖，网络毒理学提示NOS3介导的氧化还原调控可能参与男性不育。",
+  "points": [
+   "苯甲酸和丙酸在0.1与0.05 g剂量下完全抑制生殖，硝酸钠和焦亚硫酸钠仅部分抑制",
+   "网络毒理学识别NOS3为苯甲酸和硝酸钠与男性不育通路的唯一共享基因",
+   "分子对接显示苯甲酸与NOS3潜在结合(-6.5 kcal/mol)，分子动力学提示结构扰动"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-31T23:04:10Z"
+ },
+ "4dcc6ea7991bb38ba545bcc944744741ed8606b9c4791d03c94f0720439b17ed": {
+  "takeaway": "宿主从头嘧啶合成决定氟嘧啶敏感性，pyr-1显性突变与尿嘧啶补充可独立于活菌提供保护。",
+  "points": [
+   "正向遗传筛选获得5个pyr-1显性等位基因，对FUdR和5-FU均耐药",
+   "pyr-1敲低抑制耐药，功能缺失等位基因则对FUdR超敏，提示显性突变为功能获得",
+   "尿嘧啶或乳清酸补充可缓解FUdR发育停滞，尿嘧啶亦减轻HeLa细胞毒性"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-31T23:04:10Z"
+ },
+ "stable:71b23451d290819ef0173cdb53b4c293f8e56cf8299f137e7b5a88b8068b886a": {
+  "takeaway": "宿主从头嘧啶合成决定氟嘧啶敏感性，pyr-1显性突变与尿嘧啶补充可独立于活菌提供保护。",
+  "points": [
+   "正向遗传筛选获得5个pyr-1显性等位基因，对FUdR和5-FU均耐药",
+   "pyr-1敲低抑制耐药，功能缺失等位基因则对FUdR超敏，提示显性突变为功能获得",
+   "尿嘧啶或乳清酸补充可缓解FUdR发育停滞，尿嘧啶亦减轻HeLa细胞毒性"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-31T23:04:10Z"
+ },
+ "9d64bab0958dbe9a282e76513c5a9e08477f12b7c048b8c0c593e755b640874e": {
+  "takeaway": "部分响应突变体揭示SID-3与USP-4参与卵菌识别免疫信号，提示内体运输与去泛素化连接天然免疫。",
+  "points": [
+   "筛选chil-27报告基因诱导缺陷突变体，部分响应者揭示SID-3和USP-4的作用",
+   "组织特异性拯救提示SID-3作用于神经元信号，USP-4涉及神经元、肠道和表皮",
+   "SID-4和SID-5促进报告基因诱导，而所测经典RNAi组分非必需"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-31T23:04:10Z"
+ },
+ "stable:a48dad7e53d6b22959c60471890ee765a7a05ff093ec4ff173e6c47626f960df": {
+  "takeaway": "部分响应突变体揭示SID-3与USP-4参与卵菌识别免疫信号，提示内体运输与去泛素化连接天然免疫。",
+  "points": [
+   "筛选chil-27报告基因诱导缺陷突变体，部分响应者揭示SID-3和USP-4的作用",
+   "组织特异性拯救提示SID-3作用于神经元信号，USP-4涉及神经元、肠道和表皮",
+   "SID-4和SID-5促进报告基因诱导，而所测经典RNAi组分非必需"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2026-12-31T23:04:10Z"
  }
 }

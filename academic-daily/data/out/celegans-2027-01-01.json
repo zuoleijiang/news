@@ -1,0 +1,126 @@
+{
+ "day": "2027-01-01",
+ "items": [
+  {
+   "source": "pubmed",
+   "external_id": "43262507",
+   "doi": "10.1371/journal.pone.0347824",
+   "title": "Evaluating the reproductive toxicity of food preservatives in Caenorhabditis elegans and network toxicology-based potential mechanistic insights into male infertility.",
+   "abstract": "Male infertility is a significant global health concern, yet the potential contribution of chronically ingested synthetic food preservative-associated male infertility development remains understudied. Therefore, this study aimed to evaluate food preservative-associated reproductive toxicity in Caenorhabditis elegans and identify plausible mechanistic insights associated with male infertility through a network toxicology approach. Reproductive output and feeding behavior were assessed in C. elegans exposed to three concentrations (0.1 g/10 mL, 0.05 g/10 mL, and 0.02 g/10 mL) of food preservatives. Among food preservatives, Benzoic acid (BA) and Propionic acid (PA) completely suppressed reproduction at 0.1 g and 0.05 g, while SN (Sodium nitrate) and SMb (Sodium metabisulfite) allowed partial reproductive activity across all doses. To explore potential mechanistic insight, the male infertility-associated gene overlapping network was mapped, and functional enrichment, molecular docking, and molecular dynamics simulation studies were performed to substantiate the toxicology network. Network toxicology analysis identified NOS3 as the sole shared gene linking BA and SN to male infertility pathways. Moreover, functional enrichment highlighted cell redox homeostasis as a significant biological process. Molecular docking demonstrated potential BA-NOS3 binding (-6.5 kcal/mol), and molecular dynamics simulations suggested potential structural perturbations. These findings suggest that the disruption of potential NOS3-mediated redox regulation may contribute to preservative-associated male reproductive toxicity. However, further in vitro cell line and in vivo animal model validation is required to substantiate these findings and confirm the translational relevance of the findings.",
+   "journal": "PloS one",
+   "pub_date": "2026-12-31",
+   "pub_type": "Journal Article",
+   "authors": "Khanam H, Rayyan F, Dutta A, Khan MS, Tasnim A, Rahman MM",
+   "affiliation": "Department of Biotechnology and Genetic Engineering, Mawlana Bhashani Science and Technology University, Tangail, Santosh, Bangladesh.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43262507/",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.3605,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "食品防腐剂在秀丽隐杆线虫中抑制生殖，网络毒理学提示NOS3介导的氧化还原调控可能参与男性不育。",
+   "points": [
+    "苯甲酸和丙酸在0.1与0.05 g剂量下完全抑制生殖，硝酸钠和焦亚硫酸钠仅部分抑制",
+    "网络毒理学识别NOS3为苯甲酸和硝酸钠与男性不育通路的唯一共享基因",
+    "分子对接显示苯甲酸与NOS3潜在结合(-6.5 kcal/mol)，分子动力学提示结构扰动"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "PPR1405552",
+   "doi": "10.64898/2026.12.29.777306",
+   "title": "Host de novo pyrimidine biosynthesis determines fluoropyrimidine sensitivity in Caenorhabditis elegans",
+   "abstract": "The fluoropyrimidines 5-fluoro-2′-deoxyuridine (FUdR) and 5-fluorouracil (5-FU) are antimetabolite chemotherapeutics whose clinical utility is limited by toxicity and drug resistance. Although bacterial metabolism profoundly influences fluoropyrimidine toxicity in Caenorhabditis elegans, the host genetic determinants of drug sensitivity remain incompletely understood. Here, using a forward genetic screen in C. elegans, we identify five independent dominant alleles of pyr-1, which encodes the ortholog of mammalian CAD, a multifunctional enzyme that catalyzes the first three steps of de novo pyrimidine biosynthesis. The mutants exhibit resistance to both FUdR and 5-FU. RNA interference-mediated knockdown of pyr-1 suppresses FUdR resistance, whereas animals carrying loss-of-function alleles of pyr-1 exhibit hypersensitivity to FUdR, suggesting that the dominant mutations confer a gain of function. Supplementation with uracil or orotate, but not thymine, thymidine, dihydroorotate, or other nucleobases and nucleosides tested, alleviates FUdR-induced developmental arrest in wild-type animals. Notably, FUdR remains toxic to animals fed killed bacteria, and both pyr-1-mediated resistance and uracil-mediated protection persist under these conditions. Uracil supplementation also alleviates FUdR toxicity in human HeLa cells. Together, our findings establish host de novo pyrimidine biosynthesis as a determinant of fluoropyrimidine sensitivity and demonstrate that the protection conferred by pyr-1 mutations and uracil supplementation is independent of viable dietary bacteria.",
+   "journal": "bioRxiv",
+   "pub_date": "2026-12-30",
+   "pub_type": "Preprint",
+   "authors": "Gahlot S, Priydarshini A, Das S, Singh J.",
+   "affiliation": "",
+   "url": "https://europepmc.org/article/PPR/PPR1405552",
+   "is_preprint": true,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "preprint",
+   "score": 0.41200000000000003,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "宿主从头嘧啶合成决定氟嘧啶敏感性，pyr-1显性突变与尿嘧啶补充可独立于活菌提供保护。",
+   "points": [
+    "正向遗传筛选获得5个pyr-1显性等位基因，对FUdR和5-FU均耐药",
+    "pyr-1敲低抑制耐药，功能缺失等位基因则对FUdR超敏，提示显性突变为功能获得",
+    "尿嘧啶或乳清酸补充可缓解FUdR发育停滞，尿嘧啶亦减轻HeLa细胞毒性"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "43255155",
+   "doi": "10.1093/genetics/iyag385",
+   "title": "Using sperm competition genes in Caenorhabditis nematodes to identify novel cis-regulatory sequences that mediate gene expression bistability.",
+   "abstract": "Highly specialized sperm define male reproduction, and their development is tightly regulated transcriptionally. Several transcription factors (TFs) essential for normal Caenorhabditis elegans sperm development have been identified, but others likely remain undiscovered. We examined the transcriptional control of spermatogenesis using the male secreted short (mss) genes, which are expressed in sperm of outcrossing (male-female) Caenorhabditis but lost completely in all three known self-fertile (male-hermaphrodite) lineages. Successful restoration of mss to self-fertile species via a transgene indicates these species retain the trans-acting factors required for mss function and expression. We found that the 5' regulatory regions of all four mss paralogs in C. remanei contain a novel motif with a pseudopalindrome and hypothesized that it is a cis-regulatory element (CRE) that contributes to sperm expression. Using a C. remanei mss-1 (Cre-mss-1) transcriptional reporter in C. elegans, we show that the palindromic motif acts as an enhancer and works additively with a second novel CRE and a likely chromatin-modulating repeat element to promote sperm-specific expression. Mutant analysis suggests that neither novel CRE binds SPE-44, a regulator of spermatogenesis in C. elegans with a yet-unknown recognition site. To shed light on the control of sperm-specific expression, we inserted individual CREs found in Cre-mss-1 into a neuron-specific reporter. We observed no ectopic expression, but the novel palindrome uniquely silenced the reporter. Thus, it may play opposite roles in spermatogenic and somatic cells and contribute to the bistable on/off regulation typical of sexually dimorphic genes.",
+   "journal": "Genetics",
+   "pub_date": "2026-12-30",
+   "pub_type": "Journal Article",
+   "authors": "Turdiev A, Thomas CG, Haag ES.",
+   "affiliation": "Biological Sciences Graduate Program, University of Maryland, College Park, MD 20742.",
+   "url": "https://europepmc.org/article/MED/43255155",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.40249999999999997,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "mss基因5'区含新型回文基序，作为增强子与另两个元件协同驱动精子特异表达。",
+   "points": [
+    "C. remanei四个mss旁系同源基因5'区均含带假回文的新型基序",
+    "Cre-mss-1报告基因显示该回文基序为增强子，与第二CRE及重复元件加性作用",
+    "该基序在神经元报告基因中特异沉默，可能参与双稳态开关调控"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "PPR1405580",
+   "doi": "10.64898/2026.12.18.775367",
+   "title": "Genetic analysis of partially penetrant mutants reveals roles for the non-receptor tyrosine kinase SID-3 and deubiquitinase USP-4 in oomycete recognition in C. elegans",
+   "abstract": "The oomycete recognition response in  Caenorhabditis elegans links pathogen sensing by C-type lectin receptors in neurons and the intestine to immune gene expression in the epidermis, but the signalling machinery connecting these tissues remains incompletely understood. Here, we screened for mutants defective in induction of the epidermal immune marker  chil-27 . Mutants with complete loss of reporter induction carried mutations in already known regulators, whereas partially responsive mutants revealed roles for the conserved non-receptor tyrosine kinase SID-3 and deubiquitinase USP-4 as regulators of the response. Loss of either gene reduced  chil-27 reporter induction by innocuous pathogen extracts from divergent oomycetes. Tissue-specific rescue experiments implicated SID-3 in neuronal signalling, whereas USP-4 contributes to signalling across neurons, intestine, and the epidermis. Two other systemic RNA interference-associated factors, SID-4 and SID-5, promoted reporter induction, whereas the tested canonical RNA interference components were dispensable. Unlike SID-3, USP-4 also contributed to the activation of the reporter following loss of SKN-1A, which is associated with proteasome dysfunction. These findings identify distinct regulators of oomycete-induced immune gene expression, suggesting a connection between endosomal trafficking, deubiquitination and innate immune signalling. They also demonstrate the value of analysing partially responsive mutants in dissecting complex cross-tissue signalling pathways.",
+   "journal": "bioRxiv",
+   "pub_date": "2026-12-30",
+   "pub_type": "Preprint",
+   "authors": "Ippolito D, Yi M, Barkoulas M.",
+   "affiliation": "",
+   "url": "https://europepmc.org/article/PPR/PPR1405580",
+   "is_preprint": true,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "preprint",
+   "score": 0.36400000000000005,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "部分响应突变体揭示SID-3与USP-4参与卵菌识别免疫信号，提示内体运输与去泛素化连接天然免疫。",
+   "points": [
+    "筛选chil-27报告基因诱导缺陷突变体，部分响应者揭示SID-3和USP-4的作用",
+    "组织特异性拯救提示SID-3作用于神经元信号，USP-4涉及神经元、肠道和表皮",
+    "SID-4和SID-5促进报告基因诱导，而所测经典RNAi组分非必需"
+   ]
+  }
+ ],
+ "stats": {
+  "received": 633,
+  "kept": 4,
+  "selected": 4,
+  "dropped_no_anchor": 0,
+  "dropped_no_match": 290,
+  "dropped_admission": 0,
+  "dropped_insitu": 0
+ }
+}
