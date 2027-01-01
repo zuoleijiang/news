@@ -1,0 +1,266 @@
+{
+ "day": "2027-01-02",
+ "items": [
+  {
+   "source": "europepmc",
+   "external_id": "43050170",
+   "doi": "10.1007/978-1-0716-5699-0_30",
+   "title": "The Functional Assessment of LRRK2 in Caenorhabditis elegans Mechanosensory Neurons.",
+   "abstract": "The nematode Caenorhabditis elegans (C. elegans) is a powerful model organism to systematically analyze the functions of genes of interest in vivo. Especially, C. elegans nervous system is suitable for morphological and functional analyses of neuronal genes due to its optical transparency of the body and well-established anatomy, including neural connections. The C. elegans ortholog of Parkinson's disease-associated gene LRRK2, named lrk-1, has been shown to play a role in the regulation of axonal morphology in a subset of neurons. Here I describe the detailed methodologies for the assessment of LRK-1/LRRK2 function as well as the analysis of genetic interaction involving lrk-1/LRRK2 by performing live imaging of C. elegans mechanosensory neurons.",
+   "journal": "Methods in molecular biology (Clifton, N.J.)",
+   "pub_date": "2027-01-01",
+   "pub_type": "Journal Article",
+   "authors": "Kuwahara T.",
+   "affiliation": "Department of Neuropathology, Graduate School of Medicine, The University of Tokyo,, Bunkyo-ku, Tokyo, 113-0033, Japan. kuwahara@m.u-tokyo.ac.jp.",
+   "url": "https://europepmc.org/article/MED/43050170",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.5285,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "介绍在秀丽隐杆线虫机械感觉神经元中活体成像评估LRK-1/LRRK2功能及遗传互作的方法。",
+   "points": [
+    "线虫透明且神经解剖明确，适合神经元基因的形态与功能分析",
+    "lrk-1为帕金森病相关LRRK2的线虫同源基因，参与部分神经元轴突形态调控",
+    "方法涵盖LRK-1功能评估与涉及lrk-1的遗传互作分析"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "43251655",
+   "doi": "10.1111/acel.70919",
+   "title": "Alpha-Ketobutyrate Attenuates Skin Photoaging by Suppressing the Senescence-Associated Secretory Phenotype Through Peroxisomes.",
+   "abstract": "Alpha-ketobutyrate (α-KB), an intermediate of the transsulfuration pathway, has been demonstrated to extend lifespan in the nematode Caenorhabditis elegans and reduce senescence in fibroblasts by promoting peroxisomal function. However, it remains unclear whether α-KB exerts protective effects against aging and age-related diseases in mammals. In this study, we investigated the protective effect of α-KB against skin photoaging. We found that α-KB supplementation alleviated skin photoaging phenotypes and pathologies and suppressed the expression of senescence-associated secretory phenotype (SASP) factors in the skin of photoaged mice. α-KB supplementation increased peroxisome abundance in the skin of photoaged mice, accompanied by activation of nuclear factor erythroid 2-related factor 2 (NRF2) and autophagy. Mechanistically, we demonstrated that α-KB restored NRF2 activity in a peroxisome-dependent manner in photoaged mice, thereby suppressing the SASP while also enhancing autophagy. These findings uncover a novel role for α-KB in attenuating skin photoaging through peroxisome-nuclear crosstalk.",
+   "journal": "Aging cell",
+   "pub_date": "2027-01-01",
+   "pub_type": "research-article,Journal Article",
+   "authors": "Lu KJ, Tang XY, Ma YC, Gao Y, Wei DY, Zhang XY, Wang FF, He L, Zou CG.",
+   "affiliation": "Southwest United Graduate School, Yunnan University, Kunming, Yunnan, China.",
+   "url": "https://europepmc.org/article/MED/43251655",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "A4",
+   "score": 0.40950000000000003,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "α-酮丁酸通过过氧化物酶体依赖的NRF2激活抑制SASP，减轻小鼠皮肤光老化。",
+   "points": [
+    "α-KB补充缓解光老化小鼠皮肤表型与病理，抑制SASP因子表达",
+    "α-KB增加皮肤过氧化物酶体数量，伴随NRF2激活与自噬增强",
+    "机制上α-KB以过氧化物酶体依赖方式恢复NRF2活性，抑制SASP并增强自噬"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "43210309",
+   "doi": "10.1007/978-1-0716-5803-1_15",
+   "title": "Assessing Nematicidal Capabilities of Plant Beneficial Bacteria.",
+   "abstract": "Biological control using plant-beneficial bacteria provides a sustainable and environmentally friendly approach for managing plant-parasitic nematodes, particularly root-knot nematodes (RKNs). These bacteria can produce a wide range of metabolites and/or enzymes with nematicidal or nematode-suppressive activity. Here, we describe a standardized in vitro method for assessing the nematicide potential of bacterial isolates and bacterial-derived fractions. The protocol includes key steps for bacterial culturing, extraction of extracellular metabolites, and controlled bioassays using second-stage juveniles of RKNs. This method enables the rapid identification and quantification of nematicidal activities, providing a reliable preliminary screening tool prior to greenhouse or field validation. Overall, this approach contributes to the advancement of biological control strategies and facilitates the discovery of novel bacterial agents and bioactive molecules for sustainable management of plant-parasitic nematodes in agricultural systems.",
+   "journal": "Methods in molecular biology (Clifton, N.J.)",
+   "pub_date": "2027-01-01",
+   "pub_type": "Journal Article",
+   "authors": "Olmo R, Barbosa P, Vicente CSL, Menendez E.",
+   "affiliation": "Unidad Asociada de Investigación en Interacción Planta-Microorganismo, USAL-CSIC (IRNASA), Salamanca, Spain. esthermenendez@usal.es.",
+   "url": "https://europepmc.org/article/MED/43210309",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.40249999999999997,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "提出评估植物有益细菌杀线虫潜力的标准化体外方法。",
+   "points": [
+    "流程含细菌培养、胞外代谢物提取及根结线虫二龄幼虫生物测定",
+    "可快速鉴定和定量杀线虫活性，作为温室或田间验证前的初步筛选工具",
+    "有助于发现新型细菌制剂与活性分子，推进植物寄生线虫生物防治"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "43162170",
+   "doi": "10.1111/gtc.70169",
+   "title": "SRO-1, a Homolog of Mammalian Opsin, Modulates Light Avoidance Behavior in Caenorhabditis elegans.",
+   "abstract": "Opsins are a class of G-protein-coupled receptors known to mediate photoreception across animals. However, some opsin homologs lack the conserved Schiff-base lysine required for retinal binding, and their physiological roles remain unknown. The eyeless nematode Caenorhabditis elegans detects light from UV to blue wavelengths and shows light-avoidance behavior. Here, we show that SRO-1, an opsin-like protein in C. elegans, is specifically required for avoidance of short-wavelength light. Loss of sro-1 reduced avoidance responses to UV and violet light (350-375 nm) but not to blue light (488 nm). Interestingly, these defects appeared only under low light intensities. Genetic analyses indicated that SRO-1 functions in the same signaling pathway with the atypical photoreceptor LITE-1. SRO-1 was localized on the plasma membrane of sensory neurons and was required in a limited subset of neurons, including ASH, where LITE-1 functions. Although SRO-1 alone did not confer photosensitivity when ectopically expressed in muscle cells, its co-expression with LITE-1 enhances UV-evoked muscle contraction in a wavelength- and intensity-dependent manner. These results suggest a novel role for an opsin homolog lacking canonical retinal binding in potentiating channel-type photoreceptor-mediated photoreception, providing insight into an animal strategy for detecting weak, short-wavelength lights that penetrate the soil.",
+   "journal": "Genes to cells : devoted to molecular & cellular mechanisms",
+   "pub_date": "2027-01-01",
+   "pub_type": "Journal Article",
+   "authors": "Ozawa K, Soo SM, Shioda T, Nakamura S, Shinkai Y, Doi M.",
+   "affiliation": "Graduate School of Science and Technology, Degree Programs in Life and Earth Sciences, University of Tsukuba, Tsukuba, Ibaraki, Japan.",
+   "url": "https://europepmc.org/article/MED/43162170",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.40249999999999997,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "线虫类视蛋白SRO-1缺失经典视黄醛结合位点，却参与短波长光回避。",
+   "points": [
+    "sro-1缺失降低对350-375nm紫外/紫光回避，不影响488nm蓝光",
+    "缺陷仅在低光强下出现，与LITE-1处于同一信号通路",
+    "SRO-1定位于感觉神经元质膜，与LITE-1共表达增强紫外诱发肌肉收缩"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "43024199",
+   "doi": "10.1007/978-1-0716-5703-4_3",
+   "title": "Isolation and Functional Screening of Plant-Derived Natural Products for Assessing Healthy Aging and Neuroprotective Activities in Caenorhabditis elegans.",
+   "abstract": "Plant-derived natural products are a rich source of bioactive molecules with potential benefits for healthy aging and neuroprotection. Identifying compounds with these activities requires integrated platforms capable of evaluating multiple aspects of organismal health. Caenorhabditis elegans provides a genetically tractable, physiologically conserved in vivo model ideally suited for functional screening of natural products. This protocol presents a comprehensive workflow for preparing plant extracts, characterizing their antioxidant properties, and assessing their effects on stress resistance, healthspan, lifespan, and neuroprotective effects in C. elegans. Methods begin with plant extraction and routine maintenance of nematode and bacterial cultures to ensure consistency across experiments. Antioxidant activity is assessed through oxidative stress resistance assays, intracellular reactive oxygen species (ROS) quantification, stress-responsive reporter activation, and subcellular localization of the transcription factors DAF-16/FOXO and SKN-1/Nrf2. Healthspan assessments include lipofuscin accumulation, pharyngeal pumping, reproductive function, growth, and locomotion. Longevity effects are determined using lifespan assays. Neuroprotective potential is examined in models of β-amyloid/tau toxicity, chemotaxis impairment, polyglutamine aggregation, and α-synuclein aggregation relevant to Alzheimer's, Huntington's, and Parkinson's diseases. Collectively, this platform enables systematic functional screening of plant-derived natural products and supports the discovery of compounds that promote stress resistance, improve healthspan, and mitigate proteotoxic neurodegeneration.",
+   "journal": "Methods in molecular biology (Clifton, N.J.)",
+   "pub_date": "2027-01-01",
+   "pub_type": "Journal Article",
+   "authors": "Shepard CD.",
+   "affiliation": "Center of Excellence on Natural Products for Neuroprotection and Anti-ageing (Neur-Age NatChula), Department of Clinical Chemistry, Faculty of Allied Health Sciences, Chulalongkorn University, Bangkok, Thailand. chatrawee.shepard@marshall.edu.",
+   "url": "https://europepmc.org/article/MED/43024199",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.40249999999999997,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "提出用线虫系统筛选植物天然产物抗衰老与神经保护活性的完整流程。",
+   "points": [
+    "涵盖植物提取、抗氧化活性、应激抗性、健康期与寿命评估",
+    "健康期指标包括脂褐素、咽泵、生殖、生长与运动",
+    "神经保护用β-淀粉样/tau、趋化、多聚谷氨酰胺、α-突触核蛋白模型"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "43024205",
+   "doi": "10.1007/978-1-0716-5703-4_9",
+   "title": "Quantification of C. elegans Movement and Muscle Function Using WormLab-Derived Maximum Dynamic Amplitude.",
+   "abstract": "Dynamic amplitude measures the extreme curvature point differences in a locomotor stroke as Caenorhabditis elegans crawls. This parameter serves as a sensitive biomechanical indicator of muscle coordination and strength and allows for detection of physiological changes caused by genetic mutations, aging, or exogenous exposure to chemical compounds. Here we describe a standardized approach to recording, processing, and analyzing maximum dynamic amplitude using WormLab software. This method facilitates the identification of phenotypes associated with the neuromuscular junction (NMJ), motor decline, and neurotransmitter signaling, providing a quantitative framework to assess locomotor health in C. elegans.",
+   "journal": "Methods in molecular biology (Clifton, N.J.)",
+   "pub_date": "2027-01-01",
+   "pub_type": "Journal Article",
+   "authors": "Weathers BA, Nair T, Curran SP.",
+   "affiliation": "University of Southern California, Leonard Davis School of Gerontology, Los Angeles, CA, 90089, USA. spcurran@usc.edu.",
+   "url": "https://europepmc.org/article/MED/43024205",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.3605,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "用WormLab最大动态振幅定量线虫运动与肌肉功能。",
+   "points": [
+    "动态振幅反映运动周期中极端曲率点差异",
+    "可作为肌肉协调与力量的敏感生物力学指标",
+    "可检测突变、衰老或化合物暴露引起的表型"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "43024203",
+   "doi": "10.1007/978-1-0716-5703-4_7",
+   "title": "Assessing Age-Related Changes in Caenorhabditis elegans Behavior Using the Forced Food Choice Assay.",
+   "abstract": "The forced food choice assay enables the examination of Caenorhabditis elegans behavior over time and across life stages. Different from existing food choice assays, it requires C. elegans to move through one food source before leaving and encountering the second food source. The forced food choice assay provides great resolution on behavioral changes associated with aging and in the context of genetic mutation with or without dietary or pharmacologic manipulation. Here, we describe a method that removes the opportunity for \"chance\" decisions, allowing for the measurement of active choices to choose one food source over another.",
+   "journal": "Methods in molecular biology (Clifton, N.J.)",
+   "pub_date": "2027-01-01",
+   "pub_type": "Journal Article",
+   "authors": "Stuhr NL, Curran SP.",
+   "affiliation": "Leonard Davis School of Gerontology, University of Southern California, Los Angeles, CA, 90089, USA. spcurran@usc.edu.",
+   "url": "https://europepmc.org/article/MED/43024203",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "unknown",
+   "score": 0.3605,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "强迫食物选择实验可高分辨率评估线虫随年龄变化的行为。",
+   "points": [
+    "线虫须穿过一种食物后才能遇到第二种食物",
+    "排除“偶然”选择，测量主动选择行为",
+    "适用于衰老、遗传突变及饮食或药物干预情境"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "PPR1406771",
+   "doi": "10.21203/rs.3.rs-11789387/v1",
+   "title": "Ultrasonic extracts of Brassica juncea and Capsicum baccatum as sources of nematicidal phytochemicals against Pratylenchus brachyurus in soybean",
+   "abstract": "Abstract    Background: Pratylenchus brachyurus causes significant yield losses in soybean, and its management is difficult because of its migratory habit and wide host range. Therefore, new tools for integrated management are needed, and plant extracts, as promising sources of phytochemical nematicides, represent a potential option. This study aimed to identify the optimal conditions (extraction time and solid/liquid ratio) for ultrasound-assisted extraction of mustard and chili pepper extracts with high total phenolic content, and to evaluate their effects on P. brachyurus.  Results:  Extraction time and its interaction with solid/liquid ratio were not significant for either extract. However, the effects of solid/liquid ratio were significant. Two trials were conducted to assess the effects of the individual extracts and their combination on P. brachyurus mortality in vitro and reproduction in vivo. In Trial 1, an interaction between factors was observed after 48 h of incubation, with linear responses for both extracts. The mustard extract was the most effective, causing 85% mortality at the highest dose. The mixed extract showed a quadratic response, reaching 80% mortality at a dose of 9.5%. In Trial 2, no interaction was observed. The dose factor showed a quadratic response, causing 89% mortality at a dose of 11.2%. The mustard extract caused visible degradation of nematodes. In the in vivo assay, no interaction was observed in Trial 1. The dose factor showed a linear response for total nematodes (TN) and nematodes per gram of root (NGR). The mustard extract achieved the highest reductions of TN and NGR. In Trial 2, the interaction was significant. All treatments showed a quadratic response for TN, with the highest dose providing greater control. For NGR, the mustard extract showed a quadratic response.  Conclusions:  Ultrasound-assisted extraction of mustard and chili pepper, particularly the mustard extract at high doses, reduced P. brachyurus survival in vitro and population in vivo. These results support the potential of phytochemical extracts as an additional tool for the integrated management of this nematode in soybean.",
+   "journal": "Research Square",
+   "pub_date": "2026-12-31",
+   "pub_type": "Preprint",
+   "authors": "Notarantonio GP, Domingues JMHD, Alves LZ, Carvalho AR, Guarido GV, Neves LdSd, Junior HJC, Tanaka MRR, Barão CE, Dias-Arieira CR.",
+   "affiliation": "",
+   "url": "https://europepmc.org/article/PPR/PPR1406771",
+   "is_preprint": true,
+   "cited_by": 0,
+   "domain": "W1",
+   "tier": "preprint",
+   "score": 0.45999999999999996,
+   "priority": "W1-core",
+   "matched": {
+    "W1": []
+   },
+   "takeaway": "超声提取芥菜与辣椒提取物对短体线虫具杀线虫活性。",
+   "points": [
+    "固液比显著影响提取，提取时间及交互作用不显著",
+    "芥菜提取物效果最佳，最高剂量死亡率85%",
+    "体内试验中芥菜提取物对总线虫数和每克根线虫数降低最多"
+   ]
+  },
+  {
+   "source": "europepmc",
+   "external_id": "43024200",
+   "doi": "10.1007/978-1-0716-5703-4_4",
+   "title": "Translational Profiling of Adult C. elegans Glia Using Translating Ribosome Affinity Purification (TRAP).",
+   "abstract": "Glial cells are highly responsive to internal and external cues, so methods that accurately capture their molecular state are essential. However, standard transcriptomic workflows can distort native profiles, and transcript abundance does not always reflect what is ultimately translated into protein. Translational profiling helps address this gap by measuring the mRNAs actively engaged by ribosomes. Translating Ribosome Affinity Purification (TRAP) is a genetically targeted strategy that isolates translating ribosomes from specific cell types, enabling cell-type-resolved profiling of the translatome. Adapting this approach in C. elegans provides a useful way to profile glial translation programs and connect them to glia-driven regulation of organismal physiology.",
+   "journal": "Methods in molecular biology (Clifton, N.J.)",
+   "pub_date": "2027-01-01",
+   "pub_type": "Journal Article",
+   "authors": "Mah K, Frakes AE.",
+   "affiliation": "National Institute of Neurological Disorders and Stroke (NINDS), National Institutes of Health, Bethesda, MD, 20814, USA. Ashley.frakes@nih.gov.",
+   "url": "https://europepmc.org/article/MED/43024200",
+   "is_preprint": false,
+   "cited_by": 0,
+   "domain": "W3",
+   "tier": "unknown",
+   "score": 0.57078,
+   "priority": "W3-core",
+   "matched": {
+    "W3": []
+   },
+   "takeaway": "TRAP可对成年线虫胶质细胞进行细胞类型分辨的翻译组分析。",
+   "points": [
+    "TRAP遗传靶向分离特定细胞中正在翻译的核糖体",
+    "弥补转录组与蛋白翻译之间的差距",
+    "适用于解析胶质细胞翻译程序及其对生理的调控"
+   ]
+  }
+ ],
+ "stats": {
+  "received": 675,
+  "kept": 17,
+  "selected": 9,
+  "dropped_no_anchor": 0,
+  "dropped_no_match": 400,
+  "dropped_admission": 0,
+  "dropped_insitu": 0
+ }
+}

@@ -6521,5 +6521,467 @@
   "model": "deepseek-chat",
   "prompt_version": "academic-daily-v2-batch",
   "ts": "2026-12-31T23:04:10Z"
+ },
+ "488d7398970ce5a2001bb23b7cca1f13b631a53e96df50a28a2de86958278d68": {
+  "takeaway": "ALKBH8氧合酶活性维持SASP，其选择性抑制剂可抑制炎症与衰老表型。",
+  "points": [
+   "mTORC1磷酸化稳定ALKBH8，催化tRNA-GlyUCC的mchm5U34修饰",
+   "该修饰增强TIMM21翻译，提升线粒体复合物I/IV组装与mitoROS",
+   "氧合酶活性为SASP所需但非阻止衰老起始所需，据此开发抑制剂ALKBH8-SM-1"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2027-01-01T23:09:26Z"
+ },
+ "stable:2413f3a713ef5b97f837768b952e6035a5a6cbbd3d3966974fdfdd50d828810b": {
+  "takeaway": "ALKBH8氧合酶活性维持SASP，其选择性抑制剂可抑制炎症与衰老表型。",
+  "points": [
+   "mTORC1磷酸化稳定ALKBH8，催化tRNA-GlyUCC的mchm5U34修饰",
+   "该修饰增强TIMM21翻译，提升线粒体复合物I/IV组装与mitoROS",
+   "氧合酶活性为SASP所需但非阻止衰老起始所需，据此开发抑制剂ALKBH8-SM-1"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2027-01-01T23:09:26Z"
+ },
+ "575396238939708318dc90d23c3b71ee4eb0329ebad68ee6e4d703dff83bbe8f": {
+  "takeaway": "病毒与非病毒HCC转录改变相似但翻译改变差异显著，非病毒型呈翻译缓冲。",
+  "points": [
+   "核糖体谱与质谱联用绘制脂肪性肝炎相关HCC翻译图谱",
+   "非病毒背景系统性降低肿瘤与非肿瘤间蛋白水平差异幅度",
+   "鉴定百余个与CDS翻译输出偶联的uORF，含ATF4、UCP2抑制性uORF"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2027-01-01T23:09:26Z"
+ },
+ "stable:e16b2b0b0c8ff718593706e1b69212e968b7a051bed89bfda42b8c0875d2de6e": {
+  "takeaway": "病毒与非病毒HCC转录改变相似但翻译改变差异显著，非病毒型呈翻译缓冲。",
+  "points": [
+   "核糖体谱与质谱联用绘制脂肪性肝炎相关HCC翻译图谱",
+   "非病毒背景系统性降低肿瘤与非肿瘤间蛋白水平差异幅度",
+   "鉴定百余个与CDS翻译输出偶联的uORF，含ATF4、UCP2抑制性uORF"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2027-01-01T23:09:26Z"
+ },
+ "28890124fa7b517b3652bfbe2c9757dc07d7504052b37027e5d48d59a52c166f": {
+  "takeaway": "超声激活纳米保护剂补充NAD+并清除ROS，抑制NLRP3焦亡减轻心肌I/R损伤。",
+  "points": [
+   "以中空介孔普鲁士蓝为核负载NMN，超声控释并靶向缺血心肌",
+   "具类过氧化氢酶与超氧化物歧化酶活性，清除ROS并恢复NAD+",
+   "NAD+促进SIRT2介导NLRP3去乙酰化，阻断焦亡信号"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2027-01-01T23:09:26Z"
+ },
+ "stable:8570d6b54a6fbb922da3592f7eb1058fcfe237f8c23f6e3f5c32dd2e7efa13e9": {
+  "takeaway": "超声激活纳米保护剂补充NAD+并清除ROS，抑制NLRP3焦亡减轻心肌I/R损伤。",
+  "points": [
+   "以中空介孔普鲁士蓝为核负载NMN，超声控释并靶向缺血心肌",
+   "具类过氧化氢酶与超氧化物歧化酶活性，清除ROS并恢复NAD+",
+   "NAD+促进SIRT2介导NLRP3去乙酰化，阻断焦亡信号"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2027-01-01T23:09:26Z"
+ },
+ "24a1e845f347a9e3cb411922b1f125009569b4ea36fb5befb8155d39f6c68c0f": {
+  "takeaway": "单宁酸-血清白蛋白复合物在低温保存中维持MSC活力并清除ROS。",
+  "points": [
+   "TASA在低温下维持MSC活力达48小时，清除ROS优于商业保存液",
+   "保存后MSC保留分化能力与治疗潜能",
+   "在DSS结肠炎模型中疗效与新鲜MSC相当"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2027-01-01T23:09:26Z"
+ },
+ "stable:f9cfdcc9effa26abefc15e852212584dcad27d992eec7aaae9af7cdd553277d6": {
+  "takeaway": "单宁酸-血清白蛋白复合物在低温保存中维持MSC活力并清除ROS。",
+  "points": [
+   "TASA在低温下维持MSC活力达48小时，清除ROS优于商业保存液",
+   "保存后MSC保留分化能力与治疗潜能",
+   "在DSS结肠炎模型中疗效与新鲜MSC相当"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2027-01-01T23:09:26Z"
+ },
+ "51785ed493dd797d3d1d597eda114f926bfbb45c6840a5d9b790b52dfcb5a0cf": {
+  "takeaway": "TNFAIP3通过K48泛素化降解ARRDC3，驱动铁死亡抵抗与衰老逃逸促甲状腺癌转移。",
+  "points": [
+   "TNFAIP3在转移性甲状腺癌中上调，降解ARRDC3关闭线粒体ROS-铁死亡信号",
+   "铁死亡抵抗而非铁死亡本身使衰老屏障沉默",
+   "阻断TNFAIP3可恢复肿瘤对erastin等铁死亡诱导剂的敏感性"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2027-01-01T23:09:26Z"
+ },
+ "stable:48c28311b8b6b5d65c05fedb3bf5a642c3446c58b7ce5ba1252ebea540053718": {
+  "takeaway": "TNFAIP3通过K48泛素化降解ARRDC3，驱动铁死亡抵抗与衰老逃逸促甲状腺癌转移。",
+  "points": [
+   "TNFAIP3在转移性甲状腺癌中上调，降解ARRDC3关闭线粒体ROS-铁死亡信号",
+   "铁死亡抵抗而非铁死亡本身使衰老屏障沉默",
+   "阻断TNFAIP3可恢复肿瘤对erastin等铁死亡诱导剂的敏感性"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2027-01-01T23:09:26Z"
+ },
+ "43a96a08d3a49efc64dd1db6dc757361d7fe6ab6545b9a5a5627f397f381c98f": {
+  "takeaway": "中子照射损伤小鼠精子发生，抑制STRA8/MEIOSIN减数分裂起始程序。",
+  "points": [
+   "2或4 Gy中子照射降低睾丸重量，4 Gy降低体重、精子浓度并升高DNA碎片指数",
+   "睾丸蛋白组显示DNA复制、核糖体生物发生与翻译相关蛋白减少",
+   "转录组显示Stra8、Meiosin等减数分裂与视黄酸响应基因表达下降"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2027-01-01T23:09:26Z"
+ },
+ "stable:ab1947e98279546344f753b5e25d2095dd5ff4fb8da9309e9c5af8005c6d0e4e": {
+  "takeaway": "中子照射损伤小鼠精子发生，抑制STRA8/MEIOSIN减数分裂起始程序。",
+  "points": [
+   "2或4 Gy中子照射降低睾丸重量，4 Gy降低体重、精子浓度并升高DNA碎片指数",
+   "睾丸蛋白组显示DNA复制、核糖体生物发生与翻译相关蛋白减少",
+   "转录组显示Stra8、Meiosin等减数分裂与视黄酸响应基因表达下降"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2027-01-01T23:09:26Z"
+ },
+ "663e26849fbad07e13c699ff2ee04a2e33873e3f93468249a3d8ee9e9cd2d325": {
+  "takeaway": "RBM38结合PD-L1 3'UTR的ARE促进其翻译，介导化疗耐药。",
+  "points": [
+   "RBM38过表达升高、敲低或敲除降低PD-L1蛋白水平",
+   "PD-L1 mRNA水平不变，RBM38通过结合3'UTR的ARE促进翻译",
+   "PD-L1参与RBM38介导的多类癌细胞化疗耐药"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2027-01-01T23:09:26Z"
+ },
+ "stable:d67f1a8ab1723312ec0365ffd9521945950ae4b5d38ed25aeab8a508017afc47": {
+  "takeaway": "RBM38结合PD-L1 3'UTR的ARE促进其翻译，介导化疗耐药。",
+  "points": [
+   "RBM38过表达升高、敲低或敲除降低PD-L1蛋白水平",
+   "PD-L1 mRNA水平不变，RBM38通过结合3'UTR的ARE促进翻译",
+   "PD-L1参与RBM38介导的多类癌细胞化疗耐药"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2027-01-01T23:09:26Z"
+ },
+ "71b6b03b5b2ff35808433d7dc5a2351771c183c40e1682ae11ca6473f6620d2b": {
+  "takeaway": "综述RNF家族E3泛素连接酶调控干细胞命运决定及其再生与生殖医学应用。",
+  "points": [
+   "RNF蛋白通过细胞周期检查点、信号轴、凋亡阈值与DNA损伤响应影响干细胞命运",
+   "讨论RNF介导泛素化与蛋白酶体调控在干细胞命运转换中的功能偶联",
+   "指出在癌症干细胞治疗耐受、组织稳态与生殖障碍中的转化意义"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2027-01-01T23:09:26Z"
+ },
+ "stable:d810b2802d431d4369835423de034fcab6b888c553c62b5974a0322b185d4368": {
+  "takeaway": "综述RNF家族E3泛素连接酶调控干细胞命运决定及其再生与生殖医学应用。",
+  "points": [
+   "RNF蛋白通过细胞周期检查点、信号轴、凋亡阈值与DNA损伤响应影响干细胞命运",
+   "讨论RNF介导泛素化与蛋白酶体调控在干细胞命运转换中的功能偶联",
+   "指出在癌症干细胞治疗耐受、组织稳态与生殖障碍中的转化意义"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2027-01-01T23:09:26Z"
+ },
+ "90a3835e62d61970463ec4b6f97090ad79c8d599f7b45ba1a9a226af2b9860ab": {
+  "takeaway": "用酵母三杂交与RaPID两种方法鉴定HEV IRES样RNA的宿主结合蛋白。",
+  "points": [
+   "HEV g1型IRES样元件介导ORF4翻译，其活性受ITAF调控",
+   "Y3H用于宿主cDNA文库遗传筛选结合RNA的RBP",
+   "RaPID利用邻近依赖生物素化捕获哺乳动物细胞中瞬时互作"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2027-01-01T23:09:26Z"
+ },
+ "stable:645934d686d9d9befbe0a628808e0a1476a5d716d65f1b22b184757d1c26c62a": {
+  "takeaway": "用酵母三杂交与RaPID两种方法鉴定HEV IRES样RNA的宿主结合蛋白。",
+  "points": [
+   "HEV g1型IRES样元件介导ORF4翻译，其活性受ITAF调控",
+   "Y3H用于宿主cDNA文库遗传筛选结合RNA的RBP",
+   "RaPID利用邻近依赖生物素化捕获哺乳动物细胞中瞬时互作"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2027-01-01T23:09:26Z"
+ },
+ "7079956373ec7223b23136dcc5dc8b3dbafde12d1c3d28bdf4a5788d8faa028b": {
+  "takeaway": "介绍基于RNA结合蛋白的原核翻译调控计算设计流程。",
+  "points": [
+   "系统挖掘蛋白数据库与基因组数据以筛选候选调控RBP",
+   "设计靶RNA序列以实现不同调控行为，并用模型实验定量表征",
+   "用组学方法评估工程系统在宿主中的正交性"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2027-01-01T23:09:26Z"
+ },
+ "stable:13a8222779a0a4655a485d74d7789a736f19fa50833828702a4697940dfbbe18": {
+  "takeaway": "介绍基于RNA结合蛋白的原核翻译调控计算设计流程。",
+  "points": [
+   "系统挖掘蛋白数据库与基因组数据以筛选候选调控RBP",
+   "设计靶RNA序列以实现不同调控行为，并用模型实验定量表征",
+   "用组学方法评估工程系统在宿主中的正交性"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2027-01-01T23:09:26Z"
+ },
+ "389b5b09926d94767a06dd7f7fe3d746c5f55e3705f37a8547ac59c8948abaf8": {
+  "takeaway": "用GFP标签蛋白免疫沉淀结合LC-MS/MS纯化拟南芥C/D盒snoRNP与Fibrillarin互作因子。",
+  "points": [
+   "Fibrillarin催化rRNA、snoRNA、snRNA、tRNA的2'-O-甲基化及H2A谷氨酰胺甲基化",
+   "方案结合FIB2-YFP融合蛋白免疫沉淀与高灵敏LC-MS/MS",
+   "用于鉴定体内与Fibrillarin互作的蛋白和RNA"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2027-01-01T23:09:26Z"
+ },
+ "stable:9ac3819f672a5e333eef896ed7b220c9e3f488864a68e6d217f2b4f699c4d242": {
+  "takeaway": "用GFP标签蛋白免疫沉淀结合LC-MS/MS纯化拟南芥C/D盒snoRNP与Fibrillarin互作因子。",
+  "points": [
+   "Fibrillarin催化rRNA、snoRNA、snRNA、tRNA的2'-O-甲基化及H2A谷氨酰胺甲基化",
+   "方案结合FIB2-YFP融合蛋白免疫沉淀与高灵敏LC-MS/MS",
+   "用于鉴定体内与Fibrillarin互作的蛋白和RNA"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2027-01-01T23:09:26Z"
+ },
+ "6394d0c80d9efe8f508ce9815c0dd1183c31475e84b66f7cac1dfa48b4d1b209": {
+  "takeaway": "冷冻电镜捕获EMCV IRES起始复合物八个阶段，揭示AUG定位与48S组装机制。",
+  "points": [
+   "结构域I顶端与PCBP结合P位起始tRNAi，长螺旋区将病毒编码区送入mRNA通道",
+   "AUG识别时40S头部由开放转闭合，eIF1换为eIF5、eIF2γ解离、eIF5B结合",
+   "为靶向病毒翻译的疗法与无帽翻译生物技术工具设计提供依据"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2027-01-01T23:09:26Z"
+ },
+ "stable:a99f44fbff1ada47f3b69306910344d333c492700bb2b655b9d7b35cfbd3c505": {
+  "takeaway": "冷冻电镜捕获EMCV IRES起始复合物八个阶段，揭示AUG定位与48S组装机制。",
+  "points": [
+   "结构域I顶端与PCBP结合P位起始tRNAi，长螺旋区将病毒编码区送入mRNA通道",
+   "AUG识别时40S头部由开放转闭合，eIF1换为eIF5、eIF2γ解离、eIF5B结合",
+   "为靶向病毒翻译的疗法与无帽翻译生物技术工具设计提供依据"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2027-01-01T23:09:26Z"
+ },
+ "8427634a993f230cd68b78b21128f30275e435c304ca3ec151bb1255d87dcbb1": {
+  "takeaway": "eIF6 S239磷酸化受细胞周期调控，维持核糖体亚基平衡与有丝分裂退出。",
+  "points": [
+   "S239磷酸化维持间期与有丝分裂期60S可及性与整体翻译",
+   "磷酸化缺失改变60S结合与游离eIF6平衡，限制60S进入翻译",
+   "Aurora-A激酶调控S239磷酸化，突变导致有丝分裂退出缺陷与双核细胞增多"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2027-01-01T23:09:26Z"
+ },
+ "stable:e937c4e29baa784c4abfcf6f747c2afb40c524b6b9ffe2c7ef7904778c7d8436": {
+  "takeaway": "eIF6 S239磷酸化受细胞周期调控，维持核糖体亚基平衡与有丝分裂退出。",
+  "points": [
+   "S239磷酸化维持间期与有丝分裂期60S可及性与整体翻译",
+   "磷酸化缺失改变60S结合与游离eIF6平衡，限制60S进入翻译",
+   "Aurora-A激酶调控S239磷酸化，突变导致有丝分裂退出缺陷与双核细胞增多"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2027-01-01T23:09:26Z"
+ },
+ "13a64e049a65af4f14ab3b3b4d8e7a10c35d083a6a3578e359f2a402b5a9ec49": {
+  "takeaway": "Cryomni用自监督掩码自编码在约2.2万张实验冷冻电镜图上预训练，支持多下游任务。",
+  "points": [
+   "预训练数据为分辨率1-10 Å的实验冷冻电镜密度图",
+   "改进原子、氨基酸、二级结构及DNA/RNA密度检测",
+   "提升从头建模骨架追踪、碱基指认与复合物亚基放置精度"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2027-01-01T23:09:26Z"
+ },
+ "stable:d66fedbc90a313fb92ba42f3b30f7aeb8e0c77bfc2354b0eeb75d9c99185c7b2": {
+  "takeaway": "Cryomni用自监督掩码自编码在约2.2万张实验冷冻电镜图上预训练，支持多下游任务。",
+  "points": [
+   "预训练数据为分辨率1-10 Å的实验冷冻电镜密度图",
+   "改进原子、氨基酸、二级结构及DNA/RNA密度检测",
+   "提升从头建模骨架追踪、碱基指认与复合物亚基放置精度"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2027-01-01T23:09:26Z"
+ },
+ "0902e2e45f4a7738505ae041e7c699ef99be3d0dea2ed418eb6b198eca600cc5": {
+  "takeaway": "ReClassic用LLM引导搜索经典算子构建分割算法，性能匹配或超过七种深度网络。",
+  "points": [
+   "将分割表述为算法搜索，由经典算子提取证据、形成区域、调整边界",
+   "迭代定位三阶段失败并引导LLM修订算子与公式，系数由数值优化拟合",
+   "推理无需神经网络或LLM调用，单CPU线程15-32 ms/图"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2027-01-01T23:09:26Z"
+ },
+ "stable:b5f7a760d1e84d161696691446963529202cace1d77864a027b1db7f6fb10419": {
+  "takeaway": "ReClassic用LLM引导搜索经典算子构建分割算法，性能匹配或超过七种深度网络。",
+  "points": [
+   "将分割表述为算法搜索，由经典算子提取证据、形成区域、调整边界",
+   "迭代定位三阶段失败并引导LLM修订算子与公式，系数由数值优化拟合",
+   "推理无需神经网络或LLM调用，单CPU线程15-32 ms/图"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2027-01-01T23:09:26Z"
+ },
+ "7313037a2901524837d024364f08b38fcfca08561586eaaa4eb74aa3fab8826a": {
+  "takeaway": "线虫类视蛋白SRO-1缺失经典视黄醛结合位点，却参与短波长光回避。",
+  "points": [
+   "sro-1缺失降低对350-375nm紫外/紫光回避，不影响488nm蓝光",
+   "缺陷仅在低光强下出现，与LITE-1处于同一信号通路",
+   "SRO-1定位于感觉神经元质膜，与LITE-1共表达增强紫外诱发肌肉收缩"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2027-01-01T23:09:46Z"
+ },
+ "stable:36f383177d9f3627ff9e6a1647380e621850a529c37208641bb54602a5623161": {
+  "takeaway": "线虫类视蛋白SRO-1缺失经典视黄醛结合位点，却参与短波长光回避。",
+  "points": [
+   "sro-1缺失降低对350-375nm紫外/紫光回避，不影响488nm蓝光",
+   "缺陷仅在低光强下出现，与LITE-1处于同一信号通路",
+   "SRO-1定位于感觉神经元质膜，与LITE-1共表达增强紫外诱发肌肉收缩"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2027-01-01T23:09:46Z"
+ },
+ "49dfc3ab07ff8e2a4245256fbf85ab21a9ec388d861a5e5417aa9fdf8a34398b": {
+  "takeaway": "提出用线虫系统筛选植物天然产物抗衰老与神经保护活性的完整流程。",
+  "points": [
+   "涵盖植物提取、抗氧化活性、应激抗性、健康期与寿命评估",
+   "健康期指标包括脂褐素、咽泵、生殖、生长与运动",
+   "神经保护用β-淀粉样/tau、趋化、多聚谷氨酰胺、α-突触核蛋白模型"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2027-01-01T23:09:46Z"
+ },
+ "stable:57ab21a23a57ec0e844e553a6e4b1569bf38fee0b43dff2149b8527e65f0f7c3": {
+  "takeaway": "提出用线虫系统筛选植物天然产物抗衰老与神经保护活性的完整流程。",
+  "points": [
+   "涵盖植物提取、抗氧化活性、应激抗性、健康期与寿命评估",
+   "健康期指标包括脂褐素、咽泵、生殖、生长与运动",
+   "神经保护用β-淀粉样/tau、趋化、多聚谷氨酰胺、α-突触核蛋白模型"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2027-01-01T23:09:46Z"
+ },
+ "08aa6fb19a398673fa08ae7835ab90ac8a5fa3fd440e993d56de9314727d09c4": {
+  "takeaway": "用WormLab最大动态振幅定量线虫运动与肌肉功能。",
+  "points": [
+   "动态振幅反映运动周期中极端曲率点差异",
+   "可作为肌肉协调与力量的敏感生物力学指标",
+   "可检测突变、衰老或化合物暴露引起的表型"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2027-01-01T23:09:46Z"
+ },
+ "stable:7224abc5137af7692d4a5c05c320f406e2281953c01952b0d09d3c4eceafd4ba": {
+  "takeaway": "用WormLab最大动态振幅定量线虫运动与肌肉功能。",
+  "points": [
+   "动态振幅反映运动周期中极端曲率点差异",
+   "可作为肌肉协调与力量的敏感生物力学指标",
+   "可检测突变、衰老或化合物暴露引起的表型"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2027-01-01T23:09:46Z"
+ },
+ "84c41fc436307efc02edd2ff40166de0521915432f24f053734752637d2d615d": {
+  "takeaway": "强迫食物选择实验可高分辨率评估线虫随年龄变化的行为。",
+  "points": [
+   "线虫须穿过一种食物后才能遇到第二种食物",
+   "排除“偶然”选择，测量主动选择行为",
+   "适用于衰老、遗传突变及饮食或药物干预情境"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2027-01-01T23:09:46Z"
+ },
+ "stable:c9335255171553327e53f22a7c2aeacf98b28f3d09ba948ac1cc33c86ebb403e": {
+  "takeaway": "强迫食物选择实验可高分辨率评估线虫随年龄变化的行为。",
+  "points": [
+   "线虫须穿过一种食物后才能遇到第二种食物",
+   "排除“偶然”选择，测量主动选择行为",
+   "适用于衰老、遗传突变及饮食或药物干预情境"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2027-01-01T23:09:46Z"
+ },
+ "0f0a4085d9a6e7d4650c65b1e7b0bfb36f5f5d91f18eb2061f892843c0f7eb67": {
+  "takeaway": "超声提取芥菜与辣椒提取物对短体线虫具杀线虫活性。",
+  "points": [
+   "固液比显著影响提取，提取时间及交互作用不显著",
+   "芥菜提取物效果最佳，最高剂量死亡率85%",
+   "体内试验中芥菜提取物对总线虫数和每克根线虫数降低最多"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2027-01-01T23:09:46Z"
+ },
+ "stable:1ed8fda2699fefd5c0d43b51e93dd2ff78c0d83fd145bfc8b4ec9eee65e220ec": {
+  "takeaway": "超声提取芥菜与辣椒提取物对短体线虫具杀线虫活性。",
+  "points": [
+   "固液比显著影响提取，提取时间及交互作用不显著",
+   "芥菜提取物效果最佳，最高剂量死亡率85%",
+   "体内试验中芥菜提取物对总线虫数和每克根线虫数降低最多"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2027-01-01T23:09:46Z"
+ },
+ "c16c240de2bbfbc3b6c8ad1cfcef1dddadbae25a0210ab2995134312cf942317": {
+  "takeaway": "TRAP可对成年线虫胶质细胞进行细胞类型分辨的翻译组分析。",
+  "points": [
+   "TRAP遗传靶向分离特定细胞中正在翻译的核糖体",
+   "弥补转录组与蛋白翻译之间的差距",
+   "适用于解析胶质细胞翻译程序及其对生理的调控"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2027-01-01T23:09:46Z"
+ },
+ "stable:e83bcf01ca462c0ce4b02072bad4a4bbe15a5a58e8bd2f83955738e657b84735": {
+  "takeaway": "TRAP可对成年线虫胶质细胞进行细胞类型分辨的翻译组分析。",
+  "points": [
+   "TRAP遗传靶向分离特定细胞中正在翻译的核糖体",
+   "弥补转录组与蛋白翻译之间的差距",
+   "适用于解析胶质细胞翻译程序及其对生理的调控"
+  ],
+  "model": "deepseek-chat",
+  "prompt_version": "academic-daily-v2-batch",
+  "ts": "2027-01-01T23:09:46Z"
  }
 }
