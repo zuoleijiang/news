@@ -1,6 +1,6 @@
 # 事件观察台
 
-> 更新时间：2027-01-02 03:41（北京时间）｜文章 61052 · 事件 3613 · 来源 121 · 社区 200
+> 更新时间：2027-01-02 11:51（北京时间）｜文章 61052 · 事件 3613 · 来源 121 · 社区 200
 
 事件观察台是一个独立的全球热点观察项目：按标题相似度聚合多源新闻事件，并提供全事件地图、媒体/社区热点、全球头条、政治/经济/军事/外交领域头条、专题和关注事件流。
 
@@ -82,36 +82,36 @@
 
 ### 政治
 
-- [UN rights chief urges probe of strike in Sudan that killed Al Jazeera cameraman](https://www.al-monitor.com/originals/2026/12/un-rights-chief-urges-probe-strike-sudan-killed-al-jazeera-cameraman) — Al-Monitor
-- [Palestinian-American goes on hunger strike in Israeli detention - The Guardian](https://news.google.com/rss/articles/CBMirgFBVV95cUxQRkV6a1V6dy01XzRadFdWMUd5SkVvV3ZDY2o1SGl5YmZPZ2VUMmI2V3d6c2w0bVctR3dNbjlDLUFHZ3docmMzV3pheG5kU212RWN2SEtMTEJMSnFSbkhBQVltRG5lOHFNdHhscEFWOUFGR3pJZXVvVlpkd3VnOTdiUDd1SGJyVFltcmhHWDFEbFN1Y05xS3BkRzBWQzdMODRXNThMejhlU3I2ZFVKZGc?oc=5) — The Guardian（Google News 聚合）
-- [Palestinian US citizen detained by Israel begins hunger strike, family says - The Straits Times](https://news.google.com/rss/articles/CBMivgFBVV95cUxPM1FjUjN3cktzNUstYVFSS1IzMHlSYURtNk5rd2Rnb2NzWWtNbHF1aVZzWW9UODJDeHBKVjF3NkdEdFY2NFBYeG5WTDg4akxUVmtWbzQydDNseTh3cU5KUjJjSVhRcXVtVi00aDlrejdpZDJxLVRxaVpxd2FISkV0dTI1dUVZNE53c0VDTi11bGtLTl9aQVl2X3h4YUowLUQtU3pXeTR6YTBOd2pBMzNlZ1hhMThncENwd3hLbjN3?oc=5) — The Straits Times（Google News 聚合）
-- [Lebanon says 24 security personnel were wounded in New Year's Eve protests - Reuters](https://news.google.com/rss/articles/CBMiwgFBVV95cUxQcU5NREhrY2JOY1BObkhvNU10MmtvaU9zeGFNQkxOdkpLYzZCNXBGcUZRUWNURk1Fc1dyR1hNQ1E1NUVwR0RWdEdtSmxiSGhVdU82d0ZzOWdwaDVGYXJUdUhuaGU3eEJ2OUJmTGpybVAzemhUT1VXYjQycThCMmJYbktySklNZ1NvWEk2NXFIWmtOSUxfLTR5ZE4zUVhKSTVnWmxJejcwbWZManRJdHBkdmZoT3ZfQVJMTWhzTFh4N2tCZw?oc=5) — Reuters（Google News 聚合）
-- [Ex-Panama president Martinelli sentenced to 10 years for money laundering](https://www.aljazeera.com/news/2026/12/31/ex-panama-president-martinelli-sentenced-to-10-years-for-money-laundering?traffic_source=rss) — Al Jazeera
-- [Government accuses Houthis of shelling mosque in Yemen’s Taiz](https://www.aljazeera.com/news/2027/1/1/government-accuses-houthis-of-shelling-mosque-in-yemens-taiz?traffic_source=rss) — Al Jazeera
+- [UN rights chief urges probe of strike in Sudan that killed Al Jazeera cameraman](https://www.al-monitor.com/originals/2026/12/un-rights-chief-urges-probe-strike-sudan-killed-al-jazeera-cameraman) — Al-Monitor｜中文：联合国人权事务高级专员敦促调查苏丹半岛电视台摄影师遇害事件
+- [Palestinian-American goes on hunger strike in Israeli detention - The Guardian](https://news.google.com/rss/articles/CBMirgFBVV95cUxQRkV6a1V6dy01XzRadFdWMUd5SkVvV3ZDY2o1SGl5YmZPZ2VUMmI2V3d6c2w0bVctR3dNbjlDLUFHZ3docmMzV3pheG5kU212RWN2SEtMTEJMSnFSbkhBQVltRG5lOHFNdHhscEFWOUFGR3pJZXVvVlpkd3VnOTdiUDd1SGJyVFltcmhHWDFEbFN1Y05xS3BkRzBWQzdMODRXNThMejhlU3I2ZFVKZGc?oc=5) — The Guardian（Google News 聚合）｜中文：巴勒斯坦裔美国人在以色列拘留所绝食 - 卫报
+- [Palestinian US citizen detained by Israel begins hunger strike, family says - The Straits Times](https://news.google.com/rss/articles/CBMivgFBVV95cUxPM1FjUjN3cktzNUstYVFSS1IzMHlSYURtNk5rd2Rnb2NzWWtNbHF1aVZzWW9UODJDeHBKVjF3NkdEdFY2NFBYeG5WTDg4akxUVmtWbzQydDNseTh3cU5KUjJjSVhRcXVtVi00aDlrejdpZDJxLVRxaVpxd2FISkV0dTI1dUVZNE53c0VDTi11bGtLTl9aQVl2X3h4YUowLUQtU3pXeTR6YTBOd2pBMzNlZ1hhMThncENwd3hLbjN3?oc=5) — The Straits Times（Google News 聚合）｜中文：家人称被以色列拘留的巴勒斯坦美国公民开始绝食 - 海峡时报
+- [Lebanon says 24 security personnel were wounded in New Year's Eve protests - Reuters](https://news.google.com/rss/articles/CBMiwgFBVV95cUxQcU5NREhrY2JOY1BObkhvNU10MmtvaU9zeGFNQkxOdkpLYzZCNXBGcUZRUWNURk1Fc1dyR1hNQ1E1NUVwR0RWdEdtSmxiSGhVdU82d0ZzOWdwaDVGYXJUdUhuaGU3eEJ2OUJmTGpybVAzemhUT1VXYjQycThCMmJYbktySklNZ1NvWEk2NXFIWmtOSUxfLTR5ZE4zUVhKSTVnWmxJejcwbWZManRJdHBkdmZoT3ZfQVJMTWhzTFh4N2tCZw?oc=5) — Reuters（Google News 聚合）｜中文：黎巴嫩称24名安全人员在除夕抗议活动中受伤 - 路透社
+- [Ex-Panama president Martinelli sentenced to 10 years for money laundering](https://www.aljazeera.com/news/2026/12/31/ex-panama-president-martinelli-sentenced-to-10-years-for-money-laundering?traffic_source=rss) — Al Jazeera｜中文：巴拿马前总统马蒂内利因洗钱被判10年徒刑
+- [Government accuses Houthis of shelling mosque in Yemen’s Taiz](https://www.aljazeera.com/news/2027/1/1/government-accuses-houthis-of-shelling-mosque-in-yemens-taiz?traffic_source=rss) — Al Jazeera｜中文：政府指责胡塞武装炮击也门塔伊兹清真寺
 - [商务部：坚决反对美2026年网联汽车安全法案 将适时公布反制措施 - 中国日报网](https://news.google.com/rss/articles/CBMifEFVX3lxTE9lZTJPeTBpQUxRby13RlJ1YkhsaTloVjlEOXhUUTFXZENTa3pCVkZTaXFWa2ZFVXlUZkplZnpUVG5SaVdiVks5ajRpZFFxbE05ZDZUaHIzNGs5S21LczdZN1E0LThWWUl1MkZwSUFsMl9MVWNWbEpzaTNCdlU?oc=5) — 中国日报网（Google News 聚合）
 - [中国使馆确认在古巴中国同胞均安全 - 中国日报网](https://news.google.com/rss/articles/CBMifEFVX3lxTE54by1QbEduQlVWaU5yMGg3REs1eU1YeGgxbnRobFZWRFlRcW5FTVdwcVQzZUdMS3B5RXlLUnJQUlIxMkVpOUNSX3VybzlSOE9yVGtXeFlFR0RPT2RiNUZxdEYxaDhWNmJmbjlGeUo2b3lXaUdmdF9fMnJNdWY?oc=5) — 中国日报网（Google News 聚合）
 
 ### 经济
 
 - [Carney Weighs Pushing Back, as Trump Escalates Trade War With Canada](https://www.nytimes.com/2027/01/01/world/americas/carney-trump-canada-tariffs.html) — New York Times World｜中文：随着特朗普与加拿大的贸易战升级，卡尼考虑予以反击
-- [Trump raises US auto tariffs on Canada in trade war escalation](https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss) — BBC World
-- [Oil surges 7% as Trump weighs resuming Iran strikes - Reuters](https://news.google.com/rss/articles/CBMiswFBVV95cUxNMkF0elRIakw4V0NmeFFla2VLbmR5REJwSEl5RTVkem9jTDZvRUxRMUJaczZwNlE5TWhFUUFoNXpKam1hczNZQTlpS1JLWmg2NGgyU1JIcXUwRjJMeWNxTUN0bU5ld09UcERENTFmanNiRGM2TVljcTZCZ0cwUER3Y3h1SWFyOXRlYmlZclRxQUlSZC1jZks1NEJDQmU3dGdTNXBFb29ORUdaVmpjZGQxNDFKSQ?oc=5) — Reuters（Google News 聚合）
-- [Trump signs legislation to ban Chinese cars from US market](https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss) — BBC World
-- [Russia, Ukraine trade accusations of breaking New Year truce as 700 POWs are exchanged - The Straits Times](https://news.google.com/rss/articles/CBMiugFBVV95cUxNcU5TTlVqSmdTTzhDZUNJYVdrSnY2NHpfdGhvNk9TNHBVcTM3SHhHNVFQVWs1VGIyVVhvb054TmtjMXoxNkVGWkVKdWtrckhiYU1RYmR4ekRXOHktZ1pBc2ctMDhTNndWSmp6R2V6RkE5THFOTWprazQyU2VjUGwxRF9hOE9FMGlvYmRjUVBORlZFNkZIS3ZTUGdXQTZQMkV0T1RMU1FHcFVTaXBTNVVldUQzc3hPcHRZUVE?oc=5) — The Straits Times（Google News 聚合）
-- [Copper miners rise as Trump announces tariffs on refined copper imports - Reuters](https://news.google.com/rss/articles/CBMiswFBVV95cUxQWXpIMlZpQVJEd0Z3Rm10UmxQY3Awd2JFejFxdHR3cTlrazg3VzdGMjFFRzhVcDU5M2xWOWVjbHdFekhRb2dQSDFUNllibXBBWWNCX3cyaTJKakYyWlJIMWFaTzVRdURSLUhoNDg5amh2Q29XZHdiRGljY0hFQWhCM2hpWGlWSVE2alljVkhsZUF4UjZEVFJZdHFmRlhsbG1YUXhYRDVMMUtYNjVOR1ZUQVd6MA?oc=5) — Reuters（Google News 聚合）
-- [Trump slaps 15% tariff on copper imports](https://www.scmp.com/news/world/united-states-canada/article/3379962/trump-slaps-15-tariff-copper-imports) — South China Morning Post
-- [Trump Cuts Rwanda, South Africa From Duty-Free Trade Pact - Bloomberg](https://news.google.com/rss/articles/CBMiqwFBVV95cUxQdU0tQWdoamg3aDVYcElZNGUzXzVoQjh3S29pei1rTjRJNHpzc2ozdnRTRWR4aXpIdXV0QUtxX3pIY3lmZDA0eUswek11dmFrYVJSVWNwSGthQXF2M0V0VXM1dFowRm1KakxHQXh1RnJSa1dENTFkbUdWN2VMYWRnZkV3QTUxV3lVNlFHYjhCeFI4VU9YT0hGM2JmTUU3RkM4UVZwXzdxaDJYbFk?oc=5) — Bloomberg（Google News 聚合）
+- [Trump raises US auto tariffs on Canada in trade war escalation](https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss) — BBC World｜中文：贸易战升级，特朗普提高美国对加拿大汽车关税
+- [Oil surges 7% as Trump weighs resuming Iran strikes - Reuters](https://news.google.com/rss/articles/CBMiswFBVV95cUxNMkF0elRIakw4V0NmeFFla2VLbmR5REJwSEl5RTVkem9jTDZvRUxRMUJaczZwNlE5TWhFUUFoNXpKam1hczNZQTlpS1JLWmg2NGgyU1JIcXUwRjJMeWNxTUN0bU5ld09UcERENTFmanNiRGM2TVljcTZCZ0cwUER3Y3h1SWFyOXRlYmlZclRxQUlSZC1jZks1NEJDQmU3dGdTNXBFb29ORUdaVmpjZGQxNDFKSQ?oc=5) — Reuters（Google News 聚合）｜中文：特朗普考虑恢复对伊朗打击 油价飙升7% - 路透中文网
+- [Trump signs legislation to ban Chinese cars from US market](https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss) — BBC World｜中文：特朗普签署立法禁止中国汽车进入美国市场
+- [Russia, Ukraine trade accusations of breaking New Year truce as 700 POWs are exchanged - The Straits Times](https://news.google.com/rss/articles/CBMiugFBVV95cUxNcU5TTlVqSmdTTzhDZUNJYVdrSnY2NHpfdGhvNk9TNHBVcTM3SHhHNVFQVWs1VGIyVVhvb054TmtjMXoxNkVGWkVKdWtrckhiYU1RYmR4ekRXOHktZ1pBc2ctMDhTNndWSmp6R2V6RkE5THFOTWprazQyU2VjUGwxRF9hOE9FMGlvYmRjUVBORlZFNkZIS3ZTUGdXQTZQMkV0T1RMU1FHcFVTaXBTNVVldUQzc3hPcHRZUVE?oc=5) — The Straits Times（Google News 聚合）｜中文：俄罗斯和乌克兰交换700名战俘，指责两国违反新年休战协议 - 海峡时报
+- [Copper miners rise as Trump announces tariffs on refined copper imports - Reuters](https://news.google.com/rss/articles/CBMiswFBVV95cUxQWXpIMlZpQVJEd0Z3Rm10UmxQY3Awd2JFejFxdHR3cTlrazg3VzdGMjFFRzhVcDU5M2xWOWVjbHdFekhRb2dQSDFUNllibXBBWWNCX3cyaTJKakYyWlJIMWFaTzVRdURSLUhoNDg5amh2Q29XZHdiRGljY0hFQWhCM2hpWGlWSVE2alljVkhsZUF4UjZEVFJZdHFmRlhsbG1YUXhYRDVMMUtYNjVOR1ZUQVd6MA?oc=5) — Reuters（Google News 聚合）｜中文：特朗普宣布对精炼铜进口征收关税，铜矿股上涨 - 路透中文网
+- [Trump slaps 15% tariff on copper imports](https://www.scmp.com/news/world/united-states-canada/article/3379962/trump-slaps-15-tariff-copper-imports) — South China Morning Post｜中文：特朗普对铜进口征收15%关税
+- [Trump Cuts Rwanda, South Africa From Duty-Free Trade Pact - Bloomberg](https://news.google.com/rss/articles/CBMiqwFBVV95cUxQdU0tQWdoamg3aDVYcElZNGUzXzVoQjh3S29pei1rTjRJNHpzc2ozdnRTRWR4aXpIdXV0QUtxX3pIY3lmZDA0eUswek11dmFrYVJSVWNwSGthQXF2M0V0VXM1dFowRm1KakxHQXh1RnJSa1dENTFkbUdWN2VMYWRnZkV3QTUxV3lVNlFHYjhCeFI4VU9YT0hGM2JmTUU3RkM4UVZwXzdxaDJYbFk?oc=5) — Bloomberg（Google News 聚合）｜中文：特朗普将卢旺达和南非从免税贸易协定中剔除 - 彭博社
 
 ### 军事
 
-- [Iran declares it's 'ready for war' as Trump reportedly weighs renewed military strikes](https://www.foxnews.com/world/iran-declares-its-ready-war-trump-reportedly-weighs-renewed-military-strikes) — Fox News World
-- [Al Jazeera cameraman killed in drone strike on hotel in Sudan](https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&at_campaign=rss) — BBC World
-- [Cuba, Nicaragua depending on China for drone systems, US intelligence says - Reuters](https://news.google.com/rss/articles/CBMiswFBVV95cUxNQ2tWeVpuNFNWWm5DdkFfcVZ3SmFQenNIdlZCSUlXUHY2Ml84VGJhc0FQRUtwaHlnbnZCM1lEVlJkMTNMQ0JaOUg3bG1pZ1BOWUdncUVKSUxsSDY0RjFjSFpyY3d5a2NXS1lBbXEzemRQTjNNbURKX1gxOThuVzF0ZWdkSnVTTUJIWXpSb0FCRlJpbmljVDI4bVhqb0kyX1FlZ3BuSTBpRko3M0htWkVWZXlvdw?oc=5) — Reuters（Google News 聚合）
-- [Two tankers catch fire after hitting naval mines, says Iranian Navy - Dawn](https://news.google.com/rss/articles/CBMiogFBVV95cUxPZmw0VHdZZW5CZVhKUERBYUMydGdjWi1kUGZjYTZYd093YXVQN25iWGRoekI0d0RrY3NNUlJZX3hldTVzeW0wX2tXWWdPVl8xQXYyemhUUmdXd3Y0V2oyVG1UWUhhQUpzMGZHMWIzWU91Ul9aZkM0MS1tV2cwMHoydWloV0ZkQ2FGTE5taC1HLWN1cnVvWE1DUndHY0dpWU5MUHc?oc=5) — Dawn（Google News 聚合）
+- [Iran declares it's 'ready for war' as Trump reportedly weighs renewed military strikes](https://www.foxnews.com/world/iran-declares-its-ready-war-trump-reportedly-weighs-renewed-military-strikes) — Fox News World｜中文：据报道，特朗普考虑重新发动军事打击，伊朗宣布“已做好战争准备”
+- [Al Jazeera cameraman killed in drone strike on hotel in Sudan](https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&at_campaign=rss) — BBC World｜中文：半岛电视台摄影师在无人机袭击苏丹酒店时丧生
+- [Cuba, Nicaragua depending on China for drone systems, US intelligence says - Reuters](https://news.google.com/rss/articles/CBMiswFBVV95cUxNQ2tWeVpuNFNWWm5DdkFfcVZ3SmFQenNIdlZCSUlXUHY2Ml84VGJhc0FQRUtwaHlnbnZCM1lEVlJkMTNMQ0JaOUg3bG1pZ1BOWUdncUVKSUxsSDY0RjFjSFpyY3d5a2NXS1lBbXEzemRQTjNNbURKX1gxOThuVzF0ZWdkSnVTTUJIWXpSb0FCRlJpbmljVDI4bVhqb0kyX1FlZ3BuSTBpRko3M0htWkVWZXlvdw?oc=5) — Reuters（Google News 聚合）｜中文：美国情报称古巴和尼加拉瓜依赖中国的无人机系统 - 路透中文网
+- [Two tankers catch fire after hitting naval mines, says Iranian Navy - Dawn](https://news.google.com/rss/articles/CBMiogFBVV95cUxPZmw0VHdZZW5CZVhKUERBYUMydGdjWi1kUGZjYTZYd093YXVQN25iWGRoekI0d0RrY3NNUlJZX3hldTVzeW0wX2tXWWdPVl8xQXYyemhUUmdXd3Y0V2oyVG1UWUhhQUpzMGZHMWIzWU91Ul9aZkM0MS1tV2cwMHoydWloV0ZkQ2FGTE5taC1HLWN1cnVvWE1DUndHY0dpWU5MUHc?oc=5) — Dawn（Google News 聚合）｜中文：伊朗海军称两艘油轮触雷后着火 - 黎明报
 - [Cuba says drones built at bombed military site were strictly for defense - Reuters](https://news.google.com/rss/articles/CBMixwFBVV95cUxNYUg0MmlMWjBLY0MtRDhvOG0zd3pCMy1kN2Ita0dEQjRsZ3k2M3VEd2VSTkFGeXhQZE1mcjZVX1J5aXlzbkw4UGw0ekJNOS1NQW0tUXZ6eUFwRU1XeWNMLWVWODRYOVBZbzJ4cFIxUndlRGtKaFQ2eFhBNmdjNE1lMlhURHk4UGRRYmlFWWprY2dLTTBXd052R093OWxBM2l0RWg3cFZZWEtGS0hpdVZ3Vk9pZzQyX3QzNWgzVkVGNWZ0UlRBSG5v?oc=5) — Reuters（Google News 聚合）｜中文：古巴称在被轰炸的军事基地建造的无人机完全用于防御 - 路透
 - [沙特拦截一枚弹道导弹 也门政府军对胡塞武装发动48次空袭](https://www.chinanews.com.cn/gj/2026/12-31/10757996.shtml) — 中国新闻网·国际
-- [Singapore ushers in 2027 with fireworks, drone shows and heartland festivities](https://www.channelnewsasia.com/singapore/new-year-2027-countdown-marina-bay-6745026) — CNA (Channel NewsAsia)
-- [Israeli army arrests Palestinian after settler attack](https://www.middleeasteye.net/live-blog/live-blog-update/israeli-army-arrests-palestinian-after-settler-attack) — Middle East Eye
+- [Singapore ushers in 2027 with fireworks, drone shows and heartland festivities](https://www.channelnewsasia.com/singapore/new-year-2027-countdown-marina-bay-6745026) — CNA (Channel NewsAsia)｜中文：新加坡以烟花、无人机表演和中心地带的庆祝活动迎接 2027 年
+- [Israeli army arrests Palestinian after settler attack](https://www.middleeasteye.net/live-blog/live-blog-update/israeli-army-arrests-palestinian-after-settler-attack) — Middle East Eye｜中文：以色列军队在定居者袭击后逮捕巴勒斯坦人
 
 ### 外交
 
@@ -126,10 +126,10 @@
 
 ## 专题
 
-- [美国袭击古巴](https://zuoleijiang.github.io/news/a/topics/custom-774f0bfd6b.html) — 4 篇报道，4 个来源
-- [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 283 篇报道，54 个来源
-- [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 353 篇报道，44 个来源
-- [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 108 篇报道，33 个来源
+- [美国袭击古巴](https://zuoleijiang.github.io/news/a/topics/custom-774f0bfd6b.html) — 3 篇报道，3 个来源
+- [特朗普政府](https://zuoleijiang.github.io/news/a/topics/trump.html) — 250 篇报道，49 个来源
+- [中东局势](https://zuoleijiang.github.io/news/a/topics/mideast.html) — 326 篇报道，41 个来源
+- [乌克兰战争与停火](https://zuoleijiang.github.io/news/a/topics/ukraine.html) — 95 篇报道，30 个来源
 - [喜马拉雅克什米尔雪崩四天未被发现，救援人员搜寻幸存者 - 美联社新闻](https://zuoleijiang.github.io/news/a/topics/auto-ad66a51f3431c5b4.html) — 10 篇报道，9 个来源
 - [世界以烟火迎接2027年，期盼和平 - 路透中文网](https://zuoleijiang.github.io/news/a/topics/auto-3b1ffceb44b3b94b.html) — 8 篇报道，8 个来源
 - [2027 年新年：世界各地的庆祝活动](https://zuoleijiang.github.io/news/a/topics/auto-73b422db0669ebc1.html) — 5 篇报道，5 个来源
